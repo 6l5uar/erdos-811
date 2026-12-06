@@ -1,0 +1,798 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=ForestGreen,urlcolor=NavyBlue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\House}{\mathrm{House}}
+\newcommand{\Bowtie}{\mathrm{Bowtie}}
+\newcommand{\AG}{\mathrm{AG}}
+
+\title{\textbf{Sharp Thresholds, Exact Finite-Graph Certificates, and\\Structural Obstructions for Erd\H{o}s Problem~\#811}}
+\author{\texttt{6l5uar}\thanks{Code, rational certificates, and Lean~4.33.1 formalization: \url{https://github.com/6l5uar/erdos-811}.}\\[2pt]
+\small Machine-Checked in Lean~4.33.1 with Exact Rational Certificates}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s and Tuza (1993) asked which finite graphs $G$ with $m = e(G)$ edges satisfy the \emph{balanced rainbow property}: for all sufficiently large $t \ge t_0(G)$, every edge-coloring of $K_{mt+1}$ in which each of $m$ colors induces a $t$-regular spanning subgraph contains a rainbow copy of $G$.
+Building on work of Clemen--Wagner (2023), Axenovich--Clemen (2024), Kitamura (2026), Jiang, Zhang, Yu, Tao, et~al.\ (2026), and \texttt{coleski} (2026), we establish a sharp edge-count threshold, resolve eight infinite $2$-core families across higher edge counts, settle $K_{2,3}$ ($m \ge 7$) and $\{2K_3, \Bowtie\}$ ($m \ge 8$ positive, $m = 7$ negative), dramatically sharpen the $m = 6$ Class~A reduction for $2K_3$, prove structural and no-go theorems on the $m=6$ frontier, and prove a general non-clique negative theorem via $2$-bootstrap percolation and random cyclic $r$-partitions.
+Specifically:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Sharp $e(G) \le 5$ Threshold and $e(G)=6$ Classification:} All $45$ isomorphism classes of graphs without isolated vertices and $1 \le e(G) \le 5$ satisfy the balanced rainbow property, while $K_4$ ($e(K_4)=6$) fails. At $e(G)=6$, we classify $64$ of the $68$ graphs ($63$ positive, $1$ negative), leaving $K_{2,3}$ and $\{C_6, 2K_3, \Bowtie\}$ open at $m=6$; moreover, across all $m \ge 7$, $\Bowtie$ and $2K_3$ are now completely settled (positive for all $m \ge 8$, negative at $m = 7$).
+\item \textbf{Six Complete Infinite $2$-Core Families, $K_{2,3}$ ($m \ge 7$), and $\{2K_3,\Bowtie\}$ ($m \ge 8$ vs.\ $m = 7$):} Every finite graph whose $2$-core lies in $\{\emptyset, K_3, C_4, K_4^-, C_5, \House\}$ has the balanced rainbow property for all $m = e(G)$, $2$-core $K_{2,3}$ has it for all $m \ge 7$ (zero exceptions for $K_{2,3}$ itself), $2$-core $\Bowtie$ has it for all $m \ge 8$ (zero exceptions for $\Bowtie$), and $2$-core $2K_3$ has it for all $m \ge 8$ (with explicit thresholds $t_0^{2K_3}(m) \in \{5,\dots,28\}$). Balanced $7$-colorings need not contain rainbow $2K_3$ or $\Bowtie$—witnessed by iterated Fano powers $(\F_2^3)^{\circ k}$ on $K_{8^k}$—refuting the balanced rainbow property for all $6$ non-$2$-percolating $7$-edge extensions of $2K_3$ and $\Bowtie$ together with the graph join $K_1 \vee P_4$ ($7/177$ graphs in our complete $e(G)=7$ census).
+\item \textbf{Sharp $m=6$ Results on $K_{2,3}$ and $\{C_6, 2K_3, \Bowtie\}$:} At $m=6$, $\AG(2,5)$ on $K_{25}$ avoids rainbow $K_{2,3}$ (though no balanced $6$-coloring amplifies lexicographically), while adding $M=0$ makes even the \texttt{rain}-only $5$-vertex Flag Algebra SDP infeasible, forcing $M \ge \bigl(\frac{7}{24310} - O(1/n)\bigr)\binom{n}{3}$ ($M=0$ impossible for $n \ge 597$). For $\{C_6, 2K_3, \Bowtie\}$, we prove a \emph{Convex-Mixture No-Go Meta-Theorem} showing no finite-order Flag Algebra SDP can refute Class~A; under complement-free rainbow triangles we collapse all $12$ non-Class-A orbits to Class~A for \emph{all} admissible $t \ge 2$ ($n \ge 5$), while our audited $4$-vertex certificates give $D_{\mathrm{bad}}$-perturbed thresholds down to admissible $t \ge 716$ ($n \ge 4{,}295$, vs.\ $t \ge 629{,}137$ in~\cite{Col26}); we also exhibit a closed-form $W_6$ graphon and explicit $2K_3$-free $K_{13}$, and provide UNSAT searches for complement-free $K_{13}$ ($34{,}345$ nodes), direct Bowtie-free $K_{13}$ ($295{,}405$ nodes across $13$ local $H_0$-orbits), and minimal core \textup{\texttt{CORE7}} ($26{,}208$ nodes).
+\item \textbf{General Non-Clique Negative Theorem:} Combining $2$-bootstrap percolation with an odd-order free-edge-action stabilizer lemma for random cyclic $r$-partitions disproves the balanced rainbow property for infinite sparse non-clique families (including $K_{a,a,a}$ for all $a \ge 7$ and all $2$-percolating graphs with $m \ge (1+o(1))v\ln v$) and extends the single-step random cyclic threshold on cliques from $r=2$ ($K_{12}$) to $r=3$ ($K_{11}$, $N=331$).
+\item \textbf{Pure-Kernel Lean~4.33.1 Formalization:} A finite-graph pure-integer algebraic bridge formalizes our positive, negative, certificate, $2K_3/\Bowtie$, and Fano-power theorems across $17$ Lean~4.33.1 files ($15{,}990$ lines, $86$ audited theorems) depending solely on \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\section{Introduction and Main Results}
+
+A \emph{balanced $m$-coloring} of the complete graph $K_n$ with degree parameter $t \ge 1$ is an edge-coloring $c : E(K_n) \to [m]$ such that every color class $c^{-1}(i)$ ($i \in [m]$) is a $t$-regular spanning subgraph of $K_n$. Counting incident edges at any vertex forces $n = mt + 1$; moreover, handshaking inside each color class requires $nt = (mt+1)t$ to be even, so when $m$ is even, every admissible parameter $t$ is necessarily even. A copy of a graph $G$ in $K_n$ is \emph{rainbow} if all $e(G)$ of its edges receive pairwise distinct colors.
+
+\begin{definition}[Balanced Rainbow Property, Erd\H{o}s--Tuza~{\cite{ErTu93}}]
+A finite graph $G$ with $m = e(G) \ge 1$ edges has the \emph{balanced rainbow property} if there exists $t_0 = t_0(G) \ge 1$ such that for every $t \ge t_0$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow copy of $G$.
+\end{definition}
+
+Erd\H{o}s and Tuza~\cite{ErTu93} posed the problem of characterizing which finite graphs $G$ possess the balanced rainbow property (Erd\H{o}s Problem~\#811). They noted that trees, stars, and $K_3$ satisfy the property, and asked in particular about $C_4$ and $K_4$.
+Clemen and Wagner~\cite{ClWa23} disproved the property for $K_4$ using a balanced $6$-coloring of $K_{13}$ amplified by iterated lexicographic powers $13^k$, and Axenovich and Clemen~\cite{AxCl24} established further positive and negative results on small graphs and cycles.
+More recently, Kitamura~\cite{Kit26} formalized the Axenovich--Clemen all-cliques counterexample conjecture ($K_q$, $q \ge 4$) in Lean~4, and Jiang, Zhang, Yu, Tao, and collaborators~\cite[Appendix~B]{JTW26} noted agent-assisted negative results for cliques.
+Additionally, two recent online notes addressed the $2K_3$ subproblem at $m=6$: \texttt{coleski/erdos811-class-a}~\cite{Col26} reduced large $2K_3$-free balanced $6$-colorings ($t \ge 629{,}137$) to the unique $10$-palette \emph{Class~A} rainbow-triangle system via odd-order Gallai-coarsenings and observed that the $12$-part graphon $W_{12}$ refines the balanced cut $W_{\mathrm{cut}}$ with $7$-palette support; and \texttt{erdosproblemaday.com/report/811}~\cite{Epad26} explored SAT encodings at $K_{13}$, reporting a CaDiCaL timeout on direct $2K_3$-free $K_{13}$ and an unverified $28\,\mathrm{MB}$ DRUP trace from Glucose for complement-free $K_{13}$, explicitly noting a checked UNSAT certificate at order $13$ as an open gap.
+
+Despite these developments, Erd\H{o}s Problem~\#811 remains open, with no characterization of the exact minimum edge count for counterexamples, no systematic classification across $2$-cores, no resolution of non-clique negative families beyond cliques, and four stubborn $6$-edge graphs ($K_{2,3}, C_6, 2K_3, \Bowtie$) resisting standard methods. In this paper we resolve the small-edge regime completely, classify six infinite $2$-core families across all edge counts plus $K_{2,3}$ ($m \ge 7$) and $\{2K_3, \Bowtie\}$ ($m \ge 8$ positive, $m = 7$ negative), sharpen the $m = 6$ Class~A reduction by $\approx 878\times$, explain mathematically why Flag Algebras stall on $K_{2,3}$ ($m=6$) and Class~A, close the order-$13$ verification gap, prove a general non-clique negative theorem, and machine-check the core algebraic and combinatorial architecture in Lean~4.33.1.
+
+\subsection{Statement of Main Theorems}
+
+Throughout, a graph $G$ is assumed finite with no isolated vertices; its \emph{$2$-core} is the unique maximal subgraph of minimum degree at least $2$ (obtained by iteratively deleting vertices of degree $\le 1$). We denote by $K_4^-$ the diamond ($K_4$ minus one edge, $5$ edges), $\House$ the $5$-vertex $6$-edge graph formed by gluing a triangle onto an edge of $C_4$, and $\Bowtie$ the $5$-vertex $6$-edge graph formed by two triangles sharing a vertex.
+
+\begin{theorem}[Sharp $e(G) \le 5$ Threshold and $e(G)=6$ Classification]\label{thm:threshold}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item Every finite graph $G$ with $1 \le e(G) \le 5$ (all $45$ isomorphism classes) has the balanced rainbow property. This threshold is sharp: $K_4$ ($e(K_4) = 6$) fails the balanced rainbow property~\cite{ClWa23}.
+\item Among the $68$ isomorphism classes of graphs with $e(G)=6$, exactly $63$ have the balanced rainbow property, $1$ ($K_4$) fails it, and the remaining $4$ graphs are $K_{2,3}$ and the three $6$-edge Eulerian graphs $\{C_6, 2K_3, \Bowtie\}$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:threshold} is a special case of our uniform $2$-core classification (Table~\ref{tab:census}).
+
+\begin{theorem}[Six Complete Infinite $2$-Core Families, $K_{2,3}$ ($m \ge 7$), and $\{2K_3,\Bowtie\}$ ($m \ge 8$)]\label{thm:cores}
+Let $G$ be any finite graph with $m = e(G)$ edges, $v = v(G)$ vertices, and $2$-core $C$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item If $C \in \{\emptyset, K_3, C_4, K_4^-, C_5, \House\}$, then $G$ has the balanced rainbow property: every balanced $m$-coloring of $K_{mt+1}$ with $t \ge \max(t_0(C, m), v - 1)$ contains a rainbow copy of $G$, where $t_0(C, m)$ is given explicitly in Table~\ref{tab:census}.
+\item If $C = K_{2,3}$ and $m \ge 7$, then $G$ has the balanced rainbow property with $t \ge v - 1$. In particular, for every $m \ge 7$ and every $t \ge 1$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $K_{2,3}$ with \emph{zero exceptions}.
+\item If $C = \Bowtie$ and $m \ge 8$, then $G$ has the balanced rainbow property with $t \ge v - 1$ (zero exceptions for $\Bowtie$ itself at $t \ge 1$); if $C = 2K_3$ and $m \ge 8$, then $G$ has the balanced rainbow property with $t \ge \max(t_0^{2K_3}(m), v - 1)$, where $t_0^{2K_3}(8)=28$, $t_0^{2K_3}(9)=9$, $t_0^{2K_3}(10)=7$ (admissible $8$), $t_0^{2K_3}(m)=6$ ($11 \le m \le 14$), and $t_0^{2K_3}(m)=5$ ($m \ge 15$). By contrast, balanced $7$-colorings need not contain rainbow $2K_3$ or $\Bowtie$, so every $7$-edge graph containing $2K_3$ or $\Bowtie$ fails the balanced rainbow property.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l r l l@{}}
+\toprule
+$2$-Core $C$ & \# ($e{=}6$) & Status ($e{=}6$) & Uniform Core Threshold $t_0(C,m)$ for $m \ge e(C)$ \\
+\midrule
+$\emptyset$ (forests) & 34 & Positive & All $m \ge 1$: $t \ge v(G)-1$ (greedy forest extension) \\
+$K_3$ & 16 & Positive & All $m \ge 3$: $t_0 = 1$ (Theorem~A triangle identity) \\
+$C_4$ & 7 & Positive & $m \ge 5$: $t_0 = 1$; $m = 4$: adm.\ $t \ge 4$ (exc.\ $\AG(2,3)$) \\
+$K_4^-$ & 3 & Positive & All $m \ge 5$: $t_0 = 1$ ($m{=}5$ \texttt{rain}-cert $n_0{=}5$; $m \ge 6$ elem.) \\
+$C_5$ & 2 & Positive & $m{=}5$: $36$; $m{=}6$: $32$; $m{=}7$: $2$ (sharp); $m \ge 8$: $1$ \\
+$\House$ & 1 & Positive & $m{=}6$: $366$; $m{=}7$: $2$ (sharp); $m{=}8$: $2$ (all adm.); $m \ge 9$: $1$ \\
+$K_4$ & 1 & Negative & Fails at $m = 6$ (Clemen--Wagner~\cite{ClWa23}) \\
+$K_{2,3}$ & 1 & Open & $m \ge 7$: $t_0 = 1$ (zero exc., elem.); $m{=}6$: Thm.~\ref{thm:k23} \\
+$C_6$ & 1 & Open & $m \ge 10$: $t_0 = 3$ (Prop.~\ref{prop:ck}); $m{=}6$: avoided by $W_{\mathrm{cut}}$ \\
+$2K_3$ & 1 & Open & $m \ge 8$: $t_0^{2K_3}(m)$; $m{=}7$: no rain.\ in $K_{8^k}$; $m{=}6$: Thm.~\ref{thm:2k3_bowtie}(iii) \\
+$\Bowtie$ & 1 & Open & $m \ge 8$: $t_0{=}1$ (zero exc.); $m{=}7$: no rain.\ in $K_{8^k}$; $m{=}6$: Thm.~\ref{thm:eulerian} \\
+\midrule
+\textbf{Total} & \textbf{68} & \textbf{63 Pos, 1 Neg, 4 Open} & \textbf{64/68 classified at $e{=}6$; $2K_3,\Bowtie$ resolved for $m \ge 7$} \\
+\bottomrule
+\end{tabular}
+\caption{Complete $2$-core classification of all $68$ non-isolated graphs with $e(G)=6$ and uniform thresholds $t_0(C,m)$ across all $m \ge e(C)$. For an arbitrary graph $G$ with $2$-core $C$, Lemma~\ref{lem:greedy} yields threshold $t \ge \max(t_0(C,m), v(G)-1)$. Parity admissibility forces $t$ even whenever $m$ is even; at $m=5$, our pure-kernel Lean~4 proof of $C_5$ uses the single-block \texttt{rain}-only certificate ($t_0 = 375$), while our exact-audited multi-block SDP certificate sharpens this to $t_0 = 36$. For $2K_3$ and $\Bowtie$, all $m \ge 7$ are completely resolved ($m \ge 8$ positive, $m=7$ negative via Fano lexicographic powers).}
+\label{tab:census}
+\end{table}
+
+On the four remaining $6$-edge graphs, we uncover sharp structural phenomena separating $K_{2,3}$ from the three Eulerian graphs $\{C_6, 2K_3, \Bowtie\}$:
+
+\begin{theorem}[$K_{2,3}$ at $m=6$: Finite Exception, Non-Amplification, and $M = \Omega(n^3)$ Forcing]\label{thm:k23}
+For balanced $6$-colorings of $K_{6t+1}$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Monochromatic Triangle Forcing)} Every rainbow-$K_{2,3}$-free balanced $6$-coloring of $K_n$ ($n=6t+1$) contains at least
+\[
+  M \ge \left(\frac{7}{24310} - O\!\left(\frac{1}{n}\right)\right)\binom{n}{3} \approx 2.879 \times 10^{-4}\binom{n}{3}
+\]
+monochromatic triangles. In particular, no rainbow-$K_{2,3}$-free balanced $6$-coloring with $M=0$ exists for any $n \ge 597$ ($t \ge 100$).
+\item \textbf{(Sharp Exception and No Lexicographic Amplification)} The affine plane $\AG(2,5)$ on $K_{25}$ ($m=6, t=4$) is a balanced $6$-coloring containing zero rainbow $K_{2,3}$. However, for \emph{every} balanced $6$-coloring $c$ of $K_{6t+1}$ ($t \ge 1$), its lexicographic square $c \circ c$ contains a rainbow $K_{2,3}$.
+\end{enumerate}
+(Numerically, our ADMM solver also exhibits an approximate primal feasible point of the unconstrained $5$-vertex Flag Algebra SDP to $<10^{-16}$, explained mathematically by the $M>0$ regime above; see Remark~\ref{rem:k23_barrier}.)
+\end{theorem}
+
+\begin{theorem}[Eulerian Parity-Cut, Class~A No-Go, and $K_{13}$ Impossibility]\label{thm:eulerian}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(General Eulerian Obstruction)} If $H$ is an Eulerian graph with $m = e(H) = 4q + 2$, then no balanced-cut graphon $W_{\mathrm{cut}}$ (partitioning vertices into two equal halves with $2q+1$ internal colors and $2q+1$ cross colors) contains a rainbow copy of $H$. On finite $K_{12s+1}$ ($m=6, t=2s$), any $2$-partition $(A,B)$ with $1 \le |A| \le 6s$ incurs at least $e_I(A,B) \ge 6s$ internal-color crossing edges and $e_X(B) \ge 3s$ cross-color edges inside $B$.
+\item \textbf{(Bowtie Lexicographic Equivalence)} A balanced $6$-coloring $c$ of $K_{6t+1}$ has a rainbow-$\Bowtie$-free lexicographic square $c \circ c$ (or avoids rainbow $2K_3$ in all iterated powers $c^{\circ k}$) if and only if $c$ has \emph{complement-free} rainbow triangles (no two rainbow triangles use disjoint $3$-color sets).
+\item \textbf{(Convex-Mixture No-Go Meta-Theorem for Class~A)} Let $F_A$ be the Class~A $10$-palette system of~\cite{Col26} and $W_{12}$ the $12$-part balanced $6$-colored graphon refining $W_{\mathrm{cut}}$. Under $\Aut(F_A) \cong S_3$, the uniform mixture
+\[
+  p_{\mathrm{avg}} = \frac{1}{6}\sum_{\sigma \in \Aut(F_A)} p\bigl(\sigma(W_{12})\bigr)
+\]
+satisfies \emph{every} finite-order Flag Algebra SDP (averaged or non-averaged) with zero density on all $10$ forbidden palettes and strictly positive rainbow-triangle densities $\frac{1}{12}$ on $\mathcal{O}_1 \cup \mathcal{O}_3$ (the $1$- and $3$-orbits) and $\frac{1}{24}$ on $\mathcal{O}_6$ (the $6$-orbit, total $\frac{7}{12}$). Consequently, no Flag Algebra SDP of any finite order can refute Class~A, even with strict positivity constraints on $9$ or all $10$ Class~A palettes.
+\item \textbf{(Checked Order-$13$ Complement-Free Impossibility)} No balanced $6$-coloring of $K_{13}$ has complement-free rainbow triangles. Exhaustive bitmask constraint propagation over all $13$ $S_6$-orbits of maximal complement-free $10$-triple systems ($1{,}024$ families) verifies unsatisfiability in $34{,}345$ search nodes ($\approx 4.8\text{s}$), ruling out any $K_{13}$ lexicographic base for either $2K_3$ or $\Bowtie$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$m \ge 7$ Resolution of $\{2K_3, \Bowtie\}$ and Class~A Bounds]\label{thm:2k3_bowtie}
+We establish four main results for $2K_3$ and $\Bowtie$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(All $m \ge 8$: $\Bowtie$ and Sharpened $2K_3$)} For every $m \ge 8$ and $t \ge 1$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $\Bowtie$. Moreover, for every $m \ge 8$ and $t \ge t_0^{2K_3}(m)$ (where $t_0^{2K_3}(8)=28$, $9\mapsto 9$, $10\mapsto 7$ [admissible $8$], $11\dots 14\mapsto 6$, and $\ge 15\mapsto 5$), every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $2K_3$. Both proofs combine two universal lemmas: every balanced $m$-coloring ($m \ge 3, t \ge 1$) has a rainbow triangle on every color (Gallai disconnected-color lemma), and any intersecting $3$-uniform family of covering number $\tau \ge 3$ has support size $\le 7$ (Erd\H{o}s--Lov\'asz).
+\item \textbf{(Exact $m = 7$ Fano Obstruction and $7$-Edge Census)} In the iterated Fano lexicographic powers $(\F_2^3)^{\circ k}$ on $K_{8^k}$ ($m = 7, t_k = (8^k - 1)/7$), every rainbow triangle has color XOR $0$ ($\mathrm{PG}(2,2)$ lines), so no two rainbow triangles can be color-disjoint; hence $(\F_2^3)^{\circ k}$ avoids both rainbow $2K_3$ and rainbow $\Bowtie$ for every $k \ge 1$. Among all $177$ non-isolated graphs with $e(G)=7$, $151$ avoid $K_8$, and exactly $7$ avoid $K_{64}$—the $6$ non-$2$-percolating $7$-edge extensions of $2K_3$ (with bridge, leaf, or disjoint $K_2$) and $\Bowtie$ (with center-leaf, wing-leaf, or disjoint $K_2$), together with the graph join $K_1 \vee P_4$ (the $5$-vertex fan graph, itself a $7$-edge extension of $\Bowtie$)—all $7$ of which fail the balanced rainbow property (whereas explicit $C_6$ occurs in $K_{64}$ on $\{0,1,16,19,48,53\}$ and the $8$-part graphon $W_8^{\mathrm{Fano}}$ on $\F_2^3$ avoids $C_6, 2K_3, \Bowtie$).
+\item \textbf{(Complement-Free and $D_{\mathrm{bad}}$-Perturbed Class~A Reductions)} Building on~\cite{Col26} (who reduced $2K_3$-free balanced $6$-colorings to Class~A for $t \ge 629{,}137$), our $3$-way coarsenings ($9$ orbits) and $4$ exact zero-float certificates (\texttt{audit\_classA\_reduction\_certs.py}) collapse all $12$ non-Class-A complement-free $10$-palette orbits to Class~A for \emph{all} admissible $t \ge 2$ ($n \ge 5$). Moreover, allowing up to $D_{\mathrm{bad}}/n$ bad $4$-subsets (from the $O(t^2)$ light-palette triangles of non-complement-free $2K_3$-free colorings), our $4$-vertex certificates are explicitly perturbation-audited down to admissible $t \ge 72$ for Orbit~1 ($D_{\mathrm{bad}}=120, n \ge 433$), $t \ge 716$ for Orbit~6 ($D_{\mathrm{bad}}=120, n \ge 4{,}295$, vs.\ $629{,}137$ in~\cite{Col26}), and $t \ge 356$ for $F_9$ ($D_{\mathrm{bad}}=24, n \ge 2{,}135$), with Orbit~13's \texttt{rain}-$1$cut holding globally for all $n \ge 5$ (adm.\ $t \ge 2$). Extending the quantitative bad-tuple penalty across Orbit~13 and the coarsened orbits in the full non-complement-free $2K_3$-free setting remains separate from these four audited certificates.
+\item \textbf{(Class~A Structure: $W_6$, \textup{\texttt{CORE7}}, and $K_{13}$ Separation)} The $6$-part graphon $W_6$ on $\Z_3 \times \Z_2$ is symmetric, balanced, realizes all $10$ Class~A palettes equally ($12/216$ each), has monochromatic triangle counts $(0,0,0,2,2,2)$, and admits zero $W_{\mathrm{cut}}$ refinements. At $K_{13}$, direct $2K_3$-free balanced $6$-colorings exist (e.g., an explicit witness with $0$ rainbow $2K_3$, $384$ rainbow $\Bowtie$, $208$ rainbow, $78$ bichromatic, and $0$ monochromatic triangles), whereas direct Bowtie-free $K_{13}$ search over all $13$ local $H_0$-orbits (without assuming global complement-freeness) is UNSAT ($295{,}405$ nodes, $32.89\text{s}$). Exhaustive Class~A analysis yields a unique minimal $K_{13}$ core \textup{\texttt{CORE7}} UNSAT ($26{,}208$ nodes) and at $N=12$ gives $0$ $H$-diagonal ($15{,}079$ nodes) and $641$ $L$-diagonal colorings across $18$ palette profiles (all using $\ge 4$ off-diagonal bipartite colors, and all $577$ full-$10$-palette colorings having $M_H = 0$).
+\end{enumerate}
+\end{theorem}
+
+On the negative side, we move well beyond complete graphs $K_q$:
+
+\begin{theorem}[General Non-Clique Negative Theorem]\label{thm:negative}
+Call a finite graph $H$ \emph{$2$-bootstrap percolating} if every proper subset $S \subsetneq V(H)$ with $|S| \ge 2$ admits a vertex $w \notin S$ having at least two neighbors in $S$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Lexicographic Amplification)} If $H$ is $2$-bootstrap percolating and admits a single balanced rainbow-$H$-free $m$-coloring of $K_{mt+1}$ ($t \ge 1$), then $H$ fails the balanced rainbow property.
+\item \textbf{(Random Cyclic $r$-Partition Criterion)} If $H$ is $2$-bootstrap percolating with $v$ vertices, $m = e(H) \ge 1$ edges, and there exists an integer $r \ge 1$ such that
+\[
+  (2rm)_{v-1}\, r^m < |\Aut(H)| \binom{rm}{m},
+\]
+then there exists a balanced cyclic $m$-coloring of $K_{2rm+1}$ avoiding rainbow $H$, and hence $H$ fails the balanced rainbow property.
+\item \textbf{(Applications)} Consequently, the balanced rainbow property fails for:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item every complete tripartite graph $K_{a,a,a}$ with $a \ge 7$ (uniformly via $r=3$);
+  \item every $2$-bootstrap percolating graph with $m \ge (1+o(1))v \ln v$ (for example, any $2$-percolating graph with $(v,m)=(20,175)$ or $(100,1060)$ at $r=5$, where $|\Aut(H)| \ge 1$ only strengthens the bound);
+  \item every clique $K_q$ with $q \ge 11$ via a single random cyclic $3$-partition (pushing the single-step cyclic $r$-partition threshold from $K_{12}$ at $r=2$ down to $K_{11}$ at $r=3, N=331$, complementing the all-cliques Lean formalization~\cite{Kit26}).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Finally, to eliminate floating-point and software-trust gaps completely, we design a \emph{pure-integer finite-graph algebraic bridge} directly on ordered $5$-tuples of finite balanced colorings (using zero graphon limits, zero measure theory, and zero rational arithmetic) and verify our entire core suite in Lean~4.33.1 with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms (Section~\ref{sec:lean}).
+
+\section{Preliminaries, Forest Extension, and Uniform Elementary Proofs}\label{sec:elem}
+
+Throughout this section, let $c : E(K_n) \to [m]$ be a balanced $m$-coloring of $K_n$ with $n = mt + 1$ ($t \ge 1$). For $u \in V(K_n)$ and $a \in [m]$, let $N_a(u) = \{v \neq u : c(uv) = a\}$, so $|N_a(u)| = t$.
+
+\subsection{Theorem~A and the Greedy Forest-Extension Lemma}
+
+\begin{lemma}[Theorem~A: Exact Triangle Identity~\cite{ErTu93,ClWa23}]\label{lem:thmA}
+Let $M, B, R$ denote the numbers of monochromatic, bichromatic, and rainbow triangles in a balanced $m$-coloring of $K_{mt+1}$. Then
+\[
+  R + B + M = \binom{n}{3}, \qquad B + 3M = nm\binom{t}{2} = \frac{n(n-1)(t-1)}{2},
+\]
+and hence
+\[
+  R - 2M = \frac{n(n-1)\bigl((m-3)t + 2\bigr)}{6}.
+\]
+In particular, if $m \ge 3$ and $t \ge 1$, then $R \ge \frac{n(n-1)}{3} > 0$, so every balanced $m$-coloring contains a rainbow $K_3$.
+\end{lemma}
+
+\begin{proof}
+Each monochromatic cherry (two edges of the same color meeting at a vertex) belongs to a unique triangle: a bichromatic triangle contains $1$ monochromatic cherry and a monochromatic triangle contains $3$. Since each of the $n$ vertices has $\binom{t}{2}$ cherries in each of the $m$ colors, $B + 3M = nm\binom{t}{2}$. Subtracting from $\binom{n}{3} = \frac{n(n-1)(mt-1)}{6}$ yields $R - 2M = \binom{n}{3} - (B + 3M) = \frac{n(n-1)((m-3)t+2)}{6}$.
+\end{proof}
+
+\begin{lemma}[Greedy Forest-Extension Lemma]\label{lem:greedy}
+Suppose a finite graph $G$ with $m = e(G)$ edges and $v = v(G)$ vertices is obtained from a subgraph $C$ by iteratively attaching degree-$1$ vertices (leaf attachments) and isolated edges (degree-$0$ attachments). If a balanced $m$-coloring $c$ of $K_{mt+1}$ contains a rainbow copy of $C$ and $t \ge v - 1$, then $c$ contains a rainbow copy of $G$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on the peeling sequence from $C$ to $G$. Suppose we have already embedded a rainbow subgraph $H \subsetneq G$ using $|V(H)| \le v - 1$ vertices and $e(H) < m$ colors. Pick an unused color $a \in [m] \setminus c(E(H))$.
+If the next step attaches a new leaf $w$ to an existing vertex $u \in V(H)$, then $|N_a(u)| = t \ge v - 1 > |V(H) \setminus \{u\}|$, so there exists a vertex $x \in N_a(u) \setminus V(H)$; mapping $w \mapsto x$ extends the rainbow embedding.
+If the next step adds an isolated edge $w_1 w_2$, pick any vertex $x_1 \in V(K_n) \setminus V(H)$ (which exists since $n = mt + 1 > v - 1$). Since adding two vertices $w_1, w_2$ leaves $|V(H)| \le v - 2$, we have $|N_a(x_1)| = t \ge v - 1 > |V(H)|$, so there exists $x_2 \in N_a(x_1) \setminus V(H)$ (with $x_2 \neq x_1$); mapping $(w_1, w_2) \mapsto (x_1, x_2)$ adds a disjoint edge of unused color $a$.
+\end{proof}
+
+By Lemma~\ref{lem:greedy}, if a $2$-core $C$ occurs as a rainbow subgraph in every balanced $m$-coloring of $K_{mt+1}$ for $t \ge t_0(C, m)$, then \emph{every} graph $G$ with $2$-core $C$ and $m$ edges occurs for all $t \ge \max(t_0(C,m), v(G)-1)$. In particular, all forests ($C = \emptyset$) and all unicyclic graphs with triangle core ($C = K_3$) hold for all $t \ge v(G) - 1$.
+
+\subsection{Uniform Elementary Proofs for \texorpdfstring{$C_4$, $K_4^-$, $C_k$, and $\House$}{C4, K4-, Ck, and House}}
+
+\begin{proposition}[Uniform $C_4$ and Sharp $\AG(2,3)$ Uniqueness]\label{prop:c4}
+Let $c$ be a balanced $m$-coloring of $K_{mt+1}$ with $m \ge 4$ and $t \ge 1$. Then $c$ contains a rainbow $C_4$ unless $m = 4$ and $t = 2$ (where the affine plane $\AG(2,3)$ on $K_9$ is an exact rainbow-$C_4$-free counterexample).
+\end{proposition}
+
+\begin{proof}
+Suppose $c$ is rainbow-$C_4$-free. Fix any pair $\{u,v\}$ of color $c_0 = c(uv)$ and form the color-pair sets $P(w) = \{c(uw), c(vw)\}$ for $w \in V \setminus \{u,v\}$. Every two distinct non-loop pairs $P(w_1), P(w_2)$ must intersect (otherwise $u, w_1, v, w_2$ form a rainbow $C_4$).
+Consider the simple graph $H$ on $[m]$ whose edges are the distinct non-loop pairs $\{c(uw), c(vw)\}$. Since $H$ has no two disjoint edges, $H$ is either a star $K_{1,r}$ or a triangle $K_3$ (plus isolated vertices).
+In the multigraph $G(u,v)$ on $[m]$, every color $a \neq c_0$ has degree $2t$ and $c_0$ has degree $2t - 2$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item If $H$ is a triangle $\{a,b,d\}$, the sum of degrees of $\{a,b,d\}$ in $G(u,v)$ is at most $6t$, so the number of non-loop edges in $G(u,v)$ is at most $3t$.
+\item If $H$ is a star centered at $a$, every non-loop edge touches $a$, so there are at most $\deg(a) \le 2t$ non-loop edges.
+\end{itemize}
+Thus every pair $\{u,v\}$ has at most $3t$ non-loop cherries $(u,w,v)$, i.e., at most $3t$ vertices $w$ with $c(uw) \neq c(vw)$.
+On the other hand, averaging over all $\binom{n}{2}$ pairs $\{u,v\}$: each vertex $w$ contributes $\binom{m}{2} t^2$ bichromatic cherries $(u,w,v)$, so the average number of non-loop cherries per pair is
+\[
+  \frac{n \binom{m}{2} t^2}{\binom{n}{2}} = \frac{m(m-1)t^2}{mt} = (m-1)t.
+\]
+Hence $(m-1)t \le 3t$, which immediately contradicts $m \ge 5$.
+For $m = 4$, equality $3t = 3t$ forces every pair $\{u,v\}$ to have $H(u,v) = K_3$ on $[4] \setminus \{c_0\}$, with $c_0$ having $0$ non-loop edges; therefore every monochromatic cherry $(u,w,v)$ of color $c_0$ closes to a $c_0$-triangle! Hence every color class is a disjoint union of cliques $K_{t+1}$, so $(t+1) \mid n = 4t + 1 = 4(t+1) - 3$, forcing $(t+1) \mid 3$, i.e., $t = 2$ ($K_9$). Indeed, $\AG(2,3)$ on $K_9$ (four parallel slope classes, each $3K_3$) avoids rainbow $C_4$.
+\end{proof}
+
+\begin{proposition}[Uniform $K_4^-$ for $m \ge 6$]\label{prop:k4m}
+For every $m \ge 6$ and $t \ge 1$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $K_4^-$.
+\end{proposition}
+
+\begin{proof}
+Suppose $c$ is rainbow-$K_4^-$-free. For any edge $e = uv$ of color $a = c(uv)$, form the color-pair multigraph $G(u,v)$ on $[m]$ with edges $\{c(uw), c(vw)\}$ for $w \in V \setminus \{u,v\}$, and let $H(u,v)$ be the underlying simple non-loop graph.
+If $H(u,v) - a$ contained two disjoint edges $\{c_1, c_2\}$ (witnessed by $w_1$) and $\{c_3, c_4\}$ (witnessed by $w_2$), then $\{u,v,w_1,w_2\}$ (omitting edge $w_1 w_2$) would form a rainbow $K_4^-$ using the five distinct colors $\{a, c_1, c_2, c_3, c_4\}$.
+Hence $H'(u,v) := H(u,v) - a$ has no matching of size $2$: every two edges of $H'(u,v)$ intersect.
+By the same intersecting-family bound as in Proposition~\ref{prop:c4}, $H'(u,v)$ is either a star (contributing at most $2t$ non-loop edges in $G(u,v) - a$) or a triangle $K_3$ (contributing at most $3t$ non-loop edges in $G(u,v) - a$).
+Adding at most $\deg_{G(u,v)}(a) = 2t - 2$ non-loop edges incident to color $a$, every pair $\{u,v\}$ has at most $3t + (2t - 2) = 5t - 2$ non-loop cherries $(u,w,v)$.
+Comparing with the average $(m-1)t$ non-loop cherries per pair yields
+\[
+  (m-1)t \le 5t - 2 \implies (m-6)t + 2 \le 0,
+\]
+a contradiction for all $m \ge 6$ and $t \ge 1$.
+\end{proof}
+
+\begin{remark}[Sharpness and $m=5$]
+At $m=5$, Proposition~\ref{prop:k4m}'s bound $(5-1)t \le 5t - 2$ immediately forces rainbow $K_4^-$ at $t = 1$ ($K_6$: $4 \le 3$). For all $t \ge 1$ at $m=5$, our pure-kernel single-block \texttt{rain}-only certificate (\texttt{CertK4Minus5.lean}, Section~\ref{sec:certs}) directly attains $n_0 = 5$, proving rainbow $K_4^-$ for \emph{all} $m \ge 5, t \ge 1$ with zero exceptions.
+\end{remark}
+
+\begin{proposition}[Uniform $C_k$ for $m \ge 2k - 2$, in particular $C_5$ for $m \ge 8$]\label{prop:ck}
+For every $k \ge 4$, $m \ge 2k - 2$, and $t \ge \max(1, 2k - 9)$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $C_k$. In particular, rainbow $C_5$ occurs for all $m \ge 8, t \ge 1$, and rainbow $C_6$ occurs for all $m \ge 10, t \ge 3$ (all admissible $t \ge 4$ at $m=10$).
+\end{proposition}
+
+\begin{proof}
+We present the explicit $k=5$ calculation formalized in \texttt{Elementary.lean}; the general $C_k$ case follows identically by counting rainbow paths $P_k$.
+Suppose $c$ is a rainbow-$C_5$-free balanced $m$-coloring of $K_{mt+1}$ with $m \ge 8$ and $t \ge 1$.
+Fix any rainbow $2$-edge path $(v_0, v_1, v_2)$ with distinct colors $c_1 = c(v_0 v_1)$ and $c_2 = c(v_1 v_2)$ (there are $mt(m-1)t > 0$ such paths). Count ordered pairs $(v_3, v_4)$ extending $(v_0, v_1, v_2)$ to a rainbow $4$-edge path $(v_0, v_1, v_2, v_3, v_4)$ with distinct colors $c_1, c_2, c_3, c_4$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item There are at least $(m-2)t - 1$ choices of $v_3 \notin \{v_0, v_1, v_2\}$ with $c_3 = c(v_2 v_3) \notin \{c_1, c_2\}$ (at most $1$ edge from $v_2$ goes back to $v_0$).
+\item Given $v_3$, there are at least $(m-3)t - 2$ choices of $v_4 \notin \{v_0, v_1, v_2, v_3\}$ with $c_4 = c(v_3 v_4) \notin \{c_1, c_2, c_3\}$ (at most $2$ edges from $v_3$ go back to $\{v_0, v_1\}$).
+\end{itemize}
+Since $c$ is rainbow-$C_5$-free, every such pair $(v_3, v_4)$ must satisfy $c(v_4 v_0) \in \{c_1, c_2, c_3, c_4\}$. We bound the four cases:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $c(v_4 v_0) = c_1$: choose $v_4 \in N_{c_1}(v_0)\setminus\{v_1\}$ ($\le t-1$ ways), then $v_3$ with $c(v_2 v_3) \notin \{c_1, c_2\}$ ($\le (m-2)t$ ways): at most $(t-1)(m-2)t$.
+\item $c(v_4 v_0) = c_2$: choose $v_4 \in N_{c_2}(v_0)$ ($\le t$ ways), then $v_3$ with $c(v_2 v_3) \notin \{c_1, c_2\}$ ($\le (m-2)t$ ways): at most $t(m-2)t$.
+\item $c(v_4 v_0) = c_3$: choose $v_3$ with $c_3 = c(v_2 v_3) \notin \{c_1, c_2\}$ ($\le (m-2)t$ ways), then $v_4 \in N_{c_3}(v_0)$ ($\le t$ ways): at most $(m-2)t^2$.
+\item $c(v_4 v_0) = c_4$: choose $v_4 \notin \{v_0,v_1,v_2\}$ with $c_4 = c(v_4 v_0) \notin \{c_1, c_2\}$ ($\le (m-2)t$ ways), then $v_3 \in N_{c_4}(v_4) \setminus \{v_0\}$ ($\le t-1$ ways, since $c(v_4 v_0) = c_4$): at most $(t-1)(m-2)t$.
+\end{itemize}
+Summing these four upper bounds gives at most $(4t - 2)(m - 2)t$ valid pairs $(v_3, v_4)$. Comparing with the lower bound yields
+\[
+  \bigl((m-2)t - 1\bigr)\bigl((m-3)t - 2\bigr) \le (4t - 2)(m - 2)t,
+\]
+which rearranges to
+\[
+  (m - 2)(m - 7)t^2 - (m - 3)t + 2 \le 0.
+\]
+For all $m \ge 8$ and $t \ge 1$, the left-hand side is at least $(m-2)t(t-1) + t + 2 \ge 3 > 0$, a contradiction.
+For general $C_k$ ($k \ge 4$), fixing a rainbow $(k-3)$-edge path $(v_0, \dots, v_{k-3})$ yields $\bigl((m-k+3)t - (k-4)\bigr)\bigl((m-k+2)t - (k-3)\bigr) \le \bigl((k-1)t - 2\bigr)(m-k+3)t$, i.e.,
+\[
+  (m-k+3)(m-2k+3)t^2 - \bigl((k-5)(m-k+3) + (k-4)(m-k+2)\bigr)t + (k-4)(k-3) \le 0,
+\]
+which fails for all $m \ge 2k - 2$ and $t \ge \max(1, 2k - 9)$ (for $k \ge 6$, the left-hand side exceeds $(m-k+3)t(t - (2k-9)) + (k-4)(k-3) \ge 6 > 0$; in particular, $C_6$ holds for all $m \ge 10, t \ge 3$).
+\end{proof}
+
+\begin{proposition}[Sharpened Uniform $\House$ for $m \ge 9$]\label{prop:house}
+For every $m \ge 9$ and $t \ge 1$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $\House$ (in fact, \emph{every} rainbow triangle extends to a rainbow $\House$).
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:thmA}, fix any rainbow triangle $(a,b,c)$ with distinct colors $c_1 = c(ab), c_2 = c(ac), c_3 = c(bc)$.
+Count ordered pairs $(x, y)$ of distinct vertices in $V \setminus \{a,b,c\}$ such that $c_4 = c(ax) \notin \{c_1,c_2,c_3\}$ and $c_5 = c(xy) \notin \{c_1,c_2,c_3,c_4\}$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item There are exactly $(m-3)t$ choices of $x \in V \setminus \{a,b,c\}$ with $c_4 = c(ax) \notin \{c_1,c_2,c_3\}$ (since $b \in N_{c_1}(a)$ and $c \in N_{c_2}(a)$).
+\item Given $x$, there are at least $(m-4)t - 2$ choices of $y \in V \setminus \{a,b,c,x\}$ with $c_5 = c(xy) \notin \{c_1,c_2,c_3,c_4\}$ (at most $2$ edges from $x$ go to $\{b, c\}$; $a$ is already in color $c_4$).
+\end{itemize}
+Hence there are at least $(m-3)t\bigl((m-4)t - 2\bigr)$ such pairs $(x,y)$.
+If no such $(x,y)$ completes a rainbow $\House$ on $(a,b,c,x,y)$ (using edges $ab, ac, bc, ax, xy, yb$), then every such pair must have $c_6 = c(yb) \in \{c_1, c_2, c_3, c_4, c_5\}$.
+We bound each of the five cases:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $c_6 = c_1$: choose $x$ ($(m-3)t$ ways), then $y \in N_{c_1}(b)\setminus\{a\}$ ($\le t - 1$ ways): $\le (m-3)t(t-1)$.
+\item $c_6 = c_3$: choose $x$ ($(m-3)t$ ways), then $y \in N_{c_3}(b)\setminus\{c\}$ ($\le t - 1$ ways): $\le (m-3)t(t-1)$.
+\item $c_6 = c_2$: choose $x$ ($(m-3)t$ ways), then $y \in N_{c_2}(b)$ ($\le t$ ways): $\le (m-3)t^2$.
+\item $c_6 = c_4$: choose $x$ ($(m-3)t$ ways, fixing $c_4 = c(ax)$), then $y \in N_{c_4}(b)$ ($\le t$ ways): $\le (m-3)t^2$.
+\item $c_6 = c_5$: choose $y \in V \setminus \{a,b,c\}$ with $c_5 = c(yb) \notin \{c_1,c_2,c_3\}$ (at most $(m-3)t$ ways), then $x \in N_{c_5}(y) \setminus \{b\}$ (at most $t - 1$ ways!): $\le (m-3)t(t-1)$.
+\end{itemize}
+Summing the five bounds gives at most $(m-3)t\bigl((t-1)+(t-1)+t+t+(t-1)\bigr) = (m-3)t(5t-3)$ pairs.
+Dividing by $(m-3)t > 0$ yields
+\[
+  (m-4)t - 2 \le 5t - 3 \iff (m - 9)t + 1 \le 0,
+\]
+impossible for all $m \ge 9$ and $t \ge 1$!
+\end{proof}
+
+\begin{construction}[Sharp $K_8$ Exception for Both $C_5$ and $\House$ at $m=7, t=1$]\label{con:f23}
+Identify $V(K_8) = \F_2^3$ and color each edge $uv$ ($u \neq v$) by the nonzero vector $u \oplus v \in \F_2^3 \setminus \{0\}$ ($m = 7, t = 1$). Every $5$-cycle $(v_0,v_1,v_2,v_3,v_4)$ satisfies $\bigoplus_{i=0}^4 c(v_i v_{i+1}) = 0$, whereas the XOR of any five distinct nonzero elements of $\F_2^3$ equals the XOR of the two omitted nonzero elements (since $\bigoplus_{x \in \F_2^3} x = 0$), which is nonzero! Thus $K_8$ contains neither a rainbow $C_5$ nor a rainbow $\House$ (as $\House$ contains $C_5$), proving that our pure-LP threshold $n_0 = 9$ ($t \ge 2$) for both $C_5$ and $\House$ at $m = 7$ is \emph{exact}.
+\end{construction}
+
+\section{Complete Resolution of \texorpdfstring{$K_{2,3}$ ($m \ge 7$) and Structure at $m = 6$}{K2,3 (m >= 7) and Structure at m = 6}}\label{sec:k23}
+
+\subsection{Zero-Exception Elementary Proof for All \texorpdfstring{$m \ge 7, t \ge 1$}{m >= 7, t >= 1}}
+
+For any balanced $m$-coloring $c$ of $K_n$ ($n = mt+1$) and any pair $\{u,v\} \subset V(K_n)$ of color $c_0 = c(uv)$, form the color-pair multigraph $G(u,v)$ on $[m]$ having an edge $\{c(uw), c(vw)\}$ for each $w \in V \setminus \{u,v\}$ (a loop if $c(uw) = c(vw)$), and let $H(u,v)$ be the underlying simple non-loop graph. Each $a \neq c_0$ has degree $2t$ in $G(u,v)$, while $c_0$ has degree $2t - 2$. Observe that $\{u,v\}$ extends to a rainbow $K_{2,3}$ if and only if $H(u,v)$ has matching number $\nu(H(u,v)) \ge 3$.
+
+\begin{lemma}[Tutte--Berge Pair Bound for Rainbow-$K_{2,3}$-Free Colorings]\label{lem:tb}
+If $c$ is a rainbow-$K_{2,3}$-free balanced $m$-coloring of $K_{mt+1}$, then for every pair $\{u,v\}$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item The number of non-loop edges in $G(u,v)$ satisfies $E_{\mathrm{nl}}(u,v) \le 6t$.
+\item Equality $E_{\mathrm{nl}}(u,v) = 6t$ holds if and only if $c_0 = c(uv)$ is isolated in $H(u,v)$ (zero non-loop edges incident to $c_0$) and the remaining non-loop edges partition into two vertex-disjoint triangles $A(u,v) \sqcup B(u,v) \subseteq [m] \setminus \{c_0\}$ with every color in $A \cup B$ having zero loops and $N_A(u) = N_A(v)$, $N_B(u) = N_B(v)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\nu(H) \le 2$ (where $H = H(u,v)$), the Tutte--Berge formula yields a vertex subset $S \subseteq [m]$ such that $|S| + \sum_{C} \lfloor |C|/2 \rfloor \le 2$, where $C$ ranges over the connected components of $H - S$. Every non-loop edge of $G(u,v)$ either touches $S$ or lies inside a component $C$ of $H - S$ of size $|C| \ge 2$. Since every vertex in $G(u,v)$ has degree $\le 2t$ (and $c_0$ has degree $2t - 2$), the total non-loop edge count satisfies:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $|S| = 0$: the components $C$ with $|C| \ge 2$ have $\sum \lfloor |C|/2 \rfloor \le 2$, so the total number of vertices in nontrivial components is at most $6$ (attained uniquely by two $3$-vertex components $K_3 \sqcup K_3$, since $|C| = 5$ has only $5$ vertices and $|C|=4$ or $K_3 \sqcup K_2$ has $\le 5$ vertices, and $K_2 \sqcup K_2$ has $4$ vertices). Half the sum of degrees in nontrivial components is at most $\frac{1}{2}\cdot 6 \cdot 2t = 6t$, with equality iff $H$ has two $3$-vertex components $A, B \subseteq [m] \setminus \{c_0\}$ with zero loops on $A \cup B$ and $0$ non-loop edges outside $A \cup B$.
+\item $|S| = 1$: $\sum \lfloor |C|/2 \rfloor \le 1$, so at most one nontrivial component of size $\le 3$ remains outside $S$. Edges touching $S$ contribute at most $2t$, and edges inside the nontrivial component contribute at most $\frac{1}{2}\cdot 3 \cdot 2t = 3t$, totaling $\le 5t < 6t$.
+\item $|S| = 2$: $H - S$ is edgeless, so every non-loop edge touches $S$, totaling at most $2 \cdot 2t = 4t < 6t$.
+\end{itemize}
+In the equality case $|S| = 0$ with $A \sqcup B \subseteq [m] \setminus \{c_0\}$, every $w \in N_A(u)$ produces an edge incident to $A$ in $H(u,v)$, which must stay inside $A$, so $c(vw) \in A$; thus $N_A(u) = N_A(v)$ and similarly $N_B(u) = N_B(v)$.
+\end{proof}
+
+\begin{theorem}[Zero-Exception Proof of Rainbow $K_{2,3}$ for All $m \ge 7, t \ge 1$]\label{thm:k23_ge7}
+For every $m \ge 7$ and $t \ge 1$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $K_{2,3}$.
+\end{theorem}
+
+\begin{proof}
+Suppose $c$ is rainbow-$K_{2,3}$-free. As in Proposition~\ref{prop:c4}, the average of $E_{\mathrm{nl}}(u,v)$ over all pairs $\{u,v\}$ is $(m-1)t$, while Lemma~\ref{lem:tb} gives $E_{\mathrm{nl}}(u,v) \le 6t$ for every pair.
+\begin{description}[leftmargin=1.5em,itemsep=3pt]
+\item[Case 1: $m \ge 8, t \ge 1$.] Immediately $(m-1)t \ge 7t > 6t$, contradiction.
+
+\item[Case 2: $m = 7, t \ge 1$ — Global Structure.] Equality $(7-1)t = 6t$ forces \emph{every} pair $\{u,v\}$ (of color $c_0 = c(uv)$) to satisfy Lemma~\ref{lem:tb}(ii):
+(a) $c_0$ has zero non-loop edges in $G(u,v)$, so every color class is transitive (a disjoint union of cliques $K_{t+1}$); and
+(b) $[7] \setminus \{c_0\}$ splits uniquely into two triples $A(u,v) \sqcup B(u,v)$ such that $N_A(u) = N_A(v)$ and $N_B(u) = N_B(v)$, with zero loops on $A \cup B$.
+
+\item[Subcase 2a: $m = 7, t \ge 3$ (3-Line Pigeonhole).] Fix any pair $\{u,v\}$ of color $c_0$ and pick $c_1 \in A(u,v)$. For every $w \in N_{c_1}(u)$ ($|N_{c_1}(u)| = t$), we have $w \in N_A(v)$ and $c(vw) \neq c_1$ (else transitivity of $c_1$ forces $c(uv) = c_1 \neq c_0$). Thus $w \mapsto c(vw)$ maps $t \ge 3$ vertices into $A(u,v) \setminus \{c_1\}$ of size $2$. By pigeonhole, two distinct $w_1, w_2 \in N_{c_1}(u)$ satisfy $c(vw_1) = c(vw_2) = c_2 \neq c_1$. Transitivity of $c_1$ at $u$ forces $c(w_1 w_2) = c_1$, while transitivity of $c_2$ at $v$ forces $c(w_1 w_2) = c_2$, contradiction!
+
+\item[Subcase 2b ($K_{15}$, $m=7, t=2$).] Fix a $c_0$-triangle $T_0 = \{u,v,z\}$. Let $A(u,v) = \{1,2,3\}$ and $B(u,v) = \{4,5,6\}$. Suppose for contradiction that $\{u,z\}$ has a different split; up to symmetry, $A(u,z) = \{1,2,4\}$ and $B(u,z) = \{3,5,6\}$.
+Since $N_3(v)$ ($2$ vertices) lies inside $N_1(u) \cup N_2(u)$ (one vertex in $N_1(u)$ and one in $N_2(u)$, because no $c$-clique sends two vertices to the same color), both vertices of $N_3(v)$ lie in $N_{A(u,z)}(u) = N_{A(u,z)}(z)$, receiving two distinct colors in $A(u,z) = \{1,2,4\}$ to $z$ (by transitivity of color $3$).
+Symmetrically, the two vertices of $N_3(z)$ lie in $N_5(u) \cup N_6(u) \subseteq N_{B(u,v)}(u) = N_{B(u,v)}(v)$ and receive two distinct colors from $B(u,v) = \{4,5,6\}$ to $v$.
+Hence in the simple graph $H(v,z)$, color $3$ is adjacent to at least two colors in $\{1,2,4\}$ and at least two in $\{4,5,6\}$. Since $|\{1,2,4\} \cap \{4,5,6\}| = 1$, color $3$ has degree at least $3$ in $H(v,z)$, contradicting $H(v,z) \subseteq K_3 \sqcup K_3$ (maximum degree $2$).
+Therefore $A(u,v) = A(u,z) = A(v,z) =: A$, and $W_A := N_A(u) = N_A(v) = N_A(z)$ has size $6$, leaving $W_B := V \setminus (T_0 \cup W_A)$ of size $6$.
+Each color $c \in A$ joins $T_0$ to $W_A$ in three disjoint $c$-triangles inside $T_0 \cup W_A$. Since $K_{15}$ has five disjoint $c$-triangles per color, the remaining two triangles ($6$ edges) of each color $c \in A$ lie inside $W_B$, forcing $3 \times 6 = 18$ edges inside $W_B$, contradicting $\binom{6}{2} = 15$.
+
+\item[Subcase 2c: $m = 7, t = 1$ ($K_8$, 6-Line Forced-Matching Proof).] Each color class is a perfect matching of $K_8$. Fix an edge $u_1 v_1$ of color $c_0$ with split $A \sqcup B$, $W_A = N_A(u_1) = \{u_2, u_3, u_4\}$, and $W_B = N_B(u_1) = \{v_2, v_3, v_4\}$.
+Since $W_A$ receives $2$ edges of each $a \in A$ from $\{u_1, v_1\}$ (with each $u_i$ missing a distinct color of $A$), no $A$-edge can lie inside $W_A$: the $3$ edges leaving $W_A$ in colors $A$ must cross to $W_B$ (incident to distinct vertices of $W_B$), and the remaining $3$ edges of $A$ form the triangle inside $W_B$. Symmetrically, the triangle inside $W_A$ uses all three colors of $B$, and the remaining $3$ edges of $c_0$ form a matching between $W_A$ and $W_B$; relabel $W_B$ so that $c(u_i v_i) = c_0$ for $i=2,3,4$.
+Relabel $A = \{a_1, a_2, a_3\}$ so $c(u_1 u_2) = a_2, c(u_1 u_3) = a_3, c(u_1 u_4) = a_1$; then up to swapping $(3 \leftrightarrow 4)$ together with relabeling $(a_1 \leftrightarrow a_3)$ (which preserves $c(u_1 u_i)$ for $i=2,3,4$) we have $c(v_1 u_2) = a_3, c(v_1 u_3) = a_1, c(v_1 u_4) = a_2$, forcing the missing $A$-colors at $u_2, u_3, u_4$ to be $a_1, a_2, a_3$. Since $c(u_i v_i) = c_0$, up to simultaneously applying $(u_3 \leftrightarrow u_4, v_3 \leftrightarrow v_4)$, $(a_2 \leftrightarrow a_3)$, and $(u_1 \leftrightarrow v_1)$ (which preserves all previously fixed edge colors and missing $A$-colors) we have the crossing $A$-edges $c(u_2 v_3) = a_1$, $c(u_3 v_4) = a_2$, $c(u_4 v_2) = a_3$, which forces the triangle inside $W_B$ to be $c(v_2 v_4) = a_1$, $c(v_2 v_3) = a_2$, $c(v_3 v_4) = a_3$.
+Now inspect $H(u_2, v_2) = K_3 \sqcup K_3$: vertex $v_3$ contributes edge $\{a_1, a_2\}$, vertex $u_1$ contributes $\{a_2, c(u_1 v_2)\}$, and vertex $v_4$ contributes $\{c(u_2 v_4), a_1\}$. Since $a_1, a_2$ lie in the same triangle of $H(u_2, v_2)$, their common third color forces $c(u_2 v_4) = c(u_1 v_2) =: b_1 \in B$.
+Symmetrically, in $H(u_3, v_3)$, vertex $v_4$ contributes $\{a_2, a_3\}$, vertex $u_1$ contributes $\{a_3, c(u_1 v_3)\}$, and vertex $v_2$ contributes $\{c(u_3 v_2), a_2\}$, forcing $c(u_3 v_2) = c(u_1 v_3) =: b_2 \in B$ (with $b_2 \neq b_1$ since $v_2, v_3$ have distinct colors to $u_1$).
+Let $B = \{b_1, b_2, b_3\}$. At vertex $u_2$, color $b_1$ is already used on $u_2 v_4$; at vertex $u_3$, color $b_2$ is used on $u_3 v_2$. Inside the $B$-colored triangle $W_A$, edge $u_2 u_3$ cannot have color $b_1$ or $b_2$, so $c(u_2 u_3) = b_3$. Then $u_2 u_4$ cannot have color $b_1$ or $b_3$, forcing $c(u_2 u_4) = b_2$!
+Now inspect $G(u_1, u_2)$: vertex $v_3$ gives color pair $\{c(u_1 v_3), c(u_2 v_3)\} = \{b_2, a_1\}$, and vertex $u_4$ gives $\{c(u_1 u_4), c(u_2 u_4)\} = \{a_1, b_2\}$! Thus $\{a_1, b_2\}$ has multiplicity $2$ in the multigraph $G(u_1, u_2)$; since $a_1$ and $b_2$ each have total degree $2t = 2$ in $G(u_1, u_2)$, this parallel pair exhausts all incident edges at both $a_1$ and $b_2$, forcing $\{a_1, b_2\}$ to be an isolated $K_2$ component (degree $1$) in the simple graph $H(u_1, u_2)$—contradicting $H(u_1, u_2) = K_3 \sqcup K_3$ (also formalized independently via the alternating $4$-cycle and complement-pair argument in \texttt{K23Uniform.lean})!
+\end{description}
+This completes the proof with zero exceptions.
+\end{proof}
+
+\subsection{Structure of \texorpdfstring{$K_{2,3}$ at $m = 6$}{K2,3 at m = 6} (Proof of Theorem~\ref{thm:k23})}
+
+\begin{construction}[Affine Plane $\AG(2,5)$ on $K_{25}$]\label{con:ag25}
+Identify $V(K_{25}) = \F_5^2$ and color each edge $uv$ by the slope of the line through $u$ and $v$ in $\mathbb{P}^1(\F_5)$ ($6$ slopes, each color class being $5K_5$, so $m=6, t=4$). Every color class is transitive. Suppose $\{u,v; w_1, w_2, w_3\}$ formed a rainbow $K_{2,3}$. Its $6$ edges use all $6$ slopes, so one of the $6$ edges—say $u w_i$—has the same slope as $uv$. By slope transitivity, $v w_i$ also has that same slope, contradicting that $u w_i$ and $v w_i$ receive distinct colors!
+\end{construction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:k23}]
+\textbf{(ii) Sharp Exception and No Lexicographic Amplification:} Construction~\ref{con:ag25} establishes the $K_{25}$ counterexample. Next, let $c$ be any balanced $6$-coloring of $K_{6t+1}$ ($t \ge 1$), and consider its lexicographic square $c^2 = c \circ c$ on $V \times V$. By Proposition~\ref{prop:k4m}, $c$ contains a rainbow $K_4^-$ on four vertices $\{u, v, x, y\}$ (missing edge $xy$), using five distinct colors $c_1,\dots,c_5$. Let $c_6 \in [6] \setminus \{c_1,\dots,c_5\}$ be the unique omitted color. Since $c$ is balanced with $t \ge 1$, pick any $u' \in N_{c_6}(u)$ ($u' \neq u$).
+In $c^2$, take the $2$-part $\{(u, u), (v, u)\}$ and the $3$-part $\{(x, u), (y, u), (u, u')\}$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item The four edges between $\{(u,u),(v,u)\}$ and $\{(x,u),(y,u)\}$ lie between distinct fibers, taking the $4$ distinct colors $c(ux), c(uy), c(vx), c(vy)$ of $K_4^-$.
+\item Edge $(v,u)(u,u')$ lies between fibers $v \neq u$, taking the fifth color $c(vu)$ of $K_4^-$.
+\item Edge $(u,u)(u,u')$ lies inside fiber $u$, taking the sixth color $c(uu') = c_6$!
+\end{itemize}
+All $6$ edges receive distinct colors, yielding a rainbow $K_{2,3}$ in $c^2$.
+
+\textbf{(i) Monochromatic Triangle Forcing ($M = \Omega(n^3)$):} Among all $1{,}205$ canonical $5$-vertex orbits of $6$-colored $K_5$, exactly $1{,}100$ are rainbow-$K_{2,3}$-free ($682$ with zero monochromatic triangles $m(p) = 0$, and $418$ with $m(p) \in \{1,\dots,10\}$). Restricting to the $682$ orbits that are both rainbow-$K_{2,3}$-free and monochromatic-triangle-free ($M = 0$), even the single-block \texttt{rain}-only $5$-vertex Flag Algebra SDP becomes infeasible. Using the finite-graph ordered-$5$-tuple framework of Section~\ref{sec:certs} (Theorems~\ref{thm:bal_id} and~\ref{thm:psd_id}, writing $\mathrm{gap}(p) := A_{120}(p) - \sum_{j=1}^{31} w_j S_5^{(j)}(p)$ and $E_4(p) := B_{120}(p) + \sum_{j=1}^{31} w_j D_4^{(j)}(p)$), our exact integer certificate \texttt{cert\_K23\_m6\_M0\_sdp.json} ($103$ balance weights, $31$ \texttt{rain}-only integer cuts, audited in exact \texttt{Fraction} arithmetic across all $1{,}100$ rainbow-$K_{2,3}$-free orbits by \texttt{audit\_all\_certs.py}) satisfies
+\[
+  \mathrm{gap}(p) \ge 784
+\]
+for every $p$ among the $682$ orbits with $m(p) = 0$, and $(n-4)\mathrm{gap}(p) > E_4(p)$ for all $n \ge 597$ ($t \ge 100$).
+On the remaining $418$ rainbow-$K_{2,3}$-free orbits having $m(p) \in \{1,\dots,10\}$ monochromatic triangles (out of $\binom{5}{3}=10$ triangles in $K_5$), let
+\[
+  \beta := \max_{\substack{p \text{ } K_{2,3}\text{-free}\\ m(p) > 0}} \frac{\max(0, 784 - \mathrm{gap}(p))}{m(p)}.
+\]
+Exact rational evaluation over all $418$ orbits gives $\beta = 272{,}272$ (attained on an orbit with $m(p) = 1$ and $\mathrm{gap}(p) = -271{,}488$), hence $784 / (10\beta) = \frac{7}{24310}$. By Theorems~\ref{thm:bal_id} and~\ref{thm:psd_id}, $\sum_{u \in U_5(n)} \bigl((n-4)\,\mathrm{gap}(p(u)) - E_4(p(u))\bigr) \le 0$, so averaging over all $\binom{n}{5}$ induced $5$-subsets gives $\frac{1}{\binom{n}{5}}\sum_{|S|=5} \mathrm{gap}(S) \le \frac{1}{n-4}\max_{|S|=5} E_4(S) = O(1/n)$, whereas $\frac{1}{\binom{n}{5}}\sum_{|S|=5} m(S) = 10\,\frac{M}{\binom{n}{3}}$. Summing $\mathrm{gap}(S) + \beta\,m(S) \ge 784$ therefore yields
+\[
+  10\beta\,\frac{M}{\binom{n}{3}} \ge 784 - O\!\left(\frac{1}{n}\right) \implies \frac{M}{\binom{n}{3}} \ge \frac{7}{24310} - O\!\left(\frac{1}{n}\right). \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Numerical $5$-Vertex Flag Algebra Barrier]\label{rem:k23_barrier}
+Over all $1{,}100$ rainbow-$K_{2,3}$-free $5$-vertex orbits at $m=6$, our orbit-space ADMM conic SDP solver (\texttt{flag5\_admm.py}) on the full $5$-vertex SDP—blocks \texttt{v1} ($126\times 126$), \texttt{mono} ($216\times 216$), \texttt{bi} ($216\times 216$), \texttt{rain} ($216\times 216$), and all $198$ rooted-$K_4$ linear balance equations—exhibits an approximate primal feasible solution in $9.19\text{s}$ with worst PSD eigenvalue $-3.31\times 10^{-17}$ and maximum balance residual $4.86\times 10^{-16}$ (with monochromatic triangle density $M \approx 0.028300$, $B \approx 0.415099$, $R \approx 0.556601$). As a floating-point iterate rather than an exact rational certificate, this observation does not preclude the possibility that a higher-order or non-convex obstruction exists, while explaining why $5$-vertex Flag Algebras require fixing $M=0$ to obtain infeasibility.
+\end{remark}
+
+\begin{remark}[Spectral-Tutte--Berge Dichotomy at $m=6$]
+At $m=6$, the remaining color set $[6]\setminus\{c_0\}$ has only $5$ colors, so two vertex-disjoint triangles in $H(u,v)$ cannot avoid $c_0$ as required for $E_{\mathrm{nl}}(u,v) = 6t$ in Lemma~\ref{lem:tb}(ii); the maximum possible value in $m=6$ is $E_{\mathrm{nl}}(u,v) = 6t - 1$ (when $c_0$ belongs to a triangle component), alongside intermediate values in $(5t, 6t - 1)$ and the \emph{Type~I} regime $E_{\mathrm{nl}}(u,v) \le 5t$ (for example, $K_5$ or star+triangle). In the graphon limit $(W_0,\dots,W_5)$, if pairs with $E_{\mathrm{nl}}(u,v) > 5t$ had measure $0$, then $E_{\mathrm{nl}}(u,v) \le 5t$ a.e.\ together with average $5t$ implies $E_{\mathrm{nl}}(u,v) = 5t$ a.e., so $\sum_{c=0}^5 (W_c \circ W_c)(x,y) = 1 - \frac{5}{6} = \frac{1}{6}$ a.e. Since each $W_c$ is symmetric with constant row-sum $\frac{1}{6}$, $\sum_c \operatorname{tr}(W_c^2) = \frac{1}{6}$ forces every nontrivial eigenvalue of every $W_c$ to vanish, hence $W_c \equiv \frac{1}{6}$ a.e.; yet the uniform graphon has labeled rainbow $K_{2,3}$ density $6!/6^6 = 5/324 > 0$, contradiction. Thus any rainbow-$K_{2,3}$-free balanced $6$-colored graphon must contain a positive measure of non-Type-I pairs ($E_{\mathrm{nl}}(u,v) > 5t$, whose $|S|=0$ component is a $(3,3)$-split).
+\end{remark}
+
+\section{Exact Finite-Graph Algebraic Bridge, Certificates, and Lean~4 Formalization}\label{sec:certs}\label{sec:lean}
+
+Standard Flag Algebra proofs operate on Razborov graphon limits and require translating asymptotic inequalities back to finite graphs via removal lemmas or approximate rounding. For our finite-graph thresholds—and for a clean, zero-axiom Lean~4 formalization—we instead work \emph{directly on ordered $5$-tuples} $U_5(n) = \{u : \mathrm{Fin}\,5 \hookrightarrow \mathrm{Fin}\,n\}$ using pure integer arithmetic.
+
+\subsection{Exact Pure-Integer Ordered-Tuple Identities}
+
+Given a balanced $m$-coloring $c$ of $K_n$ ($n = mt + 1 \ge 5$) and an injective $5$-tuple $u \in U_5(n)$, let $p(u) \in \mathrm{Pat}_5$ record its $10$ edge colors. For any rooted-$K_4$ integer weight function $y : \mathrm{Pat}_7 \to \Z$ (invariant under $S_3$-permutations of the $3$ non-root vertices and color relabeling, implemented by canonical RGS \texttt{canonR4}), define on $q \in \mathrm{Pat}_5$:
+\begin{align*}
+  A_1(q) &= \sum_{k=0}^{m-1} y\bigl(\mathrm{canonR4}(q|_{0123}, k)\bigr) \cdot \bigl(m \cdot \mathbf{1}_{q(0,4)=k} - 1\bigr), \\
+  B_1(q) &= \sum_{k=0}^{m-1} y\bigl(\mathrm{canonR4}(q|_{0123}, k)\bigr) \cdot \Bigl(3 - m \sum_{j=1}^3 \mathbf{1}_{q(0,j)=k}\Bigr),
+\end{align*}
+and symmetrize over $S_5$: $A_{120}(p) = \sum_{\pi \in S_5} A_1(\pi \cdot p)$, $B_{120}(p) = \sum_{\pi \in S_5} B_1(\pi \cdot p)$. Because $A_1$ and $B_1$ are $S_3$-invariant in $(v_1, v_2, v_3)$, we have $A_{120} = 6 A_{20}$ and $B_{120} = 6 B_{20}$ where $A_{20}, B_{20}$ sum over only $20$ ordered pairs $(v_0, v_4)$.
+
+\begin{theorem}[Exact Finite-Graph Balance Identity]\label{thm:bal_id}
+For every balanced $m$-coloring $c$ of $K_n$ ($n = mt+1 \ge 5$) and every weight function $y : \mathrm{Pat}_7 \to \Z$,
+\[
+  \sum_{u \in U_5(n)} \Bigl((n - 4)\, A_{120}\bigl(p(u)\bigr) - B_{120}\bigl(p(u)\bigr)\Bigr) = 0.
+\]
+\end{theorem}
+
+\begin{proof}
+By $S_5$-invariance, it suffices to prove the identity for $(A_1, B_1)$. Fix $w \in U_4(n)$ and sum over all $u_4 \in V \setminus \{w(0),w(1),w(2),w(3)\}$ for each $k \in [m]$. Write
+\[
+  d_k = \bigl|\{j \in \{1,2,3\} : c(w(0)w(j)) = k\}\bigr|, \qquad h_k = \bigl|\{u_4 \notin w(\mathrm{Fin}\,4) : c(w(0)u_4) = k\}\bigr|.
+\]
+Regularity gives $h_k + d_k = t$, so $m(h_k + d_k) = mt = n - 1$, and therefore
+\[
+  (n - 4)\bigl(m h_k - (n - 4)\bigr) - (n - 4)(3 - m d_k) = (n - 4)\bigl(m(h_k + d_k) - (n - 1)\bigr) = 0. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Exact Finite-Graph \texttt{rain}-PSD Sum-of-Squares Identity]\label{thm:psd_id}
+Let $c$ be a balanced $m$-coloring of $K_n$ ($m \ge 3$, $n \ge 5$) and let $v : (\mathrm{Fin}\,m)^3 \to \Z$ be any integer vector. For $q \in \mathrm{Pat}_5$, define
+\begin{align*}
+  S_{5,1}(v, q) &= \sum_{\substack{\varphi \in S_m \\ \varphi(q_{01})=0,\, \varphi(q_{02})=1,\, \varphi(q_{12})=2}} v\bigl(\varphi(q_{03}),\varphi(q_{13}),\varphi(q_{23})\bigr)\,v\bigl(\varphi(q_{04}),\varphi(q_{14}),\varphi(q_{24})\bigr), \\
+  D_{4,1}(v, q) &= \sum_{\substack{\varphi \in S_m \\ \varphi(q_{01})=0,\, \varphi(q_{02})=1,\, \varphi(q_{12})=2}} v\bigl(\varphi(q_{03}),\varphi(q_{13}),\varphi(q_{23})\bigr)^2,
+\end{align*}
+and set $S_5(v,p) = \sum_{\pi \in S_5} S_{5,1}(v,\pi \cdot p)$, $D_4(v,p) = \sum_{\pi \in S_5} D_{4,1}(v,\pi \cdot p)$. Then
+\[
+  \sum_{u \in U_5(n)} \Bigl((n - 4)\,S_5\bigl(v, p(u)\bigr) + D_4\bigl(v, p(u)\bigr)\Bigr) \ge 0.
+\]
+\end{theorem}
+
+\begin{proof}
+Again it suffices to prove nonnegativity for $(S_{5,1}, D_{4,1})$. Fix $w = (u_0, u_1, u_2) \in U_3(n)$ and let $R(w) = V \setminus \{u_0, u_1, u_2\}$ ($|R(w)| = n - 3$). For each $\varphi \in S_m$ matching $(c(u_0 u_1), c(u_0 u_2), c(u_1 u_2)) \mapsto (0,1,2)$, abbreviate $f_\varphi(x) = v(\varphi(c(u_0 x)), \varphi(c(u_1 x)), \varphi(c(u_2 x)))$. Summing over all ordered distinct pairs $(x,y) \in R(w)^2 \setminus \Delta$:
+\[
+  \sum_{x \in R(w)} \sum_{y \in R(w)\setminus\{x\}} \Bigl((n-4)f_\varphi(x)f_\varphi(y) + f_\varphi(x)^2\Bigr) = (n - 4)\Bigl(\sum_{x \in R(w)} f_\varphi(x)\Bigr)^2 \ge 0,
+\]
+because each $x \in R(w)$ has exactly $|R(w) \setminus \{x\}| = n - 4$ partners $y$, supplying the diagonal term $(n-4)f_\varphi(x)^2$ needed to complete the square!
+\end{proof}
+
+At $m = 5$ (our Lean~4 certificate setting), combining Theorems~\ref{thm:bal_id} and~\ref{thm:psd_id} with nonnegative cut weights $w_j \ge 0$ gives
+\[
+  \sum_{u \in U_5(n)} \Bigl(2\bigl((n-4)A_{120} - B_{120}\bigr) - 6\sum_j w_j\bigl((n-4)S_5^{(j)} + D_4^{(j)}\bigr)\Bigr) \le 0.
+\]
+Yet on every canonical $H$-free orbit $q \in \mathrm{orbits}_m$, the summand equals $6\bigl((n-4)\,\mathrm{gap}_2(q) - e_{4,2}(q)\bigr)$ where $\mathrm{gap}_2 = 2A_{20} - \sum_j w_j S_5^{(j)}$ and $e_{4,2} = 2B_{20} + \sum_j w_j D_4^{(j)}$. Checking $\mathrm{gap}_2(q) > 0$ and $(n_0 - 4)\,\mathrm{gap}_2(q) > e_{4,2}(q)$ for all $H$-free $q \in \mathrm{orbits}_m$ forces every term to be strictly positive for $n \ge n_0$, contradicting the nonpositive sum!
+
+\begin{remark}[Non-\texttt{rain} PSD Blocks and $4$-Vertex Ordered-Tuple Identities]
+For the additional Python-audited certificates in Tables~\ref{tab:certs}--\ref{tab:classA_certs}, analogous exact finite-$n$ identities hold directly on ordered tuples (with zero graphon limits):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{$5$-vertex \texttt{mono}/\texttt{bi}/\texttt{v1} blocks (\texttt{C5\_m5\_sdp}, \texttt{K4\_minus\_m5\_sdp}):} \texttt{mono} and \texttt{bi} use the same $3$-vertex root and $(n-4)$ diagonal completion as Theorem~\ref{thm:psd_id} (summing over monochromatic or bichromatic root triangles), while \texttt{v1} fixes one root vertex $u_0$ and completes the square over disjoint pairs in $V \setminus \{u_0\}$ (explicitly evaluated and group-averaged in \texttt{audit\_all\_certs.py}).
+\item \emph{$4$-vertex LP and edge-rooted SDP (\texttt{orbit1\_4v\_lp}, \texttt{orbit6\_4v\_lp}, \texttt{F9\_4v\_sdp}):} On ordered $4$-tuples $U_4(n)$ ($n \ge 5$), fixing $(v_0,v_1,v_2) \in U_3(n)$ and summing $a_4 = 6\cdot\mathbf{1}_{c(v_0 v_3)=c} - 1$ and $b_4 = 2 - 6(\mathbf{1}_{c(v_0 v_1)=c} + \mathbf{1}_{c(v_0 v_2)=c})$ over $v_3 \notin \{v_0,v_1,v_2\}$ (size $n-3$) yields $\sum_{U_4(n)} ((n-3)A_4 - B_4) = 0$. Likewise, fixing ordered edge $(v_0,v_1)$ of color $r$ and summing over distinct $x,y \in V \setminus \{v_0,v_1\}$ (size $n-2$) yields $\sum_{x \neq y} \bigl((n-3)s(x)s(y) + s(x)^2\bigr) = (n-3)(\sum_x s(x))^2 \ge 0$. For each $4$-vertex orbit $q$, we write $g(q)$ for its linear coefficient multiplying $(n-3)$ and $b(q)$ for its subtracted constant edge-defect term, so $\sum_{q} \bigl((n-3)g(q) - b(q)\bigr) \le 0$.
+\end{itemize}
+\end{remark}
+
+\subsection{Complete Table of 18 Exact Audited Certificates}
+
+All $18$ certificates stored under \texttt{research/}—$14$ core/threshold certificates (\texttt{audit\_all\_certs.py}) plus $4$ Class~A reduction certificates (\texttt{audit\_classA\_reduction\_certs.py})—have been independently audited from scratch using zero floating-point arithmetic and zero NumPy (pure Python \texttt{int} and \texttt{fractions.Fraction}, re-enumerating all orbits and explicitly group-averaging every PSD block). Table~\ref{tab:certs} summarizes the $14$ core certificates (seven starred certificates are additionally machine-checked inside the Lean~4.33.1 kernel), and Table~\ref{tab:classA_certs} summarizes the $4$ Class~A reduction certificates.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l l r r r r l r r r@{}}
+\toprule
+Certificate (\texttt{cert\_*.json}) & Target & $m$ & Free & Bal & Cuts & Blocks & Exact $\min\text{gap}$ & $n_0$ & Adm.\ $t_0$ \\
+\midrule
+\texttt{K4\_minus\_m5\_rain\_only}$^\star$ & $K_4^-$ & 5 & 626 & 106 & 15 & \texttt{rain} & $27$ & \textbf{5} & $\mathbf{1}$ (all) \\
+\texttt{K4\_minus\_m5\_sdp} & $K_4^-$ & 5 & 626 & 107 & 20 & \texttt{bi,rain,v1} & $1024/15$ & 7 & 2 \\
+\texttt{C5\_m5\_sdp} & $C_5$ & 5 & 701 & 131 & 25 & \texttt{bi,mono,rain} & $768$ & \textbf{181} & \textbf{36} \\
+\texttt{C5\_m5\_rain\_only}$^\star$ & $C_5$ & 5 & 701 & 131 & 17 & \texttt{rain} & $7936$ & 1875 & 375 \\
+\texttt{C5\_m6\_purelp[min\_n0]}$^\star$ & $C_5$ & 6 & 717 & 56 & 0 & pure LP & $44$ & \textbf{183} & \textbf{32} \\
+\texttt{C5\_m6\_ultrapruned} & $C_5$ & 6 & 717 & 35 & 0 & pure LP & $48$ & 5505 & 918 \\
+\texttt{C5\_m7\_purelp[min\_n0]}$^\star$ & $C_5$ & 7 & 719 & 69 & 0 & pure LP & $60$ & \textbf{9} & \textbf{2} (sharp) \\
+\texttt{House\_m6\_purelp[sparse]} & $\House$ & 6 & 972 & 86 & 0 & pure LP & $36$ & 2718 & 454 \\
+\texttt{House\_m6\_purelp[min\_n0]}$^\star$ & $\House$ & 6 & 972 & 136 & 0 & pure LP & $40$ & \textbf{2196} & \textbf{366} \\
+\texttt{House\_m6\_ultrapruned} & $\House$ & 6 & 972 & 64 & 0 & pure LP & $7$ & 96992 & 16166 \\
+\texttt{House\_m7\_purelp[sparse]}$^\star$ & $\House$ & 7 & 974 & 51 & 0 & pure LP & $38$ & \textbf{9} & \textbf{2} (sharp) \\
+\texttt{House\_m8\_purelp}$^\star$ & $\House$ & 8 & 974 & 74 & 0 & pure LP & $68$ & \textbf{5} & \textbf{2} (all) \\
+\texttt{House\_m9\_purelp} & $\House$ & 9 & 974 & 70 & 0 & pure LP & $66$ & 5 & 1 (elem.) \\
+\texttt{K23\_m6\_M0\_sdp} & $K_{2,3}, M{=}0$ & 6 & 682 & 103 & 31 & \texttt{rain} & $784$ & \textbf{597} & \textbf{100} \\
+\bottomrule
+\end{tabular}
+\caption{All $14$ core exact rational/integer certificates passing independent pure-Python \texttt{Fraction} audit (\texttt{audit\_all\_certs.py}). Certificates marked $^\star$ are also formally verified inside the Lean~4.33.1 kernel (\texttt{decide +kernel}, zero \texttt{native\_decide}).}
+\label{tab:certs}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l l r r r l l@{}}
+\toprule
+Certificate (\texttt{cert\_*.json}) & Target & Orbits (Allowed) & $\min g$ & $n_0$ (Adm.\ $t_0$) & Blocks & Scope ($D_{\mathrm{bad}}$) \\
+\midrule
+\texttt{orbit1\_4v\_lp} & Orbit~1 ($1023$) & $2451$ ($976$) & $9960$ & $433$ (\textbf{72}) & $4$-vtx LP & Pert.\ $D_{\mathrm{bad}}{=}120$ \\
+\texttt{orbit6\_4v\_lp} & Orbit~6 ($13119$) & $2451$ ($936$) & $9952$ & $4295$ (\textbf{716}) & $4$-vtx LP & Pert.\ $D_{\mathrm{bad}}{=}120$ \\
+\texttt{F9\_4v\_sdp} & $F_9 = F_A{\setminus}\{012\}$ & $446$ ($147$) & $99584$ & $2135$ (\textbf{356}) & $4$-vtx SDP & Pert.\ $D_{\mathrm{bad}}{=}24$ \\
+\texttt{orbit13\_5v\_rain1cut} & Orbit~13 ($\mathbb{R}\mathrm{P}^2$) & $551$ ($551$) & $840$ & \textbf{5} (\textbf{2}) & $5$-vtx \texttt{rain} & Comp.-free $t{\ge}2$ \\
+\bottomrule
+\end{tabular}
+\caption{All $4$ Class~A reduction certificates passing independent pure-Python \texttt{Fraction} audit (\texttt{audit\_classA\_reduction\_certs.py}). Under exact complement-freeness, all four give $(n-3)g(q) > b(q)$ (resp.\ $(n-4)g(q) > b(q)$) globally for every allowed orbit starting at $n \ge 5$ (smallest even $t_0 = 2$ since $m=6$; Orbits~1 and~6 enumerate $2{,}451$ $S_4$-orbits, whereas $F_9$ quotients by $\Aut(F_9)$ to $446$ orbits, and Orbit~13 enumerates all $551$ allowed $(S_5 \times \Aut(\mathbb{R}\mathrm{P}^2))$-orbits with $\min_q g(q)=840$, $\max_q b(q)=23{,}292$, and per-orbit $n=5$ margin $\min_q((5-4)g(q)-b(q)) = 696 > 0$). Allowing a $D_{\mathrm{bad}}/n$ density of forbidden $4$-tuples yields $(n-D_{\mathrm{bad}})((n-3)g_{\mathrm{ok}}-b_{\mathrm{ok}}) + D_{\mathrm{bad}}((n-3)g_{\mathrm{bad}}-b_{\mathrm{bad}}) > 0$ from $n_0$ upward.}
+\label{tab:classA_certs}
+\end{table}
+
+\subsection{Pure-Kernel Lean~4.33.1 Formalization Architecture}
+
+Our Lean~4.33.1 formalization (\texttt{lean/Erdos811/}) is structured into modular, zero-\texttt{sorry} files reusing Mathlib~\texttt{v4.33.1}:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \texttt{Core.lean}: \texttt{BalancedColoring}, parity admissibility, \texttt{HasRainbow}, template graphs, \texttt{PeelsFrom}, greedy forest extension, and the Theorem~A triangle identity.
+\item \texttt{Elementary.lean}: uniform elementary proofs of $C_4$ ($m \ge 4, t \ne 2$), $K_4^-$ ($m \ge 6$), $C_5$ ($m \ge 8$), $\House$ ($m \ge 9$), and the $4$-line $K_{2,3}$ non-amplification theorem.
+\item \texttt{K23Uniform.lean}: complete zero-exception formalization of Theorem~\ref{thm:k23_ge7} (Tutte--Berge pair bound, $m \ge 8$, $m=7, t \ge 3$, $K_{15}$, and $K_8$).
+\item \texttt{FlagBridge.lean} and \texttt{FastKernel.lean}: $S_5 \times S_m$ canonicalization, exact finite-graph balance and \texttt{rain}-PSD identities, plus pure-kernel accelerators (balanced \texttt{Pat5Tree}, lockstep witness-stream RGS completeness, Bell-$203$ row-trie balance evaluation, fused $10$-triangle \texttt{Vec5} multi-cut \texttt{rain} evaluation, and symmetry-reduced pattern detectors) proved equivalent to the mathematical sums.
+\item \texttt{Orbits5.lean}--\texttt{Orbits8.lean} and the certificate modules \texttt{CertK4Minus5.lean}, \texttt{CertC5m5.lean}, \texttt{CertC5m67.lean}, and \texttt{CertHouse678.lean}: pure-kernel \texttt{decide +kernel} verifications of orbit completeness and all $7$ starred certificates.
+\item \texttt{Negative.lean}: lexicographic products, $2$-bootstrap percolation amplification, $K_{a,a,a}$ percolation, odd-order free-edge-action stabilizer lemma, cyclic criteria ($K_{11}$ at $r=3$, $K_{7,7,7}$ at $r=4$, $K_{8,8,8}$ at $r=3$), Eulerian parity-cut obstruction, Bowtie equivalence, and all four explicit constructions ($\AG(2,3)$, $\F_2^3$, $\AG(2,5)$, $W_{12}$).
+\item \texttt{TwoK3Bowtie.lean}: complete pure-kernel formalization of Theorem~\ref{thm:2k3_bowtie}(i)--(ii) and $W_6$, including the Gallai and Erd\H{o}s--Lov\'asz $\tau=3$ lemmas, \texttt{hasRainbow\_Bowtie\_ge8} ($m \ge 8, t \ge 1$), \texttt{hasRainbow\_2K3\_ge8} ($m \ge 8, t \ge t_0^{2K_3}(m)$), Fano powers (\texttt{f2\_3\_lexPow\_*}), all $7$ negative $e=7$ theorems, and all $5$ \texttt{w6\_*} theorems.
+\item \texttt{Erdos811.lean} and \texttt{AxiomAudit.lean}: master re-exports (including the $2$-core lifting theorems for $\Bowtie$ and $2K_3$ at $m \ge 8$) across $17$ Lean~4.33.1 files ($15{,}990$ lines) and an axiom audit (\texttt{\#print axioms}) across all $86$ exported theorems confirming dependence solely on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+\end{itemize}
+
+\section{Eulerian \texorpdfstring{$6$-Edge Graphs, Class~A No-Go, and $K_{13}$}{6-Edge Graphs, Class A No-Go, and K13} Impossibility}\label{sec:eulerian}
+
+\subsection{General Eulerian Parity-Cut Obstruction and Finite Defect Bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eulerian}(i)--(ii)]
+\textbf{(i) Parity-Cut Obstruction:} Suppose $H$ is an Eulerian graph with $e(H) = 4q + 2$ edges, and let a vertex $2$-partition $V = V_0 \sqcup V_1$ assign all internal edges colors in $\{0,\dots,2q\}$ and all crossing edges colors in $\{2q+1,\dots,4q+1\}$.
+In any copy of $H$, let $A = V(H) \cap V_0$. Since every vertex of $H$ has even degree, $\sum_{u \in A} \deg_H(u)$ is even; subtracting $2e_H(A)$ shows that the number of crossing edges $e_H(A, V(H)\setminus A)$ is \emph{even}.
+Yet a rainbow copy of $H$ must use all $4q + 2$ colors exactly once, and hence must contain exactly $2q + 1$ crossing edges—an \emph{odd} number, contradiction!
+
+For the finite defect bound on $K_{12s+1}$ ($m = 6, t = 2s$), let $I = \{0,2,4\}$ (internal colors, each $2s$-regular) and $X = \{1,3,5\}$ (cross colors, each $2s$-regular). Let $(A,B)$ be any partition with $|A| = a$ satisfying $1 \le a \le 6s$ and $|B| = 12s + 1 - a \ge 6s + 1$.
+Inside $A$, there are at most $\binom{a}{2}$ total edges, while the sum of $I$-degrees of vertices in $A$ is $a \cdot 6s$. Hence the number of $I$-edges crossing $(A,B)$ satisfies
+\[
+  e_I(A, B) = 6sa - 2 e_I(A) \ge 6sa - 2\binom{a}{2} = a(6s - a + 1) \ge 6s.
+\]
+Similarly, the sum of $X$-degrees in $B$ is $6s|B|$, while at most $6s|A|$ of them can cross to $A$, so
+\[
+  2e_X(B) \ge 6s(|B| - |A|) = 6s(12s + 1 - 2a) \implies e_X(B) \ge 3s(12s + 1 - 2a) \ge 3s.
+\]
+
+\textbf{(ii) Bowtie Lexicographic Equivalence:} Suppose a balanced $6$-coloring $c$ of $K_n$ is \emph{not} complement-free: there exist two rainbow triangles $(u_1, v_1, w_1)$ and $(u_2, v_2, w_2)$ using complementary $3$-color sets. In the lexicographic square $c \circ c$, place the center vertex at $(u_1, u_2)$, the first triangle in distinct fibers at $\{(u_1,u_2), (v_1,u_2), (w_1,u_2)\}$, and the second triangle inside fiber $u_1$ at $\{(u_1,u_2), (u_1,v_2), (u_1,w_2)\}$. All $6$ edges use distinct colors, forming a rainbow $\Bowtie$.
+Conversely, if $c$ is complement-free, then in any iterated lexicographic power $c^{\circ k}$ every rainbow triangle lies either entirely within a single fiber or across three distinct fibers, so its color triple still belongs to the complement-free triangle support of $c$; hence no two rainbow triangles (disjoint or sharing a vertex) can have complementary color sets, avoiding both $2K_3$ and $\Bowtie$!
+\end{proof}
+
+\subsection{Convex-Mixture No-Go Meta-Theorem for Class~A}
+
+Recall from~\cite{Col26} that for sufficiently large $t \ge 629{,}137$, any rainbow-$2K_3$-free balanced $6$-coloring reduces to the unique $10$-palette complement-free triangle system \emph{Class~A}. Relabeling colors as $H = \{0,1,2\}$ and $L = \{3,4,5\}$, the $10$ allowed Class~A palettes decompose into three orbits under $\Aut(F_A) \cong S_3$ (acting diagonally on $(0,1,2)$ and $(3,4,5)$):
+\begin{align*}
+  \mathcal{O}_1 &= \bigl\{\{0,1,2\}\bigr\} \quad (\text{size } 1), \\
+  \mathcal{O}_3 &= \bigl\{\{0,4,5\},\; \{1,3,5\},\; \{2,3,4\}\bigr\} \quad (\text{size } 3), \\
+  \mathcal{O}_6 &= \bigl\{\{0,1,3\},\; \{0,1,4\},\; \{0,2,3\},\; \{0,2,5\},\; \{1,2,4\},\; \{1,2,5\}\bigr\} \quad (\text{size } 6).
+\end{align*}
+(In \texttt{Negative.lean}, the equivalent relabeling puts internal colors on $\{0,2,4\}$ and cross colors on $\{1,3,5\}$.)
+Consider the explicit $12$-part balanced $6$-colored graphon $W_{12}$ on $\Z_2 \times \Z_3 \times \Z_2$ (indexed by $(s,i,b)$):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item if $s_1 = s_2$: color $4$ when $i_1 = i_2$, color $2$ when $i_1 \neq i_2$ and $b_1 = b_2$, color $0$ otherwise;
+\item if $s_1 \neq s_2$: color $3$ when $i_1 = i_2$, color $1$ when $i_1 \neq i_2$ and $b_1 = b_2$, color $5$ otherwise.
+\end{itemize}
+Every row of the $12\times 12$ color matrix contains each of the $6$ colors exactly twice (exact density $1/6$) and $W_{12}$ refines $W_{\mathrm{cut}}$ (internal $\{0,2,4\}$, cross $\{1,3,5\}$). Its rainbow triangles are supported on the $7$ palettes $\{\{0,2,4\},\{1,4,5\},\{1,2,3\},\{2,3,5\},\{0,1,3\},\{0,3,5\},\{0,1,5\}\}$, each with density $1/12$ (total rainbow triangle density $7/12$). Under the explicit color bijection $\tau : (0,1,2,3,4,5) \mapsto (0,3,5,1,4,2)$, $\tau^{-1}$ maps these $7$ palettes bijectively onto $S_7 = \mathcal{O}_1 \cup \mathcal{O}_3 \cup \{\{0,1,3\},\{0,2,3\},\{1,2,5\}\} \subset F_A$, i.e., all $4$ palettes of $\mathcal{O}_1 \cup \mathcal{O}_3$ plus $3$ palettes of $\mathcal{O}_6$. In what follows, we identify $W_{12}$ with its pullback $\tau^{-1} \circ W_{12}$ into the $F_A$ labeling.
+
+\begin{proof}[Proof of Theorem~\ref{thm:eulerian}(iii)]
+For every permutation $\sigma \in \Aut(F_A) \cong S_3$ ($|\Aut(F_A)| = 6$), the color-relabeled graphon $\sigma(W_{12})$ is a valid balanced $6$-colored graphon supported strictly inside $F_A$. Therefore its order-$N$ flag density vector $p(\sigma(W_{12}))$ satisfies \emph{every} order-$N$ Flag Algebra linear balance constraint, every nonnegativity constraint, every forbidden-palette zero constraint, and every PSD constraint (for \emph{both} symmetry-averaged and non-averaged SDPs, since the feasible set of every Flag Algebra SDP is a \emph{convex} spectrahedron!).
+Consequently, the uniform convex mixture
+\[
+  p_{\mathrm{avg}} := \frac{1}{6} \sum_{\sigma \in \Aut(F_A)} p\bigl(\sigma(W_{12})\bigr)
+\]
+is a feasible point of every order-$N$ Flag Algebra SDP!
+Because $\Aut(F_A)$ acts trivially on $\mathcal{O}_1$, transitively on $\mathcal{O}_3$, and transitively on $\mathcal{O}_6$ (sending the $3$ realized palettes of $\mathcal{O}_6$ to each element of $\mathcal{O}_6$ with multiplicity $3$), the rainbow triangle densities of $p_{\mathrm{avg}}$ are:
+\[
+  \rho(T) = \begin{cases}
+    1/12 & \text{if } T \in \mathcal{O}_1 \cup \mathcal{O}_3, \\
+    1/24 & \text{if } T \in \mathcal{O}_6, \\
+    0 & \text{if } T \notin F_A,
+  \end{cases}
+\]
+with total rainbow triangle density $4\cdot\frac{1}{12} + 6\cdot\frac{1}{24} = \frac{7}{12}$ (verified independently by \path{verify_review_breakthroughs.py}).
+Since $p_{\mathrm{avg}}$ assigns strictly positive density to \emph{all $10$} Class~A palettes while vanishing on all $10$ forbidden palettes, no finite-order Flag Algebra SDP can prove infeasibility of Class~A, even if augmented with strict positivity inequalities on $9$ or all $10$ Class~A palettes.
+\end{proof}
+
+\subsection{Self-Contained Checked Order-\texorpdfstring{$13$}{13} Complement-Free Impossibility}
+
+To settle the checked UNSAT gap at order $13$ noted in~\cite[\S8]{Epad26} without relying on an unchecked multi-megabyte DRUP proof, we enumerate all $2^{10} = 1{,}024$ maximal complement-free sets of $10$ color triples out of $\binom{6}{3} = 20$ (choosing one triple from each of the $10$ complementary pairs). Under $S_6$, these $1{,}024$ families partition into exactly $13$ isomorphism orbits (including Class~A).
+
+For each of the $13$ orbit representatives $F$, our standalone verifier \path{verify_k13_complement_free.py} runs exact bitmask constraint propagation on balanced $6$-colorings of $K_{13}$ ($t=2$, so each color class is a $2$-factor on $13$ vertices):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item Symmetry-break vertex $0$ by fixing its $6$ color-neighborhood pairs $\{1,2\}$, $\{3,4\}$, $\{5,6\}$, $\{7,8\}$, $\{9,10\}$, and $\{11,12\}$ to colors $0,1,2,3,4,5$, respectively.
+\item Maintain for each uncolored edge $uv$ its $6$-bit domain of allowed colors; whenever an edge receives color $c$, remove $c$ from all remaining edges at $u$ or $v$ once degree $2$ is reached, and for every third vertex $w$ forming a triangle with two already-colored edges $(c_1, c_2)$ of distinct colors $c_1 \neq c_2$, intersect the third edge's domain with $\{c_1, c_2\} \cup \{c_3 : \{c_1,c_2,c_3\} \in F\}$ (leaving the domain unrestricted when $c_1 = c_2$).
+\item Branch on the minimum-remaining-values (MRV) edge.
+\end{enumerate}
+Across all $13$ orbits, the search exhausts every branch in \textbf{$34{,}345$ total nodes and $\approx 4.8\text{s}$} (Class~A alone takes $6{,}476$ nodes and $\approx 0.45\text{s}$), certifying that no complement-free balanced $6$-coloring of $K_{13}$ exists.
+
+\subsection{Proof of Theorem~\ref{thm:2k3_bowtie}(i)--(ii): Uniform \texorpdfstring{$\Bowtie$, $2K_3$, and $m=7$}{Bowtie, 2K3, and m=7} Fano Obstruction}
+
+\begin{proof}[Proof sketch of Theorem~\ref{thm:2k3_bowtie}(i)]
+By the two general auxiliary lemmas proved in \texttt{TwoK3Bowtie.lean}:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt]
+\item \emph{Gallai Disconnected-Color Impossibility ($m \ge 3, t \ge 1$):} Fix any color $c_0 \in [m]$. If $c_0$ appeared in zero rainbow triangles, then $c_0$ would be spanning connected (since every proper $c_0$-component $C$ would force all edges between $C$ and $V \setminus C$ to stay monochromatic per external vertex, giving too many edges inside a color class), and a spanning Gallai-type argument forces every vertex to have only one external color or a contradiction to $t$-regularity. Thus every color $c_0$ lies in at least one rainbow triangle.
+\item \emph{Erd\H{o}s--Lov\'asz $\tau = 3$ Vertex-Bound:} Any intersecting $3$-uniform hypergraph $\mathcal{H}$ with hitting number $\tau(\mathcal{H}) \ge 3$ (no $2$ elements intersect every edge of $\mathcal{H}$) has $|\bigcup \mathcal{H}| \le 7$. Indeed, fixing an edge $E_0 = \{a,b,c\}$ and two edges $E_1, E_2$ avoiding pairs inside $E_0$, repeated intersecting-case analysis bounds $|\bigcup \mathcal{H}| \le 7$.
+\end{enumerate}
+
+\textbf{Zero-exception $\Bowtie$ ($m \ge 8, t \ge 1$):} Suppose $c$ is rainbow-$\Bowtie$-free. At every vertex $v$, let $\mathcal{P}_v$ be the family of $3$-color palettes of rainbow triangles incident to $v$. Bowtie-freeness makes $\mathcal{P}_v$ intersecting. For any two colors $a \neq b$, counting ordered rainbow triangles $(v,x,y)$ avoiding $\{a,b\}$ via the vertex identity $R_v - 2M_v = mt((m-3)t + 2)$ minus an upper bound on triangles hitting $a$ or $b$ leaves at least $(m-8)(m-1)t^2 + 2t^2 + (2m-4)t > 0$ valid pairs for all $m \ge 8, t \ge 1$. Hence $\tau(\mathcal{P}_v) \ge 3$, so $|S_v| := |\bigcup \mathcal{P}_v| \le 7$.
+When $m \ge 9$, this limits ordered rainbow triangles at $v$ to at most $7 \cdot 6\, t^2 = 42 t^2 < 54 t^2 + 18 t \le mt((m-3)t+2) \le R_v$, contradiction.
+When $m = 8$, $|S_v| \le 7 < 8$ leaves a missing color $c_0(v) \notin S_v$ at every vertex $v$. Every $c_0(v)$-edge inside $V \setminus (\{v\} \cup N_{c_0(v)}(v))$ stays inside a single color neighborhood $N_d(v)$ ($d \neq c_0(v)$), and applying Goodman's triangle bound across the $7$ neighborhoods $N_d(v)$ yields $7t\, M_{c_0(v)} \ge 30 t^4 + 17 t^3 + 2 t^2$, where $M_{c_0}$ denotes the global count of \emph{ordered} $c_0$-monochromatic triangles and $M_v$ denotes ordered monochromatic triangles incident to $v$. On the other hand, summing the per-vertex budget $M_v \le t^2 - 8t$ gives $M_{\mathrm{total}} = \sum_{u \in V} M_u \le (8t+1)(t^2 - 8t) = 8t^3 - 63t^2 - 8t$. Crucially, by Lemma~(a) (Gallai disconnected-color impossibility), $c_0(v)$ cannot be identical for all $v \in V$ (otherwise that color would appear in zero rainbow triangles globally), so at least two distinct missing colors $c_1 \neq c_2$ exist, giving
+\[
+  7t(M_{c_1} + M_{c_2}) \ge 60t^4 + 34t^3 + 4t^2 > 56t^4 - 441t^3 - 56t^2 \ge 7t M_{\mathrm{total}},
+\]
+contradiction for all $t \ge 1$.
+
+\textbf{Sharpened $2K_3$ ($m \ge 8$):} Suppose $c$ is rainbow-$2K_3$-free. For any two disjoint $3$-color palettes $P_1, P_2$ whose sets of vertex triples $\mathcal{T}(P_1), \mathcal{T}(P_2)$ are both nonempty, $\mathcal{T}(P_1)$ and $\mathcal{T}(P_2)$ must be cross-intersecting. Analyzing covering number $\tau \ge 2$ versus $\tau = 1$ bounds every nonempty cross-intersecting pair by $|\mathcal{T}(P_1)| + |\mathcal{T}(P_2)| \le 9t^2 + 1$ (since $t \ge 4$). Letting $\mathcal{F}_{\mathrm{big}} = \{P \in \binom{[m]}{3} : 2|\mathcal{T}(P)| > 9t^2 + 1\}$, $\mathcal{F}_{\mathrm{big}}$ is intersecting. If $\tau(\mathcal{F}_{\mathrm{big}}) \le 2$ (a pair $\{b, c_0\}$ hits $\mathcal{F}_{\mathrm{big}}$), summing $2|\mathcal{T}(P)| \le 9t^2 + 1$ over all $\binom{m-2}{3}$ palettes avoiding $\{b, c_0\}$ upper-bounds ordered rainbow triangles avoiding $\{b, c_0\}$ by $3\binom{m-2}{3}(9t^2 + 1)$, which is strictly smaller than the vertex-summed lower bound for $t \ge t_0^{2K_3}(m)$. Otherwise $\tau(\mathcal{F}_{\mathrm{big}}) \ge 3$, so by Lemma~(b) $|\bigcup \mathcal{F}_{\mathrm{big}}| \le 7 < m$, giving a color $a \notin \bigcup \mathcal{F}_{\mathrm{big}}$. By Lemma~(a), $a$ lies in at least one rainbow triangle of some palette $Q = \{a, b, c_0\}$ ($\mathcal{T}(Q) \neq \emptyset$). Letting $\mathcal{A} = \binom{[m]\setminus\{b,c_0\}}{3}$, every $P \in \mathcal{A}$ satisfies $|\mathcal{T}(P)| \le 9t^2 + 1$ (either $a \in P$, so $P \notin \mathcal{F}_{\mathrm{big}}$ and $2|\mathcal{T}(P)| \le 9t^2+1$, or $a \notin P$, so $P \cap Q = \emptyset$ and the cross-intersecting bound with $Q$ applies). Hence every disjoint pair $(P_1, P_2) \in \mathcal{A}^2$ satisfies $|\mathcal{T}(P_1)| + |\mathcal{T}(P_2)| \le 9t^2 + 1$; summing over all $|\mathcal{A}|\binom{m-5}{3}$ ordered disjoint pairs in $\mathcal{A}^2$ ($\binom{m-5}{3} \ge 1$ for $m \ge 8$) yields $2\sum_{P \in \mathcal{A}} |\mathcal{T}(P)| \le \binom{m-2}{3}(9t^2 + 1)$, reproducing the exact same upper bound $3\binom{m-2}{3}(9t^2 + 1)$ as the $\tau \le 2$ branch!
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2k3_bowtie}(ii)]
+By induction on $k \ge 0$, every rainbow triangle in $(\F_2^3)^{\circ(k+1)}$ either lies wholly inside one $8^k$-fiber or crosses three distinct top-level fibers (using the base $\F_2^3$ coloring on $\mathrm{PG}(2,2)$ lines); in both cases, its three colors (as nonzero elements of $\F_2^3$) XOR to $0$.
+If $(\F_2^3)^{\circ(k+1)}$ contained a rainbow $2K_3$ or rainbow $\Bowtie$, its two rainbow triangles would have disjoint $3$-color palettes $P_1, P_2 \subseteq \F_2^3 \setminus \{0\}$ with $\bigoplus_{x \in P_1} x = \bigoplus_{x \in P_2} x = 0$. Since $|P_1 \cup P_2| = 6$ omits a unique nonzero element $z$ and $\bigoplus_{x \in \F_2^3 \setminus \{0\}} x = 0$, we obtain $z = 0$, contradiction.
+Among all $177$ non-isolated $7$-edge graphs, the $6$ non-$2$-percolating extensions of $2K_3$ and $\Bowtie$ each contain $2K_3$ or $\Bowtie$ as a subgraph, while $K_1 \vee P_4$ is $2$-bootstrap percolating and avoids $K_8$ (hence avoids every $(\F_2^3)^{\circ(k+1)}$ by Theorem~\ref{thm:negative}(i)), so all $7$ fail the balanced rainbow property (\texttt{TwoK3Bowtie.lean}). The complete $e(G)=7$ census confirms $151/177$ avoid $K_8$, $7/177$ avoid $K_{64}$, and explicit $C_6$ embeds in $K_{64}$ on $\{0,1,16,19,48,53\}$. Similarly, the $8$-part symmetric balanced $8$-colored graphon $W_8^{\mathrm{Fano}}$ on $\F_2^3$ given by $W_8^{\mathrm{Fano}}(u,v) = u \oplus v \in \{0,\dots,7\}$ (color $0$ on diagonal blocks, Fano $1$-factorization on $\{1,\dots,7\}$ off-diagonal) realizes only the $7$ Fano lines as rainbow triangles and (exhaustively checked over all $8^6$ ordered $6$-tuples in \texttt{verify\_2k3\_bowtie\_breakthroughs.py}) avoids rainbow $2K_3$, $\Bowtie$, and $C_6$, explaining why finite-order Flag Algebras alone cannot settle them at $m=8$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:2k3_bowtie}(iii)--(iv): Class~A Reduction, \texorpdfstring{$W_6$, \texttt{CORE7}, and $K_{13}$}{W6, CORE7, and K13} Separation}
+
+\begin{proof}[Proof summary of Theorem~\ref{thm:2k3_bowtie}(iii)--(iv)]
+Under complement-free rainbow triangles at $m = 6$, the $13$ $S_6$-orbits of maximal $10$-triple systems collapse rapidly:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item Direct $3$-way coarsenings into $(1,1,4)$ and $(1,2,3)$ color classes immediately eliminate $9$ of the $13$ orbits, leaving only $\{1, 6, 11, 13\}$ (\texttt{verify\_2k3\_bowtie\_breakthroughs.py}).
+\item Four exact integer certificates (\texttt{audit\_classA\_reduction\_certs.py}) close the remaining non-Class-A complement-free orbits for all admissible $t \ge 2$ ($n \ge 5$), and give explicit $D_{\mathrm{bad}}$-perturbed bounds down to $n \ge 433$ (adm.\ $t \ge 72, D_{\mathrm{bad}}=120$) for Orbit~1, $n \ge 4{,}295$ (adm.\ $t \ge 716, D_{\mathrm{bad}}=120$, vs.~\cite{Col26}'s $t \ge 629{,}137$) for Orbit~6, and $n \ge 2{,}135$ (adm.\ $t \ge 356, D_{\mathrm{bad}}=24$) for $F_9$, while Orbit~13 uses a single \texttt{rain} cut giving all $n \ge 5$.
+\end{enumerate}
+For structural separation inside $m = 6$: the closed-form $6$-part Class~A graphon $W_6$ on $\Z_3 \times \Z_2$, defined explicitly by
+\[
+  W_6\bigl((i_1, e_1), (i_2, e_2)\bigr) = \bigl(-(i_1 + i_2) \bmod 3\bigr) + 3\bigl((e_1 \oplus e_2) \oplus \mathbf{1}_{i_1 = i_2}\bigr) \in \{0,\dots,5\},
+\]
+is proved symmetric, balanced ($1$ of each color per row), supported on all $10$ Class~A palettes ($12/216$ each), with monochromatic triangle counts $(0,0,0,2,2,2)$ and zero $W_{\mathrm{cut}}$ refinements in \texttt{TwoK3Bowtie.lean} (\texttt{w6\_*}). On $K_{13}$, direct $2K_3$-free SAT yields an explicit balanced $6$-coloring ($0$ rainbow $2K_3$, $384$ rainbow $\Bowtie$, $208$ rainbow triangles, $78$ bichromatic, $0$ monochromatic). Conversely, our direct Bowtie-free $K_{13}$ solver searches all $13$ local $H_0$-orbits at vertex $0$ without assuming global complement-freeness: vertex $0$'s banned-palette mask starts at the complement of $H_0$, while vertices $x \in \{1,\dots,12\}$ start unconstrained and record only $\bar{p}$ whenever a rainbow triangle of palette $p$ incident to $x$ is placed (never constraining triangles disjoint from that triangle), proving UNSAT in $295{,}405$ nodes ($32.89\text{s}$). Finally, Class~A bitmask propagation identifies the unique minimal $K_{13}$ core
+\[
+  \textup{\texttt{CORE7}} := \bigl\{(3,4,5),(0,3,4),(0,3,5),(1,3,4),(1,4,5),(2,3,5),(2,4,5)\bigr\} \subset \tbinom{[6]}{3} \setminus F_A
+\]
+as UNSAT ($26{,}208$ nodes, whereas dropping $(3,4,5)$ or $(0,3,4)$ becomes SAT), and exhaustive search over symmetric $12 \times 12$ balanced $6$-colored graphon matrices (each color twice per row) yields $0$ solutions with diagonal entries in $H = \{0,1,2\}$ ($15{,}079$ nodes) and $641$ solutions with diagonal entries in $L = \{3,4,5\}$ across $18$ palette profiles.
+\end{proof}
+
+\section{General Non-Clique Negative Theorem}\label{sec:negative}
+
+\subsection{\texorpdfstring{$2$}{2}-Bootstrap Percolation Lexicographic Amplification}
+
+Given balanced $m$-colorings $c_1$ of $K_{n_1}$ ($t_1$-regular) and $c_2$ of $K_{n_2}$ ($t_2$-regular), their \emph{lexicographic product} $c_1 \circ c_2$ on $V(K_{n_1}) \times V(K_{n_2})$ colors $(u_1, u_2)(v_1, v_2)$ by $c_1(u_1 v_1)$ if $u_1 \neq v_1$ and by $c_2(u_2 v_2)$ if $u_1 = v_1$. It is a balanced $m$-coloring of $K_{n_1 n_2}$ with degree parameter $n_2 t_1 + t_2$ (and $n_1 n_2 = m(n_2 t_1 + t_2) + 1$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:negative}(i)]
+Suppose $H$ is $2$-bootstrap percolating and neither $c_1$ nor $c_2$ contains a rainbow copy of $H$. Assume for contradiction that $f : V(H) \hookrightarrow V_1 \times V_2$ is a rainbow embedding of $H$ into $c_1 \circ c_2$, and write $\pi_1(x)$ for the fiber coordinate of $f(x)$.
+If $\pi_1$ is injective on $V(H)$, then every edge of $H$ connects distinct fibers, so $\pi_1$ gives a rainbow copy of $H$ in $c_1$, contradiction.
+Otherwise, some fiber $b \in V_1$ contains at least two vertices of $f(V(H))$, so $S := \pi_1^{-1}(b)$ satisfies $|S| \ge 2$.
+For any $w \notin S$, we have $\pi_1(w) \neq b$, so every edge from $w$ to any $u \in S$ receives the \emph{same} color $c_1(\pi_1(w), b)$. Because $f$ is rainbow, $w$ can have at most one neighbor in $S$. Since $H$ is $2$-bootstrap percolating, this forces $S = V(H)$: all vertices of $f(V(H))$ lie inside fiber $b$, giving a rainbow copy of $H$ in $c_2$, contradiction!
+Iterating $c_0^{\circ k}$ on a single rainbow-$H$-free base coloring $c_0$ of $K_{mt+1}$ ($t \ge 1$) produces arbitrarily large rainbow-$H$-free balanced $m$-colorings of order $(mt+1)^k$.
+\end{proof}
+
+\subsection{Odd-Order Free-Edge-Action Stabilizer Lemma and Random Cyclic \texorpdfstring{$r$}{r}-Partitions}
+
+\begin{lemma}[Odd-Order Free-Edge-Action Stabilizer Lemma]\label{lem:stab}
+Let $r, m \ge 1$ and $N = 2rm + 1$. Let $E \subseteq \binom{\Z_N}{2}$ be any set of exactly $m$ edges on $\Z_N$. If $x \in \Z_N$ satisfies $E + x = E$ (translation invariance), then $x = 0$. Consequently, every $\Z_N$-translation orbit of $m$-edge subgraphs of $K_N$ has exact size $N$.
+\end{lemma}
+
+\begin{proof}
+Suppose $x \neq 0$, and let $d = \operatorname{ord}(x) > 1$ in the additive group $\Z_N$. Since $d \mid N = 2rm + 1$, $d$ is odd and $\gcd(d, m) = 1$.
+We claim that for every $1 \le k < d$, translation by $kx$ fixes no edge $e = \{a,b\} \in E$. Indeed, if $\{a+kx, b+kx\} = \{a,b\}$, then either $a+kx = a$ (giving $kx = 0$, impossible for $0 < k < d$) or $a+kx = b$ and $b+kx = a$ (giving $2kx = 0$, so $d \mid 2k$; since $d$ is odd, $d \mid k$, again impossible).
+Thus the cyclic subgroup $\langle x \rangle \cong \Z_d$ acts freely on the $m$-element set $E$, partitioning $E$ into orbits of exact size $d$. Hence $d \mid m$, contradicting $\gcd(d, m) = 1$ and $d > 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:negative}(ii)--(iii)]
+Let $N = 2rm + 1$. The nonzero differences in $\Z_N$ partition into $rm$ complementary pairs $\{\pm d\}$ ($1 \le d \le rm$). Choose uniformly at random a partition of these $rm$ difference pairs into $m$ color classes of size $r$ each, and color every edge $\{u,v\}$ of $K_N$ by the color of its difference pair $\{\pm(u-v)\}$. Every color class is a $2r$-regular circulant graph on $N = m(2r)+1$ vertices, so every outcome is a balanced $m$-coloring of $K_N$!
+
+By Lemma~\ref{lem:stab}, the set of copies of $H$ in $K_N$ decomposes into $\Z_N$-translation orbits of exact size $N$; there are exactly $\frac{(N)_v}{N \cdot |\Aut(H)|} = \frac{(2rm)_{v-1}}{|\Aut(H)|}$ distinct translation orbits of copies of $H$. Moreover, because the coloring is $\Z_N$-invariant, either \emph{every} copy in a translation orbit is rainbow or \emph{none} is!
+Fix one representative copy $H_0$ from an orbit. If $H_0$ contains two edges with the same difference pair, its probability of being rainbow is $0$; otherwise its $m$ edges correspond to $m$ distinct difference pairs, and the probability that all $m$ receive distinct colors in a uniform balanced partition of $rm$ items into $m$ groups of size $r$ is exactly
+\[
+  \frac{r^m}{\binom{rm}{m}}.
+\]
+Therefore, the expected number of rainbow translation orbits of $H$ is at most
+\[
+  \mathbb{E}[\#\text{rainbow orbits}] \le \frac{(2rm)_{v-1}}{|\Aut(H)|} \cdot \frac{r^m}{\binom{rm}{m}}.
+\]
+Whenever $(2rm)_{v-1} r^m < |\Aut(H)|\binom{rm}{m}$, the expectation is strictly less than $1$, so some balanced cyclic $m$-coloring of $K_{2rm+1}$ has $0$ rainbow copies of $H$. Part~(i) then amplifies it to infinitely many orders!
+
+\textbf{Verification of Applications (Part~(iii)):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Complete tripartite graphs $K_{a,a,a}$ ($a \ge 2$):} First, $K_{a,a,a}$ is $2$-bootstrap percolating for every $a \ge 2$. Indeed, let $S \subsetneq V(K_{a,a,a})$ have $|S| \ge 2$ with every $w \notin S$ having at most $1$ neighbor in $S$. Pick $w \notin S$ (say in part $P_0$). All vertices of $S \setminus P_0$ are adjacent to $w$, so $|S \setminus P_0| \le 1$, forcing $|S \cap P_0| \ge 1$. If $|S \cap P_0| \ge 2$, then any $z \in P_1 \setminus S$ (which exists since $|S \cap P_1| \le 1 < a$) is adjacent to all of $S \cap P_0$ ($\ge 2$ neighbors), a contradiction. Otherwise $|S \cap P_0| = 1$ and $|S \setminus P_0| = 1$ (say $S = \{u_0, u_1\}$ with $u_0 \in P_0, u_1 \in P_1$), so any $z \in P_2$ ($z \notin S$) is adjacent to both $u_0$ and $u_1$, again a contradiction.
+Second, $K_{a,a,a}$ has $v = 3a$, $m = 3a^2$, and $|\Aut(K_{a,a,a})| = 6(a!)^3$. Take $r = 3$. In the binomial expansion $\sum_{k=0}^{3m} \binom{3m}{k}(1/3)^k(2/3)^{3m-k} = 1$, the term $k = m$ is maximal (since the ratio of term $k$ to $k-1$ is $\frac{3m-k+1}{2k} \ge 1$ iff $3k \le 3m+1$, i.e., $k \le m$), giving the elementary non-asymptotic lower bound $\binom{3m}{m} \ge \frac{(27/4)^m}{3m+1}$. Using $(6m)_{3a-1} \le (18a^2)^{3a-1}$, the expectation ratio for every $a \ge 7$ is at most
+\[
+  \Phi(a) := \frac{(18a^2)^{3a-1}(9a^2+1)}{6(a!)^3}\left(\frac{4}{9}\right)^{3a^2}.
+\]
+At $a = 7$ ($r=3$), both the exact rational ratio $\approx 3.58 \times 10^{-4}$ (also verified in \texttt{Negative.lean} for $r=4$, $a=7$ and $r=3$, $a=8$) and the elementary upper bound $\Phi(7) < 8 \times 10^{-3}$ are strictly $< 1$; moreover, for every $a \ge 7$,
+\[
+  \frac{\Phi(a+1)}{\Phi(a)} = \left(\frac{a+1}{a}\right)^{6a-2} \cdot 18^3(a+1)^3 \cdot \frac{9(a+1)^2+1}{9a^2+1}\left(\frac{4}{9}\right)^{6a+3} < 1,
+\]
+because $\bigl(\frac{a+1}{a}\bigr)^{6a-2} < \bigl(1 + \frac{1}{a}\bigr)^{6a} < e^6 < 404$, $\frac{9(a+1)^2+1}{9a^2+1} < \bigl(\frac{a+1}{a}\bigr)^2 \le \frac{64}{49} < 2$, and $(a+1)^3(4/9)^{6a+3}$ decreases strictly for $a \ge 7$ (ratio $\le (9/8)^3(4/9)^6 < 0.02$), yielding $\frac{\Phi(a+1)}{\Phi(a)} < 404 \cdot 18^3 \cdot 2 \cdot 512 \cdot (4/9)^{45} < 4 \times 10^{-7} < 1$ via $(4/9)^{45} \approx 1.418 \times 10^{-16}$. By induction, $\Phi(a) < 1$ for \emph{all} $a \ge 7$.
+\item \emph{Cliques $K_q$ ($q \ge 11$):} For $K_{11}$ ($v = 11, m = 55, |\Aut| = 11!$), taking $r = 3$ ($N = 331$) yields exact ratio $\frac{(330)_{10} 3^{55}}{11! \binom{165}{55}} \approx 0.2168 < 1$ (verified in \texttt{Negative.lean}), lowering the single-step cyclic threshold from $q \ge 12$ ($r=2$) to $q \ge 11$ ($r=3$, complementing~\cite{Kit26}). Furthermore, the $r=3$ bound itself holds for \emph{all} $q \ge 12$: with $m = \binom{q}{2}$, $(6m)_{q-1} \le (3q^2)^{q-1}$, and $\binom{3m}{m} \ge \frac{(27/4)^m}{3m+1}$, the expectation ratio is at most $\Psi(q) := \frac{(3q^2)^{q-1}(3m+1)}{q!}(4/9)^m$, which satisfies $\Psi(12) \approx 0.2316 < 1$ and, for every $q \ge 12$,
+\[
+  \frac{\Psi(q+1)}{\Psi(q)} = \left(\frac{q+1}{q}\right)^{2q-2} \cdot 3(q+1) \cdot \frac{3\binom{q+1}{2}+1}{3\binom{q}{2}+1}\left(\frac{4}{9}\right)^q < 8 \cdot 3 \cdot 2 \cdot 13\left(\frac{4}{9}\right)^{12} < 0.04 < 1,
+\]
+since $(1+1/q)^{2q-2} < e^2 < 8$, $\frac{3\binom{q+1}{2}+1}{3\binom{q}{2}+1} < \frac{q+1}{q-1} \le \frac{13}{11} < 2$, and $(q+1)(4/9)^q$ decreases strictly for $q \ge 12$. Hence $\Psi(q) < 1$ for all $q \ge 12$ as well.
+\item \emph{Dense/Sparse $2$-percolating graphs ($m \ge (1+o(1))v\ln v$):} Since $|\Aut(H)| \ge 1$ always holds, any $2$-bootstrap percolating graph satisfies the cyclic criterion whenever $\frac{(2rm)_{v-1} r^m}{\binom{rm}{m}} < 1$. By Stirling's formula and $(2rm)_{v-1} \le (2rm)^{v-1}$,
+\[
+  \frac{(2rm)_{v-1} r^m}{\binom{rm}{m}} \le (2rm)^{v-1}\frac{r^m}{\binom{rm}{m}} = \bigl(1 + o(1)\bigr)(2rm)^{v-1}\sqrt{2\pi m\bigl(1 - 1/r\bigr)}\,\Bigl(1 - \frac{1}{r}\Bigr)^{(r-1)m}.
+\]
+Since $(1 - 1/r)^{r-1} \to e^{-1}$, choosing $r = \Theta(\ln v)$ makes this ratio $< 1$ whenever $m \ge (1+\varepsilon) v \ln v$ (for instance, at $r=5$, \emph{every} $2$-percolating graph with $(v,m)=(20,175)$ has ratio $\le 1.624 \times 10^{-5} < 1$—such graphs exist by deleting $15$ edges from $K_{20}$—and every $2$-percolating graph with $(v,m)=(100,1060)$ has ratio $\le 1.866 \times 10^{-11} < 1$). \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Open Problems}\label{sec:open}
+
+With $2K_3$ and $\Bowtie$ now completely settled for all $m \ge 7$ (positive for $m \ge 8$, negative at $m=7$), our classification narrows the small-edge frontier of Erd\H{o}s Problem~\#811 to three sharp open regimes:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{$K_{2,3}$ at $m=6$ with $M > 0$:} Theorem~\ref{thm:k23} rules out $M = 0$ and Remark~\ref{rem:k23_barrier} indicates why $5$-vertex Flag Algebras do not refute $M > 0$, while showing that every counterexample must contain $\Omega(n^3)$ monochromatic triangles and positive measure of non-Type-I pairs. Does $K_{2,3}$ satisfy the balanced rainbow property at $m=6$ (for $t \ge 6$), or does there exist a non-lexicographic infinite family generalizing $\AG(2,5)$?
+\item \textbf{Eulerian $6$-Edge Graphs $\{C_6, 2K_3, \Bowtie\}$ at $m=6$ (and $C_6$ for $m \in \{6,7,8,9\}$):} By Theorem~\ref{thm:eulerian}(iii), any proof resolving Class~A for $2K_3$ or $\Bowtie$ at $m=6$ must go strictly beyond finite-order Flag Algebra SDPs, harnessing genuine odd-order finite integrality (such as our finite $W_{\mathrm{cut}}$ defect bound or the \texttt{CORE7} / $L$-diagonal structure of Theorem~\ref{thm:2k3_bowtie}(iv)). Likewise, does $C_6$ occur in every large balanced $m$-coloring for $m \in \{6,7,8,9\}$ ($m \ge 10$ already holds by Proposition~\ref{prop:ck})?
+\item \textbf{Smaller $K_{a,a,a}$ ($2 \le a \le 6$) and Sparse Threshold:} Can explicit algebraic constructions (e.g., projective/affine geometries or Paley-type colorings) settle $K_{2,2,2}$ ($12$ edges) or $K_{3,3,3}$ ($27$ edges), bridging the gap between our $e(G) \le 5$ positive threshold, the $m=7$ Fano counterexamples, and Theorem~\ref{thm:negative}?
+\end{enumerate}
+
+\section*{Acknowledgments and AI-Assistance Disclosure}
+
+Portions of the exploratory Flag Algebra searches, manuscript drafting, and Lean~4 formalization were developed with AI assistance. All computational certificates and searches—including all $18$ exact JSON certificates, the $K_{13}$ UNSAT proofs, the Convex-Mixture No-Go calculations, the $e(G) \le 7$ graph censuses, and the inductive bounds in Theorem~\ref{thm:negative}—have been verified in pure Python using exact \texttt{int}/\texttt{Fraction} arithmetic (\texttt{research/}), while the core theory, uniform theorems ($K_3, C_4, K_4^-, C_5, \House, K_{2,3}$ for $m \ge 7$, $\Bowtie$ and $2K_3$ for $m \ge 8$), the $7$ starred core certificates, $m=7$ Fano disproofs, $2$-bootstrap percolation and cyclic bases, and the explicit constructions ($\AG(2,3), \F_2^3, \AG(2,5), W_{12}, W_6$) are machine-checked across $17$ files ($86$ exported theorems) in Lean~4.33.1 using only \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\section*{Reproducibility and Machine Verification}
+
+All computational verifiers, exact rational/integer certificates, and Lean~4.33.1 proofs are self-contained under the project root (\texttt{research/} and \texttt{lean/}). In particular:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \texttt{python research/audit\_all\_certs.py} independently verifies all $14$ core JSON certificates (plus all $1{,}100$ rainbow-$K_{2,3}$-free orbits and $\beta = 272{,}272$) in pure Python \texttt{int}/\texttt{Fraction} arithmetic (zero NumPy, zero floats).
+\item \texttt{python research/audit\_classA\_reduction\_certs.py} independently verifies all $4$ Class~A reduction JSON certificates in pure Python \texttt{int}/\texttt{Fraction} arithmetic (zero floats).
+\item \texttt{python research/verify\_k13\_complement\_free.py} verifies all $13$ $S_6$-orbits of complement-free $K_{13}$ UNSAT in $34{,}345$ nodes ($\approx 4.8\text{s}$).
+\item \texttt{python research/verify\_constructions\_and\_census.py} verifies all explicit constructions and the $e(G) \le 6$ graph census.
+\item \texttt{python research/verify\_review\_breakthroughs.py} verifies the Convex-Mixture No-Go densities, $1+3+6$ orbit decomposition, cyclic $r$-partition bounds, and finite defect bounds.
+\item \texttt{python research/verify\_\allowbreak 2k3\_\allowbreak bowtie\_\allowbreak breakthroughs.py} invokes \texttt{audit\_\allowbreak classA\_\allowbreak reduction\_\allowbreak certs.py} and verifies the $e(G)=7$ $177$-graph Fano census, $W_8^{\mathrm{Fano}}$, $2K_3$/$\Bowtie$ thresholds ($m \ge 8$), $K_{13}$ separation, $W_6$, \texttt{CORE7}, $N=12$ Class~A profiles, and $3$-way coarsening census.
+\item \texttt{lake build} and \texttt{lake env lean AxiomAudit.lean} inside \texttt{lean/} compile all $17$ Lean~4.33.1 files ($15{,}990$ lines) with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and confirm all $86$ exported theorems use only \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{AxCl24}
+M.~Axenovich and F.~C.~Clemen,
+\emph{Rainbow subgraphs in edge-colored complete graphs: answering two questions by Erd\H{o}s and Tuza},
+J.\ Graph Theory \textbf{106} (2024), no.~4, 770--783.
+
+\bibitem{ClWa23}
+F.~C.~Clemen and A.~Z.~Wagner,
+\emph{Balanced edge-colorings avoiding rainbow cliques of size four},
+Electron.\ J.\ Combin.\ \textbf{30} (2023), no.~3, \#P3.17.
+
+\bibitem{Col26}
+\texttt{coleski},
+\emph{Reduction of rainbow-$2K_3$-free balanced $6$-colorings to Class~A},
+GitHub repository \texttt{coleski/erdos811-class-a}, September 2026.
+
+\bibitem{Epad26}
+\emph{Erd\H{o}s Problem a Day: Report on Problem~\#811},
+\url{https://erdosproblemaday.com/report/811}, 2026.
+
+\bibitem{ErTu93}
+P.~Erd\H{o}s and Zs.~Tuza,
+\emph{Rainbow subgraphs in edge-colorings of complete graphs},
+in \emph{Quo Vadis, Graph Theory?}, Ann.\ Discrete Math.\ \textbf{55}, North-Holland, 1993, pp.~81--88.
+
+\bibitem{JTW26}
+E.~H.~Jiang, J.~Zhang, J.~Yu, J.~Lu, Z.~Zhang, M.~Simon, J.~Baker, R.~Cai, S.~Agarwal, Y.~Li, H.~Chae, X.~He, K.~Zheng, V.~Sahai, E.~Ji, A.~K.~Taylor, Y.~Kou, K.~Hess, X.~Liang, Y.~Wu, J.~D.~Zamfirescu-Pereira, A.~Bertozzi, K.-W.~Chang, E.~Jun, R.~Meka, N.~Peng, A.~Sahai, M.~Sottile, T.~Tao, and W.~Wang,
+\emph{Continual Graph Memory and Community Infrastructure for AI-Assisted Mathematical Discovery},
+arXiv:2610.02945v2, November 2026 (Appendix~B analyzes Erd\H{o}s Problem~\#811).
+
+\bibitem{Kit26}
+K.~Kitamura,
+\emph{Erd\H{o}s Problem~\#811 in Lean},
+GitHub repository \texttt{KitaKen1/erdos-811-lean}, 2026 (formalizes the Axenovich--Clemen all-cliques conjecture $q \ge 4$).
+
+\end{thebibliography}
+
+\end{document}

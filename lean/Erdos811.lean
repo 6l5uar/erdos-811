@@ -1,0 +1,301 @@
+import Erdos811.Core
+import Erdos811.Elementary
+import Erdos811.K23Uniform
+import Erdos811.FlagBridge
+import Erdos811.FastKernel
+import Erdos811.Orbits5
+import Erdos811.Orbits6
+import Erdos811.Orbits7
+import Erdos811.Orbits8
+import Erdos811.CertK4Minus5
+import Erdos811.CertC5m5
+import Erdos811.CertC5m67
+import Erdos811.CertHouse678
+import Erdos811.Negative
+import Erdos811.TwoK3Bowtie
+
+/-!
+# Erdős Problem #811 — Master Pure-Kernel Formalization
+
+Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom `axiom`):
+
+1. **Unified Core Existence Across All Color Counts $m \ge e(C)$**:
+   - `hasRainbow_K3` ($m \ge 3, t \ge 1$)
+   - `hasRainbow_C4_all` ($m \ge 4, t \ge 1$, $(m, t) \neq (4, 2)$; sharp exception `ag23_no_C4` on $K_9$)
+   - `hasRainbow_K4Minus_all` ($m \ge 5, t \ge 1$, **zero exceptions!**)
+   - `hasRainbow_C5_all` ($m \ge 5$, with `t0_C5 5 = 375`, `t0_C5 6 = 31`, `t0_C5 7 = 2` [SHARP vs `f2_3_no_C5`], `t0_C5 m = 1` for $m \ge 8$)
+   - `hasRainbow_House_all` ($m \ge 6$, with `t0_House 6 = 366`, `t0_House 7 = 2` [SHARP vs `f2_3_no_House`], `t0_House m = 1` for $m \ge 8$)
+   - `hasRainbow_K23_ge7` ($m \ge 7, t \ge 1$, **zero exceptions!**, completely elementary!)
+   - `hasRainbow_Bowtie_ge8` ($m \ge 8, t \ge 1$, **zero exceptions!** via vertex-rainbow out-neighbor Goodman bound)
+   - `hasRainbow_2K3_ge8` ($m \ge 8, t \ge t_0^{2K_3}(m)$ with $t_0^{2K_3}(8)=28, 9\mapsto 9, 10\mapsto 7, 11\dots 14\mapsto 6, \ge 15\mapsto 5$)
+
+2. **Exact `HasBalancedRainbowProperty` for Core Graphs and Infinite 2-Core Families**:
+   - `hasBalancedRainbowProperty_K3`, `_C4`, `_K4Minus`, `_C5`, `_House`
+   - `hasBalancedRainbowProperty_of_isForest` (2-core $\emptyset$)
+   - `hasBalancedRainbowProperty_of_core_K3`, `_C4`, `_K4Minus`, `_C5`, `_House`, `_K23_ge7`, `_Bowtie_ge8`, `_2K3_ge8`
+
+3. **Negative Theorems, Obstructions, and Explicit Constructions** (re-exported from `Erdos811.Negative`,
+   `Erdos811.Elementary`, and `Erdos811.TwoK3Bowtie`):
+   - `noRainbow_lexProd_of_twoPercolating`, `not_hasBalancedRainbowProperty_of_base`, `isTwoPercolating_Kaaa`
+   - `cyclic_edge_stabilizer_trivial`, `cyclic_criterion_K11_r3`, `cyclic_criterion_K777_r4`, `cyclic_criterion_K888_r3`
+   - `eulerian_parity_cut_obstruction`, `hasRainbow_Bowtie_lexSquare_of_not_complementFree`
+   - `no_lex_amplification_K23`, `ag23_no_C4`, `f2_3_no_C5`, `f2_3_no_House`, `ag25_no_K23`, `w12_*`, `w6_*`
+   - `f2_3_lexPow_no_2K3`, `f2_3_lexPow_no_Bowtie`, and 7 negative core+edge theorems ($2K_3$/$\mathrm{Bowtie}$/$K_1+P_4$)
+-/
+
+namespace Erdos811
+
+open Finset
+
+/-! ### Section 1: Unified Core Theorems for All $m \ge e(C)$ -/
+
+/-- **Unified $C_4$ Theorem**: Every balanced $m$-coloring of $K_{mt+1}$ with $m \ge 4, t \ge 1$
+contains a rainbow $C_4$, except possibly $(m, t) = (4, 2)$ (realized by `ag23_coloring` on $K_9$). -/
+theorem hasRainbow_C4_all {n m t : ℕ} (c : BalancedColoring n m t)
+    (hn : n = m * t + 1) (hm : 4 ≤ m) (ht : 1 ≤ t) (hnot : ¬ (m = 4 ∧ t = 2)) :
+    HasRainbow c graphC4 := by
+  by_cases hm5 : 5 ≤ m
+  · exact hasRainbow_C4_ge5 c hn hm5 ht
+  · have hm4 : m = 4 := by omega
+    subst hm4
+    exact hasRainbow_C4_m4 c hn ht (fun h2 => hnot ⟨rfl, h2⟩)
+
+/-- **Unified Zero-Exception $K_4^-$ Theorem**: For EVERY $m \ge 5$ and EVERY $t \ge 1$,
+every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $K_4^-$! -/
+theorem hasRainbow_K4Minus_all {n m t : ℕ} (c : BalancedColoring n m t)
+    (hn : n = m * t + 1) (hm : 5 ≤ m) (ht : 1 ≤ t) :
+    HasRainbow c graphK4Minus := by
+  by_cases hm6 : 6 ≤ m
+  · exact hasRainbow_K4Minus_ge6 c hn hm6 ht
+  · have hm5 : m = 5 := by omega
+    subst hm5
+    exact hasRainbow_K4Minus_m5 c hn ht
+
+/-- Pure-kernel degree threshold for rainbow $C_5$ across all $m \ge 5$. -/
+def t0_C5 (m : ℕ) : ℕ :=
+  if m = 5 then 375 else if m = 6 then 31 else if m = 7 then 2 else 1
+
+/-- **Unified $C_5$ Theorem**: For EVERY $m \ge 5$ and every $t \ge \mathrm{t0\_C5}(m)$,
+every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $C_5$! -/
+theorem hasRainbow_C5_all {n m t : ℕ} (c : BalancedColoring n m t)
+    (hn : n = m * t + 1) (hm : 5 ≤ m) (ht : t0_C5 m ≤ t) :
+    HasRainbow c graphC5 := by
+  by_cases hm8 : 8 ≤ m
+  · have ht1 : 1 ≤ t := by
+      unfold t0_C5 at ht
+      have h5 : m ≠ 5 := by omega
+      have h6 : m ≠ 6 := by omega
+      have h7 : m ≠ 7 := by omega
+      simp [h5, h6, h7] at ht
+      exact ht
+    exact hasRainbow_C5_ge8 c hn hm8 ht1
+  · have hm_cases : m = 5 ∨ m = 6 ∨ m = 7 := by omega
+    rcases hm_cases with rfl | rfl | rfl
+    · exact hasRainbow_C5_m5 c hn (by simpa [t0_C5] using ht)
+    · exact hasRainbow_C5_m6 c hn (by simpa [t0_C5] using ht)
+    · exact hasRainbow_C5_m7 c hn (by simpa [t0_C5] using ht)
+
+/-- Pure-kernel degree threshold for rainbow House across all $m \ge 6$. -/
+def t0_House (m : ℕ) : ℕ :=
+  if m = 6 then 366 else if m = 7 then 2 else 1
+
+/-- **Unified House Theorem**: For EVERY $m \ge 6$ and every $t \ge \mathrm{t0\_House}(m)$,
+every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow House! -/
+theorem hasRainbow_House_all {n m t : ℕ} (c : BalancedColoring n m t)
+    (hn : n = m * t + 1) (hm : 6 ≤ m) (ht : t0_House m ≤ t) :
+    HasRainbow c graphHouse := by
+  by_cases hm9 : 9 ≤ m
+  · have ht1 : 1 ≤ t := by
+      unfold t0_House at ht
+      have h6 : m ≠ 6 := by omega
+      have h7 : m ≠ 7 := by omega
+      simp [h6, h7] at ht
+      exact ht
+    exact hasRainbow_House_ge9 c hn hm9 ht1
+  · have hm_cases : m = 6 ∨ m = 7 ∨ m = 8 := by omega
+    rcases hm_cases with rfl | rfl | rfl
+    · exact hasRainbow_House_m6 c hn (by simpa [t0_House] using ht)
+    · exact hasRainbow_House_m7 c hn (by simpa [t0_House] using ht)
+    · exact hasRainbow_House_m8 c hn (by simpa [t0_House] using ht)
+
+/-! ### Section 2: Balanced Rainbow Property for Core Graphs & 2-Core Lifting -/
+
+/-- Helper: transporting a rainbow copy of `C` to `HasRainbowOn c H S` whenever `H[S]`
+embeds into `C` via a bijection `e : Fin r ↪ Fin k` with `univ.image e = S`. -/
+lemma hasRainbowOn_of_core_embedding {n m t k r : ℕ}
+    (c : BalancedColoring n m t) (hn : 0 < n)
+    (H : SimpleGraph (Fin k)) (C : SimpleGraph (Fin r))
+    (S : Finset (Fin k)) (e : Fin r ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin r, H.Adj (e u) (e v) → C.Adj u v)
+    (hC : HasRainbow c C) :
+    HasRainbowOn c H S := by
+  classical
+  rcases hC with ⟨g, hrain⟩
+  let f : Fin k → Fin n := fun x =>
+    if h : x ∈ S then
+      g (Classical.choose (Finset.mem_image.mp (himg.symm ▸ h)))
+    else ⟨0, hn⟩
+  have hf_e : ∀ u : Fin r, f (e u) = g u := by
+    intro u
+    have huS : e u ∈ S := himg ▸ Finset.mem_image.mpr ⟨u, Finset.mem_univ u, rfl⟩
+    simp only [f, huS, ↓reduceDIte]
+    have hspec := Classical.choose_spec (Finset.mem_image.mp (himg.symm ▸ huS))
+    rw [e.injective hspec.2]
+  refine ⟨f, ?_, ?_⟩
+  · intro x hx y hy hxy
+    rcases Finset.mem_image.mp (himg.symm ▸ (Finset.mem_coe.mp hx)) with ⟨u, _, rfl⟩
+    rcases Finset.mem_image.mp (himg.symm ▸ (Finset.mem_coe.mp hy)) with ⟨v, _, rfl⟩
+    rw [hf_e u, hf_e v] at hxy
+    rw [g.injective hxy]
+  · intro u₁ v₁ u₂ v₂ hu₁ hv₁ hu₂ hv₂ h1 h2 hcol
+    rcases Finset.mem_image.mp (himg.symm ▸ hu₁) with ⟨a₁, _, rfl⟩
+    rcases Finset.mem_image.mp (himg.symm ▸ hv₁) with ⟨b₁, _, rfl⟩
+    rcases Finset.mem_image.mp (himg.symm ▸ hu₂) with ⟨a₂, _, rfl⟩
+    rcases Finset.mem_image.mp (himg.symm ▸ hv₂) with ⟨b₂, _, rfl⟩
+    rw [hf_e a₁, hf_e b₁, hf_e a₂, hf_e b₂] at hcol
+    have hsym := hrain (hadj a₁ b₁ h1) (hadj a₂ b₂ h2) hcol
+    rw [Sym2.eq_iff] at hsym ⊢
+    rcases hsym with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact Or.inl ⟨rfl, rfl⟩
+    · exact Or.inr ⟨rfl, rfl⟩
+
+/-- **General 2-Core Lifting Theorem**: Any finite graph `H` that peels down to a core `C`
+(where `C` has rainbow copies for `m = e(H)` and `t ≥ t₀`) satisfies `HasBalancedRainbowProperty H`
+with explicit threshold `max t₀ (k - 1)`! -/
+theorem hasBalancedRainbowProperty_of_peelsFrom_core {k r : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (C : SimpleGraph (Fin r))
+    (S : Finset (Fin k)) (e : Fin r ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin r, H.Adj (e u) (e v) → C.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ)
+    (hm_pos : 0 < H.edgeFinset.card) (t₀ : ℕ)
+    (hcore : ∀ t : ℕ, t₀ ≤ t →
+      ∀ c : BalancedColoring (H.edgeFinset.card * t + 1) H.edgeFinset.card t, HasRainbow c C) :
+    HasBalancedRainbowProperty H := by
+  refine ⟨max t₀ (k - 1), fun t ht c => ?_⟩
+  have ht₀ : t₀ ≤ t := le_trans (le_max_left _ _) ht
+  have htk : k - 1 ≤ t := le_trans (le_max_right _ _) ht
+  have hbase : HasRainbowOn c H S :=
+    hasRainbowOn_of_core_embedding c (Nat.succ_pos _) H C S e himg hadj (hcore t ht₀ c)
+  exact hasRainbow_of_hasRainbowOn_univ
+    (greedy_forest_extension c H rfl le_rfl hm_pos htk hpeel hbase)
+
+/-! #### Exact `HasBalancedRainbowProperty` on the 5 Non-Forest Core Graphs -/
+
+private def castBalancedM {m m' t : ℕ} (h : m = m')
+    (c : BalancedColoring (m * t + 1) m t) : BalancedColoring (m' * t + 1) m' t :=
+  h ▸ c
+
+private lemma hasRainbow_castBalancedM {m m' t k : ℕ} (h : m = m')
+    (c : BalancedColoring (m * t + 1) m t) (H : SimpleGraph (Fin k)) :
+    HasRainbow (castBalancedM h c) H ↔ HasRainbow c H := by
+  subst h; rfl
+
+theorem hasBalancedRainbowProperty_K3 : HasBalancedRainbowProperty graphK3 := by
+  refine ⟨1, fun t ht c => ?_⟩
+  exact hasRainbow_K3 c rfl (by rw [card_edges_K3]) ht
+
+theorem hasBalancedRainbowProperty_C4 : HasBalancedRainbowProperty graphC4 := by
+  refine ⟨3, fun t ht c => ?_⟩
+  exact hasRainbow_C4_all c rfl (by rw [card_edges_C4]) (by omega) (by omega)
+
+theorem hasBalancedRainbowProperty_K4Minus : HasBalancedRainbowProperty graphK4Minus := by
+  refine ⟨1, fun t ht c => ?_⟩
+  exact hasRainbow_K4Minus_all c rfl (by rw [card_edges_K4Minus]) ht
+
+theorem hasBalancedRainbowProperty_C5 : HasBalancedRainbowProperty graphC5 := by
+  refine ⟨375, fun t ht c => ?_⟩
+  have hc := hasRainbow_C5_m5 (castBalancedM card_edges_C5 c) rfl ht
+  exact (hasRainbow_castBalancedM card_edges_C5 c graphC5).mp hc
+
+theorem hasBalancedRainbowProperty_House : HasBalancedRainbowProperty graphHouse := by
+  refine ⟨366, fun t ht c => ?_⟩
+  have hc := hasRainbow_House_m6 (castBalancedM card_edges_House c) rfl ht
+  exact (hasRainbow_castBalancedM card_edges_House c graphHouse).mp hc
+
+/-! #### Six Complete Infinite 2-Core Families + Seventh ($K_{2,3}, m \ge 7$) -/
+
+theorem hasBalancedRainbowProperty_of_core_K3 {k : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (S : Finset (Fin k)) (e : Fin 3 ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin 3, H.Adj (e u) (e v) → graphK3.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hm : 3 ≤ H.edgeFinset.card) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H graphK3 S e himg hadj hpeel (by omega) 1
+    (fun _ ht c => hasRainbow_K3 c rfl hm ht)
+
+theorem hasBalancedRainbowProperty_of_core_C4 {k : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (S : Finset (Fin k)) (e : Fin 4 ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin 4, H.Adj (e u) (e v) → graphC4.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hm : 4 ≤ H.edgeFinset.card) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H graphC4 S e himg hadj hpeel (by omega) 3
+    (fun _ ht c => hasRainbow_C4_all c rfl hm (by omega) (by omega))
+
+theorem hasBalancedRainbowProperty_of_core_K4Minus {k : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (S : Finset (Fin k)) (e : Fin 4 ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin 4, H.Adj (e u) (e v) → graphK4Minus.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hm : 5 ≤ H.edgeFinset.card) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H graphK4Minus S e himg hadj hpeel (by omega) 1
+    (fun _ ht c => hasRainbow_K4Minus_all c rfl hm ht)
+
+theorem hasBalancedRainbowProperty_of_core_C5 {k : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (S : Finset (Fin k)) (e : Fin 5 ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin 5, H.Adj (e u) (e v) → graphC5.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hm : 5 ≤ H.edgeFinset.card) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H graphC5 S e himg hadj hpeel (by omega)
+    (t0_C5 H.edgeFinset.card) (fun _ ht c => hasRainbow_C5_all c rfl hm ht)
+
+theorem hasBalancedRainbowProperty_of_core_House {k : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (S : Finset (Fin k)) (e : Fin 5 ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin 5, H.Adj (e u) (e v) → graphHouse.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hm : 6 ≤ H.edgeFinset.card) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H graphHouse S e himg hadj hpeel (by omega)
+    (t0_House H.edgeFinset.card) (fun _ ht c => hasRainbow_House_all c rfl hm ht)
+
+theorem hasBalancedRainbowProperty_of_core_K23_ge7 {k : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (S : Finset (Fin k)) (e : Fin 5 ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin 5, H.Adj (e u) (e v) → graphK23.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hm : 7 ≤ H.edgeFinset.card) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H graphK23 S e himg hadj hpeel (by omega) 1
+    (fun _ ht c => hasRainbow_K23_ge7 c rfl hm ht)
+
+theorem hasBalancedRainbowProperty_of_core_Bowtie_ge8 {k : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (S : Finset (Fin k)) (e : Fin 5 ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin 5, H.Adj (e u) (e v) → graphBowtie.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hm : 8 ≤ H.edgeFinset.card) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H graphBowtie S e himg hadj hpeel (by omega) 1
+    (fun _ ht c => hasRainbow_Bowtie_ge8 c rfl hm ht)
+
+theorem hasBalancedRainbowProperty_of_core_2K3_ge8 {k : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (S : Finset (Fin k)) (e : Fin 6 ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin 6, H.Adj (e u) (e v) → graph2K3.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hm : 8 ≤ H.edgeFinset.card) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H graph2K3 S e himg hadj hpeel (by omega)
+    (t0_2K3 H.edgeFinset.card)
+    (fun _ ht c => hasRainbow_2K3_ge8 c rfl hm ht)
+
+end Erdos811

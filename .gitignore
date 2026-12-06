@@ -1,0 +1,25 @@
+# Lean 4 build artifacts and dependencies
+lean/.lake/
+**/*.olean
+**/*.ilean
+**/*.c
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+
+# LaTeX intermediate files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Regenerable AI chat upload zip bundles
+bundles/*.zip
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,63 @@
+name: Verify Certificates and Lean 4 Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  python-audit:
+    name: Pure-Python Rational & Exhaustive Audits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install networkx
+      - name: Audit all 14 Flag Algebra certificates
+        run: python research/audit_all_certs.py
+      - name: Audit all 4 Class A reduction certificates
+        run: python research/audit_classA_reduction_certs.py
+      - name: Verify K13 complement-free 13-orbit UNSAT
+        run: python research/verify_k13_complement_free.py
+      - name: Verify constructions and census
+        run: python research/verify_constructions_and_census.py
+      - name: Verify review breakthroughs
+        run: python research/verify_review_breakthroughs.py
+      - name: Verify 2K3 and Bowtie breakthroughs
+        run: python research/verify_2k3_bowtie_breakthroughs.py
+
+  lean-build:
+    name: Lean 4.33.1 Build and Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Build core and orbit modules
+        working-directory: lean
+        run: lake build Erdos811.Core Erdos811.Elementary Erdos811.Negative Erdos811.FlagBridge Erdos811.K23Uniform Erdos811.FastKernel Erdos811.TwoK3Bowtie Erdos811.Orbits5 Erdos811.Orbits6 Erdos811.Orbits7 Erdos811.Orbits8
+      - name: Build certificate modules (memory-safe)
+        working-directory: lean
+        run: |
+          lake build Erdos811.CertK4Minus5
+          lake build Erdos811.CertC5m5
+          lake build Erdos811.CertC5m67
+          lake build Erdos811.CertHouse678
+      - name: Build full Erdos811 library
+        working-directory: lean
+        run: lake build
+      - name: Run AxiomAudit.lean
+        working-directory: lean
+        run: lake env lean AxiomAudit.lean
