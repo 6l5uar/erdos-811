@@ -1,0 +1,13 @@
+[1/4] Checking K5_minus_P4 (m = 7) Free Orbits & Mono Counts...
+  1222 K5_minus_P4-free orbits & exact mono counts verified [PASS]
+[2/4] Reconstructing & Verifying Aggregated Exact PSD Dual Matrices (LDLT >= 0)...
+  Block 'bi' (343x343): pure-Fraction LDLT >= 0 verified [PASS]
+  Block 'mono' (343x343): pure-Fraction LDLT >= 0 verified [PASS]
+  Block 'rain' (343x343): pure-Fraction LDLT >= 0 verified [PASS]
+  Block 'v1' (196x196): pure-Fraction LDLT >= 0 verified [PASS]
+[3/4] Checking ALL 1,222 K5_minus_P4-Free Orbits & Explicit Threshold n_0...
+  All 1222 orbits <= -Delta (1271152198207/21000000000000000), exact sharp threshold n >= 9924 (n=7t+1 >= 9927, t >= 1418) -> M(G) > 1/2500 [PASS]
+[4/4] Finite-Graph Sanity Audit of Exact Balance & PSD Cuts on Cyclic K_15...
+  Cyclic K_15 (3,003 5-subsets): all 199 balance eqs == 0, all 79 PSD cuts >= 0, dual = 0.039341 >= -0.054746 [PASS]
+
+ALL 4 ZERO-FLOAT STAGES PASSED FOR K5_minus_P4 (m = 7): M(G) > 1/2500 for n >= 9924!

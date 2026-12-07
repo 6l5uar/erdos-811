@@ -1,0 +1,39 @@
+[Part A: Exact Pure-Fraction Proof of Rainbow C_6 for ALL m >= 9]
+  Sanity K_19 (m=9, t=2): lhs_tau2=72 >= 15, lhs_tau3=48 >= -5 [PASS]
+  Sanity K_37 (m=9, t=4): lhs_tau2=366 >= 141, lhs_tau3=196 >= 29 [PASS]
+  Exact Fraction threshold table (using F_heavy = {T : P_4^ord(u,v;T) > 4t}):
+    m= 8: tau<=2 needs t >=  17, tau=3 needs t >= None  ==>  t_0(C6,  8) <= 17
+    m= 9: tau<=2 needs t >=  12, tau=3 needs t >=  42  ==>  t_0(C6,  9) <= 42
+    m=10: tau<=2 needs t >=  11, tau=3 needs t >=  26  ==>  t_0(C6, 10) <= 26
+    m=11: tau<=2 needs t >=  11, tau=3 needs t >=  22  ==>  t_0(C6, 11) <= 22
+    m=12: tau<=2 needs t >=  11, tau=3 needs t >=  21  ==>  t_0(C6, 12) <= 21
+    m=13: tau<=2 needs t >=  11, tau=3 needs t >=  20  ==>  t_0(C6, 13) <= 20
+    m=14: tau<=2 needs t >=  11, tau=3 needs t >=  20  ==>  t_0(C6, 14) <= 20
+
+[Part B: C_6 (m=8) Pure-Fraction Dual Certs for 7 Non-Fano tau=3 Orbits + W_8^Fano Audit]
+  [PASS Fraction] m=8 Orb  7 (degs=[6, 6, 6, 6, 2, 2, 2]): min_escape >= 4 (4.00) t^2
+  [PASS Fraction] m=8 Orb  8 (degs=[5, 5, 5, 5, 5, 5, 0]): min_escape >= 12 (12.00) t^2
+  [PASS Fraction] m=8 Orb  9 (degs=[6, 6, 6, 4, 4, 4, 0]): min_escape >= 16 (16.00) t^2
+  [PASS Fraction] m=8 Orb 10 (degs=[7, 5, 5, 5, 5, 3, 0]): min_escape >= 16 (16.00) t^2
+  [PASS Fraction] m=8 Orb 11 (degs=[6, 6, 6, 4, 4, 4, 0]): min_escape >= 13 (13.00) t^2
+  [PASS Fraction] m=8 Orb 12 (degs=[6, 6, 6, 6, 4, 2, 0]): min_escape >= 16 (16.00) t^2
+  [PASS Fraction] m=8 Orb 13 (degs=[6, 6, 6, 6, 6, 0, 0]): min_escape >= 21 (21.00) t^2
+  SURVIVOR Orb 14: |F|=7, degs=[3, 3, 3, 3, 3, 3, 3] -> FEASIBLE (Fano on [7] + isolated color 7)
+  [PASS W_8^Fano audit] 8^6 rainbow C6 count = 0; 1-defect min 5-paths = 360; 2-defect min 4-paths = 48
+
+[Part C: Exhaustive Classification of ALL 40,320 S_8 Permutations on Fano(0..6) + Isolated 7]
+  S_8 / Aut(Fano) conjugation orbits: 282 reps covering all 40,320 perms (0.03s)
+  Evaluated all 282 orbits in 0.91s:
+    Total zero-escape permutations in S_8 = 8 (expected 8 translations: is_exact_match=True)
+    Minimum NONZERO escape across ALL other 40312 permutations = 4.0000 (at (1, 0, 3, 6, 5, 4, 7, 2))
+  Continuous non-permutation perturbation probes on m=8 Fano(0..6)+isolated 7:
+    0.5*I8 + 0.5*swap(0,1)      : min_esc = 4.5000
+    0.9*I8 + 0.1*swap(0,1)      : min_esc = 0.1800
+    0.5*I8 + 0.5*sigma_1        : min_esc = 9.7500
+    0.9*I8 + 0.1*sigma_1        : min_esc = 2.4650
+    line_k + fix 7              : min_esc = 9.7500
+    0.5*sigma_1 + 0.5*sigma_2   : min_esc = 7.5000
+  Cross-isolated composition sigma_1^(iso=0) o sigma_1^(iso=7) = (0, 1, 2, 3, 4, 5, 6, 7) (in trans_set=True)
+    Minimum escape across ALL 8 possible isolated colors d3 in [8] = 0.0000!
+
+Completed Phase 7 C6 m>=8 breakthrough suite in 2.18s

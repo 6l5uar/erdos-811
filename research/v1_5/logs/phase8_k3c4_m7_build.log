@@ -1,0 +1,21 @@
+=== Building Zero-Float Certificate for K3_disj_C4 (m = 7) ===
+
+[Step 1] Building 9 exact B&B trees with pure-integer Farkas leaves...
+  [1b          ] nodes=  21 (zc=0, fk=11, orb=0) max_t_leaf=112,493 depth=5 (0.68s)
+  [2a          ] nodes= 273 (zc=0, fk=135, orb=2) max_t_leaf=2,613,418 depth=20 (6.79s)
+  [3a          ] nodes= 695 (zc=0, fk=348, orb=0) max_t_leaf=1,148,849 depth=13 (23.41s)
+  [4Ab         ] nodes=  11 (zc=0, fk=6, orb=0) max_t_leaf=77,331 depth=3 (0.35s)
+  [4Ba         ] nodes=  13 (zc=0, fk=7, orb=0) max_t_leaf=27,257 depth=4 (0.19s)
+  [4Bb         ] nodes=   1 (zc=0, fk=1, orb=0) max_t_leaf=8,063 depth=0 (0.03s)
+  [4Cb         ] nodes=  13 (zc=0, fk=7, orb=0) max_t_leaf=40,535 depth=3 (0.34s)
+  [4Cc         ] nodes= 221 (zc=0, fk=111, orb=0) max_t_leaf=170,991 depth=12 (4.03s)
+  [4Db         ] nodes=1871 (zc=0, fk=926, orb=10) max_t_leaf=933,011 depth=30 (15.87s)
+--> Tree max threshold t_tree = 2,613,418
+
+[Step 2] Building exact integer LP duals for Orbits A, C, D (A0_max=5,2,2)...
+  [Orbit A] Exact dual certified at D=120, U_sum=0, U/D=0.00e+00, C_eff=7650.00
+  [Orbit C] Exact dual certified at D=120, U_sum=0, U/D=0.00e+00, C_eff=4368.00
+  [Orbit D] Exact dual certified at D=120, U_sum=0, U/D=0.00e+00, C_eff=8400.00
+  [Orbit D face-triangle duals] Certified ALL 21168/21168 configurations (gap >= 3.0 exact!)
+
+Saved research/v1_5/certs/k3c4_m7_rigorous_cert.json (5.01 MB) in 54.37s!

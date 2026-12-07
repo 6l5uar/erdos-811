@@ -1,0 +1,4 @@
+Loaded Flag5Model(7): 1281 orbits (10.55s)
+  K4_m7          (1162/1281 orbs): status=FEASIBLE   it= 300 worst_eig=-2.49e-17 dual_max=0.000e+00 (32.91s)
+  K2_join_I3     (1246/1281 orbs): status=FEASIBLE   it= 300 worst_eig=-4.57e-17 dual_max=0.000e+00 (32.41s)
+  K5_minus_P4    (1222/1281 orbs): status=FEASIBLE   it= 300 worst_eig=-5.55e-17 dual_max=0.000e+00 (29.72s)

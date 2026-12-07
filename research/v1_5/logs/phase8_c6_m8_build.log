@@ -1,0 +1,21 @@
+[Part A: Exact Non-Fano tau=3 Finite-Graph Dual Certificates]
+  Orb  7 (|F|=10): lb=4 t^2 - 1476 t > 224 t  ==>  t >= 426
+  Orb  8 (|F|=10): lb=12 t^2 - 1449 t > 224 t  ==>  t >= 140
+  Orb  9 (|F|=10): lb=16 t^2 - 1488 t > 224 t  ==>  t >= 108
+  Orb 10 (|F|=10): lb=16 t^2 - 1476 t > 224 t  ==>  t >= 107
+  Orb 11 (|F|=10): lb=13 t^2 - 1482 t > 224 t  ==>  t >= 132
+  Orb 12 (|F|=10): lb=16 t^2 - 1476 t > 224 t  ==>  t >= 107
+  Orb 13 (|F|=10): lb=21 t^2 - 1464 t > 224 t  ==>  t >= 81
+  SURVIVOR Orb 14: Fano on [7] + isolated color 7 (|F|=7)
+
+[Part B: Universal Quadratic Stability Certificates (Exact Fraction)]
+  g_star=1 (c0=1, c1_init=1/2000): min_Err_LP=3.2903, alpha_adj=0, exact c1=0.000500 (1/2000), Err_exact=3.2903 (6.17s)
+  g_star=0 (c0=1, c1_init=51/50): min_Err_LP=1.9417, alpha_adj=0, exact c1=1.020004 (255001/250000), Err_exact=1.9417 (5.96s)
+
+[Part C: Exact Algebraic Deduction of t_0(C_6, 8)]
+  A_1 = 0.000500 (1/2000), B_1 = 200.2903
+  alpha_0 = 6.979996 (1744999/250000), C_0 = 198.9417
+  EXACT smallest admissible (even) t_0(C_6, 8) = 6722  ==>  n_0 = 53777
+  At t=6722: E_1=203.65, K=408.30, |G_a|_min=3046.28, |V\G|_max=6541.84
+
+Saved research/v1_5/certs/c6_m8_rigorous_cert.json (140.7 KB) in 13.53s

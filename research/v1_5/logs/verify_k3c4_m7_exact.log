@@ -1,0 +1,17 @@
+=== Zero-Float Pure-Fraction Verification of K3_disj_C4 (m = 7) ===
+[1/5] Verifying Exhaustive S_7 Cycle-Type Case Hierarchy & Self-Conflicts...
+  720 type-(7,) perms self-conflict; 15/15 (ct, cycle_len) pairs sequentially covered; Case 5 (fix>=2 only) impossible for t >= 103 [PASS]
+[2/5] Verifying All 9 B&B Trees & Pure-Integer Sound Farkas Duals...
+  Verified 3,119 tree nodes (zc=0, farkas=1,552, orbit=12); exact tree threshold t_tree = 2,613,418 [PASS]
+[3/5] Verifying Canonical Orbits A, B, C, D in Pure-Fraction Arithmetic...
+  [Orbit A] Pure-integer dual (U=0, C_tot=9450.00) -> E_esc contradiction for t >= 793,805 [PASS]
+  [Orbit B] Pure-Fraction Moon-Moser + 7-class parity contradiction for t >= 1,285,577,868 [PASS]
+  [Orbit C] 0/15 coexisting pairs, all 74,088 matrix compositions mismatch >= 2; contradiction for t >= 2,883 [PASS]
+  [Orbit D] 3 disjoint faces/color, all 21,168/21,168 integer duals >= 3.0; R_max=3, C_max=3, L_D=14, E_D=13, t >= 7,677 [PASS]
+[4/5] Global Synthesis...
+  Thresholds: t_tree=2,613,418, t_case5=103, t_A=793,805, t_B=1,285,577,868, t_C=2,883, t_D=7,677
+  --> Exact Verified Threshold: t >= 1,285,577,868 (n = 7t + 1 >= 8,999,045,077) [PASS]
+[5/5] Finite-Graph Exact Identity Sanity Audit on Cyclic K_15 (t=2)...
+  Cyclic K_15: avg(fix)=1 [exact], 35 rainbow identities exact, max triangle LB err = 1/2 <= 29/2 [PASS]
+
+ALL 5 ZERO-FLOAT STAGES PASSED FOR K3_disj_C4 (m = 7) in 7.07s!

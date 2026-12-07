@@ -1,0 +1,8 @@
+Loaded Flag5Model(7): 1222/1281 K5_minus_P4-free orbits (9.70s)
+
+--- Trying M > 1/2500 (0.000400) ---
+  ADMM status=INFEASIBLE, it=300, worst_eig=-1.71e-05, dual_max=-2.484e-04
+  Exact-matrix LP margin: Delta_max = 0.00013301 (95 active PSD vectors)
+  [PURE-FRACTION VERIFIED!!] M(G) > 1/2500 for ALL n >= 9924 (balanced K_{7t+1}: t >= 1418, n >= 9927)
+    Delta=6.05310571e-05, M_err1=0.6005, M_err2=0.0105
+  Saved research/v1_5/certs/k5p4_m7_mono_cert.json (397.5 KB) in 37.99s!

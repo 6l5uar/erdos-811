@@ -7,6 +7,9 @@ A complete, self-contained mathematical, computational, and machine-checked inve
 > - **Exact Rational/Integer Python Audit (`research/`):** All 18 JSON certificates (14 core + 4 Class A reduction) pass independent zero-NumPy `int`/`fractions.Fraction` verification (`audit_all_certs.py`, `audit_classA_reduction_certs.py`), alongside all 4 structural/exhaustive verifiers.
 > - **Manuscript (`paper/erdos811.pdf`):** Compiles cleanly with `pdflatex` (0 errors, 0 warnings, 0 overfull hboxes).
 
+> **`v1.5-dev` Development Branch Notice:**
+> Post-`v1.0.0` Python zero-float breakthroughs ($K_{2,3}$ at $m=6$, $C_6$ for all $m \ge 8$, $K_3 \sqcup C_4$ at $m=7$, and $K_5 - P_4$ monochromatic triangle forcing at $m=7$), Tier 3–4 probes, and Lean 4 formalization plans live in [`research/v1_5/README.md`](research/v1_5/README.md) and [`research/v1_5/LEAN_ROADMAP.md`](research/v1_5/LEAN_ROADMAP.md). All `v1.0.0` `lean/`, `paper/`, `bundles/`, and base `research/` files match `main` identically pending Lean formalization.
+
 ---
 
 ## Key Results

@@ -1,0 +1,12 @@
+Loaded Flag5Model(7): 1281 orbs, K2_join_I3-free=1246 (8.68s)
+P_pts=(3470, 120), built in 9.58s
+
+[Config 1 (v1,mono,bi,rain)] Running One-Shot Joint (p, lam) ADMM...
+    iter  300: worst_eig=-4.66e-05 bal=7.12e-04 h3=1.00e-05 dual_max=2.247e-03
+  Result: status=FEASIBLE iters=600 worst_eig=-3.93e-17 (34.3s)
+  FEASIBLE stats: M=0.01862, B=0.37271, R=0.60867, mask_weights={0: 0.02111813412210287, 1: 0.04248141172066378, 2: 0.43380659430378743, 3: 0.5025938598534461}
+
+[Config 2 (+v2 sym)] Running One-Shot Joint (p, lam) ADMM...
+    iter  300: worst_eig=-4.88e-05 bal=3.32e-04 h3=8.68e-06 dual_max=2.278e-03
+  Result: status=FEASIBLE iters=600 worst_eig=-5.64e-17 (58.3s)
+  FEASIBLE stats: M=0.01817, B=0.37406, R=0.60777, mask_weights={0: 0.021306066058901237, 1: 0.03833828081020447, 2: 0.4456244061672779, 3: 0.4947312469636165}

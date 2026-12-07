@@ -1,0 +1,10 @@
+[Part 1: Flag5Model(7) K5_minus_P4 (1222/1281 orbs) & M=0 Monochromatic Forcing]
+  K5_minus_P4 + M=0 (796 orbs): status=INFEASIBLE, it=300, worst_eig=-6.42e-04, dual_max=-4.197e-03
+  K5_minus_P4 base (1222 orbs): status=FEASIBLE, it=300, worst_eig=-4.05e-17
+  p_full stats: M=0.01854, B=0.37295, R=0.60851, K4^-_4=0.38057, K4^-_wing=0.47342
+
+[Part 2: Pair-Conditioned (M(u,v), K4^-_wings) Separation Probe]
+  n_u2=9, exact K4^-_wing(p) = 0.157807 (unif 2520/16807 = 0.149938)
+  Sampled 758 valid (h2, K4^-) points; testing LP separation...
+  Separation gap vs sampled valid (M, K4^-) pairs: 7.403150e-02 (80.6s)
+  >>> SEPARATION FOUND!! w[-1] (K4^- weight) = 1.0000, w@hk_p = 0.519455 > mu = 0.445423 <<<

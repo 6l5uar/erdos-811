@@ -1,0 +1,29 @@
+[Part A: Balanced K_8 (t=1) & Random Circulant K_15/K_22 Rainbow Probe on All 10 Unsettled Cores]
+  K4_m7           (v=4, e=6): K_8_SA_min=672, K_15_circ3_min=5040
+  K2_join_I3      (v=5, e=7): K_8_SA_min=504, K_15_circ3_min=5760
+  K5_minus_P4     (v=5, e=7): K_8_SA_min=168, K_15_circ3_min=10080
+  C6_m7           (v=6, e=6): K_8_SA_min=588, K_15_circ3_min=211680
+  C7_m7           (v=7, e=7): K_8_SA_min=924, K_15_circ3_min=skip
+  K3_disj_C4      (v=7, e=7): K_8_SA_min=0, K_15_circ3_min=skip
+  Core6_222224    (v=6, e=7): K_8_SA_min=336, K_15_circ3_min=40320
+  Core6_222233a   (v=6, e=7): K_8_SA_min=84, K_15_circ3_min=38400
+  Core6_222233b   (v=6, e=7): K_8_SA_min=252, K_15_circ3_min=53760
+  Core6_222233c   (v=6, e=7): K_8_SA_min=504, K_15_circ3_min=23040
+
+[Part B: Flag5Model(7) + 2-Vertex Tutte-Berge Cuts for 5-Vertex Cores K2_join_I3 & K5_minus_P4]
+  Flag5(7) direct on K4_m7        (1162/1281 orbs): status=MAX_ITERS
+  Flag5(7) direct on K2_join_I3   (1246/1281 orbs): status=MAX_ITERS
+  Flag5(7) direct on K5_minus_P4  (1222/1281 orbs): status=MAX_ITERS
+[Part A: Exhaustive Tutte-Berge Maximal Masks on 6 Vertices (nu(H) <= 2)]
+  valid nu<=2 masks = 7945/32768, inclusion-maximal = 91, S6 orbits = 4 (0.10s)
+  Orbit 0: |E(H)|= 9, degs=(2, 2, 2, 2, 5, 5), |S6_orb|= 15, birkhoff_verts= 42, edges=[(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5)]
+  Orbit 1: |E(H)|= 8, degs=(1, 1, 3, 3, 3, 5), |S6_orb|= 60, birkhoff_verts= 36, edges=[(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (2, 3)]
+  Orbit 2: |E(H)|=10, degs=(0, 4, 4, 4, 4, 4), |S6_orb|=  6, birkhoff_verts=120, edges=[(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]
+  Orbit 3: |E(H)|= 6, degs=(2, 2, 2, 2, 2, 2), |S6_orb|= 10, birkhoff_verts= 36, edges=[(0, 1), (0, 5), (1, 5), (2, 3), (2, 4), (3, 4)]
+  [Tutte-Berge LP at m=7 for K2_join_I3: max E_nl(u,v)/t when H(u,v)-{c0} has nu <= 2]:
+    Mask 0 (c0=6): max_Enl/t = 6.0000 (vs m=7 avg 6.0000!)
+    Mask 1 (c0=6): max_Enl/t = 7.0000 (vs m=7 avg 6.0000!)
+    Mask 2 (c0=6): max_Enl/t = 7.0000 (vs m=7 avg 6.0000!)
+    Mask 3 (c0=6): max_Enl/t = 7.0000 (vs m=7 avg 6.0000!)
+
+Completed Phase 6 e=7 probe in 290.59s

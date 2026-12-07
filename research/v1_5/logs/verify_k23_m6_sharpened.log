@@ -1,0 +1,17 @@
+Verifying certificate: k23_m6_sharpened_cert.json
+[1/5] Exhaustive Exact Tutte-Berge Enumeration on [6] (nu(H) <= 2)...
+  Orbit 0: |E|= 9, d=24, birkhoff_verts= 42 [PASS]
+  Orbit 1: |E|= 8, d=22, birkhoff_verts= 36 [PASS]
+  Orbit 2: |E|=10, d=26, birkhoff_verts=120 [PASS]
+  Orbit 3: |E|= 6, d=18, birkhoff_verts= 36 [PASS]
+[2/5] Exact H3_dir Map & 1100 K23-Free Orbits Verification...
+  dir_orbits=37, k23_free=1100 [PASS]
+[3/5] Exact Pure-Fraction Bases & L_e D_e L_e^T Putinar SOS3 Certificates...
+  Cut #1: all 4 masks L_e D_e L_e^T > 0 and SOS3 <= 57149/500000 (0.114298) [PASS]
+[4/5] Exact Pure-Fraction Flag5 + Tutte-Berge Farkas Verification...
+  Delta = 1574942370739259/1500000000000000 (> 0) [PASS]
+  Error(n0=6288) = 1.0499293139 < Delta = 1.0499615805 (monotone decreasing for ALL n >= 6288) [PASS]
+[5/5] Adversarial Finite-Graph Sanity Audit on AG(2,5) (n=25, C(25,5)=53130)...
+  AG(2,5) exact audit: bal=0, psd_tot/53130=119.303581>=0, tb_tot/53130=81.105070>=0, identity EXACT [PASS]
+
+ALL 5 ZERO-FLOAT PURE-FRACTION VERIFICATION STAGES PASSED in 17.66s!
