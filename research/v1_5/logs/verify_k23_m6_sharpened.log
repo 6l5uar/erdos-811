@@ -14,4 +14,4 @@ Verifying certificate: k23_m6_sharpened_cert.json
 [5/5] Adversarial Finite-Graph Sanity Audit on AG(2,5) (n=25, C(25,5)=53130)...
   AG(2,5) exact audit: bal=0, psd_tot/53130=119.303581>=0, tb_tot/53130=81.105070>=0, identity EXACT [PASS]
 
-ALL 5 ZERO-FLOAT PURE-FRACTION VERIFICATION STAGES PASSED in 17.66s!
+ALL 5 ZERO-FLOAT PURE-FRACTION VERIFICATION STAGES PASSED in 18.35s!

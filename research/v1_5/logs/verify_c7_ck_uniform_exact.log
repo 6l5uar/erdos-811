@@ -1,0 +1,16 @@
+[Stage 1: Uniform C_k (k >= 6, m >= 2k - 2) Pure-Integer Audit]
+  C_ 6: m=10:t0=43(cf=43), m=11:t0=47(cf=47), m=12:t0=51(cf=51), m=13:t0=55(cf=55), m=14:t0=59(cf=59), m=15:t0=63(cf=63)
+  C_ 7: m=12:t0=78(cf=78), m=13:t0=84(cf=84), m=14:t0=90(cf=90), m=15:t0=96(cf=96), m=16:t0=102(cf=102), m=17:t0=108(cf=108)
+  C_ 8: m=14:t0=122(cf=122), m=15:t0=130(cf=130), m=16:t0=138(cf=138), m=17:t0=146(cf=146), m=18:t0=154(cf=154), m=19:t0=162(cf=162)
+  C_ 9: m=16:t0=175(cf=175), m=17:t0=185(cf=185), m=18:t0=195(cf=195), m=19:t0=205(cf=205), m=20:t0=215(cf=215), m=21:t0=225(cf=225)
+  C_10: m=18:t0=237(cf=237), m=19:t0=249(cf=249), m=20:t0=261(cf=261), m=21:t0=273(cf=273), m=22:t0=285(cf=285), m=23:t0=297(cf=297)
+  Checked exact integer inequalities for all 6 <= k <= 50, 2k-2 <= m <= 4k [PASS]
+
+[Stage 2: Sharpened C_7 (m = 11) Exact 2-Set Saving Audit]
+  Exact savings={1: 5, 2: 6, 3: 3}, minimal t_0(C_7, 11) = 77 (n_0 = 848) [PASS]
+
+[Stage 3: Finite-n Cyclic Balanced Audits K_23 (m=11, t=2) and K_25 (m=12, t=2)]
+  K_23 (m=11, t=2): lhs_W=156 >= 146, good_rain_B=66 > 0 [PASS]
+  K_25 (m=12, t=2): lhs_W=210 >= 200, good_rain_B=102 > 0 [PASS]
+
+ALL C_k / C_7 EXACT CHECKS PASSED in 0.01s.

@@ -14,4 +14,4 @@
 [5/5] Finite-Graph Exact Identity Sanity Audit on Cyclic K_15 (t=2)...
   Cyclic K_15: avg(fix)=1 [exact], 35 rainbow identities exact, max triangle LB err = 1/2 <= 29/2 [PASS]
 
-ALL 5 ZERO-FLOAT STAGES PASSED FOR K3_disj_C4 (m = 7) in 7.07s!
+ALL 5 ZERO-FLOAT STAGES PASSED FOR K3_disj_C4 (m = 7) in 6.99s!

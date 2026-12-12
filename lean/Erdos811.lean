@@ -13,6 +13,8 @@ import Erdos811.CertC5m67
 import Erdos811.CertHouse678
 import Erdos811.Negative
 import Erdos811.TwoK3Bowtie
+import Erdos811.CkUniform
+import Erdos811.C6m9Plus
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -28,11 +30,14 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `hasRainbow_K23_ge7` ($m \ge 7, t \ge 1$, **zero exceptions!**, completely elementary!)
    - `hasRainbow_Bowtie_ge8` ($m \ge 8, t \ge 1$, **zero exceptions!** via vertex-rainbow out-neighbor Goodman bound)
    - `hasRainbow_2K3_ge8` ($m \ge 8, t \ge t_0^{2K_3}(m)$ with $t_0^{2K_3}(8)=28, 9\mapsto 9, 10\mapsto 7, 11\dots 14\mapsto 6, \ge 15\mapsto 5$)
+   - `hasRainbow_C6_ge9` ($m \ge 9, t \ge \mathrm{t0\_C6\_ge9}(m)$ with $9\mapsto 42, 10\mapsto 26, 11\mapsto 22, 12\mapsto 21, 13\dots 17\mapsto 20, m\ge 18\mapsto m+3$)
+   - `hasRainbow_C7_m11` ($m = 11, t \ge 77$, sharpened from $m \ge 12$ via 2-set saving)
+   - `hasRainbow_Ck_ge_2k_sub_2` (ALL cycles $C_k, k \ge 6, m \ge 2k - 2, t \ge 2(k - 4)m + (k - 4)(k - 3)/2$)
 
 2. **Exact `HasBalancedRainbowProperty` for Core Graphs and Infinite 2-Core Families**:
    - `hasBalancedRainbowProperty_K3`, `_C4`, `_K4Minus`, `_C5`, `_House`
    - `hasBalancedRainbowProperty_of_isForest` (2-core $\emptyset$)
-   - `hasBalancedRainbowProperty_of_core_K3`, `_C4`, `_K4Minus`, `_C5`, `_House`, `_K23_ge7`, `_Bowtie_ge8`, `_2K3_ge8`
+   - `hasBalancedRainbowProperty_of_core_K3`, `_C4`, `_K4Minus`, `_C5`, `_House`, `_K23_ge7`, `_Bowtie_ge8`, `_2K3_ge8`, `_C6_ge9`, `_C7_m11`, `_Ck_ge_2k_sub_2`
 
 3. **Negative Theorems, Obstructions, and Explicit Constructions** (re-exported from `Erdos811.Negative`,
    `Erdos811.Elementary`, and `Erdos811.TwoK3Bowtie`):
@@ -297,5 +302,40 @@ theorem hasBalancedRainbowProperty_of_core_2K3_ge8 {k : ℕ}
   hasBalancedRainbowProperty_of_peelsFrom_core H graph2K3 S e himg hadj hpeel (by omega)
     (t0_2K3 H.edgeFinset.card)
     (fun _ ht c => hasRainbow_2K3_ge8 c rfl hm ht)
+
+theorem hasBalancedRainbowProperty_of_core_C6_ge9 {k : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (S : Finset (Fin k)) (e : Fin 6 ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin 6, H.Adj (e u) (e v) → graphC6.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hm : 9 ≤ H.edgeFinset.card) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H graphC6 S e himg hadj hpeel (by omega)
+    (t0_C6_ge9 H.edgeFinset.card)
+    (fun _ ht c => hasRainbow_C6_ge9 c rfl hm ht)
+
+theorem hasBalancedRainbowProperty_of_core_C7_m11 {k : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (S : Finset (Fin k)) (e : Fin 7 ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin 7, H.Adj (e u) (e v) → graphC7.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hm : H.edgeFinset.card = 11) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H graphC7 S e himg hadj hpeel (by omega) 77
+    (fun _ ht c => by
+      generalize H.edgeFinset.card = m at hm c
+      subst hm
+      exact hasRainbow_C7_m11 c rfl ht)
+
+theorem hasBalancedRainbowProperty_of_core_Ck_ge_2k_sub_2 {N k : ℕ}
+    (H : SimpleGraph (Fin N)) [DecidableRel H.Adj]
+    (S : Finset (Fin N)) (e : Fin k ↪ Fin N)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin k, H.Adj (e u) (e v) → (graphCycle k).Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hk : 6 ≤ k) (hm : 2 * k - 2 ≤ H.edgeFinset.card) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H (graphCycle k) S e himg hadj hpeel (by omega)
+    (2 * (k - 4) * H.edgeFinset.card + (k - 4) * (k - 3) / 2)
+    (fun _ ht c => hasRainbow_Ck_ge_2k_sub_2 c rfl hk hm ht)
 
 end Erdos811

@@ -108,3 +108,12 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.hasRainbow_2K3_ge8
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_Bowtie_ge8
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_2K3_ge8
+
+-- Uniform C_k (m >= 2k - 2), sharpened C_7 (m = 11), and C_6 (m >= 9)
+#print axioms Erdos811.hasRainbow_graphCycle6_iff
+#print axioms Erdos811.hasRainbow_Ck_ge_2k_sub_2
+#print axioms Erdos811.hasRainbow_C7_m11
+#print axioms Erdos811.hasRainbow_C6_ge9
+#print axioms Erdos811.hasBalancedRainbowProperty_of_core_C6_ge9
+#print axioms Erdos811.hasBalancedRainbowProperty_of_core_C7_m11
+#print axioms Erdos811.hasBalancedRainbowProperty_of_core_Ck_ge_2k_sub_2

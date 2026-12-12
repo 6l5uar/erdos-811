@@ -23,7 +23,7 @@
 
 [Part C: Exhaustive Classification of ALL 40,320 S_8 Permutations on Fano(0..6) + Isolated 7]
   S_8 / Aut(Fano) conjugation orbits: 282 reps covering all 40,320 perms (0.03s)
-  Evaluated all 282 orbits in 0.91s:
+  Evaluated all 282 orbits in 0.84s:
     Total zero-escape permutations in S_8 = 8 (expected 8 translations: is_exact_match=True)
     Minimum NONZERO escape across ALL other 40312 permutations = 4.0000 (at (1, 0, 3, 6, 5, 4, 7, 2))
   Continuous non-permutation perturbation probes on m=8 Fano(0..6)+isolated 7:
@@ -36,4 +36,4 @@
   Cross-isolated composition sigma_1^(iso=0) o sigma_1^(iso=7) = (0, 1, 2, 3, 4, 5, 6, 7) (in trans_set=True)
     Minimum escape across ALL 8 possible isolated colors d3 in [8] = 0.0000!
 
-Completed Phase 7 C6 m>=8 breakthrough suite in 2.18s
+Completed Phase 7 C6 m>=8 breakthrough suite in 2.10s

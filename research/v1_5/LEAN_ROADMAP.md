@@ -6,16 +6,15 @@ This blueprint specifies how to lift the four `v1.5-dev` zero-float Python theor
 
 ## 1. Recommended Formalization Order (Easiest to Hardest)
 
-### Step 1 — `C6m9Plus.lean` (All $m \ge 9$: `t_0(C_6, m) <= 42` at $m=9$, improving down to `20` for $m \ge 13$)
-- **Python Reference:** `builders/phase7_c6_m8_m9_breakthrough.py` (Part A)
-- **Certificate:** None (purely elementary combinatorics + rational quadratic inequalities).
-- **Lean Reuse:**
-  - `Core.lean` (`BalancedColoring`, `HasRainbow`, `HasRainbow_C6`),
-  - `TwoK3Bowtie.lean` (Erdős–Lovász $\tau = 3 \implies |V| \le 7$ structure).
-- **New Lean Modules Needed:**
-  1. `P4Ord_overlap_bound`: for disjoint $T_1, T_2$, $P_4^{\mathrm{ord}}(u, v; T) \le 4t$.
-  2. `tau_le_2_case` & `tau_eq_3_case`: pure-integer rational arithmetic matching the table ($m=9: t \ge 42$, $m=10: t \ge 26$, $m=11: t \ge 22$, $m=12: t \ge 21$, $m \ge 13: t \ge 20$).
-- **Risk / Effort:** Low. Fully self-contained arithmetic; ideal warmup.
+### Step 1 — `CkUniform.lean` + `C6m9Plus.lean` (**COMPLETED & VERIFIED in Lean 4.33.1**)
+- **Lean Modules:** `lean/Erdos811/CkUniform.lean`, `lean/Erdos811/C6m9Plus.lean` (0 `sorry`, 0 `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` via `AxiomAudit.lean`, full `lake build`: 1,344 jobs).
+- **Python References:** `verifiers/verify_c7_ck_uniform_exact.py`, `builders/phase9_c7_and_ck_uniform.py`, `builders/phase7_c6_m8_m9_breakthrough.py` (Part A).
+- **Formalized Theorems:**
+  1. `hasRainbow_Ck_ge_2k_sub_2`: for all $k \ge 6$, $m \ge 2k - 2$, $t \ge 2(k-4)m + (k-4)(k-3)/2$, balanced $m$-colorings of $K_{mt+1}$ contain rainbow $C_k$.
+  2. `hasRainbow_C7_m11`: sharpened $C_7$ at $m = 11$ for all $t \ge 77$ ($n_0 = 848$) via 2-set overlap saving.
+  3. `hasRainbow_C6_ge9`: rainbow $C_6$ for all $m \ge 9$ with exact piecewise `t0_C6_ge9`:
+     - $m=9: 42$, $m=10: 26$, $m=11: 22$, $m=12: 21$, $13 \le m \le 17: 20$, **$m \ge 18: m + 3$** (note: fixed earlier `m >= 13 -> 20` statement because $t = 20$ does not clear $4\binom{m}{3} < \dots$ once $m \ge 18$).
+  4. `hasRainbow_graphCycle6_iff` and core-lifting theorems `hasBalancedRainbowProperty_of_core_C6_ge9`, `_C7_m11`, `_Ck_ge_2k_sub_2` exported in `lean/Erdos811.lean`.
 
 ---
 

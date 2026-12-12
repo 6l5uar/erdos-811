@@ -28,6 +28,7 @@ CHECKS = [
     ("C_6 (m=8) zero-float verifier",            os.path.join(V15_DIR, "verifiers", "verify_c6_m8_exact.py"), "verify_c6_m8_exact.log"),
     ("K3_disj_C4 (m=7) zero-float verifier",     os.path.join(V15_DIR, "verifiers", "verify_k3c4_m7_exact.py"), "verify_k3c4_m7_exact.log"),
     ("K5_minus_P4 (m=7) zero-float verifier",    os.path.join(V15_DIR, "verifiers", "verify_k5p4_m7_mono_exact.py"), "verify_k5p4_m7_mono_exact.log"),
+    ("C_k (m>=2k-2) & C_7 (m=11) exact verifier", os.path.join(V15_DIR, "verifiers", "verify_c7_ck_uniform_exact.py"), "verify_c7_ck_uniform_exact.log"),
     ("C_6 (m>=9) + m=8 Part B-C suite",          os.path.join(V15_DIR, "builders", "phase7_c6_m8_m9_breakthrough.py"), "phase7_c6_m8_m9.log"),
 ]
 
