@@ -9,4 +9,4 @@
 [5/5] Running Finite-Graph Exact Integer Sanity Audit on Balanced Cyclic K_21 (m=10, t=2)...
   Cyclic K_21 audit: total_P4=3360, max_R=24/192, max_c=1464/2304, |S|=110>=100 [PASS]
 
-ALL 5 ZERO-FLOAT STAGES PASSED FOR C_7 (m = 10): t >= 1266 (n >= 12661) in 5333 ms!
+ALL 5 ZERO-FLOAT STAGES PASSED FOR C_7 (m = 10): t >= 1266 (n >= 12661) in 3865 ms!

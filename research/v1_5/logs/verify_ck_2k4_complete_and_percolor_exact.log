@@ -1,0 +1,19 @@
+[1/5] Verifying C_10 at m = 16 (Zero-Slack Disjoint-Ball Lemma)
+  C_10 (m=16): I=52, ball<=10, F_max=520, m*F_max=8320 < 11440, exact t_0=749 (n_0=11985) [PASS]
+
+[2/5] Verifying C_9 at m = 14 (Analytic F_12 cup L Split Lemma)
+  C_9 (m=14): F_max=8*18+66=210, 14*210=2940 < 3003, exact t_0=6922 (n_0=96909) [PASS]
+
+[3/5] Verifying C_8 at m = 12 (F_12 cup L Split + Exhaustive Case 1/2 Audit)
+  C_8 (m=12): tau1 t>=664, Case1<=8 (exact=8), Case2<=5 (exact=5), F_max=64, 12*64=768 < 792, t_0=3242 (n_0=38905) [PASS]
+
+[4/5] Verifying General Per-Color Saving C_k Envelope (d = 1..16 & Slope)
+  Verified Per-Color Saving onsets d=1..10: {1: 11, 2: 19, 3: 29, 4: 37, 5: 46, 6: 55, 7: 64, 8: 73, 9: 82, 10: 91}
+  Verified k=19..30 finite t_0 at m=2k-5 and k=400 slope = 753/400 (< 1.883) [PASS]
+
+[5/5] Verifying Finite Cyclic Sanity Audits (K_25 m=12, K_29 m=14, K_33 m=16)
+  K_25 (m=12, t=2): exact 2-regular balanced check passed [PASS]
+  K_29 (m=14, t=2): exact 2-regular balanced check passed [PASS]
+  K_33 (m=16, t=2): exact 2-regular balanced check passed [PASS]
+
+ALL 5 STAGES PASSED (0 floats, 0 external solvers) in 5.51s
