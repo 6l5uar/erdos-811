@@ -1,0 +1,25 @@
+[Zero-Float Exact Verifier: UNCONDITIONAL Flag6 Pure-LP Proof of C_6 (m = 7)]
+[1/5] Reconstructing Unrestricted K_5 Orbits mod S_5 x S_7 & Aut(K_5)-Compressed Rows
+  [PASS] Reconstructed 1,281 K_5 orbits, 30,408 Aut(K_5)-compressed rows, and verified full S_5 x S_7 invariance (1.55s)
+
+[2/5] Exact Finite-Graph Balance Identity Audit (K_8 F_2^3 & Cyclic K_15)
+  [PASS] K_8 (F_2^3, t=1)  : LHS == RHS == 32/7 (4.571429), 0 Fraction residual across ALL 30,408 rows (0.00s)
+  [PASS] Cyclic K_15 (t=2) : LHS == RHS == -24512/7007 (-3.498216), 0 Fraction residual across ALL 30,408 rows (0.18s)
+
+[3/5] Exhaustive 7^5 = 16,807 Brute-Force Cross-Check of Pair-Forbidding Bitmask Pruner
+  [PASS] Exact set equality on all 20 diverse gids (336,140 stars exhaustively checked against has_rainbow_c6 in 1.04s)
+
+[4/5] Exhaustive Pure-Integer Verification Across ALL 3,198,993 C_6-Free K_6 Extensions
+  [PASS] Enumerated & verified ALL 3,198,993 Aut(K_5)-deduped (4,133,046 unused-color-broken) C_6-free K_6 extensions: g_min_int = +52 (0 violators, 4 minimizers), 103,377 e10 keys cached, 199 uncached 120-perm full-Aut direct audits [0 mismatches] (18.92s)
+
+[5/5] Exact Pure-Fraction Thresholds, Density Lower Bounds & e(G) = 7 Corollaries
+  mu        = 26/21 = 1.238095
+  beta_max  = 1110/7 = 158.571429
+  c_bad     = 929/7 = 132.714286
+  beta/mu   = 1665/13 = 128.076923
+  EXACT SHARP THRESHOLD: t_0 = 19 (n_0 = 134); strictly fails at t = 18 (n = 127)
+  Rainbow-C_6 6-subset density: rho(t_0=19) >= 8/120959 (0.0066%), asymptotic rho >= 26/2813 (0.9243%)
+  [PASS] Corollary 1 (C_6 + pendant, e=7): t_0 = 19 > 5 (>= 14 external color-c_7 edges per C_6 vertex for all t >= 19)
+  [PASS] Corollary 2 (C_6 + K_2,     e=7): n_0*t_0/2 = 1273 > 6*t_0 = 114 (>= 1159 disjoint color-c_7 edges at t_0, and t*(7t-11)/2 > 0 for all t >= 19)
+
+UNCONDITIONAL C_6 (m = 7) + e(G) = 7 COROLLARIES VERIFIED IN PURE INT/FRACTION (0 FLOATS) IN 21.70s!

@@ -16,11 +16,11 @@ Three verified stages:
      - C_5(5) >= 16/9, C_6(8) >= 1, C_7(7) >= 81/32, C_8(8) >= 567/625 (< 1),
        C_9(9) >= 2048/625, C_11(11) >= 15625/3888, C_12(12) >= 171875/117649,
        and ALL k == 2 (mod 4) at m = k + 2 (>= 1).
-  3. Exact zero-float verification of all 13 rank-1 PSD certificates in
+  3. Exact zero-float verification of all 18 rank-1 PSD certificates in
      research/v1_5/certs/ck_sos_exact_cert.json (C_5(6), C_6(9), C_7(9,8), C_8(11,10,9),
-     C_9(13,12), C_10(15), C_11(17), C_12(19), C_14(22)), including exact monotone
-     finite-t_0 bounds n_0 = m * t_0 + 1 closing m >= 2k - 5 for ALL k >= 7
-     (combined with verify_ck_spectral_mobius_exact.py for k >= 13).
+     C_9(13,12,11), C_10(15,14), C_11(17,16), C_12(19,18), C_13(20), C_14(22)),
+     including exact monotone finite-t_0 bounds n_0 = m * t_0 + 1 closing m >= 2k - 6
+     for ALL k >= 7 (combined with verify_ck_spectral_mobius_exact.py for k >= 15).
 """
 from collections import defaultdict
 from fractions import Fraction
@@ -653,7 +653,7 @@ def main():
     verify_stage1_finite_operators()
     verify_stage2_diagonal_barriers()
 
-    print("\n[3/3] Exact Zero-Float Verification of All 13 Cycle PSD Certificates", flush=True)
+    print("\n[3/3] Exact Zero-Float Verification of All 18 Cycle PSD Certificates", flush=True)
     with open(CERT_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
     verified = set()
@@ -661,14 +661,15 @@ def main():
         k, m, _, _ = verify_single_case(case)
         verified.add((k, m))
 
-    # Confirm all 13 expected cycle certificates including complete m >= 2k - 5 closure for 7 <= k <= 12
+    # Confirm all 18 expected cycle certificates including complete m >= 2k - 6 closure for 7 <= k <= 14
     expected_pairs = {
         (5, 6), (6, 9), (7, 9), (7, 8), (8, 11), (8, 10), (8, 9),
-        (9, 13), (9, 12), (10, 15), (11, 17), (12, 19), (14, 22),
+        (9, 13), (9, 12), (9, 11), (10, 15), (10, 14),
+        (11, 17), (11, 16), (12, 19), (12, 18), (13, 20), (14, 22),
     }
     assert verified == expected_pairs, f"Verified set mismatch: {verified} vs {expected_pairs}"
-    for k in range(7, 13):
-        assert (k, 2 * k - 5) in verified, f"Missing m=2k-5 closure for C_{k}"
+    for k in range(7, 15):
+        assert (k, 2 * k - 6) in verified, f"Missing m=2k-6 closure for C_{k}"
     print(f"\nALL 3 STAGES ({len(verified)} EXACT CYCLE PSD THEOREMS + BARRIERS) PASSED (0 floats) in {time.time()-t_start:.2f}s!", flush=True)
 
 
