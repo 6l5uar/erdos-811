@@ -16,4 +16,4 @@
   K_29 (m=14, t=2): exact 2-regular balanced check passed [PASS]
   K_33 (m=16, t=2): exact 2-regular balanced check passed [PASS]
 
-ALL 5 STAGES PASSED (0 floats, 0 external solvers) in 7.72s
+ALL 5 STAGES PASSED (0 floats, 0 external solvers) in 8.01s

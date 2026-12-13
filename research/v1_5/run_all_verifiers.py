@@ -1,7 +1,7 @@
 """
 Master Verification Runner for Erdős #811 (v1.5-dev).
 
-Runs all five zero-float pure-Fraction/int exact certificate verifiers plus
+Runs all zero-float pure-Fraction/int exact certificate verifiers plus
 the pure-Fraction elementary C_6 (m >= 9) and C_k / C_7 verifiers in research/v1_5/:
 
   1. verifiers/verify_k23_m6_exact.py         (K_{2,3}, m=6, n_0=6,288)
@@ -12,8 +12,10 @@ the pure-Fraction elementary C_6 (m >= 9) and C_k / C_7 verifiers in research/v1
   6. verifiers/verify_c7_m10_exact.py         (C_7, m=10, t_0=1,266, n_0=12,661)
   7. verifiers/verify_ck_2k4_complete_and_percolor_exact.py (ALL C_k m>=2k-4 & Per-Color Saving)
   8. verifiers/verify_c6_m7_flag6_fano_exact.py (Flag6 C_6 m=7 Fano & P3-Orb13/Orb14 Farkas exact)
-  9. verifiers/verify_ck_spectral_mobius_exact.py (Distinct-Block Spectral Mobius C_k/2-reg/Expander)
- 10. builders/phase7_c6_m8_m9_breakthrough.py (C_6 for ALL m >= 9; Part A-C audit)
+  9. verifiers/verify_c6_m7_flag6_all3_exact.py (Flag6 C_6 m=7 remaining 3/6 single-3-graph Farkas exact)
+ 10. verifiers/verify_ck_spectral_mobius_exact.py (Distinct-Block Spectral Mobius C_k/2-reg/Expander)
+ 11. verifiers/verify_ck_sos_exact.py         (Spectral Mobius + Zero-Sum + MultiDeg PSD 13 cycles & Barriers)
+ 12. builders/phase7_c6_m8_m9_breakthrough.py (C_6 for ALL m >= 9; Part A-C audit)
 
 Usage:
   python research/v1_5/run_all_verifiers.py
@@ -29,16 +31,18 @@ V15_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGS_DIR = os.path.join(V15_DIR, "logs")
 
 CHECKS = [
-    ("K2,3 (m=6) sharpened zero-float verifier", os.path.join(V15_DIR, "verifiers", "verify_k23_m6_exact.py"), "verify_k23_m6_sharpened.log"),
-    ("C_6 (m=8) zero-float verifier",            os.path.join(V15_DIR, "verifiers", "verify_c6_m8_exact.py"), "verify_c6_m8_exact.log"),
-    ("K3_disj_C4 (m=7) zero-float verifier",     os.path.join(V15_DIR, "verifiers", "verify_k3c4_m7_exact.py"), "verify_k3c4_m7_exact.log"),
-    ("K5_minus_P4 (m=7) zero-float verifier",    os.path.join(V15_DIR, "verifiers", "verify_k5p4_m7_mono_exact.py"), "verify_k5p4_m7_mono_exact.log"),
+    ("K2,3 (m=6) sharpened zero-float verifier",  os.path.join(V15_DIR, "verifiers", "verify_k23_m6_exact.py"), "verify_k23_m6_sharpened.log"),
+    ("C_6 (m=8) zero-float verifier",             os.path.join(V15_DIR, "verifiers", "verify_c6_m8_exact.py"), "verify_c6_m8_exact.log"),
+    ("K3_disj_C4 (m=7) zero-float verifier",      os.path.join(V15_DIR, "verifiers", "verify_k3c4_m7_exact.py"), "verify_k3c4_m7_exact.log"),
+    ("K5_minus_P4 (m=7) zero-float verifier",     os.path.join(V15_DIR, "verifiers", "verify_k5p4_m7_mono_exact.py"), "verify_k5p4_m7_mono_exact.log"),
     ("C_k (m>=2k-2) & C_7 (m=11) exact verifier", os.path.join(V15_DIR, "verifiers", "verify_c7_ck_uniform_exact.py"), "verify_c7_ck_uniform_exact.log"),
     ("C_7 (m=10) zero-float proof-tree verifier", os.path.join(V15_DIR, "verifiers", "verify_c7_m10_exact.py"), "verify_c7_m10_exact.log"),
     ("C_k m>=2k-4 & Per-Color Saving verifier",   os.path.join(V15_DIR, "verifiers", "verify_ck_2k4_complete_and_percolor_exact.py"), "verify_ck_2k4_complete_and_percolor_exact.log"),
-    ("Flag6 C_6 (m=7) Fano & P3 exact verifier", os.path.join(V15_DIR, "verifiers", "verify_c6_m7_flag6_fano_exact.py"), "verify_c6_m7_flag6_fano_exact.log"),
-    ("Distinct-Block Spectral Mobius verifier",  os.path.join(V15_DIR, "verifiers", "verify_ck_spectral_mobius_exact.py"), "verify_ck_spectral_mobius_exact.log"),
-    ("C_6 (m>=9) + m=8 Part B-C suite",          os.path.join(V15_DIR, "builders", "phase7_c6_m8_m9_breakthrough.py"), "phase7_c6_m8_m9.log"),
+    ("Flag6 C_6 (m=7) Fano & P3 exact verifier",  os.path.join(V15_DIR, "verifiers", "verify_c6_m7_flag6_fano_exact.py"), "verify_c6_m7_flag6_fano_exact.log"),
+    ("Flag6 C_6 (m=7) all 3 remaining verifier",  os.path.join(V15_DIR, "verifiers", "verify_c6_m7_flag6_all3_exact.py"), "verify_c6_m7_flag6_all3_exact.log"),
+    ("Distinct-Block Spectral Mobius verifier",   os.path.join(V15_DIR, "verifiers", "verify_ck_spectral_mobius_exact.py"), "verify_ck_spectral_mobius_exact.log"),
+    ("Spectral Mobius + MultiDeg PSD verifier",   os.path.join(V15_DIR, "verifiers", "verify_ck_sos_exact.py"), "verify_ck_sos_exact.log"),
+    ("C_6 (m>=9) + m=8 Part B-C suite",           os.path.join(V15_DIR, "builders", "phase7_c6_m8_m9_breakthrough.py"), "phase7_c6_m8_m9.log"),
 ]
 
 

@@ -13,7 +13,7 @@
   C_18 (m=31, 2k-5): exact t_0 = 5,573 (n_0 = 172,764) [PASS]
   Onsets verified d=2..8: {2: 13, 3: 15, 4: 16, 5: 18, 6: 20, 7: 22, 8: 23}; C_30(45) t_0=266,308 [PASS]
   Exact k=400 spectral threshold: m_min=560 (ratio = 7/5 = 1.4000 < 1.41) [PASS]
-  Balanced-Cut SOS spectral proofs: C_4(m=6) t_0=111, C_6(m=10) t_0=3,471 [PASS] (9.66s)
+  Balanced-Cut SOS spectral proofs: C_4(m=6) t_0=111, C_6(m=10) t_0=3,471 [PASS] (11.46s)
 
 [3/5] Exact Pure-Fraction Proof of Asymptotic Slope c_* < 1385/1000
   Verified in pure Fraction at c = 277/200 (1.385), z = 7075/10000: gap margin = 1.8276% [PASS]
@@ -40,4 +40,4 @@
   C_12 (m=19): operator norm ||Q_c||_op <= 0.989 forces rainbow C_12 (sharp at 1e-3) [PASS]
   Asymptotic m = k expander threshold: lambda_*(k, k) >= 0.51413 > 1/2 [PASS]
 
-ALL 5 SPECTRAL MOBIUS STAGES PASSED (0 floats, 0 external solvers) in 17.66s!
+ALL 5 SPECTRAL MOBIUS STAGES PASSED (0 floats, 0 external solvers) in 20.85s!
