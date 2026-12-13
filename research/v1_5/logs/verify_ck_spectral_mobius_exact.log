@@ -1,0 +1,43 @@
+[Zero-Float Verifier: Distinct-Block Spectral Mobius Theorem (Erdos #811)]
+[1/5] Exact Algebraic Audit of Distinct-Block Spectral Mobius on K_8, K_13, K_15
+  K_8 (F_2^3): sum Q_c=0, Tr(Q_c^2)=48/7, k=(3, 4) Mobius + P/Q expansions 0-residual [PASS]
+  Cyclic K_13: sum Q_c=0, Tr(Q_c^2)=65/12, k=(3, 4) Mobius + P/Q expansions 0-residual [PASS]
+  Cyclic K_15: sum Q_c=0, Tr(Q_c^2)=45/7, k=(3,) Mobius + P/Q expansions 0-residual [PASS]
+
+[2/5] Exact Integer-Cleared Finite-t_0 Cycle Resolution (k <= 400)
+  C_13 (m=21, 2k-5): exact t_0 = 8,303 (n_0 = 174,364) [PASS]
+  C_14 (m=23, 2k-5): exact t_0 = 4,945 (n_0 = 113,736) [PASS]
+  C_15 (m=25, 2k-5): exact t_0 = 4,472 (n_0 = 111,801) [PASS]
+  C_16 (m=27, 2k-5): exact t_0 = 4,595 (n_0 = 124,066) [PASS]
+  C_17 (m=29, 2k-5): exact t_0 = 4,991 (n_0 = 144,740) [PASS]
+  C_18 (m=31, 2k-5): exact t_0 = 5,573 (n_0 = 172,764) [PASS]
+  Onsets verified d=2..8: {2: 13, 3: 15, 4: 16, 5: 18, 6: 20, 7: 22, 8: 23}; C_30(45) t_0=266,308 [PASS]
+  Exact k=400 spectral threshold: m_min=560 (ratio = 7/5 = 1.4000 < 1.41) [PASS]
+  Balanced-Cut SOS spectral proofs: C_4(m=6) t_0=111, C_6(m=10) t_0=3,471 [PASS] (9.66s)
+
+[3/5] Exact Pure-Fraction Proof of Asymptotic Slope c_* < 1385/1000
+  Verified in pure Fraction at c = 277/200 (1.385), z = 7075/10000: gap margin = 1.8276% [PASS]
+
+[4/5] Exact Pure-Integer 2-Regular Disjoint-Cycle Theorems
+  2C_8 (e=16)       : exact spectral threshold m >=  32 (ratio=2.0000 e, exact finite t_0 = 827,056) [PASS]
+  2C_10 (e=20)      : exact spectral threshold m >=  37 (ratio=1.8500 e, exact finite t_0 = 10,587,935) [PASS]
+  2C_15 (e=30)      : exact spectral threshold m >=  51 (ratio=1.7000 e, exact finite t_0 = 13,079,429) [PASS]
+  C_10+C_20 (e=30)  : exact spectral threshold m >=  51 (ratio=1.7000 e, exact finite t_0 = 13,144,024) [PASS]
+  3C_10 (e=30)      : exact spectral threshold m >=  60 (ratio=2.0000 e, exact finite t_0 = 313,419,983) [PASS]
+  2C_25 (e=50)      : exact spectral threshold m >=  79 (ratio=1.5800 e, exact finite t_0 = 150,241,400) [PASS]
+  2C_35 (e=70)      : exact spectral threshold m >= 107 (ratio=1.5286 e, exact finite t_0 = 7,732,795,147) [PASS]
+
+[5/5] Exact Pure-Fraction Spectral-Gap / Expander Stability Theorems
+  C_ 6 (m= 6): operator norm ||Q_c||_op <= 0.425 forces rainbow C_6 (sharp at 1e-3) [PASS]
+  C_ 6 (m= 7): operator norm ||Q_c||_op <= 0.593 forces rainbow C_6 (sharp at 1e-3) [PASS]
+  C_ 7 (m= 7): operator norm ||Q_c||_op <= 0.430 forces rainbow C_7 (sharp at 1e-3) [PASS]
+  C_ 7 (m= 8): operator norm ||Q_c||_op <= 0.580 forces rainbow C_7 (sharp at 1e-3) [PASS]
+  C_ 7 (m= 9): operator norm ||Q_c||_op <= 0.708 forces rainbow C_7 (sharp at 1e-3) [PASS]
+  C_ 8 (m=11): operator norm ||Q_c||_op <= 0.793 forces rainbow C_8 (sharp at 1e-3) [PASS]
+  C_ 9 (m=13): operator norm ||Q_c||_op <= 0.858 forces rainbow C_9 (sharp at 1e-3) [PASS]
+  C_10 (m=15): operator norm ||Q_c||_op <= 0.910 forces rainbow C_10 (sharp at 1e-3) [PASS]
+  C_11 (m=17): operator norm ||Q_c||_op <= 0.953 forces rainbow C_11 (sharp at 1e-3) [PASS]
+  C_12 (m=19): operator norm ||Q_c||_op <= 0.989 forces rainbow C_12 (sharp at 1e-3) [PASS]
+  Asymptotic m = k expander threshold: lambda_*(k, k) >= 0.51413 > 1/2 [PASS]
+
+ALL 5 SPECTRAL MOBIUS STAGES PASSED (0 floats, 0 external solvers) in 17.66s!

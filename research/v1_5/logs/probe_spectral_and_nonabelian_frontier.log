@@ -1,0 +1,20 @@
+[Part A: Exact Abelian Z_p x Z_p Class A (m = 6) Bitmask MRV Solver]
+  [Z_5^2 (K_25) | FORB_FA (sanity)] UNSAT in 0.011s (pairs=12, tris=40, nodes=1238)
+  [Z_5^2 (K_25) | CORE7 (sanity)] UNSAT in 0.044s (pairs=12, tris=40, nodes=5356)
+  [Z_7^2 (K_49) | FORB_FA] UNSAT in 4.089s (pairs=24, tris=176, nodes=274506)
+  [Z_7^2 (K_49) | CORE7] TIMEOUT in 22.504s (pairs=24, tris=176, nodes=1251341)
+
+[Part B: C_12 (m = 19) & C_11 (m = 17) (m = 2k - 5) Frontier Anatomy]
+  C_11 (m=17): Spectral raw/lhs = 1.53869, 1-cut SOS/lhs = 1.53869
+    Combinatorial Per-Color Saving: C(m,r)=24310, m*F_max=413270 (info=(0, 8, 24310, 1), ratio=17.0000)
+  C_12 (m=19): Spectral raw/lhs = 1.11283, 1-cut SOS/lhs = 1.09644
+    Combinatorial Per-Color Saving: C(m,r)=92378, m*F_max=1755182 (info=(0, 9, 92378, 1), ratio=19.0000)
+    C_12 b=5 split: (2,2,2,2,4)=155925 (0.1623 lhs), (2,2,2,3,3)=554400 (0.5769 lhs)
+
+[Part C: Non-Abelian Cayley & Frobenius (m = 7) Negative Hunt Across All Open e(G)=7 Targets]
+  [D_22      | n=22, t=3, |I1|=11, |I2|= 5, 150 trials, 99.91s] min@v0 -> K4:504, K4_pendant:1512, K4_disj_K2:21168, C6:128160, C6_pendant:1, C6_disj_K2:1, K2+I3:1536, K5-P4:1656, Core6_222224:23208, Core6_222233a:21840, Core6_222233b_Domino:24476, Core6_222233c_Theta:23384, C7:1
+  [D_36      | n=36, t=5, |I1|=19, |I2|= 8, 150 trials, 17.21s] min@v0 -> K4:1944, K4_pendant:9720, K4_disj_K2:1, C6:1, C6_pendant:1, C6_disj_K2:1, K2+I3:10488, K5-P4:11132, Core6_222224:1, Core6_222233a:1, Core6_222233b_Domino:1, Core6_222233c_Theta:1, C7:1
+  [S3xS3     | n=36, t=5, |I1|=15, |I2|=10, 150 trials, 17.80s] min@v0 -> K4:1824, K4_pendant:9120, K4_disj_K2:1, C6:1, C6_pendant:1, C6_disj_K2:1, K2+I3:11244, K5-P4:10940, Core6_222224:1, Core6_222233a:1, Core6_222233b_Domino:1, Core6_222233c_Theta:1, C7:1
+  [Frob_19x3 | n=57, t=8, |I1|= 0, |I2|=28, 40 trials, 29.15s] min@v0 -> K4:8640, K4_pendant:69120, K4_disj_K2:1, C6:1, C6_pendant:1, C6_disj_K2:1, K2+I3:70104, K5-P4:68036, Core6_222224:1, Core6_222233a:1, Core6_222233b_Domino:1, Core6_222233c_Theta:1, C7:1
+
+Completed Step 2 probes in 190.71s.
