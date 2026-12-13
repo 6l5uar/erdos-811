@@ -19,4 +19,4 @@
   K_25 (m=12, t=2): lhs_W=210 >= 200, good_rain_B=102 > 0 [PASS]
   K_27 (m=13, t=2): lhs_W=210 >= 198, good_rain_B=78 > 0 [PASS]
 
-ALL C_k / C_7 EXACT CHECKS PASSED in 0.03s.
+ALL C_k / C_7 EXACT CHECKS PASSED in 0.02s.

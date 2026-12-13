@@ -17,16 +17,16 @@
 [3/3] Exact Zero-Float Verification of All 13 Cycle PSD Certificates
   C_ 5 (m= 6): exact ratio = 0.870325 < 1, exact t_0 = 477 (n_0 = 2,863), terms=5 [PASS] (0.00s)
   C_ 6 (m= 9): exact ratio = 0.688320 < 1, exact t_0 = 437 (n_0 = 3,934), terms=5 [PASS] (0.01s)
-  C_ 7 (m= 9): exact ratio = 0.336784 < 1, exact t_0 = 289 (n_0 = 2,602), terms=38 [PASS] (0.02s)
+  C_ 7 (m= 9): exact ratio = 0.336784 < 1, exact t_0 = 289 (n_0 = 2,602), terms=38 [PASS] (0.03s)
   C_ 7 (m= 8): exact ratio = 0.753477 < 1, exact t_0 = 700 (n_0 = 5,601), terms=37 [PASS] (0.02s)
-  C_ 8 (m=11): exact ratio = 0.641990 < 1, exact t_0 = 865 (n_0 = 9,516), terms=45 [PASS] (0.15s)
-  C_ 8 (m=10): exact ratio = 0.276723 < 1, exact t_0 = 391 (n_0 = 3,911), terms=72 [PASS] (0.16s)
-  C_ 8 (m= 9): exact ratio = 0.766418 < 1, exact t_0 = 1,103 (n_0 = 9,928), terms=73 [PASS] (0.15s)
-  C_ 9 (m=13): exact ratio = 0.398928 < 1, exact t_0 = 781 (n_0 = 10,154), terms=287 [PASS] (0.33s)
-  C_ 9 (m=12): exact ratio = 0.768629 < 1, exact t_0 = 1,877 (n_0 = 22,525), terms=287 [PASS] (0.33s)
-  C_10 (m=15): exact ratio = 0.789136 < 1, exact t_0 = 3,207 (n_0 = 48,106), terms=71 [PASS] (1.66s)
-  C_11 (m=17): exact ratio = 0.761677 < 1, exact t_0 = 3,928 (n_0 = 66,777), terms=129 [PASS] (2.80s)
-  C_12 (m=19): exact ratio = 0.615576 < 1, exact t_0 = 3,264 (n_0 = 62,017), terms=31 [PASS] (8.39s)
-  C_14 (m=22): exact ratio = 0.893733 < 1, exact t_0 = 18,848 (n_0 = 414,657), terms=28 [PASS] (7.94s)
+  C_ 8 (m=11): exact ratio = 0.641990 < 1, exact t_0 = 865 (n_0 = 9,516), terms=45 [PASS] (0.20s)
+  C_ 8 (m=10): exact ratio = 0.276723 < 1, exact t_0 = 391 (n_0 = 3,911), terms=72 [PASS] (0.20s)
+  C_ 8 (m= 9): exact ratio = 0.766418 < 1, exact t_0 = 1,103 (n_0 = 9,928), terms=73 [PASS] (0.22s)
+  C_ 9 (m=13): exact ratio = 0.398928 < 1, exact t_0 = 781 (n_0 = 10,154), terms=287 [PASS] (0.47s)
+  C_ 9 (m=12): exact ratio = 0.768629 < 1, exact t_0 = 1,877 (n_0 = 22,525), terms=287 [PASS] (0.47s)
+  C_10 (m=15): exact ratio = 0.789136 < 1, exact t_0 = 3,207 (n_0 = 48,106), terms=71 [PASS] (2.27s)
+  C_11 (m=17): exact ratio = 0.761677 < 1, exact t_0 = 3,928 (n_0 = 66,777), terms=129 [PASS] (3.83s)
+  C_12 (m=19): exact ratio = 0.615576 < 1, exact t_0 = 3,264 (n_0 = 62,017), terms=31 [PASS] (10.72s)
+  C_14 (m=22): exact ratio = 0.893733 < 1, exact t_0 = 18,848 (n_0 = 414,657), terms=28 [PASS] (10.66s)
 
-ALL 3 STAGES (13 EXACT CYCLE PSD THEOREMS + BARRIERS) PASSED (0 floats) in 23.87s!
+ALL 3 STAGES (13 EXACT CYCLE PSD THEOREMS + BARRIERS) PASSED (0 floats) in 31.76s!

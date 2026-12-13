@@ -584,7 +584,7 @@ def solve_flag6_regime(label, triples, aut_group, mode, max_outer=180, fw_time_c
             t0_ex = max(1, (math.floor(ratio_bn + 4) // 7) + 1)
             n0_ex = 7 * t0_ex + 1
             asymp_c6 = mu_ex / (mu_ex + c_c6) if n_c6c > 0 else Fraction(1, 1)
-            bad_fac = Fraction(1, 2) if mode == "K3" else Fraction(1, 3)
+            bad_fac = Fraction(1, 2) if mode == "K3" else Fraction(2, 3)
             blow = 20 if mode == "K3" else 15
             delta0 = mu_ex / (blow * (mu_ex + bad_fac * c_bad))
             nnz = int(np.count_nonzero(y_int))

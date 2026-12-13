@@ -390,8 +390,11 @@ def verify_family(fam):
         k6_decomp.append(lst)
 
     # Verify each dual certificate in exact Fraction
+    # Exact defect penalty factor on a bad K_6:
+    # - K3 mode: bad triangle (3 verts) avoided by at most 3/6 = 1/2 of the 6 vertex deletions.
+    # - P3 mode: bad rainbow P_3 (4 verts) avoided by at most 4/6 = 2/3 of the 6 vertex deletions.
     f47 = Fraction(4, 7)
-    bad_factor = Fraction(1, 2) if mode == "K3" else Fraction(1, 3)
+    bad_factor = Fraction(1, 2) if mode == "K3" else Fraction(2, 3)
     subset_blowup = 20 if mode == "K3" else 15
 
     for cert_name, cert in fam["certificates"].items():
@@ -483,14 +486,30 @@ def verify_family(fam):
             t0_exact = 1
         n0_exact = 7 * t0_exact + 1
         assert Fraction(beta_max, n0_exact - 5) < mu
+        if t0_exact > 1:
+            assert Fraction(beta_max, 7 * (t0_exact - 1) - 4) >= mu
 
         asymp_c6 = (mu / (mu + c_c6)) if has_c6c else Fraction(1, 1)
         delta_0 = mu / (subset_blowup * (mu + bad_factor * c_bad))
+        beta_pos = max(Fraction(0, 1), beta_max)
+        mu_eff_t0 = mu - Fraction(beta_pos, n0_exact - 5)
+        assert mu_eff_t0 > 0
+        delta_t0 = mu_eff_t0 / (subset_blowup * (mu + bad_factor * c_bad))
 
         if mode == "K3":
-            scope_str = f"forces rainbow C_6 (density>={_fmt_frac(asymp_c6)}) for t>={t0_exact} (n>={n0_exact}); tri-defect tol delta_0={_fmt_frac(delta_0)}"
+            rho_t0 = (mu_eff_t0 / (mu + c_c6)) if has_c6c else Fraction(1, 1)
+            scope_str = (
+                f"forces rainbow C_6 for t>={t0_exact} (n>={n0_exact}, rho(t_0)>={_fmt_frac(rho_t0)}, "
+                f"asymp rho>={_fmt_frac(asymp_c6)}); asymp tri-defect tol delta_0={_fmt_frac(delta_0)}"
+            )
         else:
-            scope_str = f"forces non-F rainbow P_3 (4-set frac >= {_fmt_frac(delta_0)}) for ALL t>={t0_exact} (n>={n0_exact})"
+            if beta_pos == 0:
+                scope_str = f"forces non-F rainbow P_3 (4-set frac >= {_fmt_frac(delta_0)}) for ALL t>={t0_exact} (n>={n0_exact})"
+            else:
+                scope_str = (
+                    f"forces non-F rainbow P_3 for ALL t>={t0_exact} (n>={n0_exact}, "
+                    f"4-set frac(t_0)>={_fmt_frac(delta_t0)}, asymp delta_0={_fmt_frac(delta_0)})"
+                )
         print(
             f"  [PASS] {label}::{cert_name}: mu={_fmt_frac(mu)} ({mu}), "
             f"beta_max={_fmt_frac(beta_max, 2)}, C_c6={_fmt_frac(c_c6, 4)}, C_bad={_fmt_frac(c_bad, 2)} | {scope_str}",

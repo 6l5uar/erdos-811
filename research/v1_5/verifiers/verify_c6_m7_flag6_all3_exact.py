@@ -477,6 +477,8 @@ def verify_family(fam, idx_num):
 
     g_min_c6f = None
     g_min_c6c = None
+    min_c6f_wit = None
+    min_c6c_wit = None
     violators = 0
     spot_checked = 0
 
@@ -524,37 +526,65 @@ def verify_family(fam, idx_num):
                 for li, sx in items:
                     g_vals[li] += w_p5_g0[sx]
 
-        # Audit direct uncached full-map formula on first 150 extensions to verify 0 discrepancy!
-        if spot_checked < 150:
-            for li in range(min(m_ext, 150 - spot_checked)):
+        # Audit direct uncached full-map formula on diverse gids spanning [0..n5-1]
+        # plus the exact global minimizers (g_min_c6f and g_min_c6c)!
+        def direct_eval_ext(a5_loc, st_loc):
+            a6 = [row + [st_loc[i]] for i, row in enumerate(a5_loc)] + [list(st_loc) + [-1]]
+            direct_frac = Fraction(0, 1)
+            for x in range(6):
+                verts5 = [v for v in range(6) if v != x]
+                a5_d = [[a6[verts5[i]][verts5[j]] if i != j else -1 for j in range(5)] for i in range(5)]
+                g_t, maps = canon5(a5_d, return_maps=True)
+                gx = orb5_idx[g_t]
+                tot_int = 0
+                for seq, g in maps:
+                    for pos5 in range(5):
+                        ce = g[a6[verts5[seq[pos5]]][x]]
+                        tot_int += W_canon_num[gx][pos5][ce]
+                direct_frac += Fraction(tot_int, 42 * len(maps))
+            return direct_frac
+
+        gid_step = max(1, n5 // 200)
+        if gid % gid_step == 0:
+            for li in sorted({0, m_ext // 2}):
                 st, _ = gid_exts[li]
-                a6 = [row + [st[i]] for i, row in enumerate(a5)] + [list(st) + [-1]]
-                direct_frac = Fraction(0, 1)
-                for x in range(6):
-                    verts5 = [v for v in range(6) if v != x]
-                    a5_d = [[a6[verts5[i]][verts5[j]] if i != j else -1 for j in range(5)] for i in range(5)]
-                    g_t, maps = canon5(a5_d, return_maps=True)
-                    gx = orb5_idx[g_t]
-                    tot_int = 0
-                    for seq, g in maps:
-                        for pos5 in range(5):
-                            ce = g[a6[verts5[seq[pos5]]][x]]
-                            tot_int += W_canon_num[gx][pos5][ce]
-                    direct_frac += Fraction(tot_int, 42 * len(maps))
-                assert direct_frac == Fraction(g_vals[li], 42), f"Direct vs fast mismatch: {direct_frac} vs {Fraction(g_vals[li], 42)}"
+                assert direct_eval_ext(a5, st) == Fraction(g_vals[li], 42), f"Direct vs fast mismatch at gid={gid} li={li}"
                 spot_checked += 1
 
-        # Track exact global minima
-        for li, (_, is_c6) in enumerate(gid_exts):
+        # Track exact global minima (and their witnesses for direct uncached audit)
+        for li, (st, is_c6) in enumerate(gid_exts):
             gv = g_vals[li]
             if is_c6:
                 if g_min_c6c is None or gv < g_min_c6c:
                     g_min_c6c = gv
+                    min_c6c_wit = (gid, st, gv)
             else:
                 if gv <= 0:
                     violators += 1
                 if g_min_c6f is None or gv < g_min_c6f:
                     g_min_c6f = gv
+                    min_c6f_wit = (gid, st, gv)
+
+    # Independently direct-audit the exact global minimizer witness(es)
+    for wit in (min_c6f_wit, min_c6c_wit):
+        if wit is not None:
+            w_gid, w_st, w_gv = wit
+            w_a5 = adjs5[w_gid]
+            a6 = [row + [w_st[i]] for i, row in enumerate(w_a5)] + [list(w_st) + [-1]]
+            direct_frac = Fraction(0, 1)
+            for x in range(6):
+                verts5 = [v for v in range(6) if v != x]
+                a5_d = [[a6[verts5[i]][verts5[j]] if i != j else -1 for j in range(5)] for i in range(5)]
+                g_t, maps = canon5(a5_d, return_maps=True)
+                gx = orb5_idx[g_t]
+                tot_int = 0
+                for seq, g in maps:
+                    for pos5 in range(5):
+                        ce = g[a6[verts5[seq[pos5]]][x]]
+                        tot_int += W_canon_num[gx][pos5][ce]
+                direct_frac += Fraction(tot_int, 42 * len(maps))
+            assert direct_frac == Fraction(w_gv, 42), f"Direct audit failed on minimizer gid={w_gid}"
+            spot_checked += 1
 
     assert violators == 0, f"Found {violators} violators in {label}!"
     assert g_min_c6f == int(fam["g_min_int"]) and g_min_c6f > 0
@@ -569,16 +599,35 @@ def verify_family(fam, idx_num):
     t0_exact = max(1, (math.floor(ratio_bn + 4) // 7) + 1)
     n0_exact = 7 * t0_exact + 1
     assert Fraction(beta_max, n0_exact - 5) < mu
+    if t0_exact > 1:
+        assert Fraction(beta_max, 7 * (t0_exact - 1) - 4) >= mu
 
+    # Exact defect penalty factor on a bad K_6:
+    # - K3 mode: a bad rainbow triangle (3 verts) is avoided by at most 3/6 = 1/2 of the 6 vertex deletions.
+    # - P3 mode: a bad rainbow P_3 (4 verts) is avoided by at most 4/6 = 2/3 of the 6 vertex deletions.
     asymp_c6 = (mu / (mu + c_c6)) if n_c6c > 0 else Fraction(1, 1)
-    bad_factor = Fraction(1, 2) if mode == "K3" else Fraction(1, 3)
+    bad_factor = Fraction(1, 2) if mode == "K3" else Fraction(2, 3)
     subset_blowup = 20 if mode == "K3" else 15
     delta_0 = mu / (subset_blowup * (mu + bad_factor * c_bad))
+    beta_pos = max(Fraction(0, 1), beta_max)
+    mu_eff_t0 = mu - Fraction(beta_pos, n0_exact - 5)
+    assert mu_eff_t0 > 0
+    delta_t0 = mu_eff_t0 / (subset_blowup * (mu + bad_factor * c_bad))
 
     if mode == "K3":
-        scope_str = f"forces rainbow C_6 (density>={_fmt_frac(asymp_c6)}) for ALL t>={t0_exact} (n>={n0_exact}); tri-defect tol delta_0={_fmt_frac(delta_0)}"
+        rho_t0 = (mu_eff_t0 / (mu + c_c6)) if n_c6c > 0 else Fraction(1, 1)
+        scope_str = (
+            f"forces rainbow C_6 for ALL t>={t0_exact} (n>={n0_exact}, rho(t_0)>={_fmt_frac(rho_t0)}, "
+            f"asymp rho>={_fmt_frac(asymp_c6)}); asymp tri-defect tol delta_0={_fmt_frac(delta_0)}"
+        )
     else:
-        scope_str = f"forces non-F rainbow P_3 (4-set frac >= {_fmt_frac(delta_0)}) for ALL t>={t0_exact} (n>={n0_exact})"
+        if beta_pos == 0:
+            scope_str = f"forces non-F rainbow P_3 (4-set frac >= {_fmt_frac(delta_0)}) for ALL t>={t0_exact} (n>={n0_exact})"
+        else:
+            scope_str = (
+                f"forces non-F rainbow P_3 for ALL t>={t0_exact} (n>={n0_exact}, "
+                f"4-set frac(t_0)>={_fmt_frac(delta_t0)}, asymp delta_0={_fmt_frac(delta_0)})"
+            )
     print(
         f"  K5={n5}, rows={n_rows}, dedup C6-free={n_c6f:,d} (0 violators), C6-cont={n_c6c:,d} "
         f"(enum:{t2-t1:.2f}s, eval:{time.time()-t2:.2f}s, {len(canon5_cache):,d} e10 cached, {spot_checked} direct-audited)",

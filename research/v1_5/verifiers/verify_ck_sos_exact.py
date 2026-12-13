@@ -201,30 +201,43 @@ def eliminate_singletons(pat, m, cache):
 
 
 def make_and_audit_group(B, gspec, op_type):
+    assert B >= 1
     gt = gspec["type"]
+    gens = []
     if gt == "id":
         perms, chars = [tuple(range(B))], [1]
     elif gt == "S_tail":
-        f = gspec["fixed"]
+        f = int(gspec["fixed"])
+        assert 0 <= f <= B, f"Invalid S_tail fixed={f} for B={B}"
         pref = tuple(range(f))
         perms = [pref + tp for tp in itertools.permutations(range(f, B))]
         chars = [1] * len(perms)
+        for a in range(f, B - 1):
+            g = list(range(B))
+            g[a], g[a + 1] = g[a + 1], g[a]
+            gens.append((tuple(g), 1))
     elif gt == "S_tail_swap01":
-        f = gspec["fixed"]
-        sgn = gspec["sign"]
-        assert f >= 2 and sgn in (1, -1)
+        f = int(gspec["fixed"])
+        sgn = int(gspec["sign"])
+        assert 2 <= f <= B and sgn in (1, -1)
         p_id = tuple(range(f))
         p_sw = (1, 0) + tuple(range(2, f))
         perms, chars = [], []
         for tp in itertools.permutations(range(f, B)):
             perms.append(p_id + tp); chars.append(1)
             perms.append(p_sw + tp); chars.append(sgn)
+        gens.append(((1, 0) + tuple(range(2, B)), sgn))
+        for a in range(f, B - 1):
+            g = list(range(B))
+            g[a], g[a + 1] = g[a + 1], g[a]
+            gens.append((tuple(g), 1))
     elif gt == "Z2xZ2":
         assert B == 4
-        s1, s2 = gspec["s1"], gspec["s2"]
+        s1, s2 = int(gspec["s1"]), int(gspec["s2"])
         assert s1 in (1, -1) and s2 in (1, -1)
         perms = [(0, 1, 2, 3), (1, 0, 2, 3), (0, 1, 3, 2), (1, 0, 3, 2)]
         chars = [1, s1, s2, s1 * s2]
+        gens = [((1, 0, 2, 3), s1), ((0, 1, 3, 2), s2)]
     else:
         raise AssertionError(f"Unknown gspec: {gspec}")
 
@@ -233,15 +246,33 @@ def make_and_audit_group(B, gspec, op_type):
     assert len(pmap) == len(perms)
     assert tuple(range(B)) in pmap and pmap[tuple(range(B))] == 1
     for p, c in zip(perms, chars):
+        assert len(p) == B and sorted(p) == list(range(B))
         assert c in (1, -1)
         if op_type != "I":
             assert p[0] == 0, f"Permutation {p} does not fix 0 for op_type={op_type}"
-    # Check closure & homomorphism on generators (or full table when |H| <= 24)
+    # Check full Cayley table when |H| <= 24, and exact generator-closure + inverse + homomorphism for ALL |H|!
     if len(perms) <= 24:
         for p1, c1 in zip(perms, chars):
             for p2, c2 in zip(perms, chars):
                 comp = tuple(p1[p2[x]] for x in range(B))
                 assert comp in pmap and pmap[comp] == c1 * c2
+    else:
+        assert len(gens) > 0
+        # Verify every generator is in H, generates ALL of H via BFS, and acts homomorphically on ALL p in H!
+        reached = {tuple(range(B)): 1}
+        queue = [tuple(range(B))]
+        for gp, gc in gens:
+            assert gp in pmap and pmap[gp] == gc
+        while queue:
+            cur = queue.pop()
+            cc = reached[cur]
+            for gp, gc in gens:
+                nxt = tuple(gp[cur[x]] for x in range(B))
+                assert nxt in pmap and pmap[nxt] == gc * cc
+                if nxt not in reached:
+                    reached[nxt] = gc * cc
+                    queue.append(nxt)
+        assert len(reached) == len(perms)
     return perms, chars
 
 
@@ -387,6 +418,7 @@ def verify_single_case(case):
     t0 = time.time()
     k = int(case["k"])
     m = int(case["m"])
+    assert 3 <= k < len(DP) and m >= k, f"Invalid cycle parameters k={k}, m={m}"
     D_den = int(case["weight_den"])
     assert D_den > 0
     blocks = case["blocks"]
@@ -398,13 +430,19 @@ def verify_single_case(case):
     used_idx_by_block = defaultdict(set)
     for term in terms:
         bi = int(term["block_idx"])
+        assert 0 <= bi < len(blocks), f"Invalid block_idx {bi}"
         wn = int(term["weight_num"])
         assert wn > 0, f"Non-positive SOS weight {wn}"
         vs = [(int(idx), int(val)) for idx, val in term["v_sparse"] if int(val) != 0]
         assert len(vs) > 0
-        terms_by_block[bi].append((wn, vs))
+        n_reps_bi = len(blocks[bi]["reps"])
+        seen_idx = set()
         for idx, _ in vs:
+            assert 0 <= idx < n_reps_bi, f"Out-of-range rep index {idx} (len={n_reps_bi})"
+            assert idx not in seen_idx, f"Duplicate index {idx} in v_sparse"
+            seen_idx.add(idx)
             used_idx_by_block[bi].add(idx)
+        terms_by_block[bi].append((wn, vs))
 
     # Accumulate exact integer coefficients (scaled by D_den) of (eps^0, eps^1, eps^2) for every active no-singleton pattern!
     elim_cache = {}
@@ -423,6 +461,7 @@ def verify_single_case(case):
         if bi not in terms_by_block:
             continue
         B = int(bcfg["B"])
+        assert 1 <= B <= m, f"Block B={B} out of bounds for m={m}"
         op_type = bcfg["op_type"]
         assert op_type in ("I", "I+Q", "I-Q", "I-Q2")
         perms, chars = make_and_audit_group(B, bcfg["gspec"], op_type)
@@ -622,7 +661,12 @@ def main():
         k, m, _, _ = verify_single_case(case)
         verified.add((k, m))
 
-    # Confirm complete closure of m >= 2k - 5 for 7 <= k <= 12 (joining k >= 13 in verify_ck_spectral_mobius_exact.py)
+    # Confirm all 13 expected cycle certificates including complete m >= 2k - 5 closure for 7 <= k <= 12
+    expected_pairs = {
+        (5, 6), (6, 9), (7, 9), (7, 8), (8, 11), (8, 10), (8, 9),
+        (9, 13), (9, 12), (10, 15), (11, 17), (12, 19), (14, 22),
+    }
+    assert verified == expected_pairs, f"Verified set mismatch: {verified} vs {expected_pairs}"
     for k in range(7, 13):
         assert (k, 2 * k - 5) in verified, f"Missing m=2k-5 closure for C_{k}"
     print(f"\nALL 3 STAGES ({len(verified)} EXACT CYCLE PSD THEOREMS + BARRIERS) PASSED (0 floats) in {time.time()-t_start:.2f}s!", flush=True)
