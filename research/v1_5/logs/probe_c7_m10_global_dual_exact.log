@@ -1,0 +1,24 @@
+[Stage 5A: Exact Global Dual Minimal-Konig-Subgraph Exhaustion for C_7 (m = 10, |F| >= 21, ALL tau >= 1)]
+  Verified minimal sorted 4-tuple antichain (8 tuples): [(5, 5, 4, 4), (5, 5, 5, 3), (6, 4, 4, 4), (6, 5, 4, 3), (6, 5, 5, 2), (6, 6, 3, 3), (6, 6, 4, 2), (6, 6, 6, 0)]
+  Tuple (5,5,4,4): checked=66,375, p2=0, p3=23, surv(|F0|>=21)=4,965 (0.31s)
+  Tuple (5,5,5,3): checked=65,325, p2=0, p3=3,773, surv(|F0|>=21)=1,711 (0.33s)
+  Tuple (6,4,4,4): checked=4,905, p2=0, p3=0, surv(|F0|>=21)=2,477 (0.33s)
+  Tuple (6,5,4,3): checked=14,755, p2=0, p3=66, surv(|F0|>=21)=1,860 (0.34s)
+  Tuple (6,5,5,2): checked=3,375, p2=0, p3=663, surv(|F0|>=21)=651 (0.35s)
+  Tuple (6,6,3,3): checked=4,875, p2=0, p3=39, surv(|F0|>=21)=881 (0.35s)
+  Tuple (6,6,4,2): checked=900, p2=0, p3=20, surv(|F0|>=21)=392 (0.36s)
+  Tuple (6,6,6,0): checked=21, p2=0, p3=52, surv(|F0|>=21)=21 (0.36s)
+  Total checked=160,531, raw unique surviving F0=8,580, max |F0|=61 (0.36s)
+  Canonicalized survivors modulo S_4 x S_6: 2,061 classes (2.27s)
+  Size distribution |F_0| across canonical survivors: {21: 477, 22: 368, 23: 268, 24: 215, 25: 152, 26: 131, 27: 92, 28: 63, 29: 63, 30: 48, 31: 41, 32: 27, 33: 30, 34: 11, 35: 18, 36: 6, 37: 10, 38: 5, 39: 5, 40: 10, 42: 7, 43: 2, 44: 1, 45: 1, 47: 4, 49: 2, 51: 2, 54: 1, 61: 1}
+    Class #0 (|F0|=61): TIMEOUT(nF=61,rnd=4)
+    Class #1 (|F0|=54): TIMEOUT(nF=54,rnd=1)
+    Class #2 (|F0|=51): TIMEOUT(nF=51,rnd=6)
+    Class #3 (|F0|=51): TIMEOUT(nF=51,rnd=2)
+    Class #4 (|F0|=49): TIMEOUT(nF=49,rnd=2)
+    Class #5 (|F0|=21): INFEASIBLE
+    Class #6 (|F0|=21): INFEASIBLE
+    Class #7 (|F0|=21): INFEASIBLE
+    Class #1632 (|F0|=27): TIMEOUT(nF=27,rnd=0)
+
+  FINAL GLOBAL C7 m=10 AUDIT: status_counts={'TIMEOUT(nF=61,rnd=4)': 1, 'TIMEOUT(nF=54,rnd=1)': 1, 'TIMEOUT(nF=51,rnd=6)': 1, 'TIMEOUT(nF=51,rnd=2)': 1, 'TIMEOUT(nF=49,rnd=2)': 1, 'INFEASIBLE': 1627, 'TIMEOUT(nF=27,rnd=0)': 1, 'NOT_REACHED_CAP': 428}, total_elapsed=92.27s

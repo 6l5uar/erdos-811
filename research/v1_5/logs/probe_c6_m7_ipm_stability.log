@@ -1,0 +1,34 @@
+[Stage 4A: Fast highs-ipm Max-c0 Stability LP for C_6 (m = 7)]
+
+--- Orb 8 | P*=I7 | ind=1-I7 ---
+  alpha= 0.60 -> max c0 = -0.000000 (viol=n/a, 1.58s)
+  alpha= 1.00 -> max c0 = 0.000000 (viol=n/a, 1.59s)
+  alpha= 1.50 -> max c0 = 0.000000 (viol=n/a, 1.85s)
+  alpha= 2.50 -> max c0 = -0.000000 (viol=n/a, 1.55s)
+
+--- Orb 7 | P*=I7 | ind=1-I7 ---
+  alpha= 1.10 -> max c0 = -0.000000 (viol=n/a, 2.06s)
+  alpha= 1.50 -> max c0 = 0.000000 (viol=n/a, 2.23s)
+  alpha= 2.00 -> max c0 = -0.000000 (viol=n/a, 1.76s)
+
+--- Orb 7 | P*=p7_alt | ind=1-P* ---
+  alpha= 1.10 -> max c0 = 0.000000 (viol=n/a, 1.33s)
+  alpha= 1.50 -> max c0 = 0.000000 (viol=n/a, 1.54s)
+  alpha= 2.00 -> max c0 = 0.000000 (viol=n/a, 1.56s)
+
+--- Orb 14 (Fano) | P*=I7 | ind=1-I7 ---
+  alpha= 1.10 -> max c0 = 0.000000 (viol=n/a, 1.76s)
+  alpha= 1.50 -> max c0 = 0.000000 (viol=n/a, 1.69s)
+  alpha= 2.00 -> max c0 = -0.000000 (viol=n/a, 1.92s)
+
+--- Orb 14 (Fano) | P*=p14_alt | ind=1-P* ---
+  alpha= 1.55 -> max c0 = -0.000000 (viol=n/a, 1.64s)
+  alpha= 1.80 -> max c0 = 0.000000 (viol=n/a, 1.61s)
+  alpha= 2.20 -> max c0 = 0.000000 (viol=n/a, 1.82s)
+
+--- Orb 14 (Fano) | P*=p14_alt | ind_cross ---
+  alpha= 0.00 -> max c0 = -0.000000 (viol=n/a, 2.42s)
+  alpha= 0.20 -> max c0 = 0.000000 (viol=n/a, 2.22s)
+  alpha= 0.50 -> max c0 = 0.000000 (viol=n/a, 2.21s)
+
+Completed Stage 4A in 111.46s

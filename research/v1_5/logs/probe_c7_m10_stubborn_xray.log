@@ -1,0 +1,18 @@
+[Stage 8: Surgical Star-VC X-Ray on Maximal Classes (|F_0| >= 26) of C_7 at m = 10]
+  Generated 812 canonical maximal classes -> 321 classes with |F_0| >= 26 (1.17s)
+
+  [Test 1: Top-10 Largest Maximal Classes (|F_0| = 42..61, cap=5.0s each)]
+    Top #0 (|F_0|=61, pruned=61, |U|=100): TIMEOUT (rnds=0, cuts=0, 5.05s)
+    Top #1 (|F_0|=54, pruned=54, |U|=100): TIMEOUT (rnds=0, cuts=0, 5.14s)
+    Top #2 (|F_0|=51, pruned=51, |U|=100): TIMEOUT (rnds=0, cuts=0, 5.06s)
+    Top #3 (|F_0|=51, pruned=51, |U|=100): TIMEOUT (rnds=0, cuts=0, 5.06s)
+    Top #4 (|F_0|=49, pruned=49, |U|=100): TIMEOUT (rnds=0, cuts=0, 5.04s)
+    Top #5 (|F_0|=47, pruned=47, |U|=100): TIMEOUT (rnds=0, cuts=0, 5.04s)
+    Top #6 (|F_0|=47, pruned=47, |U|=100): TIMEOUT (rnds=0, cuts=0, 5.04s)
+    Top #7 (|F_0|=44, pruned=44, |U|=100): TIMEOUT (rnds=0, cuts=0, 5.04s)
+    Top #8 (|F_0|=43, pruned=43, |U|=100): TIMEOUT (rnds=0, cuts=0, 5.04s)
+    Top #9 (|F_0|=42, pruned=42, |U|=100): TIMEOUT (rnds=0, cuts=0, 5.04s)
+
+  [Skipping Test 2 sweep because top-10 did not kill cleanly or witness found]
+
+  FINAL STAGE 8 SUMMARY: top10={'TIMEOUT': 10, 'INFEASIBLE': 0}, rem={}, elapsed=51.70s

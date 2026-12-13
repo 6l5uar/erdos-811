@@ -1,0 +1,33 @@
+[Stage 6: Complete Exhaustive Proof Check for C_7 at m = 10 (|F| >= 21, ALL tau >= 1)]
+  [Step 1] tau = 1 exact proof: ok=True, survivors_checked=1 (0.52s)
+  [Step 2] Global tau>=2: 8580 raw -> 1785 inclusion-maximal -> 812 canonical (1.17s)
+    Canonical maximal |F_0| histogram: {21: 130, 22: 125, 23: 96, 24: 75, 25: 65, 26: 57, 27: 49, 28: 35, 29: 40, 30: 31, 31: 14, 32: 18, 33: 16, 34: 6, 35: 15, 36: 5, 37: 9, 38: 2, 39: 3, 40: 6, 42: 6, 43: 1, 44: 1, 47: 2, 49: 1, 51: 2, 54: 1, 61: 1}
+    [Pass 1 progress 50/812] (1.77s) stats={'INFEASIBLE': 50}
+    [Pass 1 progress 100/812] (2.53s) stats={'INFEASIBLE': 100}
+    [Pass 1 progress 150/812] (3.30s) stats={'INFEASIBLE': 150}
+    [Pass 1 progress 200/812] (4.20s) stats={'INFEASIBLE': 200}
+    [Pass 1 progress 250/812] (5.16s) stats={'INFEASIBLE': 250}
+    [Pass 1 progress 300/812] (6.07s) stats={'INFEASIBLE': 300}
+    [Pass 1 progress 350/812] (7.09s) stats={'INFEASIBLE': 350}
+    [Pass 1 progress 400/812] (8.08s) stats={'INFEASIBLE': 400}
+    [Pass 1 progress 450/812] (9.01s) stats={'INFEASIBLE': 450}
+    [Pass 1 progress 500/812] (10.21s) stats={'INFEASIBLE': 500}
+    [Pass 1 progress 550/812] (13.84s) stats={'INFEASIBLE': 549, 'TIMEOUT': 1}
+    [Pass 1 progress 600/812] (28.47s) stats={'INFEASIBLE': 559, 'TIMEOUT': 41}
+    [Pass 1 progress 650/812] (44.22s) stats={'INFEASIBLE': 560, 'TIMEOUT': 90}
+    [Pass 1 progress 700/812] (60.27s) stats={'INFEASIBLE': 560, 'TIMEOUT': 140}
+    [Pass 1 progress 750/812] (76.49s) stats={'INFEASIBLE': 560, 'TIMEOUT': 190}
+    [Pass 1 progress 800/812] (92.82s) stats={'INFEASIBLE': 560, 'TIMEOUT': 240}
+  [Pass 1 Complete] stats={'INFEASIBLE': 560, 'TIMEOUT': 252}, stubborn_to_Pass2=252 (96.74s)
+  [Pass 2: Running 2-Anchor/3-Anchor Split on 252 stubborn classes (largest first)]
+    Stubborn #811 (|F0|=61) -> TIMEOUT (21.71s) branches={'INFEASIBLE_d3': 1, 'TIMEOUT_MAX_DEPTH': 3}
+    Stubborn #810 (|F0|=54) -> TIMEOUT_DEADLINE (1.56s) branches={'INFEASIBLE_d2': 1}
+
+  FINAL COMPLETE C7 (m=10, |F|>=21) RESULT:
+    tau=1 proven IMPOSSIBLE: True
+    Pass 1 (2,061 classes): {'INFEASIBLE': 560, 'TIMEOUT': 252}
+    Pass 2 (252 stubborn): {'TIMEOUT': 1, 'TIMEOUT_DEADLINE': 1, 'DEADLINE_NOT_REACHED': 250}
+    Remaining timeouts: [(811, 61), (810, 54), 51, 51, 49, 47, 47, 44, 43, 42, 42, 42, 42, 42, 42, 40, 40, 40, 40, 40, 40, 39, 39, 39, 38, 38, 37, 37, 37, 37, 37, 37, 37, 37, 37, 36, 36, 36, 36, 36, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 34, 34, 34, 34, 34, 34, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 26]
+    Genuine witness found: False
+    exact_vc_sum sanity vs exact_family_min_vc on m=9: 4 == 4 [PASS]
+    Total elapsed: 120.02s
