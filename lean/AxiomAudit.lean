@@ -120,5 +120,12 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.hasRainbow_Ck_johnson_ball
 #print axioms Erdos811.hasRainbow_Ck_ge_2k_sub_3
 #print axioms Erdos811.hasRainbow_Ck_ge_2k_sub_4
+#print axioms Erdos811.three_set_dist1_contra
+#print axioms Erdos811.johnson_star_ball_card_le
+#print axioms Erdos811.hasRainbow_Ck_star_ball
+#print axioms Erdos811.hasRainbow_Ck_ge_2k_sub_4_ge11
+#print axioms Erdos811.hasRainbow_Ck_ge_2k_sub_5
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_Ck_ge_2k_sub_3
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_Ck_ge_2k_sub_4
+#print axioms Erdos811.hasBalancedRainbowProperty_of_core_Ck_ge_2k_sub_4_ge11
+#print axioms Erdos811.hasBalancedRainbowProperty_of_core_Ck_ge_2k_sub_5

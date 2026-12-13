@@ -2194,4 +2194,844 @@ theorem hasRainbow_Ck_ge_2k_sub_4 {n m t k : ℕ} (c : BalancedColoring n m t)
     exact hasRainbow_Ck_johnson_ball c hn (by omega) (by omega) (by omega)
       (by omega : 2 ≤ kmax) hkmax_lt h4m_t ht_r hsave hpig
 
+/-- **Uniform Cycle Theorem ($C_k$ for all $k \ge 25, m \ge 2k - 5$)**:
+Every balanced $m$-coloring of $K_{mt+1}$ with $k \ge 25$, $m \ge 2k - 5$, and
+$t \ge 4(k - 4)m + (k - 4)(k - 3)$ contains a rainbow copy of $C_k$. -/
+theorem hasRainbow_Ck_ge_2k_sub_5 {n m t k : ℕ} (c : BalancedColoring n m t)
+    (hn : n = m * t + 1) (hk : 25 ≤ k) (hm : 2 * k - 5 ≤ m)
+    (ht : 4 * (k - 4) * m + (k - 4) * (k - 3) ≤ t) :
+    HasRainbow c (graphCycle k) := by
+  by_cases hm4 : 2 * k - 4 ≤ m
+  · exact hasRainbow_Ck_ge_2k_sub_4 c hn (by omega) hm4 ht
+  · have hm_eq : m = 2 * k - 5 := by omega
+    let r := k - 3
+    let b := k - 2
+    let kmax := (k - 9) / 2
+    let t_star := r - kmax
+    have hbm : m - r = b := by dsimp [r, b]; omega
+    have hkmax8 : 8 ≤ kmax := by dsimp [kmax]; omega
+    have hkmax_lt : kmax < r := by dsimp [kmax, r]; omega
+    have h4m_t : m < t := by
+      have h84m : 84 * m ≤ 4 * (k - 4) * m := Nat.mul_le_mul_right m (by omega)
+      omega
+    have ht_r : r ≤ t := by omega
+    have hsave : ∀ kd, 3 ≤ kd → kd ≤ kmax →
+        (2 + (r - kd)) * (m - r) + 2 * kd * kd < (m - r) * (m - r - 1) := by
+      intro kd h1 h2
+      rw [hbm]
+      have hb23 : 23 ≤ b := by dsimp [b]; omega
+      have h2kd : 2 * kd ≤ b - 7 := by dsimp [b, kmax] at h2 ⊢; omega
+      have hkd_quad : 2 * b + 1 ≤ kd * (b - 2 * kd) := by
+        by_cases hkd3 : kd = 3
+        · subst hkd3; dsimp [b]; omega
+        · by_cases hkd4 : kd = 4
+          · subst hkd4; dsimp [b]; omega
+          · have hkd5 : 5 ≤ kd := by omega
+            have hge5 : (5 : ℤ) ≤ kd := by omega
+            have hge7 : (0 : ℤ) ≤ (b : ℤ) - 2 * kd - 7 := by omega
+            have hrem_pos : (0 : ℤ) ≤ ((kd : ℤ) - 5) * ((b : ℤ) - 2 * kd - 7) := mul_nonneg (by omega) hge7
+            have hid : ((kd : ℤ) * ((b : ℤ) - 2 * kd)) =
+                ((kd : ℤ) - 5) * ((b : ℤ) - 2 * kd - 7) + (5 * (b : ℤ) - 3 * kd - 35) := by ring
+            zify [show 2 * kd ≤ b by omega]
+            linarith only [hid, hrem_pos, show (2 : ℤ) * kd ≤ b - 7 by omega, show (23 : ℤ) ≤ b by omega]
+      have hrz : (r : ℤ) = k - 3 := by dsimp [r]; omega
+      have hbz : (b : ℤ) = k - 2 := by dsimp [b]; omega
+      have hkd_quad_z : 2 * (b : ℤ) + 1 ≤ (kd : ℤ) * ((b : ℤ) - 2 * kd) := by
+        zify [show 2 * kd ≤ b by omega] at hkd_quad
+        exact hkd_quad
+      zify [show kd ≤ r by dsimp [r] at *; omega, show 1 ≤ k by omega, show 1 ≤ b by dsimp [b]; omega] at ⊢
+      have hid : (b : ℤ) * ((b : ℤ) - 1) -
+          ((2 + ((r : ℤ) - kd)) * (b : ℤ) + 2 * (kd : ℤ) * kd) =
+          (kd : ℤ) * ((b : ℤ) - 2 * kd) - 2 * (b : ℤ) := by
+        rw [hrz, hbz]; ring
+      linarith only [hid, hkd_quad_z]
+    have hpack : 2 * m * ((Nat.choose m t_star / Nat.choose r t_star) *
+        ∑ j ∈ Finset.range 3, Nat.choose r j * Nat.choose (m - r) j) ≤ Nat.choose m r := by
+      rw [hbm]
+      have hsum3 : ∑ j ∈ Finset.range 3, Nat.choose r j * Nat.choose b j =
+          1 + r * b + Nat.choose r 2 * Nat.choose b 2 := by
+        rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
+        simp
+      rw [hsum3]
+      have hmul_ch : Nat.choose m r * Nat.choose r t_star = Nat.choose m t_star * Nat.choose (m - t_star) (r - t_star) :=
+        Nat.choose_mul (by dsimp [t_star]; omega)
+      have hrt : r - t_star = kmax := by dsimp [t_star, r, kmax]; omega
+      have hmt : m - t_star = b + kmax := by dsimp [t_star, r, kmax, b]; omega
+      rw [hrt, hmt] at hmul_ch
+      have hch_mono : Nat.choose (b + 8) 8 ≤ Nat.choose (b + kmax) kmax := by
+        have hs1 : Nat.choose (b + 8) 8 = Nat.choose (b + 8) b := by
+          rw [← Nat.choose_symm (by omega : b ≤ b + 8), show b + 8 - b = 8 by omega]
+        have hs2 : Nat.choose (b + kmax) kmax = Nat.choose (b + kmax) b := by
+          rw [← Nat.choose_symm (by omega : b ≤ b + kmax), show b + kmax - b = kmax by omega]
+        rw [hs1, hs2]
+        exact Nat.choose_le_choose b (by omega)
+      have hpoly8 : 2 * m * (1 + r * b + Nat.choose r 2 * Nat.choose b 2) ≤ Nat.choose (b + 8) 8 := by
+        have hr2 : 2 * Nat.choose r 2 = r * (r - 1) := by
+          have h := Nat.descFactorial_eq_factorial_mul_choose r 2
+          have hf2 : Nat.factorial 2 = 2 := by decide
+          have hd2 : r.descFactorial 2 = r * (r - 1) := by
+            rw [Nat.descFactorial_succ, Nat.descFactorial_succ, Nat.descFactorial_zero, Nat.sub_zero]
+            ring
+          rw [hf2, hd2] at h; exact h.symm
+        have hb2 : 2 * Nat.choose b 2 = b * (b - 1) := by
+          have h := Nat.descFactorial_eq_factorial_mul_choose b 2
+          have hf2 : Nat.factorial 2 = 2 := by decide
+          have hd2 : b.descFactorial 2 = b * (b - 1) := by
+            rw [Nat.descFactorial_succ, Nat.descFactorial_succ, Nat.descFactorial_zero, Nat.sub_zero]
+            ring
+          rw [hf2, hd2] at h; exact h.symm
+        have h4sum : 4 * (1 + r * b + Nat.choose r 2 * Nat.choose b 2) =
+            4 + 4 * r * b + (r * (r - 1)) * (b * (b - 1)) := by
+          calc 4 * (1 + r * b + Nat.choose r 2 * Nat.choose b 2)
+              = 4 + 4 * r * b + (2 * Nat.choose r 2) * (2 * Nat.choose b 2) := by ring
+            _ = 4 + 4 * r * b + (r * (r - 1)) * (b * (b - 1)) := by rw [hr2, hb2]
+        have hdesc := Nat.descFactorial_eq_factorial_mul_choose (b + 8) 8
+        have h8f : Nat.factorial 8 = 40320 := by decide
+        have h8d : (b + 8).descFactorial 8 =
+            (b + 8) * (b + 7) * (b + 6) * (b + 5) * (b + 4) * (b + 3) * (b + 2) * (b + 1) := by
+          iterate 8 rw [Nat.descFactorial_succ]
+          rw [Nat.descFactorial_zero]
+          simp only [Nat.sub_zero, show b + 8 - 7 = b + 1 by omega, show b + 8 - 6 = b + 2 by omega,
+            show b + 8 - 5 = b + 3 by omega, show b + 8 - 4 = b + 4 by omega,
+            show b + 8 - 3 = b + 5 by omega, show b + 8 - 2 = b + 6 by omega,
+            show b + 8 - 1 = b + 7 by omega]
+          ring
+        rw [h8f, h8d] at hdesc
+        have hb23 : 23 ≤ b := by dsimp [b]; omega
+        let u := b - 23
+        have hbu : b = u + 23 := by omega
+        have hm_u : m = 2 * u + 45 := by dsimp [b] at hbu; omega
+        have hr_u : r = u + 22 := by dsimp [r, b] at hbu ⊢; omega
+        have h40320_le : 40320 * (2 * m * (4 + 4 * r * b + r * (r - 1) * (b * (b - 1)))) ≤
+            4 * ((b + 8) * (b + 7) * (b + 6) * (b + 5) * (b + 4) * (b + 3) * (b + 2) * (b + 1)) := by
+          have hbm1 : b - 1 = u + 22 := by omega
+          have hrm1 : r - 1 = u + 21 := by omega
+          rw [hbm1, hrm1, hm_u, hr_u, hbu]
+          have hdiff : 4 * ((u + 23 + 8) * (u + 23 + 7) * (u + 23 + 6) * (u + 23 + 5) *
+              (u + 23 + 4) * (u + 23 + 3) * (u + 23 + 2) * (u + 23 + 1)) =
+              40320 * (2 * (2 * u + 45) * (4 + 4 * (u + 22) * (u + 23) + (u + 22) * (u + 21) * ((u + 23) * (u + 22)))) +
+              (416622528000 + 179641897920 * u + 30282654384 * u ^ 2 + 2699930800 * u ^ 3 +
+               141362116 * u ^ 4 + 4483360 * u ^ 5 + 84616 * u ^ 6 + 880 * u ^ 7 + 4 * u ^ 8) := by ring
+          omega
+        have hlhs : 4 * (40320 * (2 * m * (1 + r * b + Nat.choose r 2 * Nat.choose b 2))) =
+            40320 * (2 * m * (4 + 4 * r * b + r * (r - 1) * (b * (b - 1)))) := by
+          calc 4 * (40320 * (2 * m * (1 + r * b + Nat.choose r 2 * Nat.choose b 2)))
+              = 40320 * (2 * m * (4 * (1 + r * b + Nat.choose r 2 * Nat.choose b 2))) := by ring
+            _ = 40320 * (2 * m * (4 + 4 * r * b + r * (r - 1) * (b * (b - 1)))) := by rw [h4sum]
+        have hrhs : 4 * (40320 * Nat.choose (b + 8) 8) =
+            4 * ((b + 8) * (b + 7) * (b + 6) * (b + 5) * (b + 4) * (b + 3) * (b + 2) * (b + 1)) := by
+          rw [← hdesc]
+        omega
+      have hF_le : Nat.choose m t_star / Nat.choose r t_star * (2 * m * (1 + r * b + Nat.choose r 2 * Nat.choose b 2)) ≤ Nat.choose m r := by
+        have hmul1 : (Nat.choose m t_star / Nat.choose r t_star) * Nat.choose r t_star ≤ Nat.choose m t_star :=
+          Nat.div_mul_le_self _ _
+        have hpos_r : 0 < Nat.choose r t_star := Nat.choose_pos (by dsimp [t_star]; omega)
+        have h2mr : 2 * m * (1 + r * b + Nat.choose r 2 * Nat.choose b 2) ≤ Nat.choose (b + kmax) kmax :=
+          hpoly8.trans hch_mono
+        have hcomb_eq : (Nat.choose m t_star / Nat.choose r t_star * (2 * m * (1 + r * b + Nat.choose r 2 * Nat.choose b 2))) * Nat.choose r t_star ≤
+            Nat.choose m r * Nat.choose r t_star := by
+          calc (Nat.choose m t_star / Nat.choose r t_star * (2 * m * (1 + r * b + Nat.choose r 2 * Nat.choose b 2))) * Nat.choose r t_star
+              = ((Nat.choose m t_star / Nat.choose r t_star) * Nat.choose r t_star) * (2 * m * (1 + r * b + Nat.choose r 2 * Nat.choose b 2)) := by ring
+            _ ≤ Nat.choose m t_star * Nat.choose (b + kmax) kmax := Nat.mul_le_mul hmul1 h2mr
+            _ = Nat.choose m r * Nat.choose r t_star := hmul_ch.symm
+        exact Nat.le_of_mul_le_mul_right hcomb_eq hpos_r
+      calc 2 * m * (Nat.choose m t_star / Nat.choose r t_star * (1 + r * b + Nat.choose r 2 * Nat.choose b 2))
+          = Nat.choose m t_star / Nat.choose r t_star * (2 * m * (1 + r * b + Nat.choose r 2 * Nat.choose b 2)) := by ring
+        _ ≤ Nat.choose m r := hF_le
+    let Fmax := (Nat.choose m t_star / Nat.choose r t_star) *
+      ∑ j ∈ Finset.range 3, Nat.choose r j * Nat.choose (m - r) j
+    have hpig : m * (Fmax * t ^ (k - 4) + Nat.choose m r * (2 * (k - 4) * t ^ (k - 5))) <
+        Nat.choose m r * ∏ j ∈ Finset.Ico 1 r, (t - j) := by
+      have hber := prod_Ico_strict_gt (d := r - 1) (t := t) (by dsimp [r]; omega) (by
+        have hr1 : r - 1 = k - 4 := by dsimp [r]; omega
+        rw [hr1, show k - 4 + 1 = k - 3 by omega]
+        have hdiv : (k - 4) * (k - 3) / 2 ≤ (k - 4) * (k - 3) := Nat.div_le_self _ _
+        omega)
+      rw [show r - 1 + 1 = r by dsimp [r]; omega, show r - 1 - 1 = k - 5 by dsimp [r]; omega] at hber
+      have hpow : t ^ (k - 4) = t ^ (k - 5) * t := by
+        conv_lhs => rw [show k - 4 = (k - 5) + 1 by omega, pow_succ]
+      have h2_bound : 2 * (m * (Fmax * t ^ (k - 4) + Nat.choose m r * (2 * (k - 4) * t ^ (k - 5)))) ≤
+          2 * (Nat.choose m r * (t ^ (k - 5) * (t - (r - 1) * r / 2))) := by
+        have hlin_t : t + 4 * (k - 4) * m ≤ 2 * (t - (r - 1) * r / 2) := by
+          have hr1 : r - 1 = k - 4 := by dsimp [r]; omega
+          have hr2 : r = k - 3 := rfl
+          rw [hr1, hr2]
+          have h2div : 2 * ((k - 4) * (k - 3) / 2) ≤ (k - 4) * (k - 3) := Nat.mul_div_le _ 2
+          have hdiv_le : (k - 4) * (k - 3) / 2 ≤ t := by
+            have h1 : (k - 4) * (k - 3) / 2 ≤ (k - 4) * (k - 3) := Nat.div_le_self _ _
+            omega
+          have h41 : 4 * (k - 4) * m = 1 * (4 * (k - 4) * m) := by ring
+          omega
+        calc 2 * (m * (Fmax * t ^ (k - 4) + Nat.choose m r * (2 * (k - 4) * t ^ (k - 5))))
+            = (2 * m * Fmax) * t * t ^ (k - 5) + Nat.choose m r * (4 * (k - 4) * m) * t ^ (k - 5) := by
+              rw [hpow]; ring
+          _ ≤ Nat.choose m r * t * t ^ (k - 5) + Nat.choose m r * (4 * (k - 4) * m) * t ^ (k - 5) :=
+              Nat.add_le_add_right (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right t hpack)) _
+          _ = Nat.choose m r * t ^ (k - 5) * (t + 4 * (k - 4) * m) := by ring
+          _ ≤ Nat.choose m r * t ^ (k - 5) * (2 * (t - (r - 1) * r / 2)) :=
+              Nat.mul_le_mul_left _ hlin_t
+          _ = 2 * (Nat.choose m r * (t ^ (k - 5) * (t - (r - 1) * r / 2))) := by ring
+      have hcomb_pos : 0 < Nat.choose m r := Nat.choose_pos (by dsimp [r]; omega)
+      have hmul_ber := Nat.mul_lt_mul_of_pos_left hber hcomb_pos
+      have h2_le : m * (Fmax * t ^ (k - 4) + Nat.choose m r * (2 * (k - 4) * t ^ (k - 5))) ≤
+          Nat.choose m r * (t ^ (k - 5) * (t - (r - 1) * r / 2)) := by omega
+      exact lt_of_le_of_lt h2_le hmul_ber
+    exact hasRainbow_Ck_johnson_ball c hn (by omega) (by omega) (by omega : 1 ≤ 3)
+      (by omega : 3 ≤ kmax) hkmax_lt h4m_t ht_r hsave hpig
+
+/-! ### Sharpened Star-Ball Framework ($k \ge 11, m \ge 2k - 4$) -/
+
+/-- Three heavy `r`-sets `R₁, R₂, R₃` cannot have `|R₁ \ R₂| = |R₁ \ R₃| = 1` with distinct
+removed colors when `r * (m - r) + 4 < (m - r) * (m - r - 1)` and `m < t`. -/
+lemma three_set_dist1_contra {n m t r : ℕ} (c : BalancedColoring n m t) (hn : n = m * t + 1)
+    (hr : 3 ≤ r) (_hrm : r < m) (hno : ¬ HasRainbow c (graphCycle (r + 3)))
+    {u v : Fin n} (huv : u ≠ v)
+    {R₁ R₂ R₃ : Finset (Fin m)} (hR1 : R₁.card = r) (hR2 : R₂.card = r) (hR3 : R₃.card = r)
+    (hR1_heavy : 2 * (r - 1) * r.factorial * t ^ (r - 2) < (pathsUVR c r u v R₁).card)
+    (hR2_heavy : 2 * (r - 1) * r.factorial * t ^ (r - 2) < (pathsUVR c r u v R₂).card)
+    (hR3_heavy : 2 * (r - 1) * r.factorial * t ^ (r - 2) < (pathsUVR c r u v R₃).card)
+    (h12 : (R₁ \ R₂).card = 1) (h13 : (R₁ \ R₃).card = 1) (hne23 : R₁ \ R₂ ≠ R₁ \ R₃)
+    (ht_m : m < t)
+    (hstar_gap : r * (m - r) + 4 < (m - r) * (m - r - 1)) :
+    False := by
+  let B₁ := Finset.univ \ R₁
+  let S := Finset.univ.filter (fun p : Fin n × Fin n =>
+    p.1 ≠ u ∧ p.2 ≠ p.1 ∧ p.2 ≠ v ∧ c.color u p.1 ∈ B₁ ∧ c.color p.1 p.2 ∈ B₁ ∧ c.color u p.1 ≠ c.color p.1 p.2)
+  have hB1_card : B₁.card = m - r := by
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin, hR1]
+  have hsub_bnd := subcube_S_bounds c hn huv R₁
+  have hbad := subcube_bad_cards c u v R₁
+  have hgood_zero : (Finset.univ.filter (fun p : Fin n × Fin n =>
+      p ∈ S ∧ c.color u p.1 ≠ c.color p.1 p.2 ∧ c.color u p.1 ≠ c.color p.2 v ∧
+      c.color p.1 p.2 ≠ c.color p.2 v ∧ c.color p.2 v ∈ B₁)).card = 0 := by
+    rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
+    intro ⟨x₁, x₂⟩ hp
+    have hpd := (Finset.mem_filter.mp hp).2
+    have hS := (Finset.mem_filter.mp hpd.1).2
+    have hsim := walk3_simple_of_distinct_colors c hpd.2.1 hpd.2.2.2.1
+    have hov := overlap_paths_le c hr hno hS.1 hS.2.2.1 hS.2.1 hsim.1 hsim.2 R₁ hR1
+      (Finset.mem_sdiff.mp hS.2.2.2.1).2
+      (Finset.mem_sdiff.mp hS.2.2.2.2.1).2
+      (Finset.mem_sdiff.mp hpd.2.2.2.2).2
+      hpd.2.1 hpd.2.2.1 hpd.2.2.2.1
+    exact lt_irrefl _ (Nat.lt_of_lt_of_le hR1_heavy hov)
+  rcases Finset.card_eq_one.mp h12 with ⟨c₂, hc2_eq⟩
+  rcases Finset.card_eq_one.mp h13 with ⟨c₃, hc3_eq⟩
+  have hc2_mem : c₂ ∈ R₁ \ R₂ := hc2_eq ▸ Finset.mem_singleton_self c₂
+  have hc3_mem : c₃ ∈ R₁ \ R₃ := hc3_eq ▸ Finset.mem_singleton_self c₃
+  have hc2_R1 : c₂ ∈ R₁ := (Finset.mem_sdiff.mp hc2_mem).1
+  have hc3_R1 : c₃ ∈ R₁ := (Finset.mem_sdiff.mp hc3_mem).1
+  have hc2_nR2 : c₂ ∉ R₂ := (Finset.mem_sdiff.mp hc2_mem).2
+  have hc3_nR3 : c₃ ∉ R₃ := (Finset.mem_sdiff.mp hc3_mem).2
+  have hc23 : c₂ ≠ c₃ := fun h => hne23 (by rw [hc2_eq, hc3_eq, h])
+  have h21 : (R₂ \ R₁).card = 1 := by
+    have ha := Finset.card_sdiff_add_card_inter R₁ R₂
+    have hb := Finset.card_sdiff_add_card_inter R₂ R₁
+    rw [hR1, h12] at ha
+    rw [hR2, Finset.inter_comm R₂ R₁] at hb
+    omega
+  have h31 : (R₃ \ R₁).card = 1 := by
+    have ha := Finset.card_sdiff_add_card_inter R₁ R₃
+    have hb := Finset.card_sdiff_add_card_inter R₃ R₁
+    rw [hR1, h13] at ha
+    rw [hR3, Finset.inter_comm R₃ R₁] at hb
+    omega
+  rcases Finset.card_eq_one.mp h21 with ⟨d₂, hd2_eq⟩
+  rcases Finset.card_eq_one.mp h31 with ⟨d₃, hd3_eq⟩
+  have hSD_single : ∀ (R' : Finset (Fin m)) (c' d' : Fin m),
+      R'.card = r → 2 * (r - 1) * r.factorial * t ^ (r - 2) < (pathsUVR c r u v R').card →
+      c' ∈ R₁ → c' ∉ R' → R' \ R₁ = {d'} →
+      (Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v = c')).card ≤ 2 * t ^ 2 := by
+    intro R' c' d' hR' hR'_h hc'R1 hc'nR' hd'_eq
+    let SD := Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v = c')
+    have hcov : SD ⊆
+        ((c.colorNeighbors u d') ×ˢ (c.colorNeighbors v c')) ∪
+        ((c.colorNeighbors v c').biUnion (fun x₂ => (c.colorNeighbors x₂ d').image (fun x₁ => (x₁, x₂)))) := by
+      intro ⟨x₁, x₂⟩ hp
+      have hpf := (Finset.mem_filter.mp hp).2
+      have hS := (Finset.mem_filter.mp hpf.1).2
+      have hc_eq : c.color x₂ v = c' := hpf.2
+      by_cases haR' : c.color u x₁ ∈ R'
+      · have haD : c.color u x₁ ∈ R' \ R₁ := Finset.mem_sdiff.mpr ⟨haR', (Finset.mem_sdiff.mp hS.2.2.2.1).2⟩
+        rw [hd'_eq, Finset.mem_singleton] at haD
+        refine Finset.mem_union_left _ (Finset.mem_product.mpr ⟨
+          c.mem_colorNeighbors.mpr ⟨hS.1, haD⟩,
+          c.mem_colorNeighbors.mpr ⟨hS.2.2.1, by rw [c.symm, hc_eq]⟩⟩)
+      · by_cases hbR' : c.color x₁ x₂ ∈ R'
+        · have hbD : c.color x₁ x₂ ∈ R' \ R₁ := Finset.mem_sdiff.mpr ⟨hbR', (Finset.mem_sdiff.mp hS.2.2.2.2.1).2⟩
+          rw [hd'_eq, Finset.mem_singleton] at hbD
+          refine Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨x₂,
+            c.mem_colorNeighbors.mpr ⟨hS.2.2.1, by rw [c.symm, hc_eq]⟩,
+            Finset.mem_image.mpr ⟨x₁, c.mem_colorNeighbors.mpr ⟨hS.2.1.symm, by rw [c.symm, hbD]⟩, rfl⟩⟩)
+        · exfalso
+          have h12' : c.color u x₁ ≠ c.color x₁ x₂ := hS.2.2.2.2.2
+          have h13' : c.color u x₁ ≠ c.color x₂ v := fun h => (Finset.mem_sdiff.mp hS.2.2.2.1).2 (h ▸ hc_eq ▸ hc'R1)
+          have h23' : c.color x₁ x₂ ≠ c.color x₂ v := fun h => (Finset.mem_sdiff.mp hS.2.2.2.2.1).2 (h ▸ hc_eq ▸ hc'R1)
+          have hc_nR' : c.color x₂ v ∉ R' := hc_eq ▸ hc'nR'
+          have hsim := walk3_simple_of_distinct_colors c h12' h23'
+          have hov := overlap_paths_le c hr hno hS.1 hS.2.2.1 hS.2.1 hsim.1 hsim.2 R' hR'
+            haR' hbR' hc_nR' h12' h13' h23'
+          exact lt_irrefl _ (Nat.lt_of_lt_of_le hR'_h hov)
+    have hL : ((c.colorNeighbors u d') ×ˢ (c.colorNeighbors v c')).card ≤ t ^ 2 := by
+      rw [Finset.card_product, c.card_colorNeighbors, c.card_colorNeighbors]; ring_nf; exact le_rfl
+    have hR_b : ((c.colorNeighbors v c').biUnion (fun x₂ => (c.colorNeighbors x₂ d').image (fun x₁ => (x₁, x₂)))).card ≤ t ^ 2 := by
+      calc _ ≤ ∑ x₂ ∈ c.colorNeighbors v c', ((c.colorNeighbors x₂ d').image (fun x₁ => (x₁, x₂))).card := Finset.card_biUnion_le
+        _ ≤ ∑ _x₂ ∈ c.colorNeighbors v c', t := Finset.sum_le_sum (fun _ _ =>
+            (Finset.card_image_le).trans (by rw [c.card_colorNeighbors]))
+        _ = t ^ 2 := by simp [c.card_colorNeighbors]; ring
+    have hmul2 : t ^ 2 + t ^ 2 = 2 * t ^ 2 := by ring
+    exact ((Finset.card_le_card hcov).trans (Finset.card_union_le _ _)).trans ((Nat.add_le_add hL hR_b).trans_eq hmul2)
+  have hSD2 : (Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v = c₂)).card ≤ 2 * t ^ 2 :=
+    hSD_single R₂ c₂ d₂ hR2 hR2_heavy hc2_R1 hc2_nR2 hd2_eq
+  have hSD3 : (Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v = c₃)).card ≤ 2 * t ^ 2 :=
+    hSD_single R₃ c₃ d₃ hR3 hR3_heavy hc3_R1 hc3_nR3 hd3_eq
+  let R1_rem := R₁ \ {c₂, c₃}
+  have hR1_rem_card : R1_rem.card = r - 2 := by
+    have hsub2 : ({c₂, c₃} : Finset (Fin m)) ⊆ R₁ := by
+      intro x hx
+      rcases Finset.mem_insert.mp hx with rfl | hx'
+      · exact hc2_R1
+      · rcases Finset.mem_singleton.mp hx' with rfl
+        exact hc3_R1
+    rw [Finset.card_sdiff_of_subset hsub2, hR1, Finset.card_pair hc23]
+  have hSR_rest : (Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v ∈ R1_rem)).card ≤
+      (r - 2) * (m - r) * t ^ 2 := by
+    have hcov : Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v ∈ R1_rem) ⊆
+        (R1_rem ×ˢ B₁).biUnion (fun cr => (c.colorNeighbors u cr.2) ×ˢ (c.colorNeighbors v cr.1)) := by
+      intro ⟨x₁, x₂⟩ hp
+      have hpf := (Finset.mem_filter.mp hp).2
+      have hS := (Finset.mem_filter.mp hpf.1).2
+      exact Finset.mem_biUnion.mpr ⟨(c.color x₂ v, c.color u x₁),
+        Finset.mem_product.mpr ⟨hpf.2, hS.2.2.2.1⟩,
+        Finset.mem_product.mpr ⟨c.mem_colorNeighbors.mpr ⟨hS.1, rfl⟩,
+          c.mem_colorNeighbors.mpr ⟨hS.2.2.1, by rw [c.symm]⟩⟩⟩
+    calc _ ≤ ((R1_rem ×ˢ B₁).biUnion (fun cr => (c.colorNeighbors u cr.2) ×ˢ (c.colorNeighbors v cr.1))).card :=
+          Finset.card_le_card hcov
+      _ ≤ ∑ cr ∈ R1_rem ×ˢ B₁, ((c.colorNeighbors u cr.2) ×ˢ (c.colorNeighbors v cr.1)).card := Finset.card_biUnion_le
+      _ = (r - 2) * (m - r) * t ^ 2 := by
+          rw [Finset.sum_congr rfl (fun cr _ => by
+              rw [Finset.card_product, c.card_colorNeighbors, c.card_colorNeighbors]),
+            Finset.sum_const, smul_eq_mul, Finset.card_product, hR1_rem_card, hB1_card]; ring
+  let SR := Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v ∈ R₁)
+  have hSR_ub : SR.card ≤ ((r - 2) * (m - r) + 4) * t ^ 2 := by
+    have hcov : SR ⊆
+        Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v = c₂) ∪
+        (Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v = c₃) ∪
+         Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v ∈ R1_rem)) := by
+      intro ⟨x₁, x₂⟩ hp
+      have hpf := (Finset.mem_filter.mp hp).2
+      by_cases h2 : c.color x₂ v = c₂
+      · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hpf.1, h2⟩)
+      · by_cases h3 : c.color x₂ v = c₃
+        · exact Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hpf.1, h3⟩))
+        · exact Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_filter.mpr
+            ⟨Finset.mem_univ _, hpf.1, Finset.mem_sdiff.mpr ⟨hpf.2, by simp [h2, h3]⟩⟩))
+    have h1 := (Finset.card_le_card hcov).trans ((Finset.card_union_le _ _).trans
+      (Nat.add_le_add_left (Finset.card_union_le _ _) _))
+    calc SR.card ≤ 2 * t ^ 2 + (2 * t ^ 2 + (r - 2) * (m - r) * t ^ 2) :=
+          h1.trans (Nat.add_le_add hSD2 (Nat.add_le_add hSD3 hSR_rest))
+      _ = ((r - 2) * (m - r) + 4) * t ^ 2 := by ring
+  have hS_lb : (m - r) * (m - r - 1) * t ^ 2 ≤ S.card + m * t := by
+    have h := hsub_bnd.1
+    rw [show (Finset.univ \ R₁).card = m - r by rw [← hB1_card]] at h
+    exact h
+  have hS_ub : S.card ≤ (r * (m - r) + 4) * t ^ 2 := by
+    have h2 := hsub_bnd.2
+    have hb1 := hbad.1
+    have hb2 := hbad.2.1
+    rw [show (Finset.univ \ R₁).card = m - r by rw [← hB1_card]] at hb1 hb2
+    rw [show (Finset.univ.filter (fun p : Fin n × Fin n =>
+      p ∈ Finset.univ.filter (fun p : Fin n × Fin n =>
+        p.1 ≠ u ∧ p.2 ≠ p.1 ∧ p.2 ≠ v ∧ c.color u p.1 ∈ Finset.univ \ R₁ ∧
+        c.color p.1 p.2 ∈ Finset.univ \ R₁ ∧ c.color u p.1 ≠ c.color p.1 p.2) ∧
+      c.color u p.1 ≠ c.color p.1 p.2 ∧ c.color u p.1 ≠ c.color p.2 v ∧
+      c.color p.1 p.2 ≠ c.color p.2 v ∧ c.color p.2 v ∈ Finset.univ \ R₁)).card = 0 from hgood_zero] at h2
+    have hsum3 :
+        (Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v = c.color u p.1)).card +
+        (Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v = c.color p.1 p.2)).card +
+        (Finset.univ.filter (fun p : Fin n × Fin n => p ∈ S ∧ c.color p.2 v ∈ R₁)).card ≤
+        (m - r) * t ^ 2 + (m - r) * t ^ 2 + ((r - 2) * (m - r) + 4) * t ^ 2 :=
+      Nat.add_le_add (Nat.add_le_add hb1 hb2) hSR_ub
+    calc S.card ≤ _ + 0 := h2
+      _ ≤ (m - r) * t ^ 2 + (m - r) * t ^ 2 + ((r - 2) * (m - r) + 4) * t ^ 2 := by
+          simpa only [Nat.add_zero] using hsum3
+      _ = (2 * (m - r) + (r - 2) * (m - r) + 4) * t ^ 2 := by ring
+      _ = (r * (m - r) + 4) * t ^ 2 := by
+          have h2r : 2 + (r - 2) = r := by omega
+          calc (2 * (m - r) + (r - 2) * (m - r) + 4) * t ^ 2
+              = ((2 + (r - 2)) * (m - r) + 4) * t ^ 2 := by ring
+            _ = (r * (m - r) + 4) * t ^ 2 := by rw [h2r]
+  have h1_gap : (r * (m - r) + 4) + 1 ≤ (m - r) * (m - r - 1) := hstar_gap
+  have hgap_t2 : (r * (m - r) + 4) * t ^ 2 + t ^ 2 ≤ (m - r) * (m - r - 1) * t ^ 2 := by
+    calc (r * (m - r) + 4) * t ^ 2 + t ^ 2
+        = ((r * (m - r) + 4) + 1) * t ^ 2 := by ring
+      _ ≤ (m - r) * (m - r - 1) * t ^ 2 := Nat.mul_le_mul_right _ h1_gap
+  have ht2_mt : t ^ 2 ≤ m * t := by omega
+  nlinarith only [ht2_mt, ht_m]
+
+/-- Star-ball Johnson packing bound: when distances `2..kmax` are forbidden and all distance-1
+neighbors of any center remove the exact same element, every ball has size `≤ 1 + (m - r)`. -/
+lemma johnson_star_ball_card_le {m r kmax : ℕ}
+    (Heavy : Finset (Finset (Fin m)))
+    (hH : Heavy ⊆ Finset.powersetCard r (Finset.univ : Finset (Fin m)))
+    (_hkmin : 2 ≤ kmax) (hkmax : kmax < r) (_hrm : r ≤ m)
+    (hgap : ∀ R₁ ∈ Heavy, ∀ R₂ ∈ Heavy, ¬ (2 ≤ (R₁ \ R₂).card ∧ (R₁ \ R₂).card ≤ kmax))
+    (hstar : ∀ R₁ ∈ Heavy, ∀ R₂ ∈ Heavy, ∀ R₃ ∈ Heavy,
+      (R₁ \ R₂).card = 1 → (R₁ \ R₃).card = 1 → R₁ \ R₂ = R₁ \ R₃) :
+    Heavy.card ≤ (Nat.choose m (r - kmax) / Nat.choose r (r - kmax)) * (1 + (m - r)) := by
+  let t_star := r - kmax
+  let Valid := Heavy.powerset.filter (fun I => ∀ A ∈ I, ∀ B ∈ I, A ≠ B → (A ∩ B).card < t_star)
+  have h0 : (∅ : Finset (Finset (Fin m))) ∈ Valid := by
+    refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.empty_subset _), ?_⟩
+    intro _ hA
+    exact absurd hA (Finset.notMem_empty _)
+  obtain ⟨I, hI_mem, hI_max⟩ := Finset.exists_max_image Valid Finset.card ⟨∅, h0⟩
+  have hI_pow := Finset.mem_filter.mp hI_mem
+  have hIH : I ⊆ Heavy := Finset.mem_powerset.mp hI_pow.1
+  have hIp : ∀ A ∈ I, ∀ B ∈ I, A ≠ B → (A ∩ B).card < t_star := hI_pow.2
+  have hI_card : I.card ≤ Nat.choose m t_star / Nat.choose r t_star := by
+    have hch_pos : 0 < Nat.choose r t_star := Nat.choose_pos (by omega)
+    rw [Nat.le_div_iff_mul_le hch_pos]
+    have hsub : I.biUnion (Finset.powersetCard t_star) ⊆
+        Finset.powersetCard t_star (Finset.univ : Finset (Fin m)) := by
+      intro T hT
+      rcases Finset.mem_biUnion.mp hT with ⟨A, _, hTA⟩
+      exact Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, (Finset.mem_powersetCard.mp hTA).2⟩
+    have hdisj : (I : Set (Finset (Fin m))).PairwiseDisjoint (Finset.powersetCard t_star) := by
+      intro A hAI B hBI hne
+      dsimp [Function.onFun]
+      rw [Finset.disjoint_left]
+      intro T hTA hTB
+      have hsubAB : T ⊆ A ∩ B := Finset.subset_inter
+        (Finset.mem_powersetCard.mp hTA).1 (Finset.mem_powersetCard.mp hTB).1
+      have hcardT : T.card = t_star := (Finset.mem_powersetCard.mp hTA).2
+      have hle := Finset.card_le_card hsubAB
+      have hlt := hIp A hAI B hBI hne
+      omega
+    have hcard_bi : (I.biUnion (Finset.powersetCard t_star)).card = I.card * Nat.choose r t_star := by
+      rw [Finset.card_biUnion hdisj]
+      have hterm : ∀ A ∈ I, (Finset.powersetCard t_star A).card = Nat.choose r t_star := fun A hAI => by
+        have hAr : A.card = r := (Finset.mem_powersetCard.mp (hH (hIH hAI))).2
+        rw [Finset.card_powersetCard, hAr]
+      rw [Finset.sum_congr rfl hterm, Finset.sum_const, smul_eq_mul]
+    have hle_univ := Finset.card_le_card hsub
+    rw [hcard_bi, Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin] at hle_univ
+    exact hle_univ
+  let Ball : Finset (Fin m) → Finset (Finset (Fin m)) := fun A =>
+    Heavy.filter (fun R => (A \ R).card ≤ 1)
+  have hcov : Heavy ⊆ I.biUnion Ball := by
+    intro R hRH
+    have hnear : ∃ A ∈ I, (A \ R).card ≤ 1 := by
+      by_cases hRI : R ∈ I
+      · exact ⟨R, hRI, by rw [Finset.sdiff_self, Finset.card_empty]; omega⟩
+      · have hnotV : insert R I ∉ Valid := by
+          intro hV
+          have hle := hI_max (insert R I) hV
+          rw [Finset.card_insert_of_notMem hRI] at hle
+          omega
+        have hnotP : ¬ ∀ X ∈ insert R I, ∀ Y ∈ insert R I, X ≠ Y → (X ∩ Y).card < t_star := by
+          intro hp
+          exact hnotV (Finset.mem_filter.mpr
+            ⟨Finset.mem_powerset.mpr (Finset.insert_subset_iff.mpr ⟨hRH, hIH⟩), hp⟩)
+        push Not at hnotP
+        rcases hnotP with ⟨X, hXI, Y, hYI, hXY, hge⟩
+        have hA_ex : ∃ A ∈ I, t_star ≤ (A ∩ R).card := by
+          rcases Finset.mem_insert.mp hXI with rfl | hXI'
+          · rcases Finset.mem_insert.mp hYI with rfl | hYI'
+            · exact (hXY rfl).elim
+            · exact ⟨Y, hYI', by rwa [Finset.inter_comm] at hge⟩
+          · rcases Finset.mem_insert.mp hYI with rfl | hYI'
+            · exact ⟨X, hXI', hge⟩
+            · exact absurd (hIp X hXI' Y hYI' hXY) (by omega)
+        rcases hA_ex with ⟨A, hAI, hAR_ge⟩
+        have hAr : A.card = r := (Finset.mem_powersetCard.mp (hH (hIH hAI))).2
+        have hsd := Finset.card_sdiff_add_card_inter A R
+        rw [hAr] at hsd
+        have hle_kmax : (A \ R).card ≤ kmax := by omega
+        have hnot2 : ¬ 2 ≤ (A \ R).card := fun h2 => hgap A (hIH hAI) R hRH ⟨h2, hle_kmax⟩
+        exact ⟨A, hAI, by omega⟩
+    rcases hnear with ⟨A, hAI, hle1⟩
+    exact Finset.mem_biUnion.mpr ⟨A, hAI, Finset.mem_filter.mpr ⟨hRH, hle1⟩⟩
+  have hBall_card : ∀ A ∈ I, (Ball A).card ≤ 1 + (m - r) := fun A hAI => by
+    have hAr : A.card = r := (Finset.mem_powersetCard.mp (hH (hIH hAI))).2
+    let D1 := Heavy.filter (fun R => (A \ R).card = 1)
+    have hsub_ins : Ball A ⊆ insert A D1 := by
+      intro R hRB
+      have hRH : R ∈ Heavy := (Finset.mem_filter.mp hRB).1
+      have hle1 : (A \ R).card ≤ 1 := (Finset.mem_filter.mp hRB).2
+      have hRr : R.card = r := (Finset.mem_powersetCard.mp (hH hRH)).2
+      by_cases h0 : (A \ R).card = 0
+      · have hAR : A ⊆ R := Finset.sdiff_eq_empty_iff_subset.mp (Finset.card_eq_zero.mp h0)
+        have heq : R = A := (Finset.eq_of_subset_of_card_le hAR (by rw [hAr, hRr])).symm
+        rw [heq]
+        exact Finset.mem_insert_self _ _
+      · exact Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨hRH, by omega⟩)
+    have hD1_le : D1.card ≤ m - r := by
+      by_cases hD1_ne : D1.Nonempty
+      · rcases hD1_ne with ⟨R₀, hR0_mem⟩
+        have hR0_H : R₀ ∈ Heavy := (Finset.mem_filter.mp hR0_mem).1
+        have hAR0 : (A \ R₀).card = 1 := (Finset.mem_filter.mp hR0_mem).2
+        rcases Finset.card_eq_one.mp hAR0 with ⟨c₀, hc0_eq⟩
+        have hsub_img : D1 ⊆ (Finset.univ \ A).image (fun x => insert x (A.erase c₀)) := by
+          intro R hRD
+          have hRH : R ∈ Heavy := (Finset.mem_filter.mp hRD).1
+          have hRr : R.card = r := (Finset.mem_powersetCard.mp (hH hRH)).2
+          have hAR1 : (A \ R).card = 1 := (Finset.mem_filter.mp hRD).2
+          have hAR_eq : A \ R = {c₀} := (hstar A (hIH hAI) R₀ hR0_H R hRH hAR0 hAR1).symm.trans hc0_eq
+          have hRA1 : (R \ A).card = 1 := by
+            have ha := Finset.card_sdiff_add_card_inter A R
+            have hb := Finset.card_sdiff_add_card_inter R A
+            rw [hAr, hAR1] at ha
+            rw [hRr, Finset.inter_comm R A] at hb
+            omega
+          rcases Finset.card_eq_one.mp hRA1 with ⟨x, hx_eq⟩
+          have hx_mem : x ∈ R \ A := hx_eq ▸ Finset.mem_singleton_self x
+          refine Finset.mem_image.mpr ⟨x, Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, (Finset.mem_sdiff.mp hx_mem).2⟩, ?_⟩
+          ext y
+          simp only [Finset.mem_insert, Finset.mem_erase]
+          have hc0_sdiff : c₀ ∈ A \ R := hAR_eq ▸ Finset.mem_singleton_self c₀
+          constructor
+          · rintro (rfl | ⟨hyc0, hyA⟩)
+            · exact (Finset.mem_sdiff.mp hx_mem).1
+            · by_contra hyR
+              have hmem : y ∈ A \ R := Finset.mem_sdiff.mpr ⟨hyA, hyR⟩
+              rw [hAR_eq, Finset.mem_singleton] at hmem
+              exact hyc0 hmem
+          · intro hyR
+            by_cases hyA : y ∈ A
+            · right
+              refine ⟨?_, hyA⟩
+              rintro rfl
+              exact (Finset.mem_sdiff.mp hc0_sdiff).2 hyR
+            · left
+              have hmem : y ∈ R \ A := Finset.mem_sdiff.mpr ⟨hyR, hyA⟩
+              rwa [hx_eq, Finset.mem_singleton] at hmem
+        have hAc : (Finset.univ \ A).card = m - r := by
+          rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin, hAr]
+        exact ((Finset.card_le_card hsub_img).trans Finset.card_image_le).trans_eq hAc
+      · rw [Finset.not_nonempty_iff_eq_empty.mp hD1_ne, Finset.card_empty]
+        exact Nat.zero_le _
+    exact (Finset.card_le_card hsub_ins).trans ((Finset.card_insert_le _ _).trans (by omega))
+  calc Heavy.card
+      ≤ (I.biUnion Ball).card := Finset.card_le_card hcov
+    _ ≤ ∑ A ∈ I, (Ball A).card := Finset.card_biUnion_le
+    _ ≤ ∑ _A ∈ I, (1 + (m - r)) := Finset.sum_le_sum hBall_card
+    _ = I.card * (1 + (m - r)) := by rw [Finset.sum_const, smul_eq_mul]
+    _ ≤ (Nat.choose m t_star / Nat.choose r t_star) * (1 + (m - r)) :=
+        Nat.mul_le_mul_right _ hI_card
+
+/-- Master Star-Ball cycle theorem (`kmin = 2` with star center consistency). -/
+theorem hasRainbow_Ck_star_ball {n m t k kmax : ℕ} (c : BalancedColoring n m t)
+    (hn : n = m * t + 1) (hk : 6 ≤ k) (hrm : k - 3 < m)
+    (hkmax2 : 2 ≤ kmax) (hkmax : kmax < k - 3)
+    (ht_m : m < t) (ht_r : k - 3 ≤ t)
+    (hsave : ∀ kd, 2 ≤ kd → kd ≤ kmax →
+      (2 + ((k - 3) - kd)) * (m - (k - 3)) + 2 * kd * kd < (m - (k - 3)) * (m - (k - 3) - 1))
+    (hstar_gap : (k - 3) * (m - (k - 3)) + 4 < (m - (k - 3)) * (m - (k - 3) - 1))
+    (hpig : m * ((Nat.choose m ((k - 3) - kmax) / Nat.choose (k - 3) ((k - 3) - kmax)) *
+        (1 + (m - (k - 3))) * t ^ (k - 4) +
+        Nat.choose m (k - 3) * (2 * (k - 4) * t ^ (k - 5))) <
+      Nat.choose m (k - 3) * ∏ j ∈ Finset.Ico 1 (k - 3), (t - j)) :
+    HasRainbow c (graphCycle k) := by
+  let r := k - 3
+  have hr : 3 ≤ r := by omega
+  have hkr : r + 3 = k := by omega
+  rw [← hkr]
+  by_contra hno
+  have hlb_all := rainbow_path_count_lb c hn r (by omega) hrm.le ht_r
+  let UV := Finset.univ.filter (fun uv : Fin n × Fin n => uv.1 ≠ uv.2)
+  let Rs := Finset.powersetCard r (Finset.univ : Finset (Fin m))
+  have hsub : Finset.univ.filter (IsRainbowPath c r) ⊆
+      UV.biUnion (fun uv => Rs.biUnion (fun R => pathsUVR c r uv.1 uv.2 R)) := by
+    intro p hp
+    have hpr := (Finset.mem_filter.mp hp).2
+    refine Finset.mem_biUnion.mpr ⟨(p 0, p (Fin.last r)), Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩,
+      Finset.mem_biUnion.mpr ⟨pathCols c r p, Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _,
+        card_pathCols_of_isRainbowPath c hpr⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hpr, rfl, rfl, rfl⟩⟩⟩
+    intro heq
+    have := congrArg Fin.val (hpr.1 heq)
+    simp at this
+    omega
+  have hUV_card : UV.card = n * (m * t) := by
+    have hpart : UV = Finset.univ.biUnion (fun u : Fin n => (Finset.univ.erase u).image (fun v => (u, v))) := by
+      ext ⟨u, v⟩; simp only [UV, Finset.mem_filter, Finset.mem_univ, true_and, and_true, Finset.mem_biUnion,
+        Finset.mem_image, Finset.mem_erase, Prod.mk.injEq]
+      constructor
+      · intro h; exact ⟨u, v, h.symm, rfl, rfl⟩
+      · rintro ⟨u', v', h, rfl, rfl⟩; exact h.symm
+    rw [hpart, Finset.card_biUnion]
+    · have ht1 : ∀ u : Fin n, ((Finset.univ.erase u).image (fun v => (u, v))).card = m * t := fun u => by
+        rw [Finset.card_image_of_injective _ (fun a b h => (Prod.mk.inj h).2),
+          Finset.card_erase_of_mem (Finset.mem_univ u), Finset.card_univ, Fintype.card_fin, hn]; omega
+      simp [ht1]
+    · intro u1 _ u2 _ hne; dsimp [Function.onFun]; rw [Finset.disjoint_left]
+      intro p hp1 hp2
+      rcases Finset.mem_image.mp hp1 with ⟨_, _, rfl⟩
+      rcases Finset.mem_image.mp hp2 with ⟨_, _, heq⟩
+      exact hne (Prod.mk.inj heq).1.symm
+  have hex_uv : ∃ uv ∈ UV, Nat.choose m r * r.factorial * ∏ j ∈ Finset.Ico 1 r, (t - j) ≤
+      m * ∑ R ∈ Rs, (pathsUVR c r uv.1 uv.2 R).card := by
+    by_contra hall
+    push Not at hall
+    have hUV_ne : UV.Nonempty := by
+      have hn0 : 0 < n := by omega
+      have ht0 : 0 < t := by omega
+      have hm0 : 0 < m := by omega
+      rw [← Finset.card_pos, hUV_card]; positivity
+    have hlt_tot : m * (Finset.univ.filter (IsRainbowPath c r)).card <
+        UV.card * (Nat.choose m r * r.factorial * ∏ j ∈ Finset.Ico 1 r, (t - j)) := by
+      calc m * (Finset.univ.filter (IsRainbowPath c r)).card
+          ≤ m * (UV.biUnion (fun uv => Rs.biUnion (fun R => pathsUVR c r uv.1 uv.2 R))).card :=
+            Nat.mul_le_mul_left m (Finset.card_le_card hsub)
+        _ ≤ m * ∑ uv ∈ UV, (Rs.biUnion (fun R => pathsUVR c r uv.1 uv.2 R)).card :=
+            Nat.mul_le_mul_left m Finset.card_biUnion_le
+        _ ≤ m * ∑ uv ∈ UV, ∑ R ∈ Rs, (pathsUVR c r uv.1 uv.2 R).card :=
+            Nat.mul_le_mul_left m (Finset.sum_le_sum (fun _ _ => Finset.card_biUnion_le))
+        _ = ∑ uv ∈ UV, m * ∑ R ∈ Rs, (pathsUVR c r uv.1 uv.2 R).card := by rw [Finset.mul_sum]
+        _ < ∑ _uv ∈ UV, (Nat.choose m r * r.factorial * ∏ j ∈ Finset.Ico 1 r, (t - j)) :=
+            Finset.sum_lt_sum_of_nonempty hUV_ne hall
+        _ = UV.card * (Nat.choose m r * r.factorial * ∏ j ∈ Finset.Ico 1 r, (t - j)) := by
+            rw [Finset.sum_const, smul_eq_mul]
+    have hprod_split : ∏ j ∈ Finset.range r, ((m - j) * (t - j)) =
+        (Nat.choose m r * r.factorial) * (t * ∏ j ∈ Finset.Ico 1 r, (t - j)) := by
+      rw [Finset.prod_mul_distrib, prod_range_sub_eq_choose_mul_factorial]
+      congr 1
+      have hrng : Finset.range r = insert 0 (Finset.Ico 1 r) := by
+        ext j; simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Ico]; omega
+      rw [hrng, Finset.prod_insert (by simp)]
+      simp
+    have hcomb := (Nat.mul_le_mul_left m hlb_all).trans_lt hlt_tot
+    rw [hprod_split, hUV_card] at hcomb
+    have heq_side : m * (n * (Nat.choose m r * r.factorial * (t * ∏ j ∈ Finset.Ico 1 r, (t - j)))) =
+        n * (m * t) * (Nat.choose m r * r.factorial * ∏ j ∈ Finset.Ico 1 r, (t - j)) := by ring
+    omega
+  rcases hex_uv with ⟨⟨u, v⟩, huv_mem, huv_sum⟩
+  have huv : u ≠ v := (Finset.mem_filter.mp huv_mem).2
+  let Heavy := Rs.filter (fun R => 2 * (r - 1) * r.factorial * t ^ (r - 2) < (pathsUVR c r u v R).card)
+  have hHeavy_gap : ∀ R₁ ∈ Heavy, ∀ R₂ ∈ Heavy, ¬ (2 ≤ (R₁ \ R₂).card ∧ (R₁ \ R₂).card ≤ kmax) := by
+    intro R₁ hR1 R₂ hR2 ⟨hk1, hk2⟩
+    have hR1c : R₁.card = r := (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hR1).1).2
+    have hR2c : R₂.card = r := (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hR2).1).2
+    have hR1h : 2 * (r - 1) * r.factorial * t ^ (r - 2) < (pathsUVR c r u v R₁).card :=
+      (Finset.mem_filter.mp hR1).2
+    have hR2h : 2 * (r - 1) * r.factorial * t ^ (r - 2) < (pathsUVR c r u v R₂).card :=
+      (Finset.mem_filter.mp hR2).2
+    exact two_set_saving_contra c hn hr hrm hno huv hR1c hR2c hR1h hR2h ht_m (hsave _ hk1 hk2)
+  have hHeavy_star : ∀ R₁ ∈ Heavy, ∀ R₂ ∈ Heavy, ∀ R₃ ∈ Heavy,
+      (R₁ \ R₂).card = 1 → (R₁ \ R₃).card = 1 → R₁ \ R₂ = R₁ \ R₃ := by
+    intro R₁ hR1 R₂ hR2 R₃ hR3 h12 h13
+    by_contra hne
+    have hR1c : R₁.card = r := (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hR1).1).2
+    have hR2c : R₂.card = r := (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hR2).1).2
+    have hR3c : R₃.card = r := (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hR3).1).2
+    have hR1h : 2 * (r - 1) * r.factorial * t ^ (r - 2) < (pathsUVR c r u v R₁).card :=
+      (Finset.mem_filter.mp hR1).2
+    have hR2h : 2 * (r - 1) * r.factorial * t ^ (r - 2) < (pathsUVR c r u v R₂).card :=
+      (Finset.mem_filter.mp hR2).2
+    have hR3h : 2 * (r - 1) * r.factorial * t ^ (r - 2) < (pathsUVR c r u v R₃).card :=
+      (Finset.mem_filter.mp hR3).2
+    exact three_set_dist1_contra c hn hr hrm hno huv hR1c hR2c hR3c hR1h hR2h hR3h h12 h13 hne ht_m hstar_gap
+  have hHeavy_ub := johnson_star_ball_card_le Heavy (Finset.filter_subset _ _) hkmax2 hkmax hrm.le hHeavy_gap hHeavy_star
+  have hRs_card : Rs.card = Nat.choose m r := by simp [Rs]
+  have hpart_sum : ∑ R ∈ Rs, (pathsUVR c r u v R).card =
+      (∑ R ∈ Heavy, (pathsUVR c r u v R).card) + (∑ R ∈ Rs \ Heavy, (pathsUVR c r u v R).card) := by
+    rw [← Finset.sum_sdiff (Finset.filter_subset (fun R => 2 * (r - 1) * r.factorial * t ^ (r - 2) < (pathsUVR c r u v R).card) Rs), add_comm]
+  have h1 : ∑ R ∈ Heavy, (pathsUVR c r u v R).card ≤ Heavy.card * (r.factorial * t ^ (r - 1)) := by
+    have hterm : ∀ R ∈ Heavy, (pathsUVR c r u v R).card ≤ r.factorial * t ^ (r - 1) := fun R hR => by
+      have hRc : R.card = r := (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hR).1).2
+      have hb := card_pathsUVR_le c (r₀ := r - 1) u v R (by omega)
+      rwa [show r - 1 + 1 = r by omega] at hb
+    calc ∑ R ∈ Heavy, (pathsUVR c r u v R).card ≤ ∑ _R ∈ Heavy, (r.factorial * t ^ (r - 1)) := Finset.sum_le_sum hterm
+      _ = Heavy.card * (r.factorial * t ^ (r - 1)) := by rw [Finset.sum_const, smul_eq_mul]
+  have h2 : ∑ R ∈ Rs \ Heavy, (pathsUVR c r u v R).card ≤ Rs.card * (2 * (r - 1) * r.factorial * t ^ (r - 2)) := by
+    have hterm : ∀ R ∈ Rs \ Heavy, (pathsUVR c r u v R).card ≤ 2 * (r - 1) * r.factorial * t ^ (r - 2) := fun R hR => by
+      rw [Finset.mem_sdiff] at hR
+      by_contra hgt
+      exact hR.2 (Finset.mem_filter.mpr ⟨hR.1, by omega⟩)
+    calc ∑ R ∈ Rs \ Heavy, (pathsUVR c r u v R).card
+        ≤ ∑ _R ∈ Rs \ Heavy, (2 * (r - 1) * r.factorial * t ^ (r - 2)) := Finset.sum_le_sum hterm
+      _ = (Rs \ Heavy).card * (2 * (r - 1) * r.factorial * t ^ (r - 2)) := by rw [Finset.sum_const, smul_eq_mul]
+      _ ≤ Rs.card * (2 * (r - 1) * r.factorial * t ^ (r - 2)) :=
+          Nat.mul_le_mul_right _ (Finset.card_le_card Finset.sdiff_subset)
+  let Fmax := (Nat.choose m (r - kmax) / Nat.choose r (r - kmax)) * (1 + (m - r))
+  have hH_mul : Heavy.card * (r.factorial * t ^ (r - 1)) ≤ Fmax * (r.factorial * t ^ (r - 1)) :=
+    Nat.mul_le_mul_right _ hHeavy_ub
+  rw [hRs_card] at h2
+  have hsum_ub : m * ∑ R ∈ Rs, (pathsUVR c r u v R).card ≤
+      r.factorial * (m * (Fmax * t ^ (r - 1) + Nat.choose m r * (2 * (r - 1) * t ^ (r - 2)))) := by
+    have hstep1 : ∑ R ∈ Rs, (pathsUVR c r u v R).card ≤
+        Fmax * (r.factorial * t ^ (r - 1)) + Nat.choose m r * (2 * (r - 1) * r.factorial * t ^ (r - 2)) :=
+      hpart_sum ▸ Nat.add_le_add (h1.trans hH_mul) h2
+    calc m * ∑ R ∈ Rs, (pathsUVR c r u v R).card
+        ≤ m * (Fmax * (r.factorial * t ^ (r - 1)) + Nat.choose m r * (2 * (r - 1) * r.factorial * t ^ (r - 2))) :=
+          Nat.mul_le_mul_left m hstep1
+      _ = r.factorial * (m * (Fmax * t ^ (r - 1) + Nat.choose m r * (2 * (r - 1) * t ^ (r - 2)))) := by ring
+  have hpig' : r.factorial * (m * (Fmax * t ^ (k - 4) + Nat.choose m r * (2 * (k - 4) * t ^ (k - 5)))) <
+      r.factorial * (Nat.choose m r * ∏ j ∈ Finset.Ico 1 r, (t - j)) :=
+    Nat.mul_lt_mul_of_pos_left hpig (Nat.factorial_pos r)
+  have hlt_final : m * ∑ R ∈ Rs, (pathsUVR c r u v R).card <
+      Nat.choose m r * r.factorial * ∏ j ∈ Finset.Ico 1 r, (t - j) := by
+    rw [show k - 4 = r - 1 by omega, show k - 5 = r - 2 by omega] at hpig'
+    have hlt := lt_of_le_of_lt hsum_ub hpig'
+    calc m * ∑ R ∈ Rs, (pathsUVR c r u v R).card
+        < r.factorial * (Nat.choose m r * ∏ j ∈ Finset.Ico 1 r, (t - j)) := hlt
+      _ = Nat.choose m r * r.factorial * ∏ j ∈ Finset.Ico 1 r, (t - j) := by ring
+  exact lt_irrefl _ (lt_of_le_of_lt huv_sum hlt_final)
+
+/-- **Uniform Cycle Theorem ($C_k$ for all $k \ge 11, m \ge 2k - 4$)**:
+Every balanced $m$-coloring of $K_{mt+1}$ with $k \ge 11$, $m \ge 2k - 4$, and
+$t \ge 8(k - 4)m + 2(k - 4)(k - 3)$ contains a rainbow copy of $C_k$. -/
+theorem hasRainbow_Ck_ge_2k_sub_4_ge11 {n m t k : ℕ} (c : BalancedColoring n m t)
+    (hn : n = m * t + 1) (hk : 11 ≤ k) (hm : 2 * k - 4 ≤ m)
+    (ht : 8 * (k - 4) * m + 2 * (k - 4) * (k - 3) ≤ t) :
+    HasRainbow c (graphCycle k) := by
+  by_cases hm3 : 2 * k - 3 ≤ m
+  · have ht3 : 3 * (k - 4) * m + (k - 4) * (k - 3) ≤ t := by
+      have hkm : 3 * (k - 4) * m ≤ 8 * (k - 4) * m := Nat.mul_le_mul_right m (by omega)
+      have hkk : (k - 4) * (k - 3) ≤ 2 * (k - 4) * (k - 3) := Nat.mul_le_mul_right _ (by omega)
+      omega
+    exact hasRainbow_Ck_ge_2k_sub_3 c hn (by omega) hm3 ht3
+  · have hm_eq : m = 2 * k - 4 := by omega
+    let r := k - 3
+    let b := k - 1
+    let kmax := (k - 4) / 2
+    let t_star := r - kmax
+    have hbm : m - r = b := by dsimp [r, b]; omega
+    have hkmax3 : 3 ≤ kmax := by dsimp [kmax]; omega
+    have hkmax_lt : kmax < r := by dsimp [kmax, r]; omega
+    have h4m_t : m < t := by
+      have h56m : 56 * m ≤ 8 * (k - 4) * m := Nat.mul_le_mul_right m (by omega)
+      omega
+    have ht_r : r ≤ t := by omega
+    have hstar_gap : r * (m - r) + 4 < (m - r) * (m - r - 1) := by
+      rw [hbm]
+      have hrz : (r : ℤ) = k - 3 := by dsimp [r]; omega
+      have hbz : (b : ℤ) = k - 1 := by dsimp [b]; omega
+      zify [show 1 ≤ b by dsimp [b]; omega]
+      rw [hrz, hbz]
+      nlinarith [show (11 : ℤ) ≤ k by omega]
+    have hsave : ∀ kd, 2 ≤ kd → kd ≤ kmax →
+        (2 + (r - kd)) * (m - r) + 2 * kd * kd < (m - r) * (m - r - 1) := by
+      intro kd h1 h2
+      rw [hbm]
+      have hb10 : 10 ≤ b := by dsimp [b]; omega
+      have h2kd : 2 * kd ≤ b - 3 := by dsimp [b, kmax] at h2 ⊢; omega
+      have hkd_quad : b + 1 ≤ kd * (b - 2 * kd) := by
+        by_cases hkd2 : kd = 2
+        · subst hkd2; dsimp [b]; omega
+        · by_cases hkd3 : kd = 3
+          · subst hkd3; dsimp [b]; omega
+          · have hkd4 : 4 ≤ kd := by omega
+            have hb11 : 11 ≤ b := by
+              have : 8 ≤ k - 4 := by dsimp [kmax] at h2; omega
+              dsimp [b]; omega
+            have hge4 : (4 : ℤ) ≤ kd := by omega
+            have hge3 : (0 : ℤ) ≤ (b : ℤ) - 2 * kd - 3 := by omega
+            have hrem_pos : (0 : ℤ) ≤ ((kd : ℤ) - 4) * ((b : ℤ) - 2 * kd - 3) := mul_nonneg (by omega) hge3
+            have hid : 2 * ((kd : ℤ) * ((b : ℤ) - 2 * kd)) =
+                2 * ((kd : ℤ) - 4) * ((b : ℤ) - 2 * kd - 3) + (8 * (b : ℤ) - 10 * kd - 24) := by ring
+            zify [show 2 * kd ≤ b by omega]
+            linarith only [hid, hrem_pos, show (2 : ℤ) * kd ≤ b - 3 by omega, show (11 : ℤ) ≤ b by omega]
+      have hrz : (r : ℤ) = k - 3 := by dsimp [r]; omega
+      have hbz : (b : ℤ) = k - 1 := by dsimp [b]; omega
+      have hkd_quad_z : (b : ℤ) + 1 ≤ (kd : ℤ) * ((b : ℤ) - 2 * kd) := by
+        zify [show 2 * kd ≤ b by omega] at hkd_quad
+        exact hkd_quad
+      zify [show kd ≤ r by dsimp [r] at *; omega, show 1 ≤ k by omega, show 1 ≤ b by dsimp [b]; omega] at ⊢
+      have hid : (b : ℤ) * ((b : ℤ) - 1) -
+          ((2 + ((r : ℤ) - kd)) * (b : ℤ) + 2 * (kd : ℤ) * kd) =
+          (kd : ℤ) * ((b : ℤ) - 2 * kd) - b := by
+        rw [hrz, hbz]; ring
+      linarith only [hid, hkd_quad_z]
+    have hpack : 4 * m * ((Nat.choose m t_star / Nat.choose r t_star) * (1 + (m - r))) ≤ 3 * Nat.choose m r := by
+      rw [hbm]
+      have hmul_ch : Nat.choose m r * Nat.choose r t_star = Nat.choose m t_star * Nat.choose (m - t_star) (r - t_star) :=
+        Nat.choose_mul (by dsimp [t_star]; omega)
+      have hrt : r - t_star = kmax := by dsimp [t_star, r, kmax]; omega
+      have hmt : m - t_star = b + kmax := by dsimp [t_star, r, kmax, b]; omega
+      rw [hrt, hmt] at hmul_ch
+      have hch_mono : Nat.choose (b + 3) 3 ≤ Nat.choose (b + kmax) kmax := by
+        have hs1 : Nat.choose (b + 3) 3 = Nat.choose (b + 3) b := by
+          rw [← Nat.choose_symm (by omega : b ≤ b + 3), show b + 3 - b = 3 by omega]
+        have hs2 : Nat.choose (b + kmax) kmax = Nat.choose (b + kmax) b := by
+          rw [← Nat.choose_symm (by omega : b ≤ b + kmax), show b + kmax - b = kmax by omega]
+        rw [hs1, hs2]
+        exact Nat.choose_le_choose b (by omega)
+      have hpoly3 : 4 * m * (1 + b) ≤ 3 * Nat.choose (b + 3) 3 := by
+        have hdesc := Nat.descFactorial_eq_factorial_mul_choose (b + 3) 3
+        have h3f : Nat.factorial 3 = 6 := by decide
+        have h3d : (b + 3).descFactorial 3 = (b + 3) * (b + 2) * (b + 1) := by
+          rw [Nat.descFactorial_succ, Nat.descFactorial_succ, Nat.descFactorial_succ,
+            Nat.descFactorial_zero, Nat.sub_zero]
+          simp only [show b + 3 - 2 = b + 1 by omega, show b + 3 - 1 = b + 2 by omega]
+          ring
+        rw [h3f, h3d] at hdesc
+        let u := k - 11
+        have hbu : b = u + 10 := by dsimp [b]; omega
+        have hm_u : m = 2 * u + 18 := by omega
+        have h8m : 8 * m ≤ (b + 3) * (b + 2) := by
+          rw [hm_u, hbu]
+          have hdiff : (u + 10 + 3) * (u + 10 + 2) = 8 * (2 * u + 18) + (12 + 9 * u + u ^ 2) := by ring
+          omega
+        have hmul_b : 8 * m * (b + 1) ≤ ((b + 3) * (b + 2)) * (b + 1) := Nat.mul_le_mul_right _ h8m
+        have h24 : 6 * (4 * m * (1 + b)) = 3 * (8 * m * (b + 1)) := by ring
+        have h18 : 6 * (3 * Nat.choose (b + 3) 3) = 3 * ((b + 3) * (b + 2) * (b + 1)) := by
+          calc 6 * (3 * Nat.choose (b + 3) 3) = 3 * (6 * Nat.choose (b + 3) 3) := by ring
+            _ = 3 * ((b + 3) * (b + 2) * (b + 1)) := by rw [hdesc]
+        omega
+      have h4m_le : 4 * m * (1 + b) ≤ 3 * Nat.choose (b + kmax) kmax :=
+        hpoly3.trans (Nat.mul_le_mul_left 3 hch_mono)
+      have hmul1 : (Nat.choose m t_star / Nat.choose r t_star) * Nat.choose r t_star ≤ Nat.choose m t_star :=
+        Nat.div_mul_le_self _ _
+      have hpos_r : 0 < Nat.choose r t_star := Nat.choose_pos (by dsimp [t_star]; omega)
+      have hcomb_eq : (4 * m * ((Nat.choose m t_star / Nat.choose r t_star) * (1 + b))) * Nat.choose r t_star ≤
+          (3 * Nat.choose m r) * Nat.choose r t_star := by
+        calc (4 * m * ((Nat.choose m t_star / Nat.choose r t_star) * (1 + b))) * Nat.choose r t_star
+            = ((Nat.choose m t_star / Nat.choose r t_star) * Nat.choose r t_star) * (4 * m * (1 + b)) := by ring
+          _ ≤ Nat.choose m t_star * (3 * Nat.choose (b + kmax) kmax) := Nat.mul_le_mul hmul1 h4m_le
+          _ = 3 * (Nat.choose m t_star * Nat.choose (b + kmax) kmax) := by ring
+          _ = 3 * (Nat.choose m r * Nat.choose r t_star) := by rw [hmul_ch]
+          _ = (3 * Nat.choose m r) * Nat.choose r t_star := by ring
+      exact Nat.le_of_mul_le_mul_right hcomb_eq hpos_r
+    let Fmax := (Nat.choose m t_star / Nat.choose r t_star) * (1 + (m - r))
+    have hpig : m * (Fmax * t ^ (k - 4) + Nat.choose m r * (2 * (k - 4) * t ^ (k - 5))) <
+        Nat.choose m r * ∏ j ∈ Finset.Ico 1 r, (t - j) := by
+      have h2kk : 2 * ((k - 4) * (k - 3)) = 2 * (k - 4) * (k - 3) := by ring
+      have h1_kk : 1 ≤ (k - 4) * (k - 3) := Nat.mul_pos (by omega) (by omega)
+      have hber := prod_Ico_strict_gt (d := r - 1) (t := t) (by dsimp [r]; omega) (by
+        have hr1 : r - 1 = k - 4 := by dsimp [r]; omega
+        rw [hr1, show k - 4 + 1 = k - 3 by omega]
+        have hdiv : (k - 4) * (k - 3) / 2 ≤ (k - 4) * (k - 3) := Nat.div_le_self _ _
+        omega)
+      rw [show r - 1 + 1 = r by dsimp [r]; omega, show r - 1 - 1 = k - 5 by dsimp [r]; omega] at hber
+      have hpow : t ^ (k - 4) = t ^ (k - 5) * t := by
+        conv_lhs => rw [show k - 4 = (k - 5) + 1 by omega, pow_succ]
+      have h4_bound : 4 * (m * (Fmax * t ^ (k - 4) + Nat.choose m r * (2 * (k - 4) * t ^ (k - 5)))) ≤
+          4 * (Nat.choose m r * (t ^ (k - 5) * (t - (r - 1) * r / 2))) := by
+        have hlin_t : 3 * t + 8 * (k - 4) * m ≤ 4 * (t - (r - 1) * r / 2) := by
+          have hr1 : r - 1 = k - 4 := by dsimp [r]; omega
+          have hr2 : r = k - 3 := rfl
+          rw [hr1, hr2]
+          have h2div : 2 * ((k - 4) * (k - 3) / 2) ≤ (k - 4) * (k - 3) := Nat.mul_div_le _ 2
+          have hdiv_le : (k - 4) * (k - 3) / 2 ≤ t := by
+            have h1 : (k - 4) * (k - 3) / 2 ≤ (k - 4) * (k - 3) := Nat.div_le_self _ _
+            omega
+          omega
+        calc 4 * (m * (Fmax * t ^ (k - 4) + Nat.choose m r * (2 * (k - 4) * t ^ (k - 5))))
+            = (4 * m * Fmax) * t * t ^ (k - 5) + Nat.choose m r * (8 * (k - 4) * m) * t ^ (k - 5) := by
+              rw [hpow]; ring
+          _ ≤ (3 * Nat.choose m r) * t * t ^ (k - 5) + Nat.choose m r * (8 * (k - 4) * m) * t ^ (k - 5) :=
+              Nat.add_le_add_right (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right t hpack)) _
+          _ = Nat.choose m r * t ^ (k - 5) * (3 * t + 8 * (k - 4) * m) := by ring
+          _ ≤ Nat.choose m r * t ^ (k - 5) * (4 * (t - (r - 1) * r / 2)) :=
+              Nat.mul_le_mul_left _ hlin_t
+          _ = 4 * (Nat.choose m r * (t ^ (k - 5) * (t - (r - 1) * r / 2))) := by ring
+      have hcomb_pos : 0 < Nat.choose m r := Nat.choose_pos (by dsimp [r]; omega)
+      have hmul_ber := Nat.mul_lt_mul_of_pos_left hber hcomb_pos
+      have h4_le : m * (Fmax * t ^ (k - 4) + Nat.choose m r * (2 * (k - 4) * t ^ (k - 5))) ≤
+          Nat.choose m r * (t ^ (k - 5) * (t - (r - 1) * r / 2)) := by omega
+      exact lt_of_le_of_lt h4_le hmul_ber
+    exact hasRainbow_Ck_star_ball c hn (by omega) (by omega) (by omega : 2 ≤ kmax) hkmax_lt
+      h4m_t ht_r hsave hstar_gap hpig
+
 end Erdos811

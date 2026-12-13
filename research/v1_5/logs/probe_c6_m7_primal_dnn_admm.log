@@ -1,0 +1,75 @@
+[Stage 10A: Primal LP vs. Primal DNN (X >=_PSD 0, X >= 0) ADMM for C_6 at m = 7]
+
+=== Orb 8 | P*=I7 | ind=1-I7 ===
+  System: M=(2108, 4025), nnz=53034, n_f=2800, n_s=0; P* sanity eq_err=3.33e-16, val=0.0000 [PASS]
+  [Step 2A LP] alpha_LP* = 7.000000, lam_min(X_LP) = -4.147e-01 (1.86s)
+    it= 500 ( 5.00s): val=6.656220, eq_inf=2.36e-10, max(-u)=3.49e-03, lam_min(X)=-4.09e-03, p_res=9.49e-03, d_res=7.91e-04
+    it=1000 ( 9.59s): val=6.640174, eq_inf=4.94e-10, max(-u)=3.61e-03, lam_min(X)=-4.28e-03, p_res=9.85e-03, d_res=2.45e-03
+    it=1500 (14.23s): val=5.112588, eq_inf=5.46e-10, max(-u)=3.22e-03, lam_min(X)=-2.17e-03, p_res=6.73e-03, d_res=5.57e-02
+    it=2000 (18.84s): val=3.933155, eq_inf=5.72e-10, max(-u)=5.89e-04, lam_min(X)=-5.54e-04, p_res=1.84e-03, d_res=4.30e-02
+    it=2500 (23.38s): val=3.284590, eq_inf=5.99e-10, max(-u)=2.12e-04, lam_min(X)=-4.98e-11, p_res=3.04e-03, d_res=1.01e-02
+    it=2555 (23.90s): val=3.546318, eq_inf=5.98e-10, max(-u)=2.73e-04, lam_min(X)=-1.15e-04, p_res=2.00e-03, d_res=2.16e-02
+    it=2556 (23.91s): val=3.552607, eq_inf=5.98e-10, max(-u)=2.77e-04, lam_min(X)=-1.19e-04, p_res=1.98e-03, d_res=2.17e-02
+    it=2557 (23.93s): val=3.558936, eq_inf=5.98e-10, max(-u)=2.80e-04, lam_min(X)=-1.25e-04, p_res=1.96e-03, d_res=2.19e-02
+    it=2558 (23.94s): val=3.565304, eq_inf=5.98e-10, max(-u)=2.83e-04, lam_min(X)=-1.31e-04, p_res=1.94e-03, d_res=2.20e-02
+    it=2559 (23.95s): val=3.571711, eq_inf=5.98e-10, max(-u)=2.87e-04, lam_min(X)=-1.39e-04, p_res=1.93e-03, d_res=2.21e-02
+    it=2560 (23.96s): val=3.578156, eq_inf=5.98e-10, max(-u)=2.90e-04, lam_min(X)=-1.47e-04, p_res=1.92e-03, d_res=2.22e-02
+    it=2561 (23.97s): val=3.584638, eq_inf=5.98e-10, max(-u)=2.93e-04, lam_min(X)=-1.56e-04, p_res=1.91e-03, d_res=2.24e-02
+    it=2562 (23.98s): val=3.591157, eq_inf=5.98e-10, max(-u)=2.96e-04, lam_min(X)=-1.66e-04, p_res=1.91e-03, d_res=2.25e-02
+    it=2563 (23.99s): val=3.597709, eq_inf=5.98e-10, max(-u)=3.00e-04, lam_min(X)=-1.77e-04, p_res=1.91e-03, d_res=2.26e-02
+    it=2564 (24.00s): val=3.604295, eq_inf=5.98e-10, max(-u)=3.03e-04, lam_min(X)=-1.88e-04, p_res=1.91e-03, d_res=2.27e-02
+  [Step 2B ADMM] KKT splu factor=1.413s, final=(2564, 3.604295009026518, 5.97729741350512e-10, 0.0003026721279021084, -0.00018773123072881174, 0.001906289516449194, 0.022693407335470546)
+
+=== Orb 7 | P*=I7 | ind=1-I7 ===
+  System: M=(2402, 4331), nnz=57360, n_f=2812, n_s=294; P* sanity eq_err=2.78e-16, val=0.0000 [PASS]
+  [Step 2A LP] alpha_LP* = 5.901235, lam_min(X_LP) = -2.956e-01 (1.48s)
+    it= 500 ( 5.48s): val=6.518467, eq_inf=1.95e-10, max(-u)=3.00e-03, lam_min(X)=-1.75e-03, p_res=3.18e-03, d_res=1.40e-02
+    it=1000 (10.92s): val=5.191108, eq_inf=3.40e-10, max(-u)=1.59e-03, lam_min(X)=-7.17e-04, p_res=2.11e-03, d_res=5.49e-02
+    it=1500 (16.16s): val=4.526316, eq_inf=3.64e-10, max(-u)=3.48e-04, lam_min(X)=-5.46e-05, p_res=7.97e-05, d_res=1.35e-02
+    it=2000 (21.45s): val=4.435980, eq_inf=3.65e-10, max(-u)=1.93e-04, lam_min(X)=-1.28e-04, p_res=2.17e-04, d_res=6.15e-03
+    it=2238 (23.90s): val=4.573879, eq_inf=3.65e-10, max(-u)=7.51e-04, lam_min(X)=-7.52e-05, p_res=2.52e-04, d_res=6.81e-04
+    it=2239 (23.93s): val=4.573920, eq_inf=3.65e-10, max(-u)=7.51e-04, lam_min(X)=-7.53e-05, p_res=2.52e-04, d_res=5.69e-04
+    it=2240 (23.96s): val=4.573953, eq_inf=3.65e-10, max(-u)=7.52e-04, lam_min(X)=-7.53e-05, p_res=2.52e-04, d_res=4.57e-04
+    it=2241 (23.99s): val=4.573979, eq_inf=3.65e-10, max(-u)=7.52e-04, lam_min(X)=-7.53e-05, p_res=2.52e-04, d_res=3.46e-04
+    it=2242 (24.02s): val=4.573997, eq_inf=3.65e-10, max(-u)=7.52e-04, lam_min(X)=-7.53e-05, p_res=2.52e-04, d_res=2.34e-04
+  [Step 2B ADMM] KKT splu factor=2.672s, final=(2242, 4.573996860241223, 3.654130417915795e-10, 0.0007520507005957369, -7.532282412852962e-05, 0.0002520227642359461, 0.00023428923668677233)
+
+=== Orb 14 (Fano) | P*=I7 | ind=1-I7 ===
+  System: M=(2451, 3843), nnz=56152, n_f=2275, n_s=343; P* sanity eq_err=2.78e-16, val=0.0000 [PASS]
+  [Step 2A LP] alpha_LP* = 4.666667, lam_min(X_LP) = -3.678e-01 (1.62s)
+    it= 500 ( 5.94s): val=5.086055, eq_inf=1.11e-10, max(-u)=9.24e-03, lam_min(X)=-7.72e-03, p_res=1.90e-02, d_res=1.95e-02
+    it=1000 (11.79s): val=4.750102, eq_inf=2.30e-10, max(-u)=4.33e-03, lam_min(X)=-3.61e-03, p_res=8.87e-03, d_res=1.25e-01
+    it=1500 (17.58s): val=4.099509, eq_inf=2.14e-10, max(-u)=3.30e-05, lam_min(X)=-3.13e-04, p_res=1.06e-02, d_res=1.06e-01
+    it=2000 (23.45s): val=3.938883, eq_inf=9.71e-11, max(-u)=4.82e-05, lam_min(X)=-4.55e-04, p_res=1.55e-02, d_res=3.65e-02
+    it=2040 (23.91s): val=4.116345, eq_inf=4.59e-11, max(-u)=3.16e-05, lam_min(X)=-2.98e-04, p_res=1.01e-02, d_res=9.86e-02
+    it=2041 (23.93s): val=4.122627, eq_inf=4.49e-11, max(-u)=3.10e-05, lam_min(X)=-2.93e-04, p_res=9.95e-03, d_res=9.98e-02
+    it=2042 (23.94s): val=4.128982, eq_inf=4.39e-11, max(-u)=3.04e-05, lam_min(X)=-2.87e-04, p_res=9.76e-03, d_res=1.01e-01
+    it=2043 (23.95s): val=4.135408, eq_inf=4.30e-11, max(-u)=2.98e-05, lam_min(X)=-2.81e-04, p_res=9.57e-03, d_res=1.02e-01
+    it=2044 (23.96s): val=4.141903, eq_inf=4.21e-11, max(-u)=2.92e-05, lam_min(X)=-2.76e-04, p_res=9.37e-03, d_res=1.03e-01
+    it=2045 (23.97s): val=4.148468, eq_inf=4.12e-11, max(-u)=2.86e-05, lam_min(X)=-2.70e-04, p_res=9.18e-03, d_res=1.04e-01
+    it=2046 (23.99s): val=4.155099, eq_inf=4.03e-11, max(-u)=2.80e-05, lam_min(X)=-2.64e-04, p_res=8.98e-03, d_res=1.05e-01
+    it=2047 (24.00s): val=4.161795, eq_inf=3.95e-11, max(-u)=2.73e-05, lam_min(X)=-2.58e-04, p_res=8.78e-03, d_res=1.06e-01
+    it=2048 (24.01s): val=4.168555, eq_inf=3.86e-11, max(-u)=2.67e-05, lam_min(X)=-2.52e-04, p_res=8.57e-03, d_res=1.07e-01
+  [Step 2B ADMM] KKT splu factor=2.766s, final=(2048, 4.168555421040792, 3.8630522392058e-11, 2.6710781357919935e-05, -0.0002521729019245922, 0.00857331086026955, 0.10742378419668637)
+
+=== Orb 14 (Fano) | P*=p14_alt | ind=1-P* ===
+  System: M=(2451, 3843), nnz=56740, n_f=2275, n_s=343; P* sanity eq_err=2.22e-16, val=0.0000 [PASS]
+  [Step 2A LP] alpha_LP* = 6.000000, lam_min(X_LP) = -1.733e-01 (1.73s)
+    it= 500 ( 5.13s): val=6.000000, eq_inf=3.26e-11, max(-u)=5.22e-11, lam_min(X)=-2.02e-11, p_res=6.48e-11, d_res=8.00e-13
+    -> CONVERGED (< 1e-5) at iter 500!
+  [Step 2B ADMM] KKT splu factor=1.941s, final=(500, 6.0000000000137215, 3.260222041794851e-11, 5.223612948440648e-11, -2.0174475125516943e-11, 6.48167686320673e-11, 8.00190599588291e-13)
+
+=== Orb 14 (Fano) | P*=p14_alt | ind_cross ===
+  System: M=(2451, 3843), nnz=56740, n_f=2275, n_s=343; P* sanity eq_err=2.22e-16, val=0.0000 [PASS]
+  [Step 2A LP] alpha_LP* = 4.000000, lam_min(X_LP) = -6.123e-02 (1.70s)
+    it= 500 ( 5.01s): val=4.000000, eq_inf=8.55e-11, max(-u)=3.78e-10, lam_min(X)=-3.71e-11, p_res=1.68e-10, d_res=6.61e-12
+    -> CONVERGED (< 1e-5) at iter 500!
+  [Step 2B ADMM] KKT splu factor=2.040s, final=(500, 4.00000000064933, 8.553880268771252e-11, 3.777155658558906e-10, -3.706161001115441e-11, 1.683681340833667e-10, 6.609370252189132e-12)
+
+=== Stage 10A Summary (alpha_LP* vs alpha_DNN*) ===
+  Orb 8 | P*=I7 | ind=1-I7                 | alpha_LP*=7.000000 (lmin=-4.15e-01) | alpha_DNN*=3.604295 (it=2564, eq=6.0e-10, min_u=-3.0e-04, lmin=-1.9e-04)
+  Orb 7 | P*=I7 | ind=1-I7                 | alpha_LP*=5.901235 (lmin=-2.96e-01) | alpha_DNN*=4.573997 (it=2242, eq=3.7e-10, min_u=-7.5e-04, lmin=-7.5e-05)
+  Orb 14 (Fano) | P*=I7 | ind=1-I7         | alpha_LP*=4.666667 (lmin=-3.68e-01) | alpha_DNN*=4.168555 (it=2048, eq=3.9e-11, min_u=-2.7e-05, lmin=-2.5e-04)
+  Orb 14 (Fano) | P*=p14_alt | ind=1-P*    | alpha_LP*=6.000000 (lmin=-1.73e-01) | alpha_DNN*=6.000000 (it=500, eq=3.3e-11, min_u=-5.2e-11, lmin=-2.0e-11)
+  Orb 14 (Fano) | P*=p14_alt | ind_cross   | alpha_LP*=4.000000 (lmin=-6.12e-02) | alpha_DNN*=4.000000 (it=500, eq=8.6e-11, min_u=-3.8e-10, lmin=-3.7e-11)
+Completed Stage 10A in 108.17s
