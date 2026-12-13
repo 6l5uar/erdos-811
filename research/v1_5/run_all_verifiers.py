@@ -16,7 +16,8 @@ the pure-Fraction elementary C_6 (m >= 9) and C_k / C_7 verifiers in research/v1
  10. verifiers/verify_c6_m7_unconditional_exact.py (UNCONDITIONAL Flag6 C_6 m=7, t_0=19, n_0=134 + e=7 corollaries)
  11. verifiers/verify_ck_spectral_mobius_exact.py (Distinct-Block Spectral Mobius C_k/2-reg/Expander)
  12. verifiers/verify_ck_sos_exact.py         (Spectral Mobius + Zero-Sum + MultiDeg PSD 18 cycles & Barriers)
- 13. builders/phase7_c6_m8_m9_breakthrough.py (C_6 for ALL m >= 9; Part A-C audit)
+ 13. verifiers/verify_c8_m8_exact.py          (C_8, m=8 Level-5 pure-spectral proof, t_0=17,863, n_0=142,905)
+ 14. builders/phase7_c6_m8_m9_breakthrough.py (C_6 for ALL m >= 9; Part A-C audit)
 
 Usage:
   python research/v1_5/run_all_verifiers.py
@@ -44,6 +45,7 @@ CHECKS = [
     ("Unconditional C_6 (m=7) + e=7 verifier",    os.path.join(V15_DIR, "verifiers", "verify_c6_m7_unconditional_exact.py"), "verify_c6_m7_unconditional_exact.log"),
     ("Distinct-Block Spectral Mobius verifier",   os.path.join(V15_DIR, "verifiers", "verify_ck_spectral_mobius_exact.py"), "verify_ck_spectral_mobius_exact.log"),
     ("Spectral Mobius + MultiDeg PSD verifier",   os.path.join(V15_DIR, "verifiers", "verify_ck_sos_exact.py"), "verify_ck_sos_exact.log"),
+    ("C_8 (m=8) Level-5 pure-spectral verifier",  os.path.join(V15_DIR, "verifiers", "verify_c8_m8_exact.py"), "verify_c8_m8_exact.log"),
     ("C_6 (m>=9) + m=8 Part B-C suite",           os.path.join(V15_DIR, "builders", "phase7_c6_m8_m9_breakthrough.py"), "phase7_c6_m8_m9.log"),
 ]
 

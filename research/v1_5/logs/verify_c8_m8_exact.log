@@ -1,0 +1,32 @@
+[Zero-Float Exact Verifier: C_8 (m = 8) Pure-Spectral Level-5 Theorem (Erdos #811)]
+[1/2] Pure-Fraction Exact Finite-Graph, Irrep & Brute-Force Partition Audits
+  K_8 (F_2^3)  (m=7, t=1): sum Q_c=0, Tr(Q_c^2)=48/7, all M_+, M_-, M_+- exact LDL^T [PASS]
+  Cyclic K_17  (m=8, t=2): sum Q_c=0, Tr(Q_c^2)=119/16, all M_+, M_-, M_+- exact LDL^T [PASS]
+  Cyclic K_17 t-regularity check: max(P_4)_vv=1/8 <= 1/2, max(P_5)_vv=0 <= 1/2 [PASS]
+  K_8 B=3 S3_triv 1-dummy (I)        : exact Fraction direct == (2|G|/d)*alg = 577207296/49 > 0 [PASS]
+  3x3 NC (m=5) S4_31 (I, 1-dummy)    : exact Fraction direct == (2|G|/d)*alg = 58 > 0 [PASS]
+  3x3 NC (m=5) S3_std2 (I-Q2, 1-dum) : exact Fraction direct == (2|G|/d)*alg = 6677993/73728 > 0 [PASS]
+  3x3 NC (m=5) S2_od (I-Q2, len-4)   : exact Fraction direct == (2|G|/d)*alg = 74687665/1719926784 > 0 [PASS]
+  Brute-force 4,140 set partitions: DP[8] == [7, 903, 1750, 105] & all 81 Mobius coeffs exact [PASS]
+
+[2/2] Standalone ZERO-FLOAT Verification of certs/c8_m8_exact_cert.json
+  Loaded cert: 13 blocks, 176 rank-1 integer terms, D_den=10^22
+    Block  0: B4_I_ev_S4_triv        B=4 op=I    irrep=S4_triv (d=1) dim=35 terms=10 [P^2=P PASS]
+    Block  1: B4_I_ev_S4_sign        B=4 op=I    irrep=S4_sign (d=1) dim= 7 terms= 2 [P^2=P PASS]
+    Block  2: B4_I_ev_S4_22          B=4 op=I    irrep=S4_22   (d=2) dim=28 terms= 3 [P^2=P PASS]
+    Block  3: B4_I_ev_S4_31          B=4 op=I    irrep=S4_31   (d=3) dim=61 terms=11 [P^2=P PASS]
+    Block  4: B4_I_ev_S4_211         B=4 op=I    irrep=S4_211  (d=3) dim=35 terms= 5 [P^2=P PASS]
+    Block  5: B4_I_od_S4_triv        B=4 op=I    irrep=S4_triv (d=1) dim=10 terms= 1 [P^2=P PASS]
+    Block  6: B4_IQ2_od3_S3_triv     B=4 op=I-Q2 irrep=S3_triv (d=1) dim=24 terms= 9 [P^2=P PASS]
+    Block  7: B4_IQ2_od3_S3_std2     B=4 op=I-Q2 irrep=S3_std2 (d=2) dim=25 terms= 1 [P^2=P PASS]
+    Block  8: B3_I_od5_S3_triv       B=3 op=I    irrep=S3_triv (d=1) dim=47 terms=22 [P^2=P PASS]
+    Block  9: B3_I_od5_S3_sign       B=3 op=I    irrep=S3_sign (d=1) dim=44 terms=21 [P^2=P PASS]
+    Block 10: B3_I_od5_S3_std2       B=3 op=I    irrep=S3_std2 (d=2) dim=91 terms=38 [P^2=P PASS]
+    Block 11: B3_IQ2_ev4_S2_ev       B=3 op=I-Q2 irrep=S2_ev   (d=1) dim=46 terms=26 [P^2=P PASS]
+    Block 12: B3_IQ2_ev4_S2_od       B=3 op=I-Q2 irrep=S2_od   (d=1) dim=44 terms=27 [P^2=P PASS]
+  EXACT ratio_0 = 0.9973260 < 1 (margin = 0.0026740)
+  EXACT loose     t_0 = 94,951 (n_0 = 759,609) [sharp at t_0-1]
+  EXACT factorized t_0 = 17,863 (n_0 = 142,905) [sharp at t_0-1]
+  Error budget at t_0=17,863: UB_eps=0.000827, mob_sub=0.000846, nonsimple=0.001000
+
+ALL C_8 (m = 8) ZERO-FLOAT VERIFICATION STAGES PASSED (0 floats) in 8.97s!
