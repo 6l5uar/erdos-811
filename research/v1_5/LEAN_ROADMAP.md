@@ -10,11 +10,11 @@ This blueprint specifies how to lift the four `v1.5-dev` zero-float Python theor
 - **Lean Modules:** `lean/Erdos811/CkUniform.lean`, `lean/Erdos811/C6m9Plus.lean` (0 `sorry`, 0 `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` via `AxiomAudit.lean`, full `lake build`: 1,344 jobs).
 - **Python References:** `verifiers/verify_c7_ck_uniform_exact.py`, `builders/phase9_c7_and_ck_uniform.py`, `builders/phase7_c6_m8_m9_breakthrough.py` (Part A).
 - **Formalized Theorems:**
-  1. `hasRainbow_Ck_ge_2k_sub_2`: for all $k \ge 6$, $m \ge 2k - 2$, $t \ge 2(k-4)m + (k-4)(k-3)/2$, balanced $m$-colorings of $K_{mt+1}$ contain rainbow $C_k$.
-  2. `hasRainbow_C7_m11`: sharpened $C_7$ at $m = 11$ for all $t \ge 77$ ($n_0 = 848$) via 2-set overlap saving.
-  3. `hasRainbow_C6_ge9`: rainbow $C_6$ for all $m \ge 9$ with exact piecewise `t0_C6_ge9`:
-     - $m=9: 42$, $m=10: 26$, $m=11: 22$, $m=12: 21$, $13 \le m \le 17: 20$, **$m \ge 18: m + 3$** (note: fixed earlier `m >= 13 -> 20` statement because $t = 20$ does not clear $4\binom{m}{3} < \dots$ once $m \ge 18$).
-  4. `hasRainbow_graphCycle6_iff` and core-lifting theorems `hasBalancedRainbowProperty_of_core_C6_ge9`, `_C7_m11`, `_Ck_ge_2k_sub_2` exported in `lean/Erdos811.lean`.
+  1. `hasRainbow_Ck_ge_2k_sub_2`: ALL $k \ge 6$, $m \ge 2k - 2$, $t \ge 2(k-4)m + (k-4)(k-3)/2$.
+  2. `hasRainbow_Ck_johnson_ball`, `hasRainbow_Ck_ge_2k_sub_3` ($k \ge 7, m \ge 2k - 3, t \ge 3(k-4)m + (k-4)(k-3)$), and `hasRainbow_Ck_ge_2k_sub_4` ($k \ge 14, m \ge 2k - 4, t \ge 4(k-4)m + (k-4)(k-3)$) via Johnson $t_*$-packing + Hamming-ball overlap.
+  3. `hasRainbow_C7_m11`: sharpened $C_7$ at $m = 11$ for all $t \ge 77$ ($n_0 = 848$) via 2-set overlap saving.
+  4. `hasRainbow_C6_ge9`: rainbow $C_6$ for all $m \ge 9$ with exact piecewise `t0_C6_ge9` ($m=9:42, 10:26, 11:22, 12:21, 13..17:20, m \ge 18: m+3$).
+  5. `hasRainbow_graphCycle6_iff` and core-lifting theorems `hasBalancedRainbowProperty_of_core_C6_ge9`, `_C7_m11`, `_Ck_ge_2k_sub_2`, `_Ck_ge_2k_sub_3`, `_Ck_ge_2k_sub_4` exported in `lean/Erdos811.lean`.
 
 ---
 

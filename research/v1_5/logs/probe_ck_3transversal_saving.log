@@ -1,0 +1,46 @@
+﻿[Part A: General C_k at m = 2k - 3 Pure-Integer Proof (7 <= k <= 50)]
+  Sample k=7..16 + summary up to k=50:
+    C_ 7 (m=11, r= 4, t*= 1, max_kd= 3): min_save= 3, C(m,r)=330, F_max=2, lead_margin=308 (>0=True), t0=77
+    C_ 8 (m=13, r= 5, t*= 2, max_kd= 3): min_save= 6, C(m,r)=1287, F_max=7, lead_margin=1196 (>0=True), t0=122
+    C_ 9 (m=15, r= 6, t*= 2, max_kd= 4): min_save= 4, C(m,r)=5005, F_max=7, lead_margin=4900 (>0=True), t0=168
+    C_10 (m=17, r= 7, t*= 3, max_kd= 4): min_save= 8, C(m,r)=19448, F_max=19, lead_margin=19125 (>0=True), t0=228
+    C_11 (m=19, r= 8, t*= 3, max_kd= 5): min_save= 5, C(m,r)=75582, F_max=17, lead_margin=75259 (>0=True), t0=295
+    C_12 (m=21, r= 9, t*= 4, max_kd= 5): min_save=10, C(m,r)=293930, F_max=47, lead_margin=292943 (>0=True), t0=372
+    C_13 (m=23, r=10, t*= 4, max_kd= 6): min_save= 6, C(m,r)=1144066, F_max=42, lead_margin=1143100 (>0=True), t0=458
+    C_14 (m=25, r=11, t*= 5, max_kd= 6): min_save=12, C(m,r)=4457400, F_max=115, lead_margin=4454525 (>0=True), t0=554
+    C_15 (m=27, r=12, t*= 5, max_kd= 7): min_save= 7, C(m,r)=17383860, F_max=101, lead_margin=17381133 (>0=True), t0=658
+    C_16 (m=29, r=13, t*= 6, max_kd= 7): min_save=14, C(m,r)=67863915, F_max=276, lead_margin=67855911 (>0=True), t0=771
+    C_17 (m=31, r=14, t*= 6, max_kd= 8): min_save= 8, C(m,r)=265182525, F_max=245, lead_margin=265174930 (>0=True), t0=893
+    C_18 (m=33, r=15, t*= 7, max_kd= 8): min_save=16, C(m,r)=1037158320, F_max=663, lead_margin=1037136441 (>0=True), t0=1025
+  ALL k in 7..50 have min_save >= 1 and C(m, r) - m*F_max > 0: True
+  Minimum ratio C(m,r)/(m*F_max) over k=7..50: 14.1429
+
+[Part B: 3-Transversal Vertex-Cover Saving Audit]
+
+  --- Target: C_7, m=10 (need |F| <= 20) (m=10, r=4, |B1|=6, need_vc=18) ---
+    Full 1-star |F|= 84: contra=True (min_vc=6 vs need=18)
+    Full 2-star |F|=140: contra=True (min_vc=0 vs need=18)
+    Full 3-star |F|=175: contra=True (min_vc=0 vs need=18)
+    Exact Relaxed MILP (tau=1): st=1 (15.40s), best |F|=4, ub=4.0, exact_contra=True (min_vc=14/18)
+    Exact Relaxed MILP (tau=2): st=1 (15.10s), best |F|=5, ub=5.0, exact_contra=True (min_vc=16/18)
+    Exact Relaxed MILP (tau=3): st=1 (15.19s), best |F|=5, ub=5.0, exact_contra=False (min_vc=20/18)
+
+  --- Target: C_7, m= 9 (need |F| <= 13) (m=9, r=4, |B1|=5, need_vc=10) ---
+    Full 1-star |F|= 56: contra=True (min_vc=5 vs need=10)
+    Full 2-star |F|= 91: contra=True (min_vc=0 vs need=10)
+    Full 3-star |F|=111: contra=True (min_vc=0 vs need=10)
+    Exact Relaxed MILP (tau=1): st=1 (15.03s), best |F|=18, ub=18.0, exact_contra=True (min_vc=9/10)
+    Exact Relaxed MILP (tau=2): st=1 (15.36s), best |F|=19, ub=18.999999999999993, exact_contra=True (min_vc=8/10)
+    Exact Relaxed MILP (tau=3): st=1 (15.04s), best |F|=6, ub=6.0, exact_contra=False (min_vc=16/10)
+
+  --- Target: C_8, m=13 (need |F| <= 65) (m=13, r=5, |B1|=8, need_vc=40) ---
+    Full 1-star |F|=495: contra=True (min_vc=8 vs need=40)
+    Full 2-star |F|=825: contra=True (min_vc=0 vs need=40)
+    Full 3-star |F|=1035: contra=True (min_vc=0 vs need=40)
+
+  --- Target: C_8, m=12 (need |F| <= 65) (m=12, r=5, |B1|=7, need_vc=28) ---
+    Full 1-star |F|=330: contra=True (min_vc=7 vs need=28)
+    Full 2-star |F|=540: contra=True (min_vc=0 vs need=28)
+    Full 3-star |F|=666: contra=True (min_vc=0 vs need=28)
+
+Completed Prong 2 in 91.18s

@@ -1,0 +1,34 @@
+﻿[Part 1: Exact Symmetry-Broken Single-Anchor MILP / Lazy-VC for C_7 & C_8]
+  C_7, m=10 (need |F| <= 20): st=1 (25.01s, lazy_cuts=0), max|F|=35 (ub=35.0), exact_vc(R1)=18
+  C_7, m= 9 (need |F| <= 13): st=0 (3.30s, lazy_cuts=0), max|F|=78 (ub=78.0), exact_vc(R1)=10
+  C_8, m=12 (need |F| <= 65): st=1 (52.17s, lazy_cuts=0), max|F|=3 (ub=3.0), exact_vc(R1)=35
+
+[Part 2: Exact Lower Envelope of Pure 2-Set Saving + Johnson t_*-Packing for General C_k (7 <= k <= 50)]
+  C_ 7: min_m=11 (= 2k -  3, b= 7, r= 4), kd in [1.. 3] (t*= 1), F_max=2, C(m,r)=330, lead=308 (>0)
+  C_ 8: min_m=13 (= 2k -  3, b= 8, r= 5), kd in [1.. 3] (t*= 2), F_max=7, C(m,r)=1287, lead=1196 (>0)
+  C_ 9: min_m=15 (= 2k -  3, b= 9, r= 6), kd in [1.. 4] (t*= 2), F_max=7, C(m,r)=5005, lead=4900 (>0)
+  C_10: min_m=17 (= 2k -  3, b=10, r= 7), kd in [1.. 4] (t*= 3), F_max=19, C(m,r)=19448, lead=19125 (>0)
+  C_11: min_m=19 (= 2k -  3, b=11, r= 8), kd in [1.. 5] (t*= 3), F_max=17, C(m,r)=75582, lead=75259 (>0)
+  C_12: min_m=21 (= 2k -  3, b=12, r= 9), kd in [1.. 5] (t*= 4), F_max=47, C(m,r)=293930, lead=292943 (>0)
+  C_13: min_m=23 (= 2k -  3, b=13, r=10), kd in [1.. 6] (t*= 4), F_max=42, C(m,r)=1144066, lead=1143100 (>0)
+  C_14: min_m=25 (= 2k -  3, b=14, r=11), kd in [1.. 6] (t*= 5), F_max=115, C(m,r)=4457400, lead=4454525 (>0)
+  C_15: min_m=27 (= 2k -  3, b=15, r=12), kd in [1.. 7] (t*= 5), F_max=101, C(m,r)=17383860, lead=17381133 (>0)
+  C_16: min_m=29 (= 2k -  3, b=16, r=13), kd in [1.. 7] (t*= 6), F_max=276, C(m,r)=67863915, lead=67855911 (>0)
+  C_17: min_m=31 (= 2k -  3, b=17, r=14), kd in [1.. 8] (t*= 6), F_max=245, C(m,r)=265182525, lead=265174930 (>0)
+  C_18: min_m=33 (= 2k -  3, b=18, r=15), kd in [1.. 8] (t*= 7), F_max=663, C(m,r)=1037158320, lead=1037136441 (>0)
+  C_19: min_m=35 (= 2k -  3, b=19, r=16), kd in [1.. 9] (t*= 7), F_max=587, C(m,r)=4059928950, lead=4059908405 (>0)
+  C_20: min_m=37 (= 2k -  3, b=20, r=17), kd in [1.. 9] (t*= 8), F_max=1588, C(m,r)=15905368710, lead=15905309954 (>0)
+  C_21: min_m=39 (= 2k -  3, b=21, r=18), kd in [1..10] (t*= 8), F_max=1406, C(m,r)=62359143990, lead=62359089156 (>0)
+  C_22: min_m=41 (= 2k -  3, b=22, r=19), kd in [1..10] (t*= 9), F_max=3792, C(m,r)=244662670200, lead=244662514728 (>0)
+  C_23: min_m=43 (= 2k -  3, b=23, r=20), kd in [1..11] (t*= 9), F_max=3357, C(m,r)=960566918220, lead=960566773869 (>0)
+  C_24: min_m=45 (= 2k -  3, b=24, r=21), kd in [1..11] (t*=10), F_max=9044, C(m,r)=3773655750150, lead=3773655343170 (>0)
+  Across k=7..50: m = 2k - gap achieved cleanly with gap range [3..3]
+    C_20: min_m=37 (2k -  3), t*=8, F_max=1588, C(m,r)=15905368710
+    C_25: min_m=47 (2k -  3), t*=10, F_max=8007, C(m,r)=14833897694226
+    C_30: min_m=57 (2k -  3), t*=13, F_max=122059, C(m,r)=14031391033119152
+    C_35: min_m=67 (2k -  3), t*=15, F_max=611219, C(m,r)=13413576695470557606
+    C_40: min_m=77 (2k -  3), t*=18, F_max=9252310, C(m,r)=12928082062869540207410
+    C_45: min_m=87 (2k -  3), t*=20, F_max=46233842, C(m,r)=12540952571249428901392860
+    C_50: min_m=97 (2k -  3), t*=23, F_max=697637863, C(m,r)=12229253884310811313310605728
+
+Completed Exp 2A in 80.49s

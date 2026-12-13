@@ -1,11 +1,16 @@
 """
 Zero-Float Pure-Integer / Fraction Exact Verifier for:
-  1. Uniform C_k Theorem for all k >= 6 and m >= 2k - 2.
-  2. Sharpened C_7 at m = 11 (t_0 = 77, n_0 = 848 via 2-set saving).
-  3. Finite-n cyclic balanced sanity checks on K_23 (m=11, t=2) and K_25 (m=12, t=2).
+  1. Uniform C_k Theorem for all k >= 6, m >= 2k - 2 (t >= 2(k-4)m + (k-4)(k-3)//2).
+  2. Uniform C_k Johnson-Ball Theorems:
+       - ALL k >= 7, m >= 2k - 3 (t >= 3(k-4)m + (k-4)(k-3))
+       - ALL k >= 14, m >= 2k - 4 (t >= 4(k-4)m + (k-4)(k-3))
+       - Sub-2k Johnson + Hamming-ball progression (d = 0..8 across 7 <= k <= 100)
+  3. Sharpened C_7 at m = 11 (t_0 = 77, n_0 = 848 via 2-set saving).
+  4. Finite-n cyclic balanced sanity checks on K_23 (m=11, t=2), K_25 (m=12, t=2), and K_27 (m=13, t=2).
 
 ZERO floating-point arithmetic, ZERO external solver imports.
 """
+import math
 import time
 
 
@@ -53,8 +58,76 @@ def verify_uniform_ck():
     print("  Checked exact integer inequalities for all 6 <= k <= 50, 2k-2 <= m <= 4k [PASS]", flush=True)
 
 
+def verify_johnson_ball_ck():
+    print("\n[Stage 2: Johnson-Ball Uniform C_k (m >= 2k - 3, m >= 2k - 4, and Sub-2k Envelope)]", flush=True)
+    # 1. Exact pure-integer audit for m = 2k - 3 (7 <= k <= 50), closed form 3*(k-4)*m + (k-4)*(k-3)
+    for k in range(7, 51):
+        r = k - 3
+        m = 2 * k - 3
+        kmax = (k - 1) // 2
+        t_star = r - kmax
+        for kd in range(1, kmax + 1):
+            assert (2 + (r - kd)) * (m - r) + 2 * kd * kd < (m - r) * (m - r - 1)
+        Fmax = math.comb(m, t_star) // math.comb(r, t_star)
+        cmr = math.comb(m, r)
+        assert 4 * m * Fmax <= cmr
+        t_cf = 3 * (k - 4) * m + (k - 4) * (k - 3)
+        lhs = cmr
+        for j in range(1, r):
+            lhs *= (t_cf - j)
+        rhs = m * (Fmax * (t_cf ** (r - 1)) + cmr * (2 * (r - 1) * (t_cf ** (r - 2))))
+        assert lhs > rhs and m < t_cf
+    print("  Verified exact m = 2k - 3 (7 <= k <= 50, cf = 3(k-4)m + (k-4)(k-3)) [PASS]", flush=True)
+
+    # 2. Exact pure-integer audit for m = 2k - 4 (14 <= k <= 50), closed form 4*(k-4)*m + (k-4)*(k-3)
+    for k in range(14, 51):
+        r = k - 3
+        m = 2 * k - 4
+        b = m - r
+        kmax = (k - 4) // 2
+        t_star = r - kmax
+        for kd in range(2, kmax + 1):
+            assert (2 + (r - kd)) * b + 2 * kd * kd < b * (b - 1)
+        Fmax = (math.comb(m, t_star) // math.comb(r, t_star)) * (1 + r * b)
+        cmr = math.comb(m, r)
+        assert 2 * m * Fmax <= cmr
+        t_cf = 4 * (k - 4) * m + (k - 4) * (k - 3)
+        lhs = cmr
+        for j in range(1, r):
+            lhs *= (t_cf - j)
+        rhs = m * (Fmax * (t_cf ** (r - 1)) + cmr * (2 * (r - 1) * (t_cf ** (r - 2))))
+        assert lhs > rhs and m < t_cf
+    print("  Verified exact m = 2k - 4 (14 <= k <= 50, cf = 4(k-4)m + (k-4)(k-3)) [PASS]", flush=True)
+
+    # 3. Sub-2k envelope progression (d = 0..8 across 7 <= k <= 100) using exact integers
+    onset_d = {}
+    for k in range(7, 101):
+        r = k - 3
+        for m in range(k + 1, 2 * k - 1):
+            b = m - r
+            d = (2 * k - 3) - m
+            good_kds = [kd for kd in range(1, r) if kd * (b - 2 * kd) - d * b >= 1]
+            if not good_kds:
+                continue
+            kmin, kmax = good_kds[0], good_kds[-1]
+            if good_kds != list(range(kmin, kmax + 1)):
+                continue
+            t_star = r - kmax
+            if t_star < 0:
+                continue
+            I_max = math.comb(m, t_star) // math.comb(r, t_star)
+            ball = sum(math.comb(r, j) * math.comb(b, j) for j in range(kmin))
+            F_max = I_max * ball
+            if math.comb(m, r) > m * F_max:
+                if d not in onset_d:
+                    onset_d[d] = (k, m)
+                break
+    assert onset_d == {0: (7, 11), 1: (14, 24), 2: (24, 43), 3: (36, 66), 4: (47, 87), 5: (57, 106), 6: (71, 133), 7: (82, 154), 8: (90, 169)}
+    print(f"  Exact sub-2k onset table (d=0..8, 7<=k<=100): {onset_d} [PASS]", flush=True)
+
+
 def verify_c7_m11():
-    print("\n[Stage 2: Sharpened C_7 (m = 11) Exact 2-Set Saving Audit]", flush=True)
+    print("\n[Stage 3: Sharpened C_7 (m = 11) Exact 2-Set Saving Audit]", flush=True)
     # 2-set saving for any 1 <= k_d <= 3: k_d * (7 - 2*k_d) >= 3
     savings = {kd: kd * (7 - 2 * kd) for kd in (1, 2, 3)}
     assert min(savings.values()) == 3
@@ -71,8 +144,8 @@ def verify_c7_m11():
 
 
 def verify_finite_sanity():
-    print("\n[Stage 3: Finite-n Cyclic Balanced Audits K_23 (m=11, t=2) and K_25 (m=12, t=2)]", flush=True)
-    for m, t in ((11, 2), (12, 2)):
+    print("\n[Stage 4: Finite-n Cyclic Balanced Audits K_23 (m=11, t=2), K_25 (m=12, t=2), and K_27 (m=13, t=2)]", flush=True)
+    for m, t, r_sz in ((11, 2, 4), (12, 2, 4), (13, 2, 5)):
         n = m * t + 1
         adj = [[-1] * n for _ in range(n)]
         for u in range(n):
@@ -88,7 +161,7 @@ def verify_finite_sanity():
             assert all(x == t for x in cnts)
 
         u, v = 0, 1
-        R = {0, 1, 2, 3}
+        R = set(range(r_sz))
         B = [x for x in range(m) if x not in R]
         lhs_W = bad_a = bad_b = bad_R = good_rain_B = 0
         for x1 in range(n):
@@ -124,6 +197,7 @@ def verify_finite_sanity():
 def main():
     t0 = time.time()
     verify_uniform_ck()
+    verify_johnson_ball_ck()
     verify_c7_m11()
     verify_finite_sanity()
     print(f"\nALL C_k / C_7 EXACT CHECKS PASSED in {time.time() - t0:.2f}s.", flush=True)

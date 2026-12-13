@@ -1,0 +1,29 @@
+﻿[Wave 1 Prong 3: Surgical C_6 (m=7) S_7 Permutation & Birkhoff Probe]
+
+--- Orbit 7 (|F|=10, degs=(6, 6, 6, 6, 2, 2, 2), |Aut|=24) ---
+  S_7 / Aut conjugation orbits: 236
+  Zero-escape permutations in S_7: 7/5040
+    zero rep (mult=1): (0, 1, 2, 3, 4, 5, 6)
+    zero rep (mult=6): (1, 2, 0, 4, 3, 6, 5)
+  Min nonzero perm escape = 1.000000 (at (0, 2, 1, 4, 3, 6, 5)), max = 11.500000
+  J/7 in convex hull of 7 zero-escape perms? False
+  Birkhoff LP min expected perm-escape for J/7 = 1.714286 (success=True)
+
+--- Orbit 8 (|F|=10, degs=(5, 5, 5, 5, 5, 5, 0), |Aut|=60) ---
+  S_7 / Aut conjugation orbits: 106
+  Zero-escape permutations in S_7: 1/5040
+    zero rep (mult=1): (0, 1, 2, 3, 4, 5, 6)
+  Min nonzero perm escape = 4.000000 (at (0, 1, 2, 4, 5, 3, 6)), max = 11.500000
+  J/7 in convex hull of 1 zero-escape perms? False
+  Birkhoff LP min expected perm-escape for J/7 = 3.428571 (success=True)
+
+--- Orbit 14 (|F|=7, degs=(3, 3, 3, 3, 3, 3, 3), |Aut|=168) ---
+  S_7 / Aut conjugation orbits: 46
+  Zero-escape permutations in S_7: 8/5040
+    zero rep (mult=1): (0, 1, 2, 3, 4, 5, 6)
+    zero rep (mult=7): (0, 2, 1, 4, 3, 6, 5)
+  Min nonzero perm escape = 2.000000 (at (0, 2, 1, 4, 5, 6, 3)), max = 9.000000
+  J/7 in convex hull of 8 zero-escape perms? True
+  Birkhoff LP min expected perm-escape for J/7 = 0.000000 (success=True)
+
+Completed Prong 3 in 6.61s

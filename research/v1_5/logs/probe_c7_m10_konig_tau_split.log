@@ -1,0 +1,53 @@
+﻿[Phase 4A: C_7 (m = 10, |F| >= 21) tau-Split Konig Cutting-Plane Audit]
+
+--- tau=1 (star at 0) (base rows=6638) ---
+  TIMEOUT/UNKNOWN (status=1, 15.07s, 0 cuts): Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)
+
+--- tau=2a (pair {0,1} inside R0) (base rows=6584) ---
+  Round  1: |F|=21, |T3|=36, min_vc=6/18, violators=21, added=21 (tot=21, 0.35s)
+  Round  2: |F|=21, |T3|=26, min_vc=6/18, violators=21, added=21 (tot=42, 0.60s)
+  Round  3: |F|=21, |T3|=31, min_vc=6/18, violators=21, added=21 (tot=63, 0.81s)
+  Round  4: |F|=21, |T3|=30, min_vc=6/18, violators=21, added=21 (tot=84, 1.03s)
+  Round  5: |F|=21, |T3|=30, min_vc=6/18, violators=21, added=21 (tot=105, 1.24s)
+  Round  6: |F|=21, |T3|=35, min_vc=6/18, violators=21, added=21 (tot=126, 1.48s)
+  Round  7: |F|=21, |T3|=26, min_vc=6/18, violators=21, added=21 (tot=147, 1.72s)
+  Round  8: |F|=21, |T3|=36, min_vc=6/18, violators=21, added=21 (tot=168, 1.99s)
+  Round  9: |F|=21, |T3|=40, min_vc=6/18, violators=21, added=21 (tot=189, 2.40s)
+  Round 10: |F|=21, |T3|=29, min_vc=8/18, violators=21, added=21 (tot=210, 2.80s)
+  Round 11: |F|=21, |T3|=30, min_vc=6/18, violators=21, added=21 (tot=231, 3.15s)
+  Round 12: |F|=21, |T3|=30, min_vc=6/18, violators=21, added=21 (tot=252, 3.46s)
+  Round 13: |F|=21, |T3|=35, min_vc=6/18, violators=21, added=21 (tot=273, 3.71s)
+  Round 14: |F|=21, |T3|=35, min_vc=6/18, violators=21, added=21 (tot=294, 3.95s)
+  Round 15: |F|=21, |T3|=35, min_vc=8/18, violators=21, added=21 (tot=315, 4.17s)
+  TIMEOUT/UNKNOWN (status=1, 19.23s, 315 cuts): Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)
+
+--- tau=2b (pair {0,4} crossing R0) (base rows=6584) ---
+  Round  1: |F|=21, |T3|=26, min_vc=6/18, violators=20, added=20 (tot=20, 0.34s)
+  Round  2: |F|=21, |T3|=16, min_vc=8/18, violators=21, added=21 (tot=41, 0.58s)
+  Round  3: |F|=21, |T3|=20, min_vc=8/18, violators=21, added=21 (tot=62, 0.80s)
+  Round  4: |F|=21, |T3|=26, min_vc=6/18, violators=21, added=21 (tot=83, 1.01s)
+  Round  5: |F|=21, |T3|=26, min_vc=6/18, violators=21, added=21 (tot=104, 1.26s)
+  Round  6: |F|=21, |T3|=29, min_vc=6/18, violators=21, added=21 (tot=125, 1.51s)
+  Round  7: |F|=21, |T3|=30, min_vc=6/18, violators=21, added=21 (tot=146, 1.77s)
+  Round  8: |F|=21, |T3|=28, min_vc=6/18, violators=20, added=20 (tot=166, 2.09s)
+  Round  9: |F|=21, |T3|=30, min_vc=6/18, violators=21, added=21 (tot=187, 2.35s)
+  Round 10: |F|=21, |T3|=21, min_vc=8/18, violators=21, added=21 (tot=208, 2.66s)
+  Round 11: |F|=21, |T3|=36, min_vc=6/18, violators=21, added=21 (tot=229, 2.99s)
+  Round 12: |F|=21, |T3|=40, min_vc=6/18, violators=21, added=21 (tot=250, 3.42s)
+  Round 13: |F|=21, |T3|=29, min_vc=8/18, violators=21, added=21 (tot=271, 3.73s)
+  Round 14: |F|=21, |T3|=40, min_vc=6/18, violators=21, added=21 (tot=292, 4.00s)
+  Round 15: |F|=21, |T3|=40, min_vc=6/18, violators=21, added=21 (tot=313, 4.25s)
+  Round 16: |F|=21, |T3|=33, min_vc=10/18, violators=19, added=19 (tot=332, 4.51s)
+  Round 17: |F|=21, |T3|=31, min_vc=6/18, violators=21, added=21 (tot=353, 4.78s)
+  Round 18: |F|=21, |T3|=36, min_vc=6/18, violators=21, added=21 (tot=374, 5.05s)
+  Round 19: |F|=21, |T3|=36, min_vc=6/18, violators=21, added=21 (tot=395, 5.35s)
+  Round 20: |F|=21, |T3|=29, min_vc=8/18, violators=21, added=21 (tot=416, 5.67s)
+  Round 21: |F|=21, |T3|=36, min_vc=6/18, violators=21, added=21 (tot=437, 6.07s)
+  Round 22: |F|=21, |T3|=32, min_vc=6/18, violators=21, added=21 (tot=458, 6.46s)
+  Round 23: |F|=21, |T3|=31, min_vc=6/18, violators=21, added=21 (tot=479, 6.79s)
+  TIMEOUT/UNKNOWN (status=1, 21.85s, 479 cuts): Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)
+
+--- tau>=3 (no 2-hitting set) (base rows=6557) ---
+  TIMEOUT/UNKNOWN (status=1, 15.09s, 0 cuts): Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)
+
+Summary: {'tau=1 (star at 0)': ('TIMEOUT', 0), 'tau=2a (pair {0,1} inside R0)': ('TIMEOUT', 315), 'tau=2b (pair {0,4} crossing R0)': ('TIMEOUT', 479), 'tau>=3 (no 2-hitting set)': ('TIMEOUT', 0)} elapsed=71.26s

@@ -1,0 +1,33 @@
+﻿[Part 1: Continuous sym4_m7 Stability Audit on Orb 7, Orb 8, Orb 14]
+  K_64 = K_8^tensor2 has 14 distinct normalized transition matrices (t=9)
+
+--- Orbit 7 (|F|=10, |zero_perms|=7) ---
+  sym4_m7(J/7) = 6.326531
+  (1-0.10)*I7 + 0.10*zp[1] : sym4_m7 = 1.400000
+  (1-0.25)*I7 + 0.25*zp[1] : sym4_m7 = 2.750000
+  (1-0.50)*I7 + 0.50*zp[1] : sym4_m7 = 4.000000
+  25 random Sinkhorn DS matrices: min=5.912269, max=6.504397
+
+--- Orbit 8 (|F|=10, |zero_perms|=1) ---
+  sym4_m7(J/7) = 5.370748
+  (1-0.10)*I7 + 0.10*p_nz : sym4_m7 = 0.000000
+  (1-0.25)*I7 + 0.25*p_nz : sym4_m7 = 0.312500
+  (1-0.50)*I7 + 0.50*p_nz : sym4_m7 = 1.750000
+  25 random Sinkhorn DS matrices: min=5.191203, max=5.486542
+
+--- Orbit 14 (|F|=7, |zero_perms|=8) ---
+  sym4_m7(J/7) = 4.714286
+  (1-0.10)*I7 + 0.10*zp[1] : sym4_m7 = 0.000000
+  (1-0.25)*I7 + 0.25*zp[1] : sym4_m7 = 1.125000
+  (1-0.50)*I7 + 0.50*zp[1] : sym4_m7 = 4.500000
+  25 random Sinkhorn DS matrices: min=4.000685, max=4.923147
+  K_64 F_2^3 transition matrices against Fano: min=0.000000, max=0.000000
+
+[Part 2: Pair Compositions & Finite K_64 F_2^3 Rainbow C_6 Count]
+  Orb  7 zero-perms (7): #distinct(P1 o P2) = 12, self-closed = False
+  Orb  8 zero-perms (1): #distinct(P1 o P2) = 1, self-closed = True
+  Orb 14 zero-perms (8): #distinct(P1 o P2) = 50, self-closed = False
+  K_64 edge (0,1) [same_part]: rainbow 4-path=1560, rainbow C_6 hit witness=(0, 2, 4, 24, 32, 1) (sample>101)
+  K_64 edge (0,8) [diff_part]: rainbow 4-path=2112, rainbow C_6 hit witness=(0, 2, 1, 4, 48, 8) (sample>101)
+
+Completed Exp 2B in 82.15s

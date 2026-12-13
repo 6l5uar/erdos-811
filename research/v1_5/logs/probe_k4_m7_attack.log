@@ -1,0 +1,21 @@
+﻿[Part A: Negative Base Hunt for Rainbow-K_4-Free Balanced 7-Colorings]
+  Z_15 (t=2) canonical cyclic: anchor-0 rainbow K_4 = 56 (total = 210)
+  Cyclotomic F_29  (t= 4, g=2): anchor-0 rainbow K_4 = 112
+  Cyclotomic F_43  (t= 6, g=3): anchor-0 rainbow K_4 = 1008
+  Cyclotomic F_71  (t=10, g=7): anchor-0 rainbow K_4 = 2240
+  Cyclotomic F_113 (t=16, g=3): anchor-0 rainbow K_4 hit >= 1
+  Cyclotomic F_127 (t=18, g=3): anchor-0 rainbow K_4 hit >= 1
+  Cyclotomic F_197 (t=28, g=2): anchor-0 rainbow K_4 hit >= 1
+  Cyclotomic F_211 (t=30, g=2): anchor-0 rainbow K_4 hit >= 1
+  Random cyclic Z_29 (500 trials): zero-K_4 hits = 0
+  Random cyclic Z_43 (200 trials): zero-K_4 hits = 0
+  SA on K_15 (t=2, 15x8k Kempe switches, 8.96s): min rainbow K_4 = 38
+  SA on K_22 (t=3, 8x6k Kempe switches, 12.05s): min rainbow K_4 = 177
+
+[Part B: Flag5(7) SDP on K_4-Free Orbits]
+  Loaded Flag5Model(7): 1162/1281 K_4-free orbits (16.72s)
+  Base K_4-free Flag5(7) ADMM: status=FEASIBLE, it=300, worst_eig=-4.08e-17, bal_err=1.11e-15, dual_max=0.000e+00
+    Base feasible triangle densities: M=0.017454, B=0.376211, R=0.606336
+  M = 0 cut on K_4-free: status=FEASIBLE, it=900, worst_eig=-1.19e-08, dual_max=0.000e+00
+
+Completed Prong 1 in 122.37s

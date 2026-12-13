@@ -6,11 +6,17 @@
   C_10: m=18:t0=237(cf=237), m=19:t0=249(cf=249), m=20:t0=261(cf=261), m=21:t0=273(cf=273), m=22:t0=285(cf=285), m=23:t0=297(cf=297)
   Checked exact integer inequalities for all 6 <= k <= 50, 2k-2 <= m <= 4k [PASS]
 
-[Stage 2: Sharpened C_7 (m = 11) Exact 2-Set Saving Audit]
+[Stage 2: Johnson-Ball Uniform C_k (m >= 2k - 3, m >= 2k - 4, and Sub-2k Envelope)]
+  Verified exact m = 2k - 3 (7 <= k <= 50, cf = 3(k-4)m + (k-4)(k-3)) [PASS]
+  Verified exact m = 2k - 4 (14 <= k <= 50, cf = 4(k-4)m + (k-4)(k-3)) [PASS]
+  Exact sub-2k onset table (d=0..8, 7<=k<=100): {0: (7, 11), 1: (14, 24), 2: (24, 43), 3: (36, 66), 4: (47, 87), 5: (57, 106), 6: (71, 133), 7: (82, 154), 8: (90, 169)} [PASS]
+
+[Stage 3: Sharpened C_7 (m = 11) Exact 2-Set Saving Audit]
   Exact savings={1: 5, 2: 6, 3: 3}, minimal t_0(C_7, 11) = 77 (n_0 = 848) [PASS]
 
-[Stage 3: Finite-n Cyclic Balanced Audits K_23 (m=11, t=2) and K_25 (m=12, t=2)]
+[Stage 4: Finite-n Cyclic Balanced Audits K_23 (m=11, t=2), K_25 (m=12, t=2), and K_27 (m=13, t=2)]
   K_23 (m=11, t=2): lhs_W=156 >= 146, good_rain_B=66 > 0 [PASS]
   K_25 (m=12, t=2): lhs_W=210 >= 200, good_rain_B=102 > 0 [PASS]
+  K_27 (m=13, t=2): lhs_W=210 >= 198, good_rain_B=78 > 0 [PASS]
 
-ALL C_k / C_7 EXACT CHECKS PASSED in 0.01s.
+ALL C_k / C_7 EXACT CHECKS PASSED in 0.03s.

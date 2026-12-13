@@ -1,0 +1,62 @@
+﻿[Part A: Compact Global Multi-Anchor MILP (Zero z Variables)]
+
+  --- C_7, m=10 (need |F| <= 20): nv=330 (nR=210, nX=120), rows=6511, need=18 ---
+    Maximization (15s): status=1, best |F|=15, exact_min_vc=10 (|T3|=22)
+    Feasibility (|F|>=21): FEASIBLE (st=0, 0.39s)! witness |F|=21, exact_min_vc=8/18 (|T3|=18)
+      -> Relaxed witness FAILS exact Konig VC (8 < 18)!
+
+  --- C_7, m= 9 (need |F| <= 13): nv=210 (nR=126, nX=84), rows=1891, need=10 ---
+    Maximization (15s): status=1, best |F|=34, exact_min_vc=6 (|T3|=9)
+    Feasibility (|F|>=14): FEASIBLE (st=0, 0.10s)! witness |F|=14, exact_min_vc=10/10 (|T3|=18)
+      -> GENUINE SURVIVING FAMILY of size 14 >= 14! Sample: [(0, 1, 2, 3), (0, 1, 3, 7), (0, 1, 5, 6), (0, 2, 4, 8), (0, 3, 4, 6), (0, 3, 4, 7), (0, 3, 6, 8), (0, 5, 6, 8)]
+
+  --- C_8, m=12 (need |F| <= 65): nv=1012 (nR=792, nX=220), rows=48313, need=28 ---
+    Maximization (15s): status=1, best |F|=3, exact_min_vc=30 (|T3|=165)
+    Feasibility (|F|>=66): status=1 (20.31s) [msg: Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)]
+
+[Part B: Johnson t_*-Packing + Hamming-Ball Lower Envelope for C_k (7 <= k <= 100)]
+  First onset k_0(d) where m = 2k - 3 - d becomes provable by Johnson + Hamming ball:
+    gap d=0 (m = 2k - 3): onset k=  7, m= 11 [kd in 1..3, t*=1, I_max=2, ball=1, m*F_max/C(m,r)=6.6667e-02]
+    gap d=1 (m = 2k - 4): onset k= 14, m= 24 [kd in 2..5, t*=6, I_max=291, ball=144, m*F_max/C(m,r)=4.0290e-01]
+    gap d=2 (m = 2k - 5): onset k= 24, m= 43 [kd in 3..8, t*=13, I_max=179747, ball=48973, m*F_max/C(m,r)=3.5979e-01]
+    gap d=3 (m = 2k - 6): onset k= 36, m= 66 [kd in 4..12, t*=21, I_max=251023052, ball=30047810, m*F_max/C(m,r)=6.8955e-02]
+    gap d=4 (m = 2k - 7): onset k= 47, m= 87 [kd in 6..16, t*=28, I_max=119623704973, ball=1062306460029, m*F_max/C(m,r)=8.4239e-01]
+    gap d=5 (m = 2k - 8): onset k= 57, m=106 [kd in 7..19, t*=35, I_max=71023839094986, ball=534108259306090, m*F_max/C(m,r)=6.5315e-01]
+    gap d=6 (m = 2k - 9): onset k= 71, m=133 [kd in 8..24, t*=44, I_max=225395119834194179, ball=684045073735808565, m*F_max/C(m,r)=2.8202e-02]
+    gap d=7 (m = 2k - 10): onset k= 82, m=154 [kd in 10..28, t*=51, I_max=106332679930240513523, ball=26294980283203349790226, m*F_max/C(m,r)=3.0930e-01]
+    gap d=8 (m = 2k - 11): onset k= 90, m=169 [kd in 11..30, t*=57, I_max=27209082676126194357707, ball=8711144053072710823001428, m*F_max/C(m,r)=9.4013e-01]
+
+  Selected minimal m_min(k) across 7 <= k <= 100:
+    C_  7: m_min= 11 (= 2k -  3, ratio m/k=1.5714), d=0, kd in [1..3], t*= 1, m*F_max/C(m,r)=1.024e+00
+    C_  8: m_min= 13 (= 2k -  3, ratio m/k=1.6250), d=0, kd in [1..3], t*= 2, m*F_max/C(m,r)=9.192e-01
+    C_  9: m_min= 15 (= 2k -  3, ratio m/k=1.6667), d=0, kd in [1..4], t*= 2, m*F_max/C(m,r)=2.364e-01
+    C_ 10: m_min= 17 (= 2k -  3, ratio m/k=1.7000), d=0, kd in [1..4], t*= 3, m*F_max/C(m,r)=1.651e-01
+    C_ 11: m_min= 19 (= 2k -  3, ratio m/k=1.7273), d=0, kd in [1..5], t*= 3, m*F_max/C(m,r)=3.801e-02
+    C_ 12: m_min= 21 (= 2k -  3, ratio m/k=1.7500), d=0, kd in [1..5], t*= 4, m*F_max/C(m,r)=2.702e-02
+    C_ 13: m_min= 23 (= 2k -  3, ratio m/k=1.7692), d=0, kd in [1..6], t*= 4, m*F_max/C(m,r)=6.204e-03
+    C_ 14: m_min= 24 (= 2k -  4, ratio m/k=1.7143), d=1, kd in [2..5], t*= 6, m*F_max/C(m,r)=2.837e+00
+    C_ 15: m_min= 26 (= 2k -  4, ratio m/k=1.7333), d=1, kd in [2..5], t*= 7, m*F_max/C(m,r)=2.455e+00
+    C_ 16: m_min= 28 (= 2k -  4, ratio m/k=1.7500), d=1, kd in [2..6], t*= 7, m*F_max/C(m,r)=6.104e-01
+    C_ 17: m_min= 30 (= 2k -  4, ratio m/k=1.7647), d=1, kd in [2..6], t*= 8, m*F_max/C(m,r)=5.096e-01
+    C_ 18: m_min= 32 (= 2k -  4, ratio m/k=1.7778), d=1, kd in [2..7], t*= 8, m*F_max/C(m,r)=1.250e-01
+    C_ 19: m_min= 34 (= 2k -  4, ratio m/k=1.7895), d=1, kd in [2..7], t*= 9, m*F_max/C(m,r)=1.016e-01
+    C_ 20: m_min= 36 (= 2k -  4, ratio m/k=1.8000), d=1, kd in [2..8], t*= 9, m*F_max/C(m,r)=2.466e-02
+    C_ 21: m_min= 38 (= 2k -  4, ratio m/k=1.8095), d=1, kd in [2..8], t*=10, m*F_max/C(m,r)=1.963e-02
+    C_ 22: m_min= 40 (= 2k -  4, ratio m/k=1.8182), d=1, kd in [2..9], t*=10, m*F_max/C(m,r)=4.725e-03
+    C_ 23: m_min= 42 (= 2k -  4, ratio m/k=1.8261), d=1, kd in [2..9], t*=11, m*F_max/C(m,r)=3.697e-03
+    C_ 24: m_min= 43 (= 2k -  5, ratio m/k=1.7917), d=2, kd in [3..8], t*=13, m*F_max/C(m,r)=1.414e+00
+    C_ 25: m_min= 45 (= 2k -  5, ratio m/k=1.8000), d=2, kd in [3..8], t*=14, m*F_max/C(m,r)=1.263e+00
+    C_ 26: m_min= 47 (= 2k -  5, ratio m/k=1.8077), d=2, kd in [3..9], t*=14, m*F_max/C(m,r)=3.084e-01
+    C_ 27: m_min= 49 (= 2k -  5, ratio m/k=1.8148), d=2, kd in [3..9], t*=15, m*F_max/C(m,r)=2.687e-01
+    C_ 28: m_min= 51 (= 2k -  5, ratio m/k=1.8214), d=2, kd in [3..10], t*=15, m*F_max/C(m,r)=6.526e-02
+    C_ 29: m_min= 53 (= 2k -  5, ratio m/k=1.8276), d=2, kd in [3..11], t*=15, m*F_max/C(m,r)=1.612e-02
+    C_ 30: m_min= 55 (= 2k -  5, ratio m/k=1.8333), d=2, kd in [3..11], t*=16, m*F_max/C(m,r)=1.345e-02
+    C_ 35: m_min= 65 (= 2k -  5, ratio m/k=1.8571), d=2, kd in [3..14], t*=18, m*F_max/C(m,r)=1.301e-04
+    C_ 40: m_min= 74 (= 2k -  6, ratio m/k=1.8500), d=3, kd in [4..14], t*=23, m*F_max/C(m,r)=7.951e-03
+    C_ 50: m_min= 93 (= 2k -  7, ratio m/k=1.8600), d=4, kd in [6..17], t*=30, m*F_max/C(m,r)=3.557e-01
+    C_ 60: m_min=112 (= 2k -  8, ratio m/k=1.8667), d=5, kd in [7..20], t*=37, m*F_max/C(m,r)=2.244e-01
+    C_ 75: m_min=141 (= 2k -  9, ratio m/k=1.8800), d=6, kd in [8..26], t*=46, m*F_max/C(m,r)=1.816e-03
+    C_ 90: m_min=169 (= 2k - 11, ratio m/k=1.8778), d=8, kd in [11..30], t*=57, m*F_max/C(m,r)=9.401e-01
+    C_100: m_min=189 (= 2k - 11, ratio m/k=1.8900), d=8, kd in [11..35], t*=62, m*F_max/C(m,r)=6.629e-04
+
+Completed Wave 3A in 67.36s

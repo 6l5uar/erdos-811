@@ -1,0 +1,44 @@
+﻿[Part A: Exact Konig Cutting-Plane Loop on C_7 (m = 10, |F| >= 21)]
+  Round  1: |F|=21, |T3|=18, min_vc=8/18, violators=21, added_cuts=15 (tot=15, 0.39s)
+  Round  2: |F|=21, |T3|=31, min_vc=6/18, violators=21, added_cuts=15 (tot=30, 0.71s)
+  Round  3: |F|=21, |T3|=21, min_vc=8/18, violators=21, added_cuts=15 (tot=45, 1.12s)
+  Round  4: |F|=21, |T3|=21, min_vc=8/18, violators=21, added_cuts=15 (tot=60, 1.71s)
+  Round 5: MILP status=1 (9.76s) - Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)
+
+[Part B: Asymptotic Slope alpha* & Closed-Form t_0(C_k, 2k - 3)]
+  Sub-2k slope progression m_min(k) / k (7 <= k <= 1000):
+    k=   7: m_min=  11 (2k -   3), d=  0, m/k = 1.571429
+    k=  14: m_min=  24 (2k -   4), d=  1, m/k = 1.714286
+    k=  24: m_min=  43 (2k -   5), d=  2, m/k = 1.791667
+    k=  36: m_min=  66 (2k -   6), d=  3, m/k = 1.833333
+    k=  47: m_min=  87 (2k -   7), d=  4, m/k = 1.851064
+    k=  57: m_min= 106 (2k -   8), d=  5, m/k = 1.859649
+    k=  71: m_min= 133 (2k -   9), d=  6, m/k = 1.873239
+    k=  82: m_min= 154 (2k -  10), d=  7, m/k = 1.878049
+    k=  90: m_min= 169 (2k -  11), d=  8, m/k = 1.877778
+    k= 100: m_min= 189 (2k -  11), d=  8, m/k = 1.890000
+    k= 150: m_min= 284 (2k -  16), d= 13, m/k = 1.893333
+    k= 200: m_min= 380 (2k -  20), d= 17, m/k = 1.900000
+    k= 300: m_min= 571 (2k -  29), d= 26, m/k = 1.903333
+    k= 500: m_min= 953 (2k -  47), d= 44, m/k = 1.906000
+    k= 800: m_min=1527 (2k -  73), d= 70, m/k = 1.908750
+    k=1000: m_min=1909 (2k -  91), d= 88, m/k = 1.909000
+  Exact integer check: m <= floor(1.9*k) holds cleanly starting at k >= 7 (m=13)!
+
+  Exact minimal t0 at m = 2k - 3 (7 <= k <= 20) vs simple quadratic bound:
+    C_ 7 (m=11): exact_t0 =   77 (cf. 3*k*(k-4)//2 =   31, 2*(r-1)*m =   66, F_max*m/cmr = 0.0667)
+    C_ 8 (m=13): exact_t0 =  122 (cf. 3*k*(k-4)//2 =   48, 2*(r-1)*m =  104, F_max*m/cmr = 0.0707)
+    C_ 9 (m=15): exact_t0 =  168 (cf. 3*k*(k-4)//2 =   67, 2*(r-1)*m =  150, F_max*m/cmr = 0.0210)
+    C_10 (m=17): exact_t0 =  228 (cf. 3*k*(k-4)//2 =   90, 2*(r-1)*m =  204, F_max*m/cmr = 0.0166)
+    C_11 (m=19): exact_t0 =  295 (cf. 3*k*(k-4)//2 =  115, 2*(r-1)*m =  266, F_max*m/cmr = 0.0043)
+    C_12 (m=21): exact_t0 =  372 (cf. 3*k*(k-4)//2 =  144, 2*(r-1)*m =  336, F_max*m/cmr = 0.0034)
+    C_13 (m=23): exact_t0 =  458 (cf. 3*k*(k-4)//2 =  175, 2*(r-1)*m =  414, F_max*m/cmr = 0.0008)
+    C_14 (m=25): exact_t0 =  554 (cf. 3*k*(k-4)//2 =  210, 2*(r-1)*m =  500, F_max*m/cmr = 0.0006)
+    C_15 (m=27): exact_t0 =  658 (cf. 3*k*(k-4)//2 =  247, 2*(r-1)*m =  594, F_max*m/cmr = 0.0002)
+    C_16 (m=29): exact_t0 =  771 (cf. 3*k*(k-4)//2 =  288, 2*(r-1)*m =  696, F_max*m/cmr = 0.0001)
+    C_17 (m=31): exact_t0 =  893 (cf. 3*k*(k-4)//2 =  331, 2*(r-1)*m =  806, F_max*m/cmr = 0.0000)
+    C_18 (m=33): exact_t0 = 1025 (cf. 3*k*(k-4)//2 =  378, 2*(r-1)*m =  924, F_max*m/cmr = 0.0000)
+    C_19 (m=35): exact_t0 = 1165 (cf. 3*k*(k-4)//2 =  427, 2*(r-1)*m = 1050, F_max*m/cmr = 0.0000)
+    C_20 (m=37): exact_t0 = 1314 (cf. 3*k*(k-4)//2 =  480, 2*(r-1)*m = 1184, F_max*m/cmr = 0.0000)
+
+Completed Wave 3B in 9.93s
