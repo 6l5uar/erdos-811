@@ -419,7 +419,16 @@ def solve_and_build_cert_pdhg(
     best_ratio = 999.0
     best_Xs = None
     for it in range(1, n_iters + 1):
-        if time.time() - t0 > time_limit and best_ratio < 0.96:
+        if time.time() - t0 > time_limit:
+            if best_Xs is None:
+                ax = g_hat.copy()
+                for s, (r, M, M_T) in enumerate(M_mats):
+                    ax += M @ Xs[s].reshape(-1)
+                val = rem_ratio + float(np.sum(np.abs(ax)))
+                if idx_00 >= 0:
+                    val += ax[idx_00] - abs(ax[idx_00])
+                best_ratio = val
+                best_Xs = [X.copy() for X in Xs]
             break
         for s, (r, M, M_T) in enumerate(M_mats):
             G = (M_T @ T).reshape(r, r)

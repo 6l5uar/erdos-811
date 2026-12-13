@@ -9,8 +9,10 @@ Five verified stages:
   1. Exact algebraic verification of the Distinct-Block Spectral Mobius identity and
      finite-t shifted Q_c expansion on actual balanced colorings (K_8 m=7, K_13 m=6, K_15 m=7).
   2. Exact integer-cleared finite-t_0 cycle resolution:
-       - m = 2k - 5 pushed from k >= 19 down to k >= 13 (C_13..C_18 explicit finite t_0)
-       - Onsets for d = 2..15, m <= 1.5k at k = 30 (m = 45), k = 400 ratio < 141/100
+       - m = 2k - 5 for ALL 13 <= k <= 24 (bridging into CkUniform.lean for k >= 25)
+       - m = 2k - 6 for ALL k >= 15: exact finite t_0 for 15 <= k <= 26 + exact pure-Fraction
+         universal induction proving S_mult(2k-6, k) < (2k-6)_k for ALL k >= 26
+       - Onsets for d = 2..8, m <= 1.5k at k = 30 (m = 45), k = 400 ratio < 141/100
        - Balanced-Cut SOS sharpening proving C_4 (m >= 6) and C_6 (m >= 10) spectrally.
   3. Exact pure-Fraction proof of the asymptotic slope c_* < 1385/1000 for ALL large k.
   4. Exact pure-integer verification of 2-regular & cycle-2-core graphs H = C_{k1} + ... + C_{kr}.
@@ -245,17 +247,57 @@ def verify_stage2_finite_cycles():
     dp = build_distinct_block_dp(400)
     sos = build_balanced_sos_dp(20)
 
-    # New m = 2k - 5 onset pushed from 19 down to 13!
-    for k in range(13, 19):
+    # New m = 2k - 5 onset pushed from 19 down to 13, verified through k = 24 (CkUniform.lean covers k >= 25)!
+    for k in range(13, 25):
         m = 2 * k - 5
         t_min = min_t_cycle_exact(dp, k, m)
         if k == 13:
             assert t_min == 8303
         elif k == 14:
             assert t_min == 4945
-        print(f"  C_{k:2d} (m={m:2d}, 2k-5): exact t_0 = {t_min:,d} (n_0 = {m*t_min+1:,d}) [PASS]", flush=True)
-    assert min_t_cycle_exact(dp, 15, 24) == 9878
+        if k <= 18:
+            print(f"  C_{k:2d} (m={m:2d}, 2k-5): exact t_0 = {t_min:,d} (n_0 = {m*t_min+1:,d}) [PASS]", flush=True)
+    print("  Verified exact finite t_0 at m = 2k - 5 for ALL 13 <= k <= 24 [PASS]", flush=True)
+
+    # Complete m = 2k - 6 closure for ALL k >= 15:
+    # (a) Explicit exact finite-t_0 verification for ALL 15 <= k <= 26
+    t_15_24 = None
+    t_26_46 = None
+    for k in range(15, 27):
+        m = 2 * k - 6
+        t_min = min_t_cycle_exact(dp, k, m)
+        if k == 15:
+            assert t_min == 9878
+            t_15_24 = t_min
+        elif k == 26:
+            t_26_46 = t_min
     assert min_t_cycle_exact(dp, 16, 25) == 155039
+    # (b) Exact pure-Fraction universal induction for ALL k >= 26 at m = 2k - 6:
+    #     Since 1 + F(x) = 2 + (x - 1) exp(x) has strictly non-negative Taylor coefficients,
+    #     for any 0 < z < 1: S_mult(m, k) / (m)_k <= ((m - 1) / C(m, k)) * (U^m / z^k)
+    #     where U = 2 + (z - 1) * exp_lb(z) > 2 + (z - 1) * exp(z) (since z - 1 < 0 and exp_lb(z) < exp(z)).
+    z_ind = Fraction(1, 2)
+    U_ind = 2 + (z_ind - 1) * exp_lb_fraction(z_ind, terms=22)
+    assert U_ind > 0
+    K0 = 26
+    m0 = 2 * K0 - 6
+    R_K0 = Fraction(m0 - 1, math.comb(m0, K0)) * (U_ind ** m0) / (z_ind ** K0)
+    assert R_K0 < Fraction(1, 1)
+    # Ratio R(k+1)/R(k) = ((k+1)*(k-5) / ((2k-7)*(2k-4))) * (U_ind^2 / z_ind) < 1
+    # <=> (4 - A)*k^2 + (4*A - 22)*k + (28 + 5*A) > 0 for all k >= K0, where A = U_ind^2 / z_ind
+    A_ind = (U_ind * U_ind) / z_ind
+    c2_ind = 4 - A_ind
+    c1_ind = 4 * A_ind - 22
+    c0_ind = 28 + 5 * A_ind
+    assert c2_ind > 0
+    assert 2 * c2_ind * K0 + c1_ind > 0
+    assert c2_ind * K0 * K0 + c1_ind * K0 + c0_ind > 0
+    print(
+        f"  Complete m = 2k - 6 for ALL k >= 15: exact finite t_0 for 15 <= k <= 26 "
+        f"(C_15(24) t_0={t_15_24:,d}, C_26(46) t_0={t_26_46:,d}) + pure-Fraction induction "
+        f"R(26)={_fmt_frac(R_K0, 4)} < 1, R(k+1)/R(k) < 1 for ALL k >= 26 [PASS]",
+        flush=True,
+    )
 
     # Verify onsets for d = 2..10 (m = 2k - 3 - d)
     onsets = {}
@@ -292,28 +334,30 @@ def verify_stage2_finite_cycles():
     return dp
 
 
-def exp_ub_fraction(z, terms=22):
-    """Exact rigorous rational upper bound on exp(z) for 0 < z < 2."""
-    assert 0 < z < 2
+def exp_lb_fraction(z, terms=22):
+    """
+    Exact rigorous rational LOWER bound on exp(z) for z > 0 via truncated positive Taylor series:
+      sum_{j=0}^{terms-1} z^j / j! < exp(z).
+    Because 0 < z < 1 implies (z - 1) < 0, multiplying (z - 1) by a LOWER bound on exp(z)
+    yields a STRICT UPPER bound on 1 + F(z) = 2 + (z - 1) * exp(z).
+    """
+    assert 0 < z < 1
     s = Fraction(1, 1)
     term = Fraction(1, 1)
     for j in range(1, terms):
         term = term * z / j
         s += term
-    next_term = term * z / terms
-    # Tail geometric series ratio <= z / (terms + 1) < 1/2
-    assert z < Fraction(terms + 1, 2)
-    return s + 2 * next_term
+    return s
 
 
 def verify_stage3_asymptotic_slope():
     print("\n[3/5] Exact Pure-Fraction Proof of Asymptotic Slope c_* < 1385/1000", flush=True)
     z = Fraction(7075, 10000)
-    e_ub = exp_ub_fraction(z, terms=24)
-    rhs_val = 2 + (z - 1) * e_ub
+    e_lb = exp_lb_fraction(z, terms=24)
+    # Since z - 1 < 0 and e_lb < exp(z), rhs_val = 2 + (z - 1) * e_lb > 2 + (z - 1) * exp(z) (strict upper bound!)
+    rhs_val = 2 + (z - 1) * e_lb
     assert rhs_val > 0
-    # Compare (2 + (z-1)*e_ub)^277 / z^200  <  277^277 / (77^77 * 200^200)
-    # Integer cross-multiply avoids even intermediate large fractions!
+    # Compare (2 + (z-1)*e_lb)^277 / z^200  <  277^277 / (77^77 * 200^200)
     lhs_pow = (rhs_val ** 277) / (z ** 200)
     rhs_pow = Fraction(277 ** 277, (77 ** 77) * (200 ** 200))
     assert lhs_pow < rhs_pow
@@ -425,10 +469,11 @@ def verify_stage5_expander_stability(dp):
         print(f"  C_{k:2d} (m={m:2d}): operator norm ||Q_c||_op <= {_fmt_frac(lam, 3)} forces rainbow C_{k} (sharp at 1e-3) [PASS]", flush=True)
 
     # Asymptotic m = k expander bound at lambda = 1/2:
-    # Need (1/2) * (2 + (z0 - 1) * E_ub(z0)) / z0 < 1 at z0 = 885/1000
+    # Need (1/2) * (2 + (z0 - 1) * exp_lb(z0)) / z0 < 1 at z0 = 885/1000
+    # (strict upper bound on (2 + (z0 - 1) * exp(z0)) / z0 since z0 - 1 < 0 and exp_lb(z0) < exp(z0))
     z0 = Fraction(885, 1000)
-    e0_ub = exp_ub_fraction(z0, terms=26)
-    base_ub = (2 + (z0 - 1) * e0_ub) / z0
+    e0_lb = exp_lb_fraction(z0, terms=26)
+    base_ub = (2 + (z0 - 1) * e0_lb) / z0
     assert base_ub * Fraction(1, 2) < Fraction(1, 1)
     max_lam_asymp = Fraction(1, 1) / base_ub
     print(f"  Asymptotic m = k expander threshold: lambda_*(k, k) >= {_fmt_frac(max_lam_asymp, 5)} > 1/2 [PASS]", flush=True)

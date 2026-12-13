@@ -10,14 +10,16 @@ ZERO floating-point arithmetic in verification logic (float is NEVER called).
 Five verified stages:
   1. Reconstruct all 1,281 unrestricted K_5 orbits mod S_5 x S_7, their full
      Aut(K_5) groups, and all 30,408 Aut(K_5)-compressed rows deterministically
-     from scratch, auditing Aut(K_5) invariance of both rid_of and W_canon_num.
+     from scratch, auditing exact Burnside cycle-index counts (1,281 & 30,408)
+     and full S_5 x S_7 invariance of both rid_of and W_canon_num.
   2. Audit the exact finite-graph balance identity (0 Fraction residual across
      ALL 30,408 rows AND exact scalar LHS == RHS) directly from adjacency matrices on:
        - K_8 (F_2^3, t = 1): LHS == RHS == 32/7
        - Cyclic K_15 (t = 2): LHS == RHS == -24512/7007
-  3. Cross-check the exact Hamiltonian-4-path pair-forbidding bitmask pruner
-     against exhaustive 7^5 = 16,807 brute-force has_rainbow_c6 across 20 diverse
-     gids spanning 0..1280 (exact set equality on every gid).
+  3. Cross-check BOTH the exact Hamiltonian-4-path pair-forbidding bitmask pruner
+     AND Stage 4's exact unused-color-broken + Aut(K_5)-deduped enumerator against
+     exhaustive 7^5 = 16,807 brute-force has_rainbow_c6 across diverse gids spanning
+     ALL u_cols in {1..7} (exact set equality + exact Aut x S_{7-u_cols} orbit expansion).
   4. Enumerate ALL 4,133,046 unused-color-broken / 3,198,993 Aut(K_5)-deduped
      C_6-free K_6 extensions and verify exact pure-integer g_int >= +52 (0 violators!),
      plus uncached 120-permutation full-Aut(K_5) Fraction direct audit on ALL
@@ -163,9 +165,73 @@ def build_pair_forb(a5):
     return forb
 
 
+def burnside_counts_s5_s7():
+    """Independent pure-integer Burnside cycle-index count of K_5 orbits and (K_5, p, c) rows mod S_5 x S_7."""
+    def cycle_lens(perm):
+        vis = [False] * len(perm)
+        lens = []
+        for i in range(len(perm)):
+            if not vis[i]:
+                c = 0
+                x = i
+                while not vis[x]:
+                    vis[x] = True
+                    x = perm[x]
+                    c += 1
+                lens.append(c)
+        return tuple(lens)
+
+    def int_parts(n, max_v=None):
+        if max_v is None:
+            max_v = n
+        if n == 0:
+            yield ()
+            return
+        for v in range(min(n, max_v), 0, -1):
+            for rest in int_parts(n - v, v):
+                yield (v,) + rest
+
+    edge_idx = {e: i for i, e in enumerate(EDGES5)}
+    s5_data = []
+    for perm in PERMS5:
+        ep = []
+        for u, v in EDGES5:
+            a, b = perm[u], perm[v]
+            if a > b:
+                a, b = b, a
+            ep.append(edge_idx[(a, b)])
+        s5_data.append((cycle_lens(ep), sum(1 for i in range(5) if perm[i] == i)))
+
+    tot_k5 = 0
+    tot_rows = 0
+    fact7 = math.factorial(7)
+    for cpart in int_parts(7):
+        cnt = {}
+        for x in cpart:
+            cnt[x] = cnt.get(x, 0) + 1
+        denom = 1
+        for x, k in cnt.items():
+            denom *= (x ** k) * math.factorial(k)
+        csz = fact7 // denom
+        fix_c = cpart.count(1)
+        fc_len = [0] + [sum(d for d in cpart if L % d == 0) for L in range(1, 11)]
+        for ecyc, fix_v in s5_data:
+            ways = 1
+            for L in ecyc:
+                ways *= fc_len[L]
+            tot_k5 += csz * ways
+            tot_rows += csz * ways * fix_v * fix_c
+
+    g_ord = math.factorial(5) * fact7
+    assert tot_k5 % g_ord == 0 and tot_rows % g_ord == 0
+    return tot_k5 // g_ord, tot_rows // g_ord
+
+
 def stage1_reconstruct_k5_and_rows(y_orb_int):
     t0 = time.time()
     print("[1/5] Reconstructing Unrestricted K_5 Orbits mod S_5 x S_7 & Aut(K_5)-Compressed Rows", flush=True)
+    b_n5, b_rows = burnside_counts_s5_s7()
+    assert b_n5 == 1281 and b_rows == 30408, f"Burnside mismatch: {(b_n5, b_rows)}"
     orbs3 = {}
     for a in range(3):
         for b in range(3):
@@ -387,16 +453,148 @@ def stage2_finite_graph_balance_audit(adjs5, orb5_idx, rid_of, W_canon_num, beta
         )
 
 
-def stage3_crosscheck_bitmask_pruner(adjs5):
+def enumerate_dedup_stars(a5, maps):
+    """
+    Exact unused-color-broken + Aut(K_5)-deduped C_6-free star enumerator for one K_5 orbit.
+    Returns (gid_exts, n_ub) where gid_exts is the list of canonical star representatives
+    mod Aut(K_5) x S_{7 - u_cols}, and n_ub is the unused-color-broken count before Aut dedup.
+    """
+    forb = build_pair_forb(a5)
+    u_cols = maps[0][2]
+    f01, f02, f03, f04 = forb[0][1], forb[0][2], forb[0][3], forb[0][4]
+    f12, f13, f14 = forb[1][2], forb[1][3], forb[1][4]
+    f23, f24 = forb[2][3], forb[2][4]
+    f34 = forb[3][4]
+    single_aut = (len(maps) == 1)
+    seen = None if single_aut else set()
+    gid_exts = []
+    n_ub = 0
+
+    lim0 = min(7, u_cols + 1)
+    for c0 in range(lim0):
+        u1 = u_cols + 1 if c0 == u_cols else u_cols
+        lim1_mask = (1 << min(7, u1 + 1)) - 1
+        m1 = (127 ^ f01[c0]) & lim1_mask
+        f02_0, f03_0, f04_0 = f02[c0], f03[c0], f04[c0]
+        t1m = m1
+        while t1m:
+            lb1 = t1m & -t1m
+            c1 = lb1.bit_length() - 1
+            t1m ^= lb1
+            u2 = u1 + 1 if c1 == u1 else u1
+            lim2_mask = (1 << min(7, u2 + 1)) - 1
+            m2 = (127 ^ (f02_0 | f12[c1])) & lim2_mask
+            f13_1, f14_1 = f03_0 | f13[c1], f04_0 | f14[c1]
+            t2m = m2
+            while t2m:
+                lb2 = t2m & -t2m
+                c2 = lb2.bit_length() - 1
+                t2m ^= lb2
+                u3 = u2 + 1 if c2 == u2 else u2
+                lim3_mask = (1 << min(7, u3 + 1)) - 1
+                m3 = (127 ^ (f13_1 | f23[c2])) & lim3_mask
+                f24_2 = f14_1 | f24[c2]
+                t3m = m3
+                while t3m:
+                    lb3 = t3m & -t3m
+                    c3 = lb3.bit_length() - 1
+                    t3m ^= lb3
+                    u4 = u3 + 1 if c3 == u3 else u3
+                    lim4_mask = (1 << min(7, u4 + 1)) - 1
+                    m4 = (127 ^ (f24_2 | f34[c3])) & lim4_mask
+                    t4m = m4
+                    while t4m:
+                        lb4 = t4m & -t4m
+                        c4 = lb4.bit_length() - 1
+                        t4m ^= lb4
+                        n_ub += 1
+                        st = (c0, c1, c2, c3, c4)
+                        if single_aut:
+                            gid_exts.append(st)
+                        else:
+                            best_s = st
+                            for tau, mp, _ in maps:
+                                nxt_u = u_cols
+                                umap = [-1, -1, -1, -1, -1, -1, -1]
+                                s0 = st[tau[0]]
+                                if s0 < u_cols:
+                                    r0 = mp[s0]
+                                else:
+                                    r0 = nxt_u
+                                    umap[s0] = nxt_u
+                                    nxt_u += 1
+                                if r0 > best_s[0]:
+                                    continue
+                                s1 = st[tau[1]]
+                                if s1 < u_cols:
+                                    r1 = mp[s1]
+                                else:
+                                    r1 = umap[s1]
+                                    if r1 == -1:
+                                        r1 = nxt_u
+                                        umap[s1] = nxt_u
+                                        nxt_u += 1
+                                if r0 == best_s[0] and r1 > best_s[1]:
+                                    continue
+                                s2 = st[tau[2]]
+                                if s2 < u_cols:
+                                    r2 = mp[s2]
+                                else:
+                                    r2 = umap[s2]
+                                    if r2 == -1:
+                                        r2 = nxt_u
+                                        umap[s2] = nxt_u
+                                        nxt_u += 1
+                                s3 = st[tau[3]]
+                                if s3 < u_cols:
+                                    r3 = mp[s3]
+                                else:
+                                    r3 = umap[s3]
+                                    if r3 == -1:
+                                        r3 = nxt_u
+                                        umap[s3] = nxt_u
+                                        nxt_u += 1
+                                s4 = st[tau[4]]
+                                if s4 < u_cols:
+                                    r4 = mp[s4]
+                                else:
+                                    r4 = umap[s4]
+                                    if r4 == -1:
+                                        r4 = nxt_u
+                                        umap[s4] = nxt_u
+                                        nxt_u += 1
+                                cand = (r0, r1, r2, r3, r4)
+                                if cand < best_s:
+                                    best_s = cand
+                            if best_s not in seen:
+                                seen.add(best_s)
+                                gid_exts.append(best_s)
+    return gid_exts, n_ub
+
+
+def stage3_crosscheck_bitmask_pruner(adjs5, aut5_maps):
     t0 = time.time()
-    print("\n[3/5] Exhaustive 7^5 = 16,807 Brute-Force Cross-Check of Pair-Forbidding Bitmask Pruner", flush=True)
-    test_gids = [
-        0, 1, 5, 17, 42, 100, 200, 333, 450, 555,
-        640, 777, 888, 999, 1050, 1111, 1200, 1250, 1279, 1280,
-    ]
+    print("\n[3/5] Exhaustive 7^5 = 16,807 Brute-Force Cross-Check of Bitmask Pruner & Aut x S_{7-u_cols} Dedup", flush=True)
+    # Deterministically cover ALL u_cols in {1..7} (including max-|Aut| and min-|Aut| orbits) + diverse gids across 0..1280
+    by_u = defaultdict(list)
+    for gid, maps in enumerate(aut5_maps):
+        by_u[maps[0][2]].append((len(maps), gid))
+    assert sorted(by_u.keys()) == [1, 2, 3, 4, 5, 6, 7]
+    test_gids = []
+    for uc in range(1, 8):
+        arr = sorted(by_u[uc], reverse=True)
+        for g in (arr[0][1], arr[-1][1]):
+            if g not in test_gids:
+                test_gids.append(g)
+    for g in (1, 17, 100, 333, 555, 777, 999, 1111, 1250, 1279, 1280):
+        if g not in test_gids:
+            test_gids.append(g)
+
     total_checked = 0
     for gid in test_gids:
         a5 = adjs5[gid]
+        maps = aut5_maps[gid]
+        u_cols = maps[0][2]
         forb = build_pair_forb(a5)
         f01, f02, f03, f04 = forb[0][1], forb[0][2], forb[0][3], forb[0][4]
         f12, f13, f14 = forb[1][2], forb[1][3], forb[1][4]
@@ -442,11 +640,32 @@ def stage3_crosscheck_bitmask_pruner(adjs5):
                 s_bf.add(st)
 
         assert s_fast == s_bf, f"Bitmask vs brute-force mismatch at gid={gid}: {len(s_fast)} vs {len(s_bf)}"
+
+        # Audit Stage 4's EXACT unused-color-broken + early-exit Aut(K_5)-dedup enumerator via full orbit expansion!
+        dedup_exts, _ = enumerate_dedup_stars(a5, maps)
+        unused_perms = list(itertools.permutations(range(u_cols, 7)))
+        expanded = set()
+        for st in dedup_exts:
+            for tau, mp, _ in maps:
+                t0_i, t1_i, t2_i, t3_i, t4_i = tau
+                s0, s1, s2, s3, s4 = st[t0_i], st[t1_i], st[t2_i], st[t3_i], st[t4_i]
+                for up in unused_perms:
+                    expanded.add((
+                        mp[s0] if s0 < u_cols else up[s0 - u_cols],
+                        mp[s1] if s1 < u_cols else up[s1 - u_cols],
+                        mp[s2] if s2 < u_cols else up[s2 - u_cols],
+                        mp[s3] if s3 < u_cols else up[s3 - u_cols],
+                        mp[s4] if s4 < u_cols else up[s4 - u_cols],
+                    ))
+        assert expanded == s_bf, (
+            f"Orbit expansion mismatch at gid={gid} (u_cols={u_cols}, |Aut|={len(maps)}): "
+            f"expanded={len(expanded)} vs bf={len(s_bf)}"
+        )
         total_checked += 16807
 
     print(
-        f"  [PASS] Exact set equality on all {len(test_gids)} diverse gids "
-        f"({total_checked:,d} stars exhaustively checked against has_rainbow_c6 in {time.time()-t0:.2f}s)",
+        f"  [PASS] Exact set equality & full Aut x S_{{7-u_cols}} orbit expansion on all {len(test_gids)} diverse gids "
+        f"covering ALL u_cols in 1..7 ({total_checked:,d} stars exhaustively checked in {time.time()-t0:.2f}s)",
         flush=True,
     )
 
@@ -489,117 +708,8 @@ def stage4_exhaustive_pure_int_verification(adjs5, orb5_idx, aut5_maps, W_canon_
     gid_step = max(1, n5 // 64)
 
     for gid, a5 in enumerate(adjs5):
-        forb = build_pair_forb(a5)
-        maps = aut5_maps[gid]
-        u_cols = maps[0][2]
-        f01, f02, f03, f04 = forb[0][1], forb[0][2], forb[0][3], forb[0][4]
-        f12, f13, f14 = forb[1][2], forb[1][3], forb[1][4]
-        f23, f24 = forb[2][3], forb[2][4]
-        f34 = forb[3][4]
-        single_aut = (len(maps) == 1)
-        seen = None if single_aut else set()
-        gid_exts = []
-
-        lim0 = min(7, u_cols + 1)
-        for c0 in range(lim0):
-            u1 = u_cols + 1 if c0 == u_cols else u_cols
-            lim1_mask = (1 << min(7, u1 + 1)) - 1
-            m1 = (127 ^ f01[c0]) & lim1_mask
-            f02_0, f03_0, f04_0 = f02[c0], f03[c0], f04[c0]
-            t1m = m1
-            while t1m:
-                lb1 = t1m & -t1m
-                c1 = lb1.bit_length() - 1
-                t1m ^= lb1
-                u2 = u1 + 1 if c1 == u1 else u1
-                lim2_mask = (1 << min(7, u2 + 1)) - 1
-                m2 = (127 ^ (f02_0 | f12[c1])) & lim2_mask
-                f13_1, f14_1 = f03_0 | f13[c1], f04_0 | f14[c1]
-                t2m = m2
-                while t2m:
-                    lb2 = t2m & -t2m
-                    c2 = lb2.bit_length() - 1
-                    t2m ^= lb2
-                    u3 = u2 + 1 if c2 == u2 else u2
-                    lim3_mask = (1 << min(7, u3 + 1)) - 1
-                    m3 = (127 ^ (f13_1 | f23[c2])) & lim3_mask
-                    f24_2 = f14_1 | f24[c2]
-                    t3m = m3
-                    while t3m:
-                        lb3 = t3m & -t3m
-                        c3 = lb3.bit_length() - 1
-                        t3m ^= lb3
-                        u4 = u3 + 1 if c3 == u3 else u3
-                        lim4_mask = (1 << min(7, u4 + 1)) - 1
-                        m4 = (127 ^ (f24_2 | f34[c3])) & lim4_mask
-                        t4m = m4
-                        while t4m:
-                            lb4 = t4m & -t4m
-                            c4 = lb4.bit_length() - 1
-                            t4m ^= lb4
-                            total_ub += 1
-                            st = (c0, c1, c2, c3, c4)
-                            if single_aut:
-                                gid_exts.append(st)
-                            else:
-                                best_s = st
-                                for tau, mp, _ in maps:
-                                    nxt_u = u_cols
-                                    umap = [-1, -1, -1, -1, -1, -1, -1]
-                                    s0 = st[tau[0]]
-                                    if s0 < u_cols:
-                                        r0 = mp[s0]
-                                    else:
-                                        r0 = nxt_u
-                                        umap[s0] = nxt_u
-                                        nxt_u += 1
-                                    if r0 > best_s[0]:
-                                        continue
-                                    s1 = st[tau[1]]
-                                    if s1 < u_cols:
-                                        r1 = mp[s1]
-                                    else:
-                                        r1 = umap[s1]
-                                        if r1 == -1:
-                                            r1 = nxt_u
-                                            umap[s1] = nxt_u
-                                            nxt_u += 1
-                                    if r0 == best_s[0] and r1 > best_s[1]:
-                                        continue
-                                    s2 = st[tau[2]]
-                                    if s2 < u_cols:
-                                        r2 = mp[s2]
-                                    else:
-                                        r2 = umap[s2]
-                                        if r2 == -1:
-                                            r2 = nxt_u
-                                            umap[s2] = nxt_u
-                                            nxt_u += 1
-                                    s3 = st[tau[3]]
-                                    if s3 < u_cols:
-                                        r3 = mp[s3]
-                                    else:
-                                        r3 = umap[s3]
-                                        if r3 == -1:
-                                            r3 = nxt_u
-                                            umap[s3] = nxt_u
-                                            nxt_u += 1
-                                    s4 = st[tau[4]]
-                                    if s4 < u_cols:
-                                        r4 = mp[s4]
-                                    else:
-                                        r4 = umap[s4]
-                                        if r4 == -1:
-                                            r4 = nxt_u
-                                            umap[s4] = nxt_u
-                                            nxt_u += 1
-                                    cand = (r0, r1, r2, r3, r4)
-                                    if cand < best_s:
-                                        best_s = cand
-                                if best_s not in seen:
-                                    seen.add(best_s)
-                                    gid_exts.append(best_s)
-
+        gid_exts, n_ub = enumerate_dedup_stars(a5, aut5_maps[gid])
+        total_ub += n_ub
         if not gid_exts:
             continue
         m_ext = len(gid_exts)
@@ -806,7 +916,7 @@ def main():
 
     orbits5, adjs5, orb5_idx, aut5_maps, rid_of, W_canon_num, beta, c_bad = stage1_reconstruct_k5_and_rows(y_orb_int)
     stage2_finite_graph_balance_audit(adjs5, orb5_idx, rid_of, W_canon_num, beta, y_orb_int)
-    stage3_crosscheck_bitmask_pruner(adjs5)
+    stage3_crosscheck_bitmask_pruner(adjs5, aut5_maps)
     g_min = stage4_exhaustive_pure_int_verification(adjs5, orb5_idx, aut5_maps, W_canon_num, cert)
     stage5_thresholds_and_corollaries(g_min, beta, c_bad, cert)
 
