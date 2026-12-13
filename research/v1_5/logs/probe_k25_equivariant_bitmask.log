@@ -1,0 +1,33 @@
+[Step 3: Fast Pure-Python Bitmask MRV Solver for Class A (m = 6)]
+
+[0] Sanity Checks (Empty-forb SAT reconstruction + Known UNSAT K25 Z6/S3 trivial):
+  [SANITY K25 Z4 trivial | EMPTY_FORB] *** SAT FOUND in 0.013s (orbs=78, tris=578, nodes=137)!! ***
+    [SANITY PASS] (SANITY_K25_Z4_empty, n=25): balanced=True
+  [SANITY K25 Z6 trivial | FORB_FA] UNSAT trivially (orb 21 deg > 4) in 0.002s
+  [SANITY K25 S3 trivial | FORB_FA] UNSAT trivially (orb 22 deg > 4) in 0.002s
+
+[Part A] Cyclic Z_37, Z_49, Z_61 (FORB_FA and CORE7):
+  [CYCLIC Z_37 | FORB_FA] UNSAT in 0.287s (nodes=22184, aut_reps=[0, 3])
+  [CYCLIC Z_37 | CORE7] UNSAT in 4.241s (nodes=317744, aut_reps=[0, 3])
+  [CYCLIC Z_49 | FORB_FA] UNSAT in 4.586s (nodes=338194, aut_reps=[0, 3])
+  [CYCLIC Z_49 | CORE7] TIMEOUT in 15.007s (nodes=804877, aut_reps=[0, 3])
+  [CYCLIC Z_61 | FORB_FA] TIMEOUT in 15.021s (nodes=918541, aut_reps=[0, 3])
+  [CYCLIC Z_61 | CORE7] TIMEOUT in 15.010s (nodes=713744, aut_reps=[0, 3])
+
+[Part B] Group-Equivariant K_25 (1+24) and K_37 (1+36) (FORB_FA):
+  [K25 Z4 trivial | FORB_FA] TIMEOUT in 30.094s (orbs=78, tris=578, nodes=270336)
+  [K25 Z4->ord2 | FORB_FA] TIMEOUT in 30.002s (orbs=78, tris=578, nodes=265216)
+  [K25 Z2xZ2 trivial | FORB_FA] TIMEOUT in 30.006s (orbs=84, tris=584, nodes=257024)
+  [K25 Z2xZ2->(ord2,id) | FORB_FA] TIMEOUT in 30.116s (orbs=84, tris=584, nodes=269312)
+  [K25 Z3 trivial | FORB_FA] TIMEOUT in 30.067s (orbs=100, tris=764, nodes=326656)
+  [K25 Z3->ord3 | FORB_FA] TIMEOUT in 30.109s (orbs=100, tris=764, nodes=233472)
+  [K25 Z6->ord3 | FORB_FA] TIMEOUT in 30.092s (orbs=52, tris=384, nodes=324608)
+  [K25 Z6->ord2 | FORB_FA] UNSAT at initial degree check (0.004s)
+  [K25 S3 faithful | FORB_FA] TIMEOUT in 30.097s (orbs=56, tris=388, nodes=270336)
+  [K37 Z6 trivial | FORB_FA] TIMEOUT in 30.077s (orbs=114, tris=1296, nodes=187392)
+  [K37 Z6->ord3 | FORB_FA] TIMEOUT in 30.176s (orbs=114, tris=1296, nodes=200704)
+  [K37 Z6->ord2 | FORB_FA] TIMEOUT in 30.077s (orbs=114, tris=1296, nodes=186368)
+  [K37 S3 trivial | FORB_FA] TIMEOUT in 30.129s (orbs=120, tris=1302, nodes=189440)
+  [K37 S3 faithful | FORB_FA] TIMEOUT in 30.147s (orbs=120, tris=1302, nodes=171008)
+
+Completed Step 3 in 445.37s. Genuine Class A SAT hits: []

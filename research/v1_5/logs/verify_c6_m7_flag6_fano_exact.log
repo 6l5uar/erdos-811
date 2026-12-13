@@ -1,0 +1,19 @@
+[Zero-Float Exact Verifier: 6-Vertex Flag6 C_6 (m = 7)]
+
+=== Verifying K3_Orb14_Fano (mode=K3) ===
+  Re-enumerated K5=219, K6=5935 (C6-free=5895, C6-cont=40) in 46.86s
+  [PASS] K_8 (F_2^3) exact finite-graph balance identity: 0 Fraction residual on all 7665 rows!
+  [PASS] K3_Orb14_Fano::y_stability: mu=533.261905 (22397/42), beta_max=11245.14, C_c6=4553.7421, C_bad=8202.00 | forces rainbow C_6 (density>=0.104828) for t>=4 (n>=29); tri-defect tol delta_0=0.005753
+  [PASS] K3_Orb14_Fano::y_threshold: mu=99.333333 (298/3), beta_max=301.86, C_c6=24089.1905, C_bad=64989.71 | forces rainbow C_6 (density>=0.004107) for t>=2 (n>=15); tri-defect tol delta_0=0.000152
+
+=== Verifying P3_Orb14_Fano (mode=P3) ===
+  Re-enumerated K5=142, K6=4300 (C6-free=4300, C6-cont=0) in 24.12s
+  [PASS] P3_Orb14_Fano::y_stability: mu=5229.761905 (109825/21), beta_max=-20920.00, C_c6=0.0000, C_bad=4285.71 | forces non-F rainbow P_3 (4-set frac >= 0.052363) for ALL t>=1 (n>=8)
+  [PASS] P3_Orb14_Fano::y_threshold: mu=22857.142857 (160000/7), beta_max=-228571.43, C_c6=0.0000, C_bad=42857.14 | forces non-F rainbow P_3 (4-set frac >= 0.041026) for ALL t>=1 (n>=8)
+
+=== Verifying P3_Orb13_K6lift (mode=P3) ===
+  Re-enumerated K5=175, K6=4455 (C6-free=4455, C6-cont=0) in 19.47s
+  [PASS] P3_Orb13_K6lift::y_stability: mu=4996.857143 (34978/7), beta_max=-17142.86, C_c6=0.0000, C_bad=5714.29 | forces non-F rainbow P_3 (4-set frac >= 0.048267) for ALL t>=1 (n>=8)
+  [PASS] P3_Orb13_K6lift::y_threshold: mu=22857.142857 (160000/7), beta_max=-228571.43, C_c6=0.0000, C_bad=42857.14 | forces non-F rainbow P_3 (4-set frac >= 0.041026) for ALL t>=1 (n>=8)
+
+ALL FLAG6 C_6 (m = 7) EXACT CERTIFICATES VERIFIED IN PURE FRACTION IN 109.82s!

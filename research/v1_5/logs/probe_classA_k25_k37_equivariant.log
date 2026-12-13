@@ -1,0 +1,32 @@
+[Stage 1A: Exact Cyclic & Group-Equivariant Class A Solver on K_25 / K_37 / K_49]
+  |Aut(FA)|=6: ord2=(0, 2, 1, 3, 5, 4), ord3=(1, 2, 0, 4, 5, 3)
+
+[1] Exact Cyclic MILPs (Z_37, Z_49):
+  [CYCLIC Z_37 | FORB_FA]: status=2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)) in 18.98s (vars=108, cons=5785)
+  [CYCLIC Z_37 | CORE7]: status=2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)) in 14.90s (vars=108, cons=4057)
+  [CYCLIC Z_49 | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 25.01s (vars=144, cons=10591)
+  [CYCLIC Z_49 | CORE7]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 15.01s (vars=144, cons=7423)
+
+[2] K_25 (1 + 24) Group-Equivariant MILPs:
+  [K25 Z4 trivial | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 15.34s (vars=468, cons=34260)
+  [K25 Z4->ord2 | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 15.19s (vars=468, cons=34500)
+  [K25 Z2xZ2 trivial | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 25.08s (vars=504, cons=34626)
+  [K25 Z2xZ2->(ord2,id) | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 25.07s (vars=456, cons=29274)
+  [K25 Z3 trivial | FORB_FA]: status=2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)) in 0.12s (vars=600, cons=45834)
+  [K25 Z3->ord3 | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 15.46s (vars=600, cons=46098)
+  [K25 Z6 trivial | FORB_FA]: status=2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)) in 0.12s (vars=312, cons=22442)
+  [K25 Z6->ord3 | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 15.05s (vars=312, cons=22934)
+  [K25 Z6->ord2 | FORB_FA]: status=2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)) in 0.05s (vars=296, cons=20978)
+  [K25 S3 trivial | FORB_FA]: status=2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)) in 0.06s (vars=336, cons=22926)
+  [K25 S3 faithful | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 15.04s (vars=288, cons=17898)
+  [K25 Z2->ord2 | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 25.14s (vars=888, cons=63738)
+  [K25 Z2 trivial | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 25.15s (vars=936, cons=69234)
+
+[3] K_37 (1 + 36) Group-Equivariant MILPs:
+  [K37 Z6 trivial | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 20.23s (vars=684, cons=76896)
+  [K37 Z6->ord3 | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 20.19s (vars=684, cons=77634)
+  [K37 Z6->ord2 | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 20.22s (vars=660, cons=73260)
+  [K37 S3 trivial | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 20.23s (vars=720, cons=77622)
+  [K37 S3 faithful | FORB_FA]: status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)) in 20.18s (vars=648, cons=65760)
+
+Completed Stage 1A in 351.94s

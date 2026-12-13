@@ -1,0 +1,57 @@
+[Step 1: Extending Flag6 Pure-LP Engine to Orb14_Fano, Orb13_K6lift, Orb11_6666222]
+  Orb14_Fano    : |F|= 7, degs=[3, 3, 3, 3, 3, 3, 3], |Aut(F)|=168
+  Orb13_K6lift  : |F|=10, degs=[5, 5, 5, 5, 5, 5, 0], |Aut(F)|=60
+  Orb11_6666222 : |F|=10, degs=[6, 6, 6, 6, 2, 2, 2], |Aut(F)|=24
+
+==================================================================
+[Orb14_Fano | mode=P3] |F|=7, |Aut(F)|=168
+  K_3 orbits: 4 (0.02s)
+  K_4 orbits: 16 (0.05s)
+  K_5 orbits: 142 (0.47s)
+  K_6 orbits: 4300 (23.88s)
+  Verified all K_6 (4300): C6-free=4300, C6-containing=0 (24.05s)
+  Balance matrix A_c6f_nz shape = (4970, 4300) (31.41s)
+  Direct Farkas dual LP (0.81s): status=0, max_gap=5.23002421307507
+  >>> PURE-LP INFEASIBLE!! min_c6f=5.23002421, nnz(y)=4970/4970 <<<
+  On C6-containing (0 orbs): min=0.000000, max=0.000000, <0 count=0
+
+==================================================================
+[Orb13_K6lift | mode=P3] |F|=10, |Aut(F)|=60
+  K_3 orbits: 8 (0.01s)
+  K_4 orbits: 28 (0.05s)
+  K_5 orbits: 175 (0.62s)
+  K_6 orbits: 4455 (19.69s)
+  Verified all K_6 (4455): C6-free=4455, C6-containing=0 (19.86s)
+  Balance matrix A_c6f_nz shape = (6125, 4455) (25.17s)
+  Direct Farkas dual LP (1.32s): status=0, max_gap=4.997540614591974
+  >>> PURE-LP INFEASIBLE!! min_c6f=4.99754061, nnz(y)=6125/6125 <<<
+  On C6-containing (0 orbs): min=0.000000, max=0.000000, <0 count=0
+
+==================================================================
+[Orb11_6666222 | mode=P3] |F|=10, |Aut(F)|=24
+  K_3 orbits: 11 (0.01s)
+  K_4 orbits: 62 (0.02s)
+  K_5 orbits: 918 (0.53s)
+  K_6 orbits: 60000 [ORBIT CAP REACHED] (45.39s)
+
+==================================================================
+[Orb13_K6lift | mode=K3] |F|=10, |Aut(F)|=60
+  K_3 orbits: 6 (0.01s)
+  K_4 orbits: 42 (0.06s)
+  K_5 orbits: 713 (1.70s)
+  K_6 orbits: 23715 [TIMEOUT] (120.00s)
+
+==================================================================
+[Orb11_6666222 | mode=K3] |F|=10, |Aut(F)|=24
+  K_3 orbits: 8 (0.01s)
+  K_4 orbits: 85 (0.03s)
+  K_5 orbits: 2110 (1.19s)
+  K_6 orbits: 60000 [ORBIT CAP REACHED] (79.02s)
+
+=== Step 1 Summary ===
+  {'name': 'Orb14_Fano', 'mode': 'P3', 'status': 'INFEASIBLE', 'n_all': 4300, 'n_c6f': 4300, 'n_c6c': 0, 'mu': 5.230024213075058, 'nnz_y': 4970, 'm_rows': 4970, 'min_c6': 0.0, 'max_c6': 0.0, 'neg_c6': 0}
+  {'name': 'Orb13_K6lift', 'mode': 'P3', 'status': 'INFEASIBLE', 'n_all': 4455, 'n_c6f': 4455, 'n_c6c': 0, 'mu': 4.997540614590465, 'nnz_y': 6125, 'm_rows': 6125, 'min_c6': 0.0, 'max_c6': 0.0, 'neg_c6': 0}
+  {'name': 'Orb11_6666222', 'mode': 'P3', 'status': 'ABORTED_ENUM'}
+  {'name': 'Orb13_K6lift', 'mode': 'K3', 'status': 'ABORTED_ENUM'}
+  {'name': 'Orb11_6666222', 'mode': 'K3', 'status': 'ABORTED_ENUM'}
+Total elapsed: 305.30s

@@ -1,0 +1,11 @@
+[Stage 2A: 6-Vertex Flag6 Prototype for C_6 (m = 7) on Fano (Orb 14)]
+  K_3 Fano-consistent orbits: 3 (0.01s)
+  K_4 Fano-consistent orbits: raw_ext=181 -> 20 orbits (0.03s)
+  K_5 Fano-consistent orbits: raw_ext=2202 -> 219 orbits (0.62s)
+  K_6 Fano-consistent C6-free orbits: raw_ext=49251 -> 5895 orbits (40.15s)
+  K_8 (F_2^3) induced K_6 sanity: 28/28 in C6-free orbits (1 distinct orbits)
+
+[Step 2: Exact Flag6(Fano) Balance Matrix & PSD Blocks (N_6 = 5895)]
+  5-vertex types=219, raw balance rows=(7665, 5895) (9.11s)
+  K_8 sanity ||A_raw @ p_k8||_inf = 1.904762e-01
+  Independent balance rank = 2187 (+1 norm = 2188) (63.36s)

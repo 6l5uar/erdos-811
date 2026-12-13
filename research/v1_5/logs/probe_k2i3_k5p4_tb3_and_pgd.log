@@ -1,0 +1,21 @@
+[Part 1: Balanced 7-Graphon PGD for K_2 + I_3 and K_5 - P_4 (k = 8, 10, 12)]
+  K2+I3 grad check: fd=-2.512866e-02, an=-2.512866e-02, rel_err=7.68e-12
+  K5-P4 grad check: fd=-2.522885e-02, an=-2.522885e-02, rel_err=1.76e-12
+  Uniform 7-edge rainbow hom density = 0.006120
+
+  --- PGD for K2+I3 (m=7) ---
+    k= 8 (6x250 steps, 3.3s): min_Phi=6.120173e-03 (ratio=1.00004, col_e=8.7e-10, deg_e=3.9e-10)
+    k=10 (6x250 steps, 3.6s): min_Phi=6.119975e-03 (ratio=1.00001, col_e=8.5e-11, deg_e=5.3e-11)
+    k=12 (6x250 steps, 3.9s): min_Phi=6.119818e-03 (ratio=0.99999, col_e=6.3e-11, deg_e=3.5e-11)
+
+  --- PGD for K5-P4 (m=7) ---
+    k= 8 (6x250 steps, 24.3s): min_Phi=6.121951e-03 (ratio=1.00034, col_e=3.1e-11, deg_e=1.9e-11)
+    k=10 (6x250 steps, 47.9s): min_Phi=6.120752e-03 (ratio=1.00014, col_e=1.2e-10, deg_e=7.6e-11)
+    k=12 (6x250 steps, 77.6s): min_Phi=6.120489e-03 (ratio=1.00010, col_e=2.4e-11, deg_e=1.5e-11)
+
+[Part 2: Coupled 3-Marginal TB3 Triangle-Attachment Separation Inside Flag5(7) for K_2 + I_3]
+  Flag5(7)+3wTB solve: status=FEASIBLE worst_eig=-5.25e-17
+  Sampled 160 coherent TB3 tensor outer-products in dim=120; testing LP separation of v_mono(p*)...
+  Mono-TB3 outer-product L1 separation gap from v_mono(p*): 8.068235e-01 (status=0) (20.4s)
+
+Completed Stage 2B in 180.93s

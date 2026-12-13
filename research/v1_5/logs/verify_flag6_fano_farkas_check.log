@@ -1,0 +1,8 @@
+  K_4 ALL Fano-consistent orbits: 20 (0.03s)
+  K_5 ALL Fano-consistent orbits: 219 (0.57s)
+  K_6 ALL Fano-consistent orbits: 5935 (37.47s)
+  Total ALL Fano K6 = 5935, C6-free = 5895
+  EXACT K_8 (n=8) finite identity max |A p - B p5/(n-5)| = 6.384e-16 (expect ~0!!)
+  Direct Farkas dual LP (2.37s): status=0, max_gap=0.5336785604137433
+  >>> VERIFIED EXACT FARKAS CERTIFICATE: min_j (A^T y)[j] = 5.33678560e-01 > 0, max |y| = 1.0000, nnz(y) = 7665 <<<
+  On C_6-CONTAINING Fano orbits (40 orbs): min=-4.553790, max=2.404242, <0 count=32

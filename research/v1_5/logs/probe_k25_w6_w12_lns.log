@@ -1,0 +1,25 @@
+[Stage 1B: Unconstrained K_25 W_6/W_{12} Soft-Penalty SA & Exact MILP-LNS]
+
+[Engine 1: Soft-Penalty WalkSAT/SA on K_25 (FORB_FA)]
+  W6_blowup_0     : best_bal0_FORB= 473, best_pair(forb,bal)=(74, 38)
+  W6_blowup_1     : best_bal0_FORB=1000000000, best_pair(forb,bal)=(82, 42)
+  W6_blowup_2     : best_bal0_FORB=1000000000, best_pair(forb,bal)=(78, 44)
+  W6_blowup_3     : best_bal0_FORB=1000000000, best_pair(forb,bal)=(78, 52)
+  W12_blowup_0    : best_bal0_FORB=1000000000, best_pair(forb,bal)=(81, 40)
+  W12_blowup_1    : best_bal0_FORB=1000000000, best_pair(forb,bal)=(85, 40)
+  W12_blowup_2    : best_bal0_FORB=1000000000, best_pair(forb,bal)=(76, 40)
+  W12_blowup_3    : best_bal0_FORB= 517, best_pair(forb,bal)=(81, 42)
+  Random_cyclic_0 : best_bal0_FORB= 600, best_pair(forb,bal)=(521, 92)
+  Random_cyclic_1 : best_bal0_FORB= 608, best_pair(forb,bal)=(511, 110)
+  Random_cyclic_2 : best_bal0_FORB= 800, best_pair(forb,bal)=(552, 118)
+  Random_cyclic_3 : best_bal0_FORB= 850, best_pair(forb,bal)=(545, 92)
+
+[Engine 2: Exact HiGHS MILP-LNS around best SA state (FORB=473)]
+  LNS window 0 (free=[5, 3, 11, 16, 9, 8]): val=612
+  LNS window 1 (free=[17, 6, 11, 2, 15, 0]): val=578
+  LNS window 2 (free=[19, 1, 8, 3, 17, 11]): val=695
+  LNS window 3 (free=[6, 9, 7, 5, 20, 15]): val=579
+  LNS window 4 (free=[7, 9, 20, 4, 21, 3]): val=647
+  LNS window 5 (free=[14, 0, 4, 2, 12, 21]): val=582
+
+Completed Stage 1B in 56.24s (best bal=0 FORB_FA = 473)

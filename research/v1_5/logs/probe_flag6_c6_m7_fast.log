@@ -1,0 +1,9 @@
+[Stage 2A Fast: 6-Vertex Flag6(Fano) C_6-Free m = 7 LP + Type-2 + Type-4 SDP]
+  K_3 Fano-consistent orbits: 3 (0.01s)
+  K_4 Fano-consistent orbits: raw_ext=181 -> 20 orbits (0.03s)
+  K_5 Fano-consistent orbits: raw_ext=2202 -> 219 orbits (0.58s)
+  K_6 Fano-consistent C6-free orbits: raw_ext=49251 -> 5895 orbits (37.58s)
+  K_8 (F_2^3) induced K_6 sanity: 28/28 in C6-free orbits (1 distinct orbits)
+  Sparse A_eq=(2188, 5895), nnz=324540 (built in 55.85s)
+  Pure LP feasibility check (highs-ipm): success=False (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is Infeasible)) (12.63s)
+  >>> PURE LP ALREADY INFEASIBLE FOR FLAG6(FANO)!! <<<
