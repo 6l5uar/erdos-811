@@ -1,0 +1,19 @@
+[Zero-Float Exact Verifier: UNCONDITIONAL Flag6 Proof of Core6_222233a (m = 7)]
+[1/5] Reconstructing 1,281 K_5 Orbits & 30,408 Aut(K_5)-Compressed Rows (Zero-Float)
+  [PASS] Burnside-verified 1,281 orbits, 30,408 rows, full S_5 x S_7 invariance (4.49s)
+
+[2/5] Exact Row-by-Row Balance Identity Audit (K_8 F_2^3 & Cyclic K_15)
+  [PASS] K_8 (F_2^3) : balanced, LHS == RHS == 128/7, 0 Fraction residual across ALL 30,408 rows
+  [PASS] Cyclic K_15 : balanced, LHS == RHS == -1984/143, 0 Fraction residual across ALL 30,408 rows
+
+[3/5] Exhaustive 7^5 = 16,807 Brute-Force Cross-Check & Full Aut x S_{7-u_cols} Orbit Expansion
+  [PASS] Exact set equality & full orbit expansion on ALL 13 diverse gids covering ALL u_cols in 1..7 (218,491 stars checked in 26.31s)
+
+[4/5] Exhaustive Pure-Integer Verification Across ALL 5,896,078 Core6_222233a-Free K_6 Extensions
+  [PASS] Exhaustively audited ALL 7,507,531 ub / 5,896,078 dedup extensions: g_min_int = +282, violators = 0, 123 spot + 4 min witnesses uncached-verified (96.87s)
+
+[5/5] Exact Threshold t_0 = 20 (n_0 = 141) & Density Bounds (Zero-Float)
+  [PASS] mu = 47/7, beta_max = 6313/7, c_bad = 7978/7
+  [PASS] Sharp threshold: t = 19 fails (-250/903), t_0 = 20 (n_0 = 141) passes (margin = 79/952)
+  [PASS] rho(t_0=20) >= 79/1091400 (0.00724%), asymp rho >= 47/8025 (0.5857%)
+  ALL 5 ZERO-FLOAT STAGES PASSED FOR Core6_222233a (m = 7) IN 128.23s!

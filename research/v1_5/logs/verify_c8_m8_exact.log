@@ -29,4 +29,4 @@
   EXACT factorized t_0 = 17,863 (n_0 = 142,905) [sharp at t_0-1]
   Error budget at t_0=17,863: UB_eps=0.000827, mob_sub=0.000846, nonsimple=0.001000
 
-ALL C_8 (m = 8) ZERO-FLOAT VERIFICATION STAGES PASSED (0 floats) in 8.97s!
+ALL C_8 (m = 8) ZERO-FLOAT VERIFICATION STAGES PASSED (0 floats) in 18.30s!
