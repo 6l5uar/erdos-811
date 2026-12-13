@@ -1,14 +1,16 @@
 """
 Master Verification Runner for Erdős #811 (v1.5-dev).
 
-Runs all four zero-float pure-Fraction/int exact certificate verifiers plus
-the pure-Fraction elementary C_6 (m >= 9) verifier in research/v1_5/:
+Runs all five zero-float pure-Fraction/int exact certificate verifiers plus
+the pure-Fraction elementary C_6 (m >= 9) and C_k / C_7 verifiers in research/v1_5/:
 
   1. verifiers/verify_k23_m6_exact.py         (K_{2,3}, m=6, n_0=6,288)
   2. verifiers/verify_c6_m8_exact.py          (C_6, m=8, t_0=6,722, n_0=53,777)
   3. verifiers/verify_k3c4_m7_exact.py        (K_3 + C_4, m=7, t_0=1,285,577,868, n_0=8,999,045,077)
   4. verifiers/verify_k5p4_m7_mono_exact.py   (K_5 - P_4, m=7, M(G) > 1/2500 for n >= 9,924)
-  5. builders/phase7_c6_m8_m9_breakthrough.py (C_6 for ALL m >= 9; Part A-C audit)
+  5. verifiers/verify_c7_ck_uniform_exact.py  (C_k >= 2k-4, C_7 m=11, t_0=77)
+  6. verifiers/verify_c7_m10_exact.py         (C_7, m=10, t_0=1,266, n_0=12,661)
+  7. builders/phase7_c6_m8_m9_breakthrough.py (C_6 for ALL m >= 9; Part A-C audit)
 
 Usage:
   python research/v1_5/run_all_verifiers.py
@@ -29,6 +31,7 @@ CHECKS = [
     ("K3_disj_C4 (m=7) zero-float verifier",     os.path.join(V15_DIR, "verifiers", "verify_k3c4_m7_exact.py"), "verify_k3c4_m7_exact.log"),
     ("K5_minus_P4 (m=7) zero-float verifier",    os.path.join(V15_DIR, "verifiers", "verify_k5p4_m7_mono_exact.py"), "verify_k5p4_m7_mono_exact.log"),
     ("C_k (m>=2k-2) & C_7 (m=11) exact verifier", os.path.join(V15_DIR, "verifiers", "verify_c7_ck_uniform_exact.py"), "verify_c7_ck_uniform_exact.log"),
+    ("C_7 (m=10) zero-float proof-tree verifier", os.path.join(V15_DIR, "verifiers", "verify_c7_m10_exact.py"), "verify_c7_m10_exact.log"),
     ("C_6 (m>=9) + m=8 Part B-C suite",          os.path.join(V15_DIR, "builders", "phase7_c6_m8_m9_breakthrough.py"), "phase7_c6_m8_m9.log"),
 ]
 

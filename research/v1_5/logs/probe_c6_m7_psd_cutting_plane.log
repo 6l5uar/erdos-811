@@ -1,0 +1,68 @@
+[Stage 9B: PSD + NN (S = P + N) Cutting-Plane Stability Probe for C_6 at m = 7]
+
+=== Orb 8 | P*=I7 | ind=1-I7 ===
+  -- alpha = 1.00 --
+    rnd= 0: max c0=1.000000, lam_min(P)=-2.243e+02, tr(P)=195.51, min(N)=-3.072e-12 (0.38s)
+    rnd= 1: max c0=1.000000, lam_min(P)=-1.507e+02, tr(P)=200.00, min(N)=-1.306e-11 (1.38s)
+    rnd= 2: max c0=1.000000, lam_min(P)=-1.300e+02, tr(P)=200.00, min(N)=-2.630e-12 (1.87s)
+    rnd= 3: max c0=1.000000, lam_min(P)=-6.953e+01, tr(P)=200.00, min(N)=-5.248e-11 (2.52s)
+    rnd= 4: max c0=1.000000, lam_min(P)=-8.420e+01, tr(P)=200.00, min(N)=-6.736e-12 (2.96s)
+    rnd= 5: max c0=1.000000, lam_min(P)=-8.925e+01, tr(P)=200.00, min(N)=-4.265e-10 (3.37s)
+    rnd= 6: max c0=1.000000, lam_min(P)=-3.762e+01, tr(P)=200.00, min(N)=-2.517e-09 (3.56s)
+    rnd= 7: max c0=1.000000, lam_min(P)=-3.472e+01, tr(P)=200.00, min(N)=-8.999e-10 (3.90s)
+    rnd= 8: max c0=1.000000, lam_min(P)=-2.460e+01, tr(P)=155.97, min(N)=-9.523e-12 (4.20s)
+    rnd= 9: LP FAILED (3.66s): Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Feasible)
+  -- alpha = 1.50 --
+    rnd= 0: max c0=1.000000, lam_min(P)=-2.180e+02, tr(P)=198.65, min(N)=-1.650e-11 (0.43s)
+    rnd= 1: max c0=1.000000, lam_min(P)=-6.866e+01, tr(P)=102.80, min(N)=-1.413e-11 (1.25s)
+    rnd= 2: max c0=1.000000, lam_min(P)=-1.076e+02, tr(P)=200.00, min(N)=-2.173e-12 (1.79s)
+    rnd= 3: max c0=1.000000, lam_min(P)=-5.765e+01, tr(P)=132.72, min(N)=-2.617e-11 (2.16s)
+    rnd= 4: max c0=1.000000, lam_min(P)=-7.190e+01, tr(P)=200.00, min(N)=-1.183e-11 (2.83s)
+    rnd= 5: max c0=1.000000, lam_min(P)=-5.188e+01, tr(P)=200.00, min(N)=-1.301e-11 (2.96s)
+    rnd= 6: max c0=1.000000, lam_min(P)=-4.606e+01, tr(P)=200.00, min(N)=-1.797e-11 (3.54s)
+    rnd= 7: max c0=1.000000, lam_min(P)=-3.709e+01, tr(P)=200.00, min(N)=-1.307e-11 (4.40s)
+    rnd= 8: max c0=1.000000, lam_min(P)=-2.451e+01, tr(P)=136.81, min(N)=-1.553e-11 (4.24s)
+    rnd= 9: LP FAILED (4.17s): Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Feasible)
+
+=== Orb 7 | P*=I7 | ind=1-I7 ===
+  -- alpha = 1.50 --
+    rnd= 0: max c0=1.000000, lam_min(P)=-2.306e+02, tr(P)=200.00, min(N)=-3.820e-11 (1.19s)
+    rnd= 1: max c0=1.000000, lam_min(P)=-1.510e+02, tr(P)=200.00, min(N)=-1.773e-11 (1.84s)
+    rnd= 2: max c0=1.000000, lam_min(P)=-1.010e+02, tr(P)=200.00, min(N)=-4.217e-11 (2.37s)
+    rnd= 3: max c0=1.000000, lam_min(P)=-1.109e+02, tr(P)=200.00, min(N)=-1.486e-11 (2.92s)
+    rnd= 4: max c0=1.000000, lam_min(P)=-5.596e+01, tr(P)=200.00, min(N)=-1.077e-11 (4.03s)
+    rnd= 5: max c0=1.000000, lam_min(P)=-5.073e+01, tr(P)=200.00, min(N)=-1.788e-11 (5.07s)
+    rnd= 6: max c0=1.000000, lam_min(P)=-5.309e+01, tr(P)=200.00, min(N)=-1.299e-11 (5.96s)
+    rnd= 7: LP FAILED (4.44s): Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Feasible)
+
+=== Orb 14 (Fano) | P*=I7 | ind=1-I7 ===
+  -- alpha = 1.50 --
+    rnd= 0: max c0=1.000000, lam_min(P)=-2.217e+02, tr(P)=200.00, min(N)=-3.698e-11 (1.71s)
+    rnd= 1: max c0=1.000000, lam_min(P)=-1.401e+02, tr(P)=200.00, min(N)=-1.421e-11 (2.69s)
+    rnd= 2: max c0=1.000000, lam_min(P)=-7.677e+01, tr(P)=200.00, min(N)=-2.744e-11 (3.19s)
+    rnd= 3: max c0=1.000000, lam_min(P)=-5.357e+01, tr(P)=200.00, min(N)=-4.029e-12 (3.93s)
+    rnd= 4: max c0=1.000000, lam_min(P)=-4.302e+01, tr(P)=200.00, min(N)=-7.896e-12 (4.45s)
+    rnd= 5: max c0=1.000000, lam_min(P)=-3.897e+01, tr(P)=200.00, min(N)=-1.638e-11 (4.91s)
+    rnd= 6: max c0=1.000000, lam_min(P)=-3.255e+01, tr(P)=200.00, min(N)=-7.361e-12 (5.58s)
+    rnd= 7: LP FAILED (1.20s): Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Feasible)
+
+=== Orb 14 (Fano) | P*=p14_alt | ind=1-P* ===
+  -- alpha = 1.55 --
+    rnd= 0: max c0=1.000000, lam_min(P)=-2.330e+02, tr(P)=200.00, min(N)=-3.305e-10 (1.77s)
+    rnd= 1: max c0=1.000000, lam_min(P)=-1.019e+02, tr(P)=200.00, min(N)=-4.488e-11 (2.70s)
+    rnd= 2: max c0=1.000000, lam_min(P)=-7.377e+01, tr(P)=200.00, min(N)=-2.043e-11 (3.33s)
+    rnd= 3: max c0=1.000000, lam_min(P)=-5.599e+01, tr(P)=200.00, min(N)=-7.189e-12 (3.84s)
+    rnd= 4: max c0=1.000000, lam_min(P)=-3.713e+01, tr(P)=200.00, min(N)=-8.302e-12 (4.87s)
+    rnd= 5: max c0=1.000000, lam_min(P)=-4.149e+01, tr(P)=200.00, min(N)=-6.601e-10 (5.01s)
+    rnd= 6: max c0=1.000000, lam_min(P)=-4.407e+01, tr(P)=200.00, min(N)=-9.273e-12 (5.54s)
+
+=== Orb 14 (Fano) | P*=p14_alt | ind_cross ===
+  Global 180s budget reached; stopping.
+
+=== Stage 9B Summary ===
+  Orb 8 | P*=I7 | ind=1-I7 | alpha=1.00 -> LP_FAIL(Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Feasible)) (c0=1.0, lam_min=-24.602702057083203, max_viol=None)
+  Orb 8 | P*=I7 | ind=1-I7 | alpha=1.50 -> LP_FAIL(Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Feasible)) (c0=1.0, lam_min=-24.51158737202764, max_viol=None)
+  Orb 7 | P*=I7 | ind=1-I7 | alpha=1.50 -> LP_FAIL(Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Feasible)) (c0=1.0, lam_min=-53.09198289915762, max_viol=None)
+  Orb 14 (Fano) | P*=I7 | ind=1-I7 | alpha=1.50 -> LP_FAIL(Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Feasible)) (c0=1.0, lam_min=-32.55494404981039, max_viol=None)
+  Orb 14 (Fano) | P*=p14_alt | ind=1-P* | alpha=1.55 -> BUDGET_CAP (c0=1.0, lam_min=-44.069166888474285, max_viol=None)
+Completed Stage 9B in 182.52s

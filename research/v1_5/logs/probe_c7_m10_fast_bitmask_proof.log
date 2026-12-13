@@ -1,0 +1,77 @@
+[Stage 9A: Fast Bitmask + vc_arr Exhaustive Proof for C_7 at m = 10 (|F| >= 21, ALL tau >= 1)]
+  [Step 1] tau = 1 exact proof: ok=True, survivors_checked=1 (0.21s)
+  [Step 2] Enumerated 8580 raw -> 1785 maximal -> 812 canonical classes (0.53s)
+  [Step 3] Sanity checks PASSED (0.08s): bitmask vc_sum == exact_vc_sum_over_U; m=9 (|F0|=40) recovered size-14 witness in 28 nodes (vc=10, |T3|=13)
+    [Progress 100/812] (0.14s) stats={'INFEASIBLE': 100}, total_nodes=100
+    [Progress 200/812] (0.30s) stats={'INFEASIBLE': 200}, total_nodes=212
+    [Progress 300/812] (0.47s) stats={'INFEASIBLE': 300}, total_nodes=388
+    [Progress 400/812] (0.67s) stats={'INFEASIBLE': 400}, total_nodes=739
+    [Progress 500/812] (0.91s) stats={'INFEASIBLE': 500}, total_nodes=1287
+    [Progress 600/812] (1.19s) stats={'INFEASIBLE': 600}, total_nodes=2023
+    [Progress 700/812] (1.57s) stats={'INFEASIBLE': 700}, total_nodes=3021
+    Class #757 (|F0|=35) -> INFEASIBLE (nodes=20, 0.009s)
+    Class #758 (|F0|=35) -> INFEASIBLE (nodes=50, 0.013s)
+    Class #759 (|F0|=35) -> INFEASIBLE (nodes=52, 0.013s)
+    Class #760 (|F0|=35) -> INFEASIBLE (nodes=32, 0.014s)
+    Class #761 (|F0|=35) -> INFEASIBLE (nodes=22, 0.011s)
+    Class #762 (|F0|=35) -> INFEASIBLE (nodes=48, 0.015s)
+    Class #763 (|F0|=35) -> INFEASIBLE (nodes=36, 0.013s)
+    Class #764 (|F0|=35) -> INFEASIBLE (nodes=16, 0.008s)
+    Class #765 (|F0|=35) -> INFEASIBLE (nodes=34, 0.013s)
+    Class #766 (|F0|=35) -> INFEASIBLE (nodes=28, 0.011s)
+    Class #767 (|F0|=35) -> INFEASIBLE (nodes=28, 0.011s)
+    Class #768 (|F0|=35) -> INFEASIBLE (nodes=16, 0.006s)
+    Class #769 (|F0|=35) -> INFEASIBLE (nodes=34, 0.011s)
+    Class #770 (|F0|=35) -> INFEASIBLE (nodes=34, 0.012s)
+    Class #771 (|F0|=35) -> INFEASIBLE (nodes=30, 0.013s)
+    Class #772 (|F0|=36) -> INFEASIBLE (nodes=79, 0.021s)
+    Class #773 (|F0|=36) -> INFEASIBLE (nodes=31, 0.015s)
+    Class #774 (|F0|=36) -> INFEASIBLE (nodes=29, 0.012s)
+    Class #775 (|F0|=36) -> INFEASIBLE (nodes=47, 0.017s)
+    Class #776 (|F0|=36) -> INFEASIBLE (nodes=17, 0.008s)
+    Class #777 (|F0|=37) -> INFEASIBLE (nodes=18, 0.009s)
+    Class #778 (|F0|=37) -> INFEASIBLE (nodes=18, 0.008s)
+    Class #779 (|F0|=37) -> INFEASIBLE (nodes=34, 0.015s)
+    Class #780 (|F0|=37) -> INFEASIBLE (nodes=60, 0.022s)
+    Class #781 (|F0|=37) -> INFEASIBLE (nodes=98, 0.026s)
+    Class #782 (|F0|=37) -> INFEASIBLE (nodes=58, 0.021s)
+    Class #783 (|F0|=37) -> INFEASIBLE (nodes=82, 0.026s)
+    Class #784 (|F0|=37) -> INFEASIBLE (nodes=18, 0.008s)
+    Class #785 (|F0|=37) -> INFEASIBLE (nodes=32, 0.014s)
+    Class #786 (|F0|=38) -> INFEASIBLE (nodes=21, 0.011s)
+    Class #787 (|F0|=38) -> INFEASIBLE (nodes=105, 0.028s)
+    Class #788 (|F0|=39) -> INFEASIBLE (nodes=108, 0.033s)
+    Class #789 (|F0|=39) -> INFEASIBLE (nodes=106, 0.030s)
+    Class #790 (|F0|=39) -> INFEASIBLE (nodes=118, 0.028s)
+    Class #791 (|F0|=40) -> INFEASIBLE (nodes=231, 0.049s)
+    Class #792 (|F0|=40) -> INFEASIBLE (nodes=107, 0.028s)
+    Class #793 (|F0|=40) -> INFEASIBLE (nodes=87, 0.029s)
+    Class #794 (|F0|=40) -> INFEASIBLE (nodes=191, 0.039s)
+    Class #795 (|F0|=40) -> INFEASIBLE (nodes=177, 0.039s)
+    Class #796 (|F0|=40) -> INFEASIBLE (nodes=45, 0.019s)
+    Class #797 (|F0|=42) -> INFEASIBLE (nodes=243, 0.059s)
+    Class #798 (|F0|=42) -> INFEASIBLE (nodes=253, 0.055s)
+    Class #799 (|F0|=42) -> INFEASIBLE (nodes=250, 0.056s)
+    [Progress 800/812] (2.84s) stats={'INFEASIBLE': 800}, total_nodes=6985
+    Class #800 (|F0|=42) -> INFEASIBLE (nodes=73, 0.028s)
+    Class #801 (|F0|=42) -> INFEASIBLE (nodes=256, 0.060s)
+    Class #802 (|F0|=42) -> INFEASIBLE (nodes=195, 0.048s)
+    Class #803 (|F0|=43) -> INFEASIBLE (nodes=261, 0.065s)
+    Class #804 (|F0|=44) -> INFEASIBLE (nodes=263, 0.067s)
+    Class #805 (|F0|=47) -> INFEASIBLE (nodes=103, 0.039s)
+    Class #806 (|F0|=47) -> INFEASIBLE (nodes=113, 0.042s)
+    Class #807 (|F0|=49) -> INFEASIBLE (nodes=518, 0.124s)
+    Class #808 (|F0|=51) -> INFEASIBLE (nodes=552, 0.175s)
+    Class #809 (|F0|=51) -> INFEASIBLE (nodes=553, 0.153s)
+    Class #810 (|F0|=54) -> INFEASIBLE (nodes=463, 0.138s)
+    Class #811 (|F0|=61) -> INFEASIBLE (nodes=820, 0.302s)
+    [Progress 812/812] (4.08s) stats={'INFEASIBLE': 812}, total_nodes=11155
+
+  *** COMPLETE EXHAUSTIVE PROOF ACHIEVED FOR C_7 AT m = 10! ***
+    tau = 1: IMPOSSIBLE (0.5s inline, 1 survivor)
+    tau >= 2: 812/812 canonical maximal classes PROVEN INFEASIBLE!
+    Hence max |F| <= 20 across ALL families without exception!
+    Exact sharp finite threshold: t >= 1266 (n = 10*t + 1 >= 12661),
+      since 504*(t-1)*(t-2)*(t-3) = 1017821185920 > 480*t^3 + 27360*t^2 = 1017814170240!
+    (Compare: at t=1265, LHS=1015407380736 <= RHS=1015438776000)
+  Performance: total_nodes=11155, solve_elapsed=4.08s, max_nodes=(820, 811, 61), max_time=(0.3021504878997803, 811, 61), total_elapsed=4.69s
