@@ -22,13 +22,13 @@ Currently, `lean/` comprises **19 `.lean` files** (**17** modules under `lean/Er
 
 ### Step 1B — `C7m10.lean` ($C_7$ at $m = 10$: Tier B Verified, $t_0 = 1{,}266$, $n_0 = 12{,}661$ — **IN PROGRESS**)
 - **Python Reference:** `verifiers/verify_c7_m10_exact.py`, `builders/phase10_c7_m10_cert_build.py`
-- **Certificate:** `certs/c7_m10_rigorous_cert.json` (`2,820,586` bytes, `32,768` 12-bit minimal bipartite vertex covers `(A_mask << 6) | B_mask`, `812` canonical inclusion-maximal `F_0` classes, `288,476` zero-search refutation tree nodes).
+- **Certificate:** `certs/c7_m10_rigorous_cert.json` (`2,820,586` bytes, one explicit 12-bit minimal bipartite vertex cover `(A_mask << 6) | B_mask` for each of the `32,768` ($2^{15}$) subgraphs of $K_6$, `812` canonical inclusion-maximal `F_0` classes, `288,476` zero-search refutation tree nodes).
 - **Lean Reuse:**
   - `CkUniform.lean` (`rainbow_path_count_lb`, `overlap_paths_le`, `subcube_S_bounds`, `subcube_bad_cards`, `hasRainbow_graphCycle_of_disjoint_paths`).
 - **New Lean Gaps:**
   1. Universal-color 4-path bound (`288 t^3` for $\tau \le 1$, eliminating Case A for $t \ge 154$).
   2. Explicit vertex-cover edge bound $|S_c| \le (|A_c| + |B_c|) t^2$ matching `vc_covers_12bit` against `subcube_S_bounds` (proving `vc_sum >= 18` for any heavy 4-set at $t \ge 11$).
-  3. Kernel bitmask verification of the 32,768 covers + canonical class coverage + sharded/compact refutation tree replay (`11,155` compact DPLL nodes or sharded `288,476` explicit zero-search tree) yielding $|F| \le 20$ and `hasRainbow_C7_m10` for all $t \ge 1{,}266$.
+  3. Kernel bitmask verification of the 32,768 subgraph covers + canonical class coverage + sharded/compact refutation tree replay (`11,155` compact DPLL nodes or sharded `288,476` explicit zero-search tree) yielding $|F| \le 20$ and `hasRainbow_C7_m10` for all $t \ge 1{,}266$.
 - **Risk / Effort:** Low–Medium (sharding the tree / using compact DPLL kernel checker keeps memory flat).
 
 ---
