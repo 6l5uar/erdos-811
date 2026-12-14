@@ -2,57 +2,65 @@
 
 A complete, self-contained mathematical, computational, and machine-checked investigation of **Erdős Problem #811** (Erdős–Tuza, 1993): characterizing which finite graphs $G$ with $m = e(G)$ edges satisfy the **balanced rainbow property** (every balanced $m$-coloring of $K_{mt+1}$ with $t \ge t_0(G)$ contains a rainbow copy of $G$).
 
-> **Verification Status:**
-> - **Pure-Kernel Lean 4.33.1 (`lean/`):** 17 files (15,990 lines), 0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom `axiom`. All **86** exported theorems (core theory, uniform bounds including $K_{2,3}$ $m \ge 7$, $\mathrm{Bowtie}$/$2K_3$ $m \ge 8$, $m=7$ Fano disproofs, 7 starred core certificates, percolation/cyclic bases, and $\AG(2,3)/\F_2^3/\AG(2,5)/W_{12}/W_6$) are audited by `AxiomAudit.lean` to depend solely on `[propext, Classical.choice, Quot.sound]`.
-> - **Exact Rational/Integer Python Audit (`research/`):** All 18 JSON certificates (14 core + 4 Class A reduction) pass independent zero-NumPy `int`/`fractions.Fraction` verification (`audit_all_certs.py`, `audit_classA_reduction_certs.py`), alongside all 4 structural/exhaustive verifiers.
-> - **Manuscript (`paper/erdos811.pdf`):** Compiles cleanly with `pdflatex` (0 errors, 0 warnings, 0 overfull hboxes).
-
-> **`v1.5-dev` Development Branch Notice:**
-> Post-`v1.0.0` Python zero-float breakthroughs ($K_{2,3}$ at $m=6$, $C_6$ for all $m \ge 8$, $K_3 \sqcup C_4$ at $m=7$, and $K_5 - P_4$ monochromatic triangle forcing at $m=7$), Tier 3–4 probes, and Lean 4 formalization plans live in [`research/v1_5/README.md`](research/v1_5/README.md) and [`research/v1_5/LEAN_ROADMAP.md`](research/v1_5/LEAN_ROADMAP.md). All `v1.0.0` `lean/`, `paper/`, `bundles/`, and base `research/` files match `main` identically pending Lean formalization.
+> **Verification Status (`v1.5` — Tier A vs. Tier B):**
+> - **Tier A — Pure-Kernel Lean 4.33.1 (`lean/`):** **19 `.lean` files** (**17** modules under `lean/Erdos811/` plus `lean/Erdos811.lean` and `lean/AxiomAudit.lean`; **23,498 lines**), 0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom `axiom`. All **105** audited theorems in `AxiomAudit.lean` depend solely on `[propext, Classical.choice, Quot.sound]`, including uniform $C_6$ for all $m \ge 9$ (`C6m9Plus.lean`), uniform $C_k$ for $m \ge 2k - 2 \dots 2k - 5$ and $C_7(11)$ ($t_0 = 77$, `CkUniform.lean`), $K_{2,3}$ ($m \ge 7$), $\mathrm{Bowtie}$/$2K_3$ ($m \ge 8$ positive, $m=7$ Fano disproofs), 7 starred core certificates, percolation/cyclic bases, and $\AG(2,3)/\F_2^3/\AG(2,5)/W_{12}/W_6$.
+> - **Tier B — Zero-Float Exact `int`/`fractions.Fraction` Python Stdlib Verifiers (`research/v1_5/` & `research/`):**
+>   - `research/v1_5/run_all_verifiers.py`: **15/15 PASS** (14 standalone zero-float verifiers under `research/v1_5/verifiers/` + `builders/phase7_c6_m8_m9_breakthrough.py`), independently auditing all 11 rational/integer certificates in `research/v1_5/certs/`.
+>   - `research/` base suite: all 18 JSON certificates (14 core + 4 Class A reduction) pass independent zero-NumPy `int`/`Fraction` verification (`audit_all_certs.py`, `audit_classA_reduction_certs.py`), alongside `verify_k13_complement_free.py`, `verify_constructions_and_census.py`, `verify_review_breakthroughs.py`, and `verify_2k3_bowtie_breakthroughs.py`.
+> - **Manuscript & Audit (`paper/`):** [`paper/erdos811.pdf`](paper/erdos811.pdf) compiles cleanly with `pdflatex` (0 errors, 0 undefined references), and [`paper/VERIFY_BY_AI.md`](paper/VERIFY_BY_AI.md) records the complete claim-by-claim Tier A / Tier B audit ledger. Additional Lean formalization targets (`C7m10.lean`, `K5MinusP4Mono.lean`, `K23m6.lean`, `C6m8.lean`, `K3DisjC4m7.lean`, and post-roadmap spectral/`Flag6` targets) are specified in [`research/v1_5/LEAN_ROADMAP.md`](research/v1_5/LEAN_ROADMAP.md).
 
 ---
 
 ## Key Results
 
-### 1. Sharp $e(G) \le 5$ Threshold & $e(G) = 6$ Classification
-- **Sharp Edge Threshold:** All **45/45** non-isolated graphs with $1 \le e(G) \le 5$ satisfy the balanced rainbow property, while $K_4$ ($e(K_4) = 6$) is the exact minimum counterexample (Clemen–Wagner, 2023).
-- **$e(G) = 6$ Classification (64 of 68 settled):** Exactly **63 POSITIVE**, **1 NEGATIVE ($K_4$)**, and **4 OPEN** ($K_{2,3}$ plus the three 6-edge Eulerian graphs $\{C_6, 2K_3, \mathrm{Bowtie}\}$).
+### 1. Sharp $e(G) \le 5$ Threshold, $e(G) = 6$ Classification (`65/68`), and $e(G) = 7$ Census (`169/177`)
+- **Sharp Edge Threshold (Tier A):** All **45/45** non-isolated graphs with $1 \le e(G) \le 5$ satisfy the balanced rainbow property, while $K_4$ ($e(K_4) = 6$) is the exact minimum counterexample (Clemen–Wagner, 2023).
+- **$e(G) = 6$ Classification (`65/68` settled):** **64 POSITIVE** (**63** Tier A + **$K_{2,3}$ at $m = 6$** in Tier B with $t_0 = 1{,}048, n_0 = 6{,}288$, i.e. $n = 6t + 1 \ge 6{,}289$), **1 NEGATIVE ($K_4$)**, and **only 3 OPEN** — the three 6-edge Eulerian graphs $\{C_6, 2K_3, \mathrm{Bowtie}\}$ at $m = 6$.
+- **$e(G) = 7$ Census (`169/177` settled at $m = 7$):** **162 POSITIVE** (**158** Tier A + `C_6 + pendant`, `C_6 \sqcup K_2`, `Core6_222233a` [$t_0 = 20, n_0 = 141$], and `K_3 \sqcup C_4` [$t_0 = 1{,}285{,}577{,}868, n_0 = 8{,}999{,}045{,}077$] in Tier B), **7 NEGATIVE** (Fano powers on $2K_3$/$\mathrm{Bowtie}$/$K_1 \vee P_4$, Tier A), and **only 8 OPEN**: `K_4 + pendant`, `K_4 \sqcup K_2`, $K_5 - (P_3 \sqcup K_2)$ (repo label `K5_minus_P4`; Tier B proves $M(G) > 1/2500$ for $n \ge 9{,}924, t \ge 1{,}418$), $K_2 + \overline{K_3}$, `Core6_222224`, `Core6_222233b` (Domino), `Core6_222233c` ($\Theta(2,2,3)$), and $C_7$.
+  - *Label clarification:* Throughout `research/` and `research/v1_5/`, the identifier `K5_minus_P4` (and `k5p4_*`) denotes the $5$-vertex $7$-edge graph with edges `[(0,1),(0,2),(0,3),(1,2),(1,3),(2,4),(3,4)]` and degree sequence `(2,3,3,3,3)`, whose edge-complement in $K_5$ is $P_3 \sqcup K_2$ (`(0,4),(1,4),(2,3)`), i.e., $K_5 - (P_3 \sqcup K_2)$.
 
-### 2. Six Infinite 2-Core Families + $K_{2,3}$ ($m \ge 7$) + $\{2K_3, \mathrm{Bowtie}\}$ ($m \ge 8$ vs. $m = 7$)
-Via the **Greedy Forest-Extension Lemma** (`greedy_forest_extension`), every finite graph $G$ with $m = e(G)$ edges and $v = v(G)$ vertices whose 2-core $C$ lies in $\{\emptyset, K_3, C_4, K_4^-, C_5, \mathrm{House}\}$ has the balanced rainbow property for every $m \ge e(C)$ with threshold $t \ge \max(t_0(C, m), v - 1)$, and every graph with 2-core $K_{2,3}$ has it for every $m \ge 7$ with $t \ge v - 1$:
+### 2. Six Complete Infinite 2-Core Families + $K_{2,3}$ ($m \ge 6$) + $C_6$ ($m \ge 7$) + $C_8$ ($m \ge 8$) + $C_k$ ($m \ge 2k - 6$) + $\{2K_3, \mathrm{Bowtie}\}$ ($m \ge 8$ vs. $m = 7$)
+Via the **Greedy Forest-Extension Lemma** (`greedy_forest_extension`), every finite graph $G$ with $m = e(G)$ edges and $v = v(G)$ vertices whose 2-core $C$ satisfies $t \ge \max(t_0(C, m), v - 1)$ inherits the balanced rainbow property:
 
-| 2-Core $C$ | # at $e=6$ | Status at $e=6$ | Uniform Core Threshold $t_0(C, m)$ | Verification |
+| 2-Core $C$ | # at $e=6$ | Status at $e=6$ | Uniform Core Threshold $t_0(C, m)$ | Tier & Verification |
 |---|---:|---|---|---|
-| $\emptyset$ (forests) | 34 | **POSITIVE** | All $m \ge 1$: $t \ge v(G) - 1$ | Lean 4 (`Core.lean`) |
-| $K_3$ | 16 | **POSITIVE** | All $m \ge 3$: $t_0 = 1$ | Lean 4 (`Core.lean`) |
-| $C_4$ | 7 | **POSITIVE** | $m \ge 5$: $t_0 = 1$; $m = 4$: all adm. $t \ge 4$ ($t \ne 2$; exc. $AG(2,3)$) | Lean 4 (`Elementary.lean`, `Negative.lean`) |
-| $K_4^-$ | 3 | **POSITIVE** | All $m \ge 5$: $t_0 = 1$ (zero exceptions!) | Lean 4 (`CertK4Minus5.lean`, `Elementary.lean`) |
-| $C_5$ | 2 | **POSITIVE** | $m=5$: $t_0=36$ (Lean `rain`-only $375$); $m=6$: $t_0=32$; $m=7$: $t_0=2$ (sharp vs $K_8$); $m \ge 8$: $t_0=1$ | Lean 4 (`CertC5m5.lean`, `CertC5m67.lean`, `Elementary.lean`) + `audit_all_certs.py` |
-| $\mathrm{House}$ | 1 | **POSITIVE** | $m=6$: $t_0=366$; $m=7$: $t_0=2$ (sharp vs $K_8$); $m=8$: $t_0=2$ (all adm.); $m \ge 9$: $t_0=1$ | Lean 4 (`CertHouse678.lean`, `Elementary.lean`) |
+| $\emptyset$ (forests) | 34 | **POSITIVE** | All $m \ge 1$: $t \ge v(G) - 1$ | **Tier A** (`Core.lean`) |
+| $K_3$ | 16 | **POSITIVE** | All $m \ge 3$: $t_0 = 1$ | **Tier A** (`Core.lean`) |
+| $C_4$ | 7 | **POSITIVE** | $m \ge 5$: $t_0 = 1$; $m = 4$: all adm. $t \ge 4$ ($t \ne 2$; exc. $\AG(2,3)$) | **Tier A** (`Elementary.lean`, `Negative.lean`) |
+| $K_4^-$ | 3 | **POSITIVE** | All $m \ge 5$: $t_0 = 1$ (zero exceptions!) | **Tier A** (`CertK4Minus5.lean`, `Elementary.lean`) |
+| $C_5$ | 2 | **POSITIVE** | $m=5$: $t_0=36$ (Lean `rain`-only $375$); $m=6$: $t_0=32$ (Lean `31`); $m=7$: $t_0=2$ (sharp vs $K_8$); $m \ge 8$: $t_0=1$ | **Tier A** (`CertC5m5.lean`, `CertC5m67.lean`, `Elementary.lean`) + `audit_all_certs.py` |
+| $\mathrm{House}$ | 1 | **POSITIVE** | $m=6$: $t_0=366$; $m=7$: $t_0=2$ (sharp vs $K_8$); $m=8$: $t_0=2$ (all adm.); $m \ge 9$: $t_0=1$ | **Tier A** (`CertHouse678.lean`, `Elementary.lean`) |
 | $K_4$ | 1 | **NEGATIVE** | Fails at $m = 6$ (Clemen–Wagner, 2023) | Literature |
-| $K_{2,3}$ | 1 | **OPEN** | **$m \ge 7$: $t_0 = 1$ (ZERO EXCEPTIONS, elementary!)**; $m=6$: see below | Lean 4 (`K23Uniform.lean`) + `audit_all_certs.py` |
-| $2K_3$ | 1 | **OPEN** | **$m \ge 8$: $t_0^{2K_3}(m) \in \{28,9,7,6,5\}$; $m=7$: FAILS in $K_{8^k}$**; $m=6$: comp.-free $t \ge 2$, pert.\ $t \ge 716$ | Lean 4 (`TwoK3Bowtie.lean`) + `audit_classA_reduction_certs.py` |
-| $\mathrm{Bowtie}$ | 1 | **OPEN** | **$m \ge 8$: $t_0 = 1$ (ZERO EXCEPTIONS); $m=7$: FAILS ($K_{8^k}$)**; $m=6$: $K_{13}$ UNSAT | Lean 4 (`TwoK3Bowtie.lean`) + `verify_2k3_bowtie_breakthroughs.py` |
-| $C_6$ | 1 | **OPEN** | $m \ge 10$: $t_0 = 3$ (all adm. $t \ge 4$ at $m=10$); $m = 6$: avoided by $W_{\mathrm{cut}}$ | Lean 4 (`Negative.lean`) + Python verifiers |
+| $K_{2,3}$ | 1 | **POSITIVE** | **$m \ge 7$: $t_0 = 1$ (ZERO EXCEPTIONS, Tier A); $m = 6$: POSITIVE $t_0 = 1{,}048, n_0 = 6{,}288$ (Tier B)** | **Tier A** (`K23Uniform.lean`) + **Tier B** (`verify_k23_m6_exact.py`) |
+| $2K_3$ | 1 | **OPEN** | **$m \ge 8$: $t_0^{2K_3}(m) \in \{28,9,7,6,5\}$; $m=7$: FAILS in $K_{8^k}$**; $m=6$: comp.-free $t \ge 2$, pert. $t \ge 716$ | **Tier A** (`TwoK3Bowtie.lean`) + `audit_classA_reduction_certs.py` |
+| $\mathrm{Bowtie}$ | 1 | **OPEN** | **$m \ge 8$: $t_0 = 1$ (ZERO EXCEPTIONS); $m=7$: FAILS ($K_{8^k}$)**; $m=6$: $K_{13}$ UNSAT | **Tier A** (`TwoK3Bowtie.lean`) + `verify_2k3_bowtie_breakthroughs.py` |
+| $C_6$ | 1 | **OPEN** | **Settled ALL $m \ge 7$**: $m=7$ **UNCONDITIONAL** $t_0=19, n_0=134$ ($\rho \ge 26/2813$); $m=8$ sharp even $t_0=6{,}722, n_0=53{,}777$; $m \ge 9$ `t0_C6_ge9(m)`; $m=6$ avoided by $W_{\mathrm{cut}}$ | **Tier A** ($m \ge 9$, `C6m9Plus.lean`) + **Tier B** ($m=7,8$: `verify_c6_m7_unconditional_exact.py`, `verify_c6_m8_exact.py`) |
 
-### 3. Sharp Structural Theorems on the 4 Remaining 6-Edge Graphs
+- **Complete Cycle Resolution ($C_8$ for ALL $m \ge 8$, $C_k$ for $m \ge 2k - 6$ across ALL $k \ge 7$, & $C_7(10)$):**
+  - **$C_8(m=8)$ — First $m = k$ Pure-Spectral Proof (Tier B):** `verify_c8_m8_exact.py` (`c8_m8_exact_cert.json`) constructs a **Level-5 pure-spectral certificate** across **13 irrep blocks** and **176 rank-1 integer terms**, achieving exact asymptotic `ratio_0 = 0.9973260 < 1` and sharp finite **$t_0 = 17{,}863$ ($n_0 = 142{,}905$)** via factorized $S_3(P)/S_4(P)$ non-simple bounds (loose $t_0 = 94{,}951$). Combined with $m \ge 9$, **$C_8$ is solved for ALL $m \ge 8$**.
+  - **Lean 4.33.1 Uniform Cycles (Tier A, `CkUniform.lean`):** $m \ge 2k - 2$ ($k \ge 6$), $m \ge 2k - 3$ ($k \ge 7$), $m \ge 2k - 4$ ($k \ge 11$, sharpened at $k \ge 14$), $m \ge 2k - 5$ ($k \ge 25$), and $C_7(11)$ ($t_0 = 77, n_0 = 848$).
+  - **$C_7(m = 10)$ (Tier B):** `verify_c7_m10_exact.py` (`32,768` 12-bit minimal bipartite vertex covers, `812` canonical $F_0$ classes, `288,476` zero-search refutation tree nodes) proves **$t_0 = 1{,}266$ ($n_0 = 12{,}661$)**.
+  - **18 MultiDeg PSD Cycle Theorems (Tier B):** `verify_ck_sos_exact.py` (`ck_sos_exact_cert.json`) closes $m \ge 2k - 6$ for $7 \le k \le 14$ ($C_7(9,8)$, $C_8(11,10,9)$, $C_9(13,12,11)$, $C_{10}(15,14)$, $C_{11}(17,16)$, $C_{12}(19,18)$, $C_{13}(20)$, $C_{14}(22)$, plus $C_5(6), C_6(9)$), including sub-$2k-6$ points $C_7(8)$ ($t_0 = 700, n_0 = 5{,}601$) and $C_9(11)$ ($2k - 7$, $t_0 = 623, n_0 = 6{,}854$).
+  - **Distinct-Block Spectral Möbius (Tier B):** `verify_ck_spectral_mobius_exact.py` closes $m = 2k - 6$ for all $k \ge 15$ ($15 \le k \le 26$ finite $t_0$ + pure-`Fraction` induction for all $k \ge 26$), establishes universal asymptotic slope **$c_* < 1.385$** ($277/200$), settles 2-regular disjoint cycles $2C_8 \dots 2C_{35}$ (plus $2C_{10}, 2C_{15}, C_{10}+C_{20}, 3C_{10}, 2C_{25}$), and proves expander stability ($\lambda_*(k, k) \ge 0.51413 > 1/2$). Also `verify_ck_2k4_complete_and_percolor_exact.py` closes $C_8(12), C_9(14), C_{10}(16)$ and Per-Color Saving ($753/400 < 1.883$).
+
+### 3. Sharp $m = 6, 7$ Structural Theorems & Barrier Diagnostics
 - **$K_{2,3}$ at $m = 6$:**
-  - **Monochromatic Triangle Forcing (`cert_K23_m6_M0_sdp.json`):** Restricting to the 682 `K2,3-free & M=0` orbits (out of 1,100 `K2,3-free` orbits total) makes the single-block `rain`-only SDP infeasible (`min_gap = 784`, $n_0 = 597$), forcing $M / \binom{n}{3} \ge \frac{7}{24310} - O(1/n)$ monochromatic triangles in every rainbow-$K_{2,3}$-free balanced 6-coloring ($\beta = 272{,}272$ verified across all 418 `M>0` orbits). Numerically, the unconstrained 5-vertex SDP exhibits an approximate ADMM iterate to $< 10^{-16}$ (`worst_eig = -3.31e-17`, $M \approx 0.0283$).
-  - **Finite Exception & Non-Amplification:** $AG(2, 5)$ on $K_{25}$ ($m=6, t=4$) avoids rainbow $K_{2,3}$, yet the lexicographic square $c^2$ of *every* balanced 6-coloring contains a rainbow $K_{2,3}$ (`no_lex_amplification_K23`).
-- **Eulerian 6-Edge Graphs $\{C_6, 2K_3, \mathrm{Bowtie}\}$:**
-  - General Eulerian parity-cut obstruction (`eulerian_parity_cut_obstruction`) for all $m \equiv 2 \pmod 4$ and Bowtie one-step lexicographic equivalence (`hasRainbow_Bowtie_lexSquare_of_not_complementFree`).
-  - **Convex-Mixture No-Go Meta-Theorem for Class A:** Under $\mathrm{Aut}(F_A) \cong S_3$ (orbits of sizes $1 + 3 + 6$ on $F_A$), the uniform mixture $p_{\mathrm{avg}} = \frac{1}{6} \sum_{\sigma \in \mathrm{Aut}(F_A)} p(\sigma(W_{12}))$ satisfies every finite-order Flag Algebra SDP (averaged or non-averaged) with strictly positive densities $1/12$ (on $\mathcal{O}_1 \cup \mathcal{O}_3$) and $1/24$ (on $\mathcal{O}_6$), ruling out any finite-order Flag Algebra refutation of Class A even with 9- or 10-palette positivity constraints.
-  - **Self-Contained Checked Order-13 Impossibility (`verify_k13_complement_free.py`):** Exhaustive bitmask propagation across all 13 $S_6$-orbits (1,024 maximal complement-free 10-triple systems) proves UNSAT on $K_{13}$ in **34,345 nodes (~4.8s)**, supplying the checked order-13 UNSAT certificate noted as missing in `erdosproblemaday.com/report/811` §8.
-  - **Complete $m \ge 7$ Resolution of $\{2K_3, \mathrm{Bowtie}\}$ & Sharpened $m=6$ Class A Reduction (`TwoK3Bowtie.lean`, `verify_2k3_bowtie_breakthroughs.py`):**
-    - **$m \ge 8$ Positive:** Zero-exception $\mathrm{Bowtie}$ ($m \ge 8, t \ge 1$) and sharpened $2K_3$ ($t_0^{2K_3}(8)=28, 9\mapsto 9, 10\mapsto 7$ [adm. 8], $11\dots 14\mapsto 6, \ge 15\mapsto 5$) via Gallai disconnected-color lemma ($m \ge 3, t \ge 1$) and Erdős–Lovász $\tau=3 \implies |V| \le 7$, both machine-checked in Lean 4.33.1 (`TwoK3Bowtie.lean`).
-    - **$m = 7$ Fano Disproof & $e=7$ Census:** Iterated Fano powers $(\mathbb{F}_2^3)^{\circ k}$ on $K_{8^k}$ avoid both $2K_3$ and $\mathrm{Bowtie}$, disproving HBRP for all 6 non-2-percolating 7-edge extensions of $2K_3$/$\mathrm{Bowtie}$ together with the graph join $K_1 \vee P_4$ (7 of 177 graphs on 7 edges; explicit $C_6$ in $K_{64}$).
-    - **Complement-Free & $D_{\mathrm{bad}}$-Perturbed $m = 6$ Class A Reduction & Structure:** Under complement-free rainbow triangles, 3-way coarsenings and 4 exact zero-float certificates (`audit_classA_reduction_certs.py`) eliminate all 12 non-Class-A orbits for all admissible $t \ge 2$ ($n \ge 5$), while perturbation audits extend Orbit 1 ($D_{\mathrm{bad}}=120 \implies t \ge 72$), Orbit 6 ($D_{\mathrm{bad}}=120 \implies t \ge 716$, vs. `coleski/erdos811-class-a`'s $t \ge 629{,}137$), and $F_9$ ($D_{\mathrm{bad}}=24 \implies t \ge 356$), with Orbit 13's `rain`-1cut holding globally for all $n \ge 5$; plus closed-form $W_6$ graphon (`TwoK3Bowtie.lean`), `CORE7` UNSAT, $N=12$ Class A classification (0 H-diag, 641 L-diag), and explicit $2K_3$-free $K_{13}$ vs direct Bowtie-free 13-orbit $K_{13}$ UNSAT (over all 13 local $H_0$-orbits without assuming global complement-freeness).
+  - **POSITIVE ($t_0 = 1{,}048, n_0 = 6{,}288$, Tier B):** `verify_k23_m6_exact.py` combines exhaustive Tutte–Berge $\nu(H) \le 2$ classification on $[6]$ (91 maximal, 4 orbits), Birkhoff convex-hull affine parameterization $6M = m_0 + N_Q x$, exact Putinar degree-3 SOS3 cuts ($L_e D_e L_e^T > 0$ + $\varepsilon_{\mathrm{res}} \le 57149/500000$), `H3_dir` map (`1,100` orbits), and 5-vertex Flag + Tutte–Berge Farkas contradiction ($\Delta > 0$ for all $n \ge 6{,}288$).
+  - **Precursor Structural Results:** $M=0$ `rain`-only SDP infeasibility forces $M / \binom{n}{3} \ge \frac{7}{24310} - O(1/n)$ ($M = 0$ impossible for $n \ge 597$, `cert_K23_m6_M0_sdp.json`), while $\AG(2,5)$ on $K_{25}$ avoids $K_{2,3}$ yet no balanced 6-coloring amplifies lexicographically (Tier A `Negative.lean`, `Elementary.lean`).
+- **Unconditional `Flag6` Pure-LP Proofs at $m = 7$ (Tier B):**
+  - **$C_6(m=7)$:** `verify_c6_m7_unconditional_exact.py` audits `1,281` $K_5$ orbits, `30,408` `Aut(K_5)`-compressed rows, and ALL **`3,198,993`** `Aut(K_5)`-deduped (`4,133,046` unused-color-broken) $C_6$-free $K_6$ extensions with `0` violators ($g_{\min} = +52, \mu = 26/21, \beta_{\max} = 1110/7, c_{\text{bad}} = 929/7$), yielding exact sharp **$t_0 = 19$ ($n_0 = 134$)**, asymp $\rho_{C_6} \ge 26/2813 \approx 0.9243\%$, plus `C_6 + pendant` and `C_6 \sqcup K_2` ($e=7$ corollaries).
+  - **`Core6_222233a` ($C_5 + K_3$ edge-shared, $m=7$):** `verify_core6_222233a_m7_unconditional_exact.py` audits ALL **`5,896,078`** `Aut(K_5)`-deduped (`7,507,531` unused-color-broken) extensions with `0` violators ($g_{\min} = +282, \mu = 47/7, \beta_{\max} = 6313/7, c_{\text{bad}} = 7978/7$), yielding sharp **$t_0 = 20$ ($n_0 = 141$)** and asymp $\rho \ge 47/8025 \approx 0.5857\%$.
+- **Additional $e = 7$ Results (Tier B):**
+  - **$K_3 \sqcup C_4$ ($m=7$):** `verify_k3c4_m7_exact.py` verifies 9 B&B trees (`3,119` nodes, `1,552` Farkas leaves, $t_{\text{tree}} = 2{,}613{,}418$), Orbit A/C/D duals, and Orbit B Moon–Moser + 7-class parity to **$t_0 = 1{,}285{,}577{,}868$ ($n_0 = 8{,}999{,}045{,}077$)**.
+  - **$K_5 - (P_3 \sqcup K_2)$ (`K5_minus_P4`, $m=7$):** `verify_k5p4_m7_mono_exact.py` proves **$M(G) > 1/2500$** for all $n \ge 9{,}924$ (balanced $n = 7t + 1 \ge 9{,}927, t \ge 1{,}418$; 1,222 free orbits, 4 PSD blocks `bi/mono/rain` $343\times 343$, `v1` $196\times 196$).
+- **Barrier Diagnostics (Tier B):**
+  - **Universal Commuting-Diagonal Spectral Barrier (`verify_ck_sos_exact.py`):** Pure spectral proofs are provably blocked ($\ge 1$) at $C_5(5) \ge 16/9$, $C_6(8) \ge 1$, $C_7(7) \ge 81/32$, $C_9(9) \ge 2048/625$, $C_{11}(11) \ge 15625/3888$, $C_{12}(12) \ge 171875/117649$, and all $k \equiv 2 \pmod 4$ at $m = k + 2$ ($= 1$), whereas $C_8(8)$ has diagonal barrier $567/625 = 0.9072 < 1$ (allowing Level-5 spectral resolution).
+  - **Exhaustive `Flag6` Pure-LP Primal Feasibility:** On all remaining $m=7$ obstructions, unregularized ($\lambda=0$) L-BFGS / LSQR demonstrates primal feasibility of `Flag6` Pure-LP: $K_4$ ($\|Ap\|_2 = 2.18\times 10^{-5}$), $K_5 - (P_3 \sqcup K_2)$ ($\|Ap\|_2 = 2.91\times 10^{-5}$ for $M \ge 0$, and **even at $M = 0$** $\|Ap\|_2 = 6.70\times 10^{-7}$ across $3,598,723$ extensions), $K_2 + \overline{K_3}$ ($\|Ap\|_2 = 9.23\times 10^{-5}$), `Core6_222224` ($2.84\times 10^{-5}$), `Core6_222233b` Domino ($1.11\times 10^{-5}$), and `Core6_222233c` $\Theta(2,2,3)$ ($2.80\times 10^{-5}$).
+  - **Eulerian $m=6$ Class A & Non-Abelian Cayley $m=7$:** Convex-Mixture No-Go Meta-Theorem (all finite-order Flag Algebra SDPs fail on Class A), checked order-13 complement-free (`34,345` nodes) and direct Bowtie-free (`295,405` nodes) $K_{13}$ UNSAT, `CORE7` UNSAT, $W_6$ graphon (Tier A), Abelian $\Z_{25}, \Z_5^2, \Z_{37}, \Z_{49}, \Z_7^2$ and $K_{25}$ (`Z3/Z6/S3 trivial`, `Z6->ord2`) Class A UNSAT, $K_{25}$ LNS (`best_bal0_FORB = 473`), and non-Abelian Cayley ($D_{22}, D_{36}, S_3\times S_3, \Z_{19}\rtimes \Z_3$) positive probes across all 11 open $e(G)=7$ targets.
 
-### 4. General Non-Clique Negative Theorem
+### 4. General Non-Clique Negative Theorem (Tier A)
 - **2-Bootstrap Percolation Lexicographic Amplification** + **Odd-Order Free-Edge-Action Stabilizer Lemma** + **Random Cyclic $r$-Partition Criterion** (`Negative.lean`):
-  - Disproves the balanced rainbow property for complete tripartite graphs $K_{a,a,a}$ for all $a \ge 7$ (uniformly at $r=3$, non-asymptotic proof).
-  - Disproves it for all $2$-percolating graphs with $m \ge (1+o(1)) v \ln v$.
-  - Extends the single-step random cyclic $r$-partition threshold on cliques from $r=2$ ($K_{12}$) to **$K_{11}$ ($r=3, N=331$)**.
+  - Disproves the balanced rainbow property for complete tripartite graphs $K_{a,a,a}$ for all $a \ge 7$ (uniformly at $r=3$, non-asymptotic proof), all $2$-percolating graphs with $m \ge (1+o(1)) v \ln v$, and extends the single-step random cyclic $r$-partition threshold on cliques from $r=2$ ($K_{12}$) to **$K_{11}$ ($r=3, N=331$)**.
 
 ---
 
@@ -63,45 +71,62 @@ erdos-811/
 ├── LICENSE
 ├── README.md
 ├── paper/
-│   ├── erdos811.tex              # Journal-grade LaTeX manuscript
-│   └── erdos811.pdf              # Compiled PDF (0 errors, 0 warnings, 0 overfull hboxes)
+│   ├── erdos811.tex              # Journal-grade LaTeX manuscript (updated for v1.5)
+│   ├── erdos811.pdf              # Compiled PDF (0 errors, 0 undefined references)
+│   └── VERIFY_BY_AI.md           # Claim-by-claim Tier A / Tier B audit ledger
 ├── lean/
-│   ├── lakefile.toml             # Lean 4.33.1 project config (reuses Mathlib v4.33.1)
+│   ├── lakefile.toml             # Lean 4.33.1 project config (Mathlib v4.33.1)
 │   ├── lean-toolchain            # leanprover/lean4:v4.33.1
 │   ├── Erdos811.lean             # Master theorem exports
-│   ├── AxiomAudit.lean           # #print axioms audit on every exported theorem
-│   └── Erdos811/
+│   ├── AxiomAudit.lean           # #print axioms audit on 105 exported theorems
+│   └── Erdos811/                 # 17 pure-kernel modules (23,498 total lines across 19 .lean files)
 │       ├── Core.lean             # BalancedColoring, PeelsFrom, greedy forest, Theorem A
 │       ├── Elementary.lean       # Uniform C4, K4^-, C5 (m>=8), House (m>=9), K23 non-amp
-│       ├── K23Uniform.lean       # Complete zero-exception proof of K23 for ALL m>=7, t>=1
+│       ├── K23Uniform.lean       # Zero-exception proof of K23 for ALL m>=7, t>=1
 │       ├── FlagBridge.lean       # Pure-integer finite-graph algebraic bridge (LP + rain-PSD)
-│       ├── FastKernel.lean       # Pure-kernel accelerators (Pat5Tree, witness DFS, Bell-203 trie, Vec5 rain)
+│       ├── FastKernel.lean       # Pure-kernel accelerators (Pat5Tree, witness DFS, Bell-203, Vec5)
 │       ├── Orbits5.lean..Orbits8.lean  # Pure-kernel RGS completeness for m = 5, 6, 7, 8
 │       ├── CertK4Minus5.lean     # K4^- at m=5 (ALL t>=1, n0=5, 15 rain cuts)
 │       ├── CertC5m5.lean         # C5 at m=5 (t>=375, n0=1875, 17 rain cuts)
 │       ├── CertC5m67.lean        # C5 at m=6 (n0=183) & m=7 (n0=9, SHARP)
 │       ├── CertHouse678.lean     # House at m=6 (n0=2196), m=7 (n0=9, SHARP), m=8 (ALL t>=1)
-│       ├── Negative.lean         # 2-percolation, cyclic stabilizer/criteria, Eulerian, AG(2,3)/F2^3/AG(2,5)/W12
-│       └── TwoK3Bowtie.lean      # Zero-exc Bowtie (m>=8), 2K3 (m>=8), Fano m=7 (7 e=7 graphs), W6, Gallai, tau=3
+│       ├── Negative.lean         # 2-percolation, cyclic stabilizer, Eulerian, AG(2,3)/F2^3/AG(2,5)/W12
+│       ├── TwoK3Bowtie.lean      # Zero-exc Bowtie (m>=8), 2K3 (m>=8), Fano m=7 (7 e=7 graphs), W6, tau=3
+│       ├── CkUniform.lean        # Uniform Ck (m>=2k-2..2k-5) & C7 (m=11, t0=77)
+│       └── C6m9Plus.lean         # Uniform C6 for ALL m>=9 (piecewise t0_C6_ge9)
 └── research/
-    ├── ROUND2_REPORT.md          # Detailed audited mathematical & computational report
-    ├── audit_all_certs.py        # Zero-NumPy pure-Python exact Fraction auditor (14 core certs)
+    ├── ROUND2_REPORT.md          # Detailed v1.0.0 mathematical & computational report
+    ├── audit_all_certs.py        # Zero-NumPy pure-Python exact Fraction auditor (14 base certs)
     ├── audit_classA_reduction_certs.py  # Zero-float exact Fraction auditor (4 Class A reduction certs)
     ├── verify_k13_complement_free.py    # 4.8s exhaustive K13 UNSAT verifier (all 13 S6-orbits)
     ├── verify_constructions_and_census.py
     ├── verify_review_breakthroughs.py
-    ├── verify_2k3_bowtie_breakthroughs.py  # Verifies m=7 e=7 census, W8/W6, CORE7, N=12, K13 sep, coarsening
-    ├── generate_lean_certs.py    # Deterministic generator from JSON certificates to Lean 4
-    ├── flag5_core.py, flag5_admm.py, extract_*.py
-    └── cert_*.json, k13_complement_free_unsat.json (18 exact audited certificates)
+    ├── verify_2k3_bowtie_breakthroughs.py
+    └── v1_5/                     # Post-v1.0.0 breakthroughs, 11 JSON certs, 15/15 zero-float checks
+        ├── README.md             # v1.5 status table & Tier 3-4 frontier
+        ├── LEAN_ROADMAP.md       # Lean 4.33.1 formalization blueprint
+        ├── run_all_verifiers.py  # Master zero-float runner (15/15 PASS)
+        ├── certs/                # 11 audited rational/integer certificates
+        ├── verifiers/            # 14 standalone zero-float Fraction/int auditors
+        ├── builders/             # Certificate generators + phase7_c6_m8_m9_breakthrough.py
+        ├── probes/               # Barrier diagnostics & Tier 3-4 starting scripts
+        └── logs/                 # Fresh verifier & probe logs
 ```
 
 ---
 
 ## Reproducibility Commands
 
-### 1. Exact Pure-Python Verification (Zero Floats / Zero NumPy for Certificates)
+### 1. Tier A — Pure-Kernel Lean 4.33.1 Build & Axiom Audit
 ```powershell
+cd lean
+lake build
+lake env lean AxiomAudit.lean
+```
+
+### 2. Tier B — Exact Pure-Python Zero-Float Verification (`v1.5` 15/15 + Base Suite)
+```powershell
+python research/v1_5/run_all_verifiers.py
 python research/audit_all_certs.py
 python research/audit_classA_reduction_certs.py
 python research/verify_k13_complement_free.py
@@ -110,22 +135,15 @@ python research/verify_review_breakthroughs.py
 python research/verify_2k3_bowtie_breakthroughs.py
 ```
 
-### 2. Pure-Kernel Lean 4.33.1 Build & Axiom Audit
-```powershell
-cd lean
-lake build
-lake env lean AxiomAudit.lean
-```
-
 ### 3. Build PDF Manuscript
 ```powershell
 cd paper
-pdflatex erdos811.tex
-pdflatex erdos811.tex
+pdflatex -interaction=nonstopmode erdos811.tex
+pdflatex -interaction=nonstopmode erdos811.tex
 ```
 
 ---
 
 ## Acknowledgments & AI-Assistance Disclosure
 
-Portions of the exploratory Flag Algebra computations, manuscript drafting, and Lean 4 formalization were developed with AI assistance. All mathematical claims, finite-graph bounds, and rational certificates have been independently verified by the standalone exact integer/`fractions.Fraction` Python auditors in `research/` and machine-checked in Lean 4.33.1 (`lean/AxiomAudit.lean`) using only the standard axioms `[propext, Classical.choice, Quot.sound]`.
+Portions of the exploratory Flag Algebra computations, spectral SDP rounding, manuscript drafting, and Lean 4 formalization were developed with AI assistance. All mathematical claims have been independently verified under either **Tier A** (pure-kernel Lean 4.33.1 `lean/AxiomAudit.lean` using only `[propext, Classical.choice, Quot.sound]`, 0 `sorry`, 0 `native_decide`) or **Tier B** (standalone zero-float exact `int`/`fractions.Fraction` Python stdlib auditors in `research/v1_5/` and `research/`, cataloged in [`paper/VERIFY_BY_AI.md`](paper/VERIFY_BY_AI.md)).
