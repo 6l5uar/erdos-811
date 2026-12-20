@@ -73,7 +73,15 @@ Clemen and Wagner~\cite{ClWa23} disproved the property for $K_4$ using a balance
 More recently, Kitamura~\cite{Kit26} formalized the Axenovich--Clemen all-cliques counterexample conjecture ($K_q$, $q \ge 4$) in Lean~4, and Jiang, Zhang, Yu, Tao, and collaborators~\cite[Appendix~B]{JTW26} noted agent-assisted negative results for cliques.
 Additionally, two recent online notes addressed the $2K_3$ subproblem at $m=6$: \texttt{coleski/erdos811-class-a}~\cite{Col26} reduced large $2K_3$-free balanced $6$-colorings ($t \ge 629{,}137$) to the unique $10$-palette \emph{Class~A} rainbow-triangle system via odd-order Gallai-coarsenings and observed that the $12$-part graphon $W_{12}$ refines the balanced cut $W_{\mathrm{cut}}$ with $7$-palette support; and \texttt{erdosproblemaday.com/report/811}~\cite{Epad26} explored SAT encodings at $K_{13}$, reporting a CaDiCaL timeout on direct $2K_3$-free $K_{13}$ and an unverified $28\,\mathrm{MB}$ DRUP trace from Glucose for complement-free $K_{13}$, explicitly noting a checked UNSAT certificate at order $13$ as an open gap.
 
-Despite these developments, Erd\H{o}s Problem~\#811 remained open, with no characterization of the exact minimum edge count for counterexamples, no systematic classification across $2$-cores, no resolution of non-clique negative families beyond cliques, and four stubborn $6$-edge graphs ($K_{2,3}, C_6, 2K_3, \Bowtie$) resisting standard methods. In this paper we resolve the small-edge regime ($e(G) \le 6$ up to the three Eulerian graphs and $169/177$ graphs at $e(G)=7$), classify ten infinite $2$-core families (seven complete—including $K_{2,3}$ for all $m \ge 6$—plus $C_6$ for all $m \ge 7$, $C_8$ for all $m \ge 8$, $C_k$ for all $m \ge 2k - 6$ with $k \ge 7$, and $\{2K_3, \Bowtie\}$ for all $m \ge 7$), collapse all $12$ non-Class-A complement-free orbits to $t \ge 2$ and audit $D_{\mathrm{bad}}$-perturbed thresholds for Orbits~1, 6, and $F_9$ down to $t \ge 716$ (vs.\ $t \ge 629{,}137$ in~\cite{Col26} for the full non-complement-free reduction), explain mathematically why Flag Algebras and pure spectral methods stall on the remaining $m=6,7$ frontier, close the order-$13$ verification gap, prove a general non-clique negative theorem, and verify our core algebraic, combinatorial, and certificate architecture across Tier~A (pure-kernel Lean~4.33.1) and Tier~B (zero-float pure-\texttt{int}/\texttt{Fraction} Python auditors).
+\paragraph{Contemporaneous developments (November--December 2026).}
+While this manuscript and its \texttt{v1.5} formalization were being prepared, several independent projects posted major results on specific subcases of Erd\H{o}s Problem~\#811:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Rainbow $C_6$ at $m=6$:} Wang~\cite{Wan26} (November 2026) gave a DRAT-checked SAT proof that every balanced $6$-coloring of $K_{13}$ contains a rainbow $C_6$ and proved the same for all color-preserving vertex-transitive (in particular, Cayley) balanced $6$-colorings. Subsequently, Fraser~\cite{Fra26} (8~December 2026; Lean~4 with $1{,}835$ \texttt{native\_decide} checker runs, covering $14{,}101{,}731$ LP+SAT cases) and \texttt{OurGoldbachProofs}/\texttt{@woainiaki13}~\cite{OGP26} (14~December 2026; pure-kernel Lean~4.36.0 via \texttt{P811.trace\_bound}) independently proved that every balanced $6$-coloring of $K_{6t+1}$ contains a rainbow $C_6$ for all sufficiently large $t$ (with non-explicit $t_0$).
+\item \textbf{Rainbow $2K_3$ at $m=6$:} Davis and OpenAI Codex~\cite{Dav26} (12~December 2026) posted a computer-assisted proof that every balanced $6$-coloring of $K_{6t+1}$ with $t \ge 104$ ($n \ge 625$) contains a rainbow $2K_3$, verified by an arbitrary-precision C++ checker (\texttt{Boost.Multiprecision}; not yet Lean-formalized or peer-reviewed). After reducing to Class~A, they construct a zero-expectation, everywhere-nonnegative $6$-point integer score that is strictly positive on an all-color-$0$ $K_6$, which occurs with probability $N^{-18} > 0$ in the infinite lexicographic power of any finite base---thereby bypassing our Class~A Convex-Mixture No-Go Meta-Theorem (Theorem~\ref{thm:eulerian}(iii)), cited from our \texttt{v1.0.0} deposit, via a finite-base positive-probability event rather than strict graphon separation.
+\item \textbf{Books and bicliques:} \texttt{QingCaiA}~\cite{Qin26a,Qin26b} (12~December 2026, Lean~4.19.0) established an exact classification of books $B_r$ and bicliques $K_{2,r}$ along the infinite sequence $m = 3s+1$ ($s = (3^k-1)/2$) and proved the sharp cutoff $t > 4$ for rainbow $K_{2,3}$ in color-preserving vertex-transitive balanced $6$-colorings (explicitly crediting our \texttt{v1.5} development branch for the unrestricted $K_{2,3}$ ($m=6$) resolution at $t \ge 1{,}048$).
+\end{itemize}
+
+Prior to these late-2026 developments, Erd\H{o}s Problem~\#811 remained open, with no characterization of the exact minimum edge count for counterexamples, no systematic classification across $2$-cores, no resolution of non-clique negative families beyond cliques, and four stubborn $6$-edge graphs ($K_{2,3}, C_6, 2K_3, \Bowtie$) resisting standard methods. Within the present self-contained framework, we resolve the small-edge regime ($e(G) \le 6$ up to the three Eulerian graphs and $169/177$ graphs at $e(G)=7$), classify ten infinite $2$-core families (seven complete—including $K_{2,3}$ for all $m \ge 6$—plus $C_6$ for all $m \ge 7$, $C_8$ for all $m \ge 8$, $C_k$ for all $m \ge 2k - 6$ with $k \ge 7$, and $\{2K_3, \Bowtie\}$ for all $m \ge 7$), collapse all $12$ non-Class-A complement-free orbits to $t \ge 2$ and audit $D_{\mathrm{bad}}$-perturbed thresholds for Orbits~1, 6, and $F_9$ down to $t \ge 716$ (vs.\ $t \ge 629{,}137$ in~\cite{Col26} for the full non-complement-free reduction), explain mathematically why Flag Algebras and pure spectral methods stall on the remaining $m=6,7$ frontier, close the order-$13$ verification gap, prove a general non-clique negative theorem, and verify our core algebraic, combinatorial, and certificate architecture across Tier~A (pure-kernel Lean~4.33.1) and Tier~B (zero-float pure-\texttt{int}/\texttt{Fraction} Python auditors).
 
 \subsection{Statement of Main Theorems}
 
@@ -933,7 +941,7 @@ $K_2 + \overline{K_3}$ & $1{,}246$ & $7{,}281{,}406$ & $9.23\times 10^{-5}$ & $1
 
 With $K_{2,3}$ ($m \ge 6$), $C_6$ ($m \ge 7$), $C_8$ ($m \ge 8$), $C_k$ ($m \ge 2k - 6$), $\{2K_3, \Bowtie\}$ ($m \ge 7$), and $169/177$ graphs at $e(G) = 7$ now settled, the small-edge frontier of Erd\H{o}s Problem~\#811 narrows to three sharp open regimes:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-\item \textbf{Eulerian $6$-Edge Graphs $\{C_6, 2K_3, \Bowtie\}$ at $m = 6$:} By Theorem~\ref{thm:eulerian}(iii), any proof resolving Class~A for $2K_3$ or $\Bowtie$ at $m=6$ must go strictly beyond finite-order Flag Algebra SDPs, harnessing genuine odd-order finite integrality (such as our finite $W_{\mathrm{cut}}$ defect bound or the \texttt{CORE7} / $L$-diagonal structure of Theorem~\ref{thm:2k3_bowtie}(iv)), and resolving unconstrained/faithful-equivariant $K_{25}/K_{37}$ Class~A or non-Flag asymptotic constructions. Likewise, $C_6$ at $m=6$ remains open ($W_{\mathrm{cut}}$ parity obstruction).
+\item \textbf{Eulerian $6$-Edge Graphs $\{C_6, 2K_3, \Bowtie\}$ at $m = 6$:} Within the present self-contained paper, $\{C_6, 2K_3, \Bowtie\}$ remain open at $m=6$. By Theorem~\ref{thm:eulerian}(iii), any proof refuting Class~A for $2K_3$ or $\Bowtie$ at $m=6$ must go strictly beyond finite-order Flag Algebra SDPs and harness genuine finite integrality (such as our finite $W_{\mathrm{cut}}$ defect bound, the \texttt{CORE7} / $L$-diagonal structure of Theorem~\ref{thm:2k3_bowtie}(iv), or the positive-probability finite-prefix mechanism of~\cite{Dav26}). Combining the contemporaneous late-2026 resolutions of $C_6$~\cite{Fra26,OGP26} and $2K_3$~\cite{Dav26} narrows the global $e(G)=6$ frontier to \textbf{$\Bowtie$ at $m=6$} as the sole remaining open $6$-edge graph (note that non-lexicographic $\Bowtie$-avoidance does not force complement-free triangles, so ruling out Class~A does not by itself settle $\Bowtie$). Obtaining an explicit finite threshold $t_0$ for $C_6(m=6)$ and an independent or Lean-verified proof of $2K_3(m=6)$ also remain worthwhile goals.
 \item \textbf{Eight Remaining $7$-Edge Graphs at $m = 7$:} Settle the two $K_4$ extensions ($K_4 + \mathrm{pendant}$, $K_4 \sqcup K_2$), the five remaining $v \le 6$ graphs ($K_5 - (P_3 \sqcup K_2)$, $K_2 + \overline{K_3}$, \texttt{Core6\_222224}, \texttt{Core6\_222233b}, \texttt{Core6\_222233c}, where \texttt{Flag6} Pure-LP shows small numerical residuals in Table~\ref{tab:flag6_barriers}) via \texttt{Flag6 + PSD} or structural multi-vertex coupling, and $C_7$ at $m=7$ (which faces the $81/32$ diagonal spectral barrier of Table~\ref{tab:spectral_barriers}).
 \item \textbf{Sub-$2k-6$ Cycles ($m = 2k - 7$), Higher Unblocked $m=k$ Cycles, and Smaller $K_{a,a,a}$ ($2 \le a \le 6$):} Extend the Level-$5$ spectral breakthrough on $C_8(8)$ and MultiDeg PSD on $C_9(11)$ to the remaining $m = 2k - 7$ cycles $C_{10}(13)$, $C_{11}(15)$, and $C_{12}(17)$ (noting that $C_{10}(12)$ is blocked at $1$ by Table~\ref{tab:spectral_barriers}), investigate whether the universal asymptotic slope $c_* < 1.385$ can be pushed toward $1 + o(1)$ (or higher unblocked $m = k$ cycles beyond $C_8(8)$), and determine whether explicit algebraic constructions settle $K_{2,2,2}$ ($12$ edges) or $K_{3,3,3}$ ($27$ edges).
 \end{enumerate}
@@ -976,6 +984,11 @@ Electron.\ J.\ Combin.\ \textbf{30} (2023), no.~3, \#P3.17.
 \emph{Reduction of rainbow-$2K_3$-free balanced $6$-colorings to Class~A},
 GitHub repository \texttt{coleski/erdos811-class-a}, September 2026.
 
+\bibitem{Dav26}
+C.~Davis and OpenAI Codex,
+\emph{Two disjoint rainbow triangles in completely balanced colorings},
+GitHub \texttt{1337isnot1337/solved-conjectures}, \path{results/erdos-tuza-rainbow-triangles/}, Dec.\ 2026.
+
 \bibitem{Epad26}
 \emph{Erd\H{o}s Problem a Day: Report on Problem~\#811},
 \url{https://erdosproblemaday.com/report/811}, 2026.
@@ -984,6 +997,11 @@ GitHub repository \texttt{coleski/erdos811-class-a}, September 2026.
 P.~Erd\H{o}s and Zs.~Tuza,
 \emph{Rainbow subgraphs in edge-colorings of complete graphs},
 in \emph{Quo Vadis, Graph Theory?}, Ann.\ Discrete Math.\ \textbf{55}, North-Holland, 1993, pp.~81--88.
+
+\bibitem{Fra26}
+S.~Fraser,
+\emph{Every balanced $6$-colouring of a large complete graph contains a rainbow hexagon for all sufficiently large $d$},
+Zenodo, Dec.\ 2026, \url{https://doi.org/10.5281/zenodo.24987537} (\texttt{samsonmaximus/c6-proof}).
 
 \bibitem{JTW26}
 E.~H.~Jiang, J.~Zhang, J.~Yu, J.~Lu, Z.~Zhang, M.~Simon, J.~Baker, R.~Cai, S.~Agarwal, Y.~Li, H.~Chae, X.~He, K.~Zheng, V.~Sahai, E.~Ji, A.~K.~Taylor, Y.~Kou, K.~Hess, X.~Liang, Y.~Wu, J.~D.~Zamfirescu-Pereira, A.~Bertozzi, K.-W.~Chang, E.~Jun, R.~Meka, N.~Peng, A.~Sahai, M.~Sottile, T.~Tao, and W.~Wang,
@@ -994,6 +1012,26 @@ arXiv:2610.02945v2, November 2026 (Appendix~B analyzes Erd\H{o}s Problem~\#811).
 K.~Kitamura,
 \emph{Erd\H{o}s Problem~\#811 in Lean},
 GitHub repository \texttt{KitaKen1/erdos-811-lean}, 2026 (formalizes the Axenovich--Clemen all-cliques conjecture $q \ge 4$).
+
+\bibitem{OGP26}
+\texttt{OurGoldbachProofs} (\texttt{@woainiaki13}),
+\emph{Rainbow six-cycles in Erd\H{o}s \#811},
+GitHub repository \texttt{OurGoldbachProofs/\allowbreak erdos-811-rainbow-cycle}, December 2026 (Lean~4.36.0).
+
+\bibitem{Qin26a}
+\texttt{QingCaiA},
+\emph{Completely balanced rainbow books and bicliques},
+GitHub repository \texttt{QingCaiA/\allowbreak balanced-rainbow-books}, December 2026 (Lean~4.19.0).
+
+\bibitem{Qin26b}
+\texttt{QingCaiA},
+\emph{Rainbow $K_{2,3}$ in transitive balanced six-colourings, critical biclique families and resilience},
+GitHub repository \texttt{QingCaiA/\allowbreak balanced-six}, December 2026 (Lean~4.19.0).
+
+\bibitem{Wan26}
+C.~Wang,
+\emph{Data and DRAT proofs for ``Rainbow six-cycles in balanced edge-colourings of complete graphs''},
+Zenodo, November 2026, doi:10.5281/zenodo.24464890.
 
 \end{thebibliography}
 
