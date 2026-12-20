@@ -7,6 +7,10 @@ on:
     branches: [ main, v1.5-dev ]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   python-audit:
     name: Pure-Python Rational & Exhaustive Audits
@@ -32,8 +36,7 @@ jobs:
         run: python research/verify_2k3_bowtie_breakthroughs.py
 
   python-v1_5-audit:
-    name: v1.5-dev Zero-Float & Elementary Audits
-    if: github.ref == 'refs/heads/v1.5-dev' || github.base_ref == 'v1.5-dev' || github.head_ref == 'v1.5-dev'
+    name: v1.5 Zero-Float & Elementary Audits
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +45,7 @@ jobs:
           python-version: '3.12'
       - name: Install Python dependencies
         run: python -m pip install --upgrade pip && pip install numpy scipy networkx
-      - name: Run all v1.5-dev zero-float & C6 (m>=9) verifiers
+      - name: Run all v1.5 zero-float & C6 (m>=9) verifiers
         run: python research/v1_5/run_all_verifiers.py
 
   lean-build:
@@ -50,6 +53,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Configure swap space (memory-safe)
+        run: |
+          set +e
+          AVAIL_GB=$(df -BG /mnt 2>/dev/null | awk 'NR==2{gsub(/G/,"",$4); print $4}')
+          SWAP_TARGET="/mnt/ci-swapfile"
+          if [ -z "$AVAIL_GB" ]; then
+            AVAIL_GB=$(df -BG / | awk 'NR==2{gsub(/G/,"",$4); print $4}')
+            SWAP_TARGET="/ci-swapfile"
+          fi
+          if [ "${AVAIL_GB:-0}" -ge 10 ]; then
+            SWAP_SIZE="8G"
+          elif [ "${AVAIL_GB:-0}" -ge 6 ]; then
+            SWAP_SIZE="4G"
+          else
+            SWAP_SIZE=""
+          fi
+          if [ -n "$SWAP_SIZE" ]; then
+            echo "Allocating ${SWAP_SIZE} swap at ${SWAP_TARGET} (free: ${AVAIL_GB}G)"
+            sudo fallocate -l "$SWAP_SIZE" "$SWAP_TARGET" || sudo dd if=/dev/zero of="$SWAP_TARGET" bs=1M count=4096 status=none
+            sudo chmod 600 "$SWAP_TARGET" && sudo mkswap "$SWAP_TARGET" && sudo swapon "$SWAP_TARGET"
+          else
+            echo "Skipping swapfile (available disk: ${AVAIL_GB:-unknown}G)"
+          fi
+          free -h
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
@@ -59,19 +86,34 @@ jobs:
           build: false
           test: false
           lint: false
-      - name: Build core and orbit modules
+      - name: Build core, orbit, and uniform modules
         working-directory: lean
-        run: lake build Erdos811.Core Erdos811.Elementary Erdos811.Negative Erdos811.FlagBridge Erdos811.K23Uniform Erdos811.FastKernel Erdos811.TwoK3Bowtie Erdos811.Orbits5 Erdos811.Orbits6 Erdos811.Orbits7 Erdos811.Orbits8
-      - name: Build certificate modules (memory-safe)
+        run: taskset -c 0,1 lake build Erdos811.Core Erdos811.Elementary Erdos811.Negative Erdos811.FlagBridge Erdos811.K23Uniform Erdos811.FastKernel Erdos811.TwoK3Bowtie Erdos811.Orbits5 Erdos811.Orbits6 Erdos811.Orbits7 Erdos811.Orbits8 Erdos811.CkUniform Erdos811.C6m9Plus
+      - name: Build base certificate modules (memory-safe)
         working-directory: lean
         run: |
-          lake build Erdos811.CertK4Minus5
-          lake build Erdos811.CertC5m5
-          lake build Erdos811.CertC5m67
-          lake build Erdos811.CertHouse678
+          taskset -c 0 lake build Erdos811.CertK4Minus5
+          taskset -c 0 lake build Erdos811.CertC5m5
+          taskset -c 0 lake build Erdos811.CertC5m67
+          taskset -c 0 lake build Erdos811.CertHouse678
+      - name: Build K5MinusP4Mono modules (memory-safe)
+        working-directory: lean
+        run: |
+          taskset -c 0 lake build Erdos811.K5MinusP4OrbitsBridge Erdos811.K5MinusP4CertMatData Erdos811.K5MinusP4CertEvalData Erdos811.K5MinusP4QTreeData
+          taskset -c 0,1 lake build Erdos811.K5MinusP4Mono
+      - name: Build K23m6 modules (memory-safe)
+        working-directory: lean
+        run: |
+          taskset -c 0 lake build Erdos811.K23m6SOS3Core Erdos811.K23m6SOS3Data_0 Erdos811.K23m6SOS3Data_1 Erdos811.K23m6SOS3Data_2 Erdos811.K23m6SOS3Data_3 Erdos811.K23m6SOS3Snap_0 Erdos811.K23m6SOS3Snap_1 Erdos811.K23m6SOS3Snap_2 Erdos811.K23m6SOS3Snap_3 Erdos811.K23m6SOS3Sound Erdos811.K23m6CertMatData Erdos811.K23m6CertEvalData Erdos811.K23m6QTreeData
+          taskset -c 0,1 lake build Erdos811.K23m6
+      - name: Build C7m10 modules (memory-safe)
+        working-directory: lean
+        run: |
+          taskset -c 0 lake build Erdos811.C7m10CoversData Erdos811.C7m10CovBDD Erdos811.C7m10Stage2BData Erdos811.C7m10Stage2B Erdos811.C7m10DPLLCore Erdos811.C7m10DPLLHeavyData0 Erdos811.C7m10DPLLHeavyData1 Erdos811.C7m10DPLLHeavyData2 Erdos811.C7m10DPLLHeavyData3 Erdos811.C7m10DPLL
+          taskset -c 0,1 lake build Erdos811.C7m10
       - name: Build full Erdos811 library
         working-directory: lean
-        run: lake build
+        run: taskset -c 0,1 lake build --wfail
       - name: Run AxiomAudit.lean
         working-directory: lean
         run: lake env lean AxiomAudit.lean
