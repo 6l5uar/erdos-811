@@ -2,11 +2,11 @@
 
 This blueprint tracks the **Tier A** (pure-kernel Lean 4.33.1) formalization of the `v1.5` **Tier B** (zero-float `int`/`fractions.Fraction` Python stdlib, `15/15 PASS` in `research/v1_5/run_all_verifiers.py`) breakthroughs under the strict project standard: **0 `sorry`, 0 `native_decide`, 0 custom `axiom`** (`lean/AxiomAudit.lean` allowing only `[propext, Classical.choice, Quot.sound]`).
 
-Currently, `lean/` comprises **19 `.lean` files** (**17** modules under `lean/Erdos811/` plus `lean/Erdos811.lean` and `lean/AxiomAudit.lean`; **23,498 lines**), with **105 `#print axioms` audited theorems** in `lean/AxiomAudit.lean`.
+Currently, `lean/` comprises **534 `.lean` files** (**532** files under `lean/Erdos811/`—17 core modules plus sharded `C7m10*` [251], `K5MinusP4*` [103], and `K23m6*` [161]—plus `lean/Erdos811.lean` [429 lines] and `lean/AxiomAudit.lean` [142 lines]; **75,792 total lines**), building cleanly via `lake build --wfail` (`3,558` jobs, 0 errors, 0 warnings) with **114 `#print axioms` audited theorems** in `lean/AxiomAudit.lean`.
 
 ---
 
-## 1. Completed & In-Progress Formalizations (Steps 1–5)
+## 1. Completed & Remaining Roadmap Formalizations (Steps 1–5)
 
 ### Step 1 — `CkUniform.lean` + `C6m9Plus.lean` (**COMPLETED & VERIFIED in Lean 4.33.1 — Tier A**)
 - **Lean Modules:** `lean/Erdos811/CkUniform.lean` (`3,037` lines), `lean/Erdos811/C6m9Plus.lean` (`740` lines); 0 `sorry`, 0 `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` via `AxiomAudit.lean`.
@@ -20,44 +20,30 @@ Currently, `lean/` comprises **19 `.lean` files** (**17** modules under `lean/Er
 
 ---
 
-### Step 1B — `C7m10.lean` ($C_7$ at $m = 10$: Tier B Verified, $t_0 = 1{,}266$, $n_0 = 12{,}661$ — **IN PROGRESS**)
-- **Python Reference:** `verifiers/verify_c7_m10_exact.py`, `builders/phase10_c7_m10_cert_build.py`
-- **Certificate:** `certs/c7_m10_rigorous_cert.json` (`2,820,586` bytes, one explicit 12-bit minimal bipartite vertex cover `(A_mask << 6) | B_mask` for each of the `32,768` ($2^{15}$) subgraphs of $K_6$, `812` canonical inclusion-maximal `F_0` classes, `288,476` zero-search refutation tree nodes).
-- **Lean Reuse:**
-  - `CkUniform.lean` (`rainbow_path_count_lb`, `overlap_paths_le`, `subcube_S_bounds`, `subcube_bad_cards`, `hasRainbow_graphCycle_of_disjoint_paths`).
-- **New Lean Gaps:**
-  1. Universal-color 4-path bound (`288 t^3` for $\tau \le 1$, eliminating Case A for $t \ge 154$).
-  2. Explicit vertex-cover edge bound $|S_c| \le (|A_c| + |B_c|) t^2$ matching `vc_covers_12bit` against `subcube_S_bounds` (proving `vc_sum >= 18` for any heavy 4-set at $t \ge 11$).
-  3. Kernel bitmask verification of the 32,768 subgraph covers + canonical class coverage + sharded/compact refutation tree replay (`11,155` compact DPLL nodes or sharded `288,476` explicit zero-search tree) yielding $|F| \le 20$ and `hasRainbow_C7_m10` for all $t \ge 1{,}266$.
-- **Risk / Effort:** Low–Medium (sharding the tree / using compact DPLL kernel checker keeps memory flat).
+### Step 1B — `C7m10.lean` (**COMPLETED & VERIFIED in Lean 4.33.1 — Tier A**; $C_7$ at $m = 10$: $t_0 = 1{,}266$, $n_0 = 12{,}661$)
+- **Lean Modules:** `lean/Erdos811/C7m10.lean` + 250 sharded `C7m10*` helper/DPLL files (**251 files**, `29,252` lines); 0 `sorry`, 0 `native_decide`, 0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]` via `AxiomAudit.lean`.
+- **Formalized Theorems:**
+  1. `hasRainbow_C7_m10`: every balanced 10-coloring of $K_{10t+1}$ with $t \ge 1{,}266$ ($n_0 = 12{,}661$) contains a rainbow $C_7$ (`graphC7`).
+  2. `hasBalancedRainbowProperty_of_core_C7_m10`: 2-core lifting theorem exported in `lean/Erdos811.lean`.
+- **Python Reference & Certificate:** `verifiers/verify_c7_m10_exact.py`, `builders/phase10_c7_m10_cert_build.py`, `certs/c7_m10_rigorous_cert.json` (`2,820,586` bytes, one explicit 12-bit minimal bipartite vertex cover `(A_mask << 6) | B_mask` for each of the `32,768` ($2^{15}$) subgraphs of $K_6$, `812` canonical inclusion-maximal `F_0` classes, sharded pure-kernel DPLL refutation).
 
 ---
 
-### Step 2 — `K5MinusP4Mono.lean` ($K_5 - (P_3 \sqcup K_2)$ at $m = 7$: Tier B Verified, $M(G) > 1/2500$ for $n \ge 9{,}924, t \ge 1{,}418$ — **IN PROGRESS**)
+### Step 2 — `K5MinusP4Mono.lean` (**COMPLETED & VERIFIED in Lean 4.33.1 — Tier A**; $K_5 - (P_3 \sqcup K_2)$ at $m = 7$: $M(G) > 1/2500$ for $n \ge 9{,}924, t \ge 1{,}418$)
+- **Lean Modules:** `lean/Erdos811/K5MinusP4Mono.lean` + 102 sharded `K5MinusP4*` helper/QShard/Check files (**103 files**, `12,823` lines); 0 `sorry`, 0 `native_decide`, 0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]` via `AxiomAudit.lean`.
+- **Formalized Theorems:**
+  1. `k5MinusP4_monoTri_lb` ($n = 7t + 1$, $t \ge 1{,}418$) and `k5MinusP4_monoTri_lb_n` ($n = 7t + 1$, $n \ge 9{,}924$): every rainbow-$(K_5 - (P_3 \sqcup K_2))$-free balanced 7-coloring satisfies $n(n-1)(n-2) < 2500 \cdot \mathrm{orderedMonoTri}(c)$, i.e. $M(G) > 1/2500$.
 - **Graph Label Clarification:** The repository identifier `K5_minus_P4` (and `k5p4_*` / `K5MinusP4Mono.lean`) denotes the $5$-vertex $7$-edge graph with edges `[(0,1),(0,2),(0,3),(1,2),(1,3),(2,4),(3,4)]` and degree sequence `(2,3,3,3,3)`, whose edge-complement in $K_5$ is $P_3 \sqcup K_2$ (`(0,4),(1,4),(2,3)`), i.e., $K_5 - (P_3 \sqcup K_2)$.
-- **Python Reference:** `verifiers/verify_k5p4_m7_mono_exact.py`, `builders/phase8_k5p4_m7_mono_cert.py`
-- **Certificate:** `certs/k5p4_m7_mono_cert.json` (`407,034` bytes, exact integer `v_int` + rational `lam` across 4 blocks `bi/mono/rain` $343 \times 343$ and `v1` $196 \times 196$, `1,222` free orbits).
-- **Lean Reuse:**
-  - `FlagBridge.lean` (`A_bal`, `B_bal`, exact $LDL^T \ge 0$ kernel bridge),
-  - `Orbits7.lean` (`m=7` RGS canonization),
-  - `FastKernel.lean` (5-vertex pattern lookup + vectorized rain checks).
-- **New Lean Gaps:**
-  - Extend `FlagBridge.lean` PSD block evaluator cleanly to $m=7$ (`bi`, `mono`, `rain` dimension $343$, `v1` dimension $196$), keeping sparse `(v_int, lam)` evaluation rather than materializing dense $343 \times 343$ rational matrices in kernel reduction.
-- **Risk / Effort:** Low–Medium. Shares the exact `FlagBridge` pattern of `CertC5m5.lean` / `CertHouse678.lean`.
+- **Python Reference & Certificate:** `verifiers/verify_k5p4_m7_mono_exact.py`, `builders/phase8_k5p4_m7_mono_cert.py`, `certs/k5p4_m7_mono_cert.json` (`407,034` bytes, sparse `v1/mono/bi/rain` FlagBridge evaluation over `1,222` free orbits).
 
 ---
 
-### Step 3 — `K23m6.lean` ($K_{2,3}$ at $m = 6$: Tier B POSITIVE, $t_0 = 1{,}048$, $n_0 = 6{,}288$ — **IN PROGRESS**)
-- **Python Reference:** `verifiers/verify_k23_m6_exact.py`, `builders/phase6_k23_sharpen.py`
-- **Certificate:** `certs/k23_m6_sharpened_cert.json` (`201,267` bytes, `1,100` $K_{2,3}$-free orbits, 4 Tutte–Berge maximal masks, Putinar degree-3 SOS3 cuts).
-- **Lean Reuse:**
-  - `Orbits6.lean`, `FlagBridge.lean`, `K23Uniform.lean` (`K_{2,3}` predicate + `greedy_forest_extension`),
-  - `Negative.lean` (`AG(2, 5)` finite sanity check optional for `AxiomAudit`).
-- **New Lean Modules Needed:**
-  1. Exhaustive Tutte–Berge theorem on $[6]$ ($\nu(H) \le 2 \implies H$ embeds into one of 4 canonical maximal masks `Orbits 0..3`, checked by kernel bitmask `decide` over $2^{15}$ or orbit-reduced).
-  2. Birkhoff convex-hull affine parameterization $6M = m_0 + N_Q x$ with exact box bounds $|x_j| \le B_j$.
-  3. Sound degree-3 Putinar SOS3 polynomial certificate (`L_e D_e L_e^T > 0` + remainder box bound `eps_res` so `mu_0 + eps_res <= mu_cert`) and `H3_dir` finite-graph triangle map.
-- **Risk / Effort:** Medium. Careful decomposition keeps kernel reduction under memory limits (~201 KB cert).
+### Step 3 — `K23m6.lean` (**COMPLETED & VERIFIED in Lean 4.33.1 — Tier A**; $K_{2,3}$ at $m = 6$: POSITIVE, $t_0 = 1{,}048$, $n_0 = 6{,}288$)
+- **Lean Modules:** `lean/Erdos811/K23m6.lean` + 160 sharded `K23m6*` helper/TutteBerge/Birkhoff/SOS3/H3Dir/QShard/Check files (**161 files**, `10,168` lines); 0 `sorry`, 0 `native_decide`, 0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]` via `AxiomAudit.lean`.
+- **Formalized Theorems:**
+  1. `hasRainbow_K23_m6` ($n = 6t + 1$, $t \ge 1{,}048$) and `hasRainbow_K23_m6_n` ($n = 6t + 1$, $n \ge 6{,}288$): complete pure-kernel Tutte–Berge ($\nu(H) \le 2$ on `Fin 6`, 4 canonical masks) + Birkhoff affine form + Putinar degree-3 SOS3 ($L_e D_e L_e^T > 0$, $\mu_0 + \varepsilon_{\mathrm{res}} \le \mu_{\mathrm{cert}} = 57149/500000$) + `H3_dir` + 5-vertex Flag+TB Farkas contradiction across all `1,205` 6-colored $K_5$ orbits (`Orbits6.lean`).
+  2. Unified exports in `lean/Erdos811.lean`: `t0_K23` ($6 \mapsto 1048$, $m \ge 7 \mapsto 1$), `hasRainbow_K23_all` (ALL $m \ge 6$), `hasBalancedRainbowProperty_K23`, and `hasBalancedRainbowProperty_of_core_K23` — completing **all seven infinite 2-core families** $\{\emptyset, K_3, C_4, K_4^-, C_5, \mathrm{House}, K_{2,3}\}$ and **all 65/68 settled $e(G)=6$ graphs** in Tier A!
+- **Python Reference & Certificate:** `verifiers/verify_k23_m6_exact.py`, `builders/phase6_k23_sharpen.py`, `certs/k23_m6_sharpened_cert.json` (`201,267` bytes).
 
 ---
 
@@ -86,7 +72,7 @@ Currently, `lean/` comprises **19 `.lean` files** (**17** modules under `lean/Er
 
 ## 2. Post-Roadmap Tier B Breakthroughs (Steps 6–9 — Future Tier A Targets)
 
-These four breakthroughs are already **100% verified under Tier B** (`research/v1_5/run_all_verifiers.py`, `15/15 PASS`), and are queued for future Tier A Lean 4.33.1 formalization after Steps 1B–5:
+These four breakthroughs are already **100% verified under Tier B** (`research/v1_5/run_all_verifiers.py`, `15/15 PASS`), and are queued for future Tier A Lean 4.33.1 formalization after Steps 4–5:
 
 ### Step 6 — `C6m7.lean` ($C_6$ at $m = 7$: Tier B UNCONDITIONAL POSITIVE, sharp $t_0 = 19$, $n_0 = 134$, asymp $\rho \ge 26/2813$)
 - **Python Reference:** `verifiers/verify_c6_m7_unconditional_exact.py`, `builders/phase14_c6_m7_unconditional_cert.py`
