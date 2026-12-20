@@ -23,6 +23,7 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.hasRainbow_C5_all
 #print axioms Erdos811.hasRainbow_House_all
 #print axioms Erdos811.hasRainbow_K23_ge7
+#print axioms Erdos811.hasRainbow_K23_all
 
 -- Individual Pure-Kernel Certificate & Orbit Theorems
 #print axioms Erdos811.orbits5_complete
@@ -55,11 +56,13 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.hasBalancedRainbowProperty_K4Minus
 #print axioms Erdos811.hasBalancedRainbowProperty_C5
 #print axioms Erdos811.hasBalancedRainbowProperty_House
+#print axioms Erdos811.hasBalancedRainbowProperty_K23
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_K3
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_C4
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_K4Minus
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_C5
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_House
+#print axioms Erdos811.hasBalancedRainbowProperty_of_core_K23
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_K23_ge7
 
 -- Negative Theorems, Obstructions & Explicit Constructions
@@ -129,3 +132,11 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_Ck_ge_2k_sub_4
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_Ck_ge_2k_sub_4_ge11
 #print axioms Erdos811.hasBalancedRainbowProperty_of_core_Ck_ge_2k_sub_5
+
+-- v1.5 Formalizations: C_7 (m = 10), K_5 - (P_3 ⊔ K_2) (m = 7 mono lb), K_{2,3} (m = 6)
+#print axioms Erdos811.hasRainbow_C7_m10
+#print axioms Erdos811.hasBalancedRainbowProperty_of_core_C7_m10
+#print axioms Erdos811.k5MinusP4_monoTri_lb
+#print axioms Erdos811.k5MinusP4_monoTri_lb_n
+#print axioms Erdos811.hasRainbow_K23_m6
+#print axioms Erdos811.hasRainbow_K23_m6_n

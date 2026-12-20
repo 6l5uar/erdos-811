@@ -21,7 +21,7 @@ floating-point operations, zero `ℚ` overhead, and zero `Array` indexing inside
 
 /-! ### 1. Monomial Sorting & `BitTrie`-Backed Degree-3 Polynomials -/
 
-def sort3 (a b c : Nat) : Nat × Nat × Nat :=
+def sos3Sort3 (a b c : Nat) : Nat × Nat × Nat :=
   let (x, y) := if a ≤ b then (a, b) else (b, a)
   if y ≤ c then (x, y, c)
   else if x ≤ c then (x, c, y)
@@ -30,23 +30,23 @@ def sort3 (a b c : Nat) : Nat × Nat × Nat :=
 def zget {kp1 : Nat} (Z : Fin kp1 → Int) (i : Nat) : Int :=
   if h : i < kp1 then Z ⟨i, h⟩ else 0
 
-lemma sort3_mul {kp1 : Nat} (Z : Fin kp1 → Int) (a b c : Nat) :
-    zget Z (sort3 a b c).1 * zget Z (sort3 a b c).2.1 * zget Z (sort3 a b c).2.2 =
+lemma sos3Sort3_mul {kp1 : Nat} (Z : Fin kp1 → Int) (a b c : Nat) :
+    zget Z (sos3Sort3 a b c).1 * zget Z (sos3Sort3 a b c).2.1 * zget Z (sos3Sort3 a b c).2.2 =
     zget Z a * zget Z b * zget Z c := by
-  unfold sort3
+  unfold sos3Sort3
   by_cases h1 : a ≤ b <;> by_cases h2 : b ≤ c <;> by_cases h3 : a ≤ c <;>
     simp only [h1, h2, h3, ↓reduceIte] <;> ring
 
-lemma sort3_lt {kp1 a b c : Nat} (ha : a < kp1) (hb : b < kp1) (hc : c < kp1) :
-    let s := sort3 a b c
+lemma sos3Sort3_lt {kp1 a b c : Nat} (ha : a < kp1) (hb : b < kp1) (hc : c < kp1) :
+    let s := sos3Sort3 a b c
     s.1 ≤ s.2.1 ∧ s.2.1 ≤ s.2.2 ∧ s.2.2 < kp1 := by
-  unfold sort3
+  unfold sos3Sort3
   by_cases h1 : a ≤ b <;> by_cases h2 : b ≤ c <;> by_cases h3 : a ≤ c <;>
     simp [h1, h2, h3] <;> omega
 
 /-- Exact closed-form index for sorted triples `0 ≤ a ≤ b ≤ c < kp1` (0-based lex order). -/
 def mon3Idx (kp1 a b c : Nat) : Nat :=
-  let s := sort3 a b c
+  let s := sos3Sort3 a b c
   let x := s.1; let y := s.2.1; let z := s.2.2
   let c3 (n : Nat) := n * (n - 1) * (n - 2) / 6
   let c2 (n : Nat) := n * (n - 1) / 2
@@ -93,32 +93,32 @@ lemma mon3_get_of_checkMon3Exact {kp1 : Nat} {mon3 : List (Nat × Nat × Nat)}
     mon3.length = mon3Count kp1 ∧ mon3.length ≤ 1024 ∧
     ∀ a b c, a < kp1 → b < kp1 → c < kp1 →
       ∃ hlt : mon3Idx kp1 a b c < mon3.length,
-        mon3[mon3Idx kp1 a b c]'hlt = sort3 a b c := by
+        mon3[mon3Idx kp1 a b c]'hlt = sos3Sort3 a b c := by
   unfold checkMon3Exact at h
   by_cases hdim : decide (mon3.length == mon3Count kp1 && mon3.length ≤ 1024) = true
   · rw [if_pos hdim] at h
     simp only [decide_eq_true_eq, Bool.and_eq_true, beq_iff_eq] at hdim
     refine ⟨hdim.1, hdim.2, fun a b c ha hb hc => ?_⟩
-    have hsort := sort3_lt ha hb hc
-    have h1 : (sort3 a b c).1 < kp1 := by omega
-    have h2 : (sort3 a b c).2.1 < kp1 := by omega
-    have h3 : (sort3 a b c).2.2 < kp1 := by omega
-    have hidx_eq : mon3Idx kp1 a b c = mon3Idx kp1 (sort3 a b c).1 (sort3 a b c).2.1 (sort3 a b c).2.2 := by
+    have hsort := sos3Sort3_lt ha hb hc
+    have h1 : (sos3Sort3 a b c).1 < kp1 := by omega
+    have h2 : (sos3Sort3 a b c).2.1 < kp1 := by omega
+    have h3 : (sos3Sort3 a b c).2.2 < kp1 := by omega
+    have hidx_eq : mon3Idx kp1 a b c = mon3Idx kp1 (sos3Sort3 a b c).1 (sos3Sort3 a b c).2.1 (sos3Sort3 a b c).2.2 := by
       unfold mon3Idx
-      have hss : sort3 (sort3 a b c).1 (sort3 a b c).2.1 (sort3 a b c).2.2 = sort3 a b c := by
-        have hxy : (sort3 a b c).1 ≤ (sort3 a b c).2.1 := hsort.1
-        have hyz : (sort3 a b c).2.1 ≤ (sort3 a b c).2.2 := hsort.2.1
-        generalize (sort3 a b c) = s at hxy hyz ⊢
+      have hss : sos3Sort3 (sos3Sort3 a b c).1 (sos3Sort3 a b c).2.1 (sos3Sort3 a b c).2.2 = sos3Sort3 a b c := by
+        have hxy : (sos3Sort3 a b c).1 ≤ (sos3Sort3 a b c).2.1 := hsort.1
+        have hyz : (sos3Sort3 a b c).2.1 ≤ (sos3Sort3 a b c).2.2 := hsort.2.1
+        generalize (sos3Sort3 a b c) = s at hxy hyz ⊢
         rcases s with ⟨sx, sy, sz⟩
         dsimp only at hxy hyz
-        unfold sort3
+        unfold sos3Sort3
         simp only [hxy, hyz, ↓reduceIte]
       rw [hss]
     simp only [List.all_eq_true, List.mem_range, decide_eq_true_eq, beq_iff_eq] at h
-    have hx := h (sort3 a b c).1 h1 ((sort3 a b c).2.1 - (sort3 a b c).1) (by omega)
-      ((sort3 a b c).2.2 - (sort3 a b c).2.1) (by omega)
-    have hadd1 : (sort3 a b c).1 + ((sort3 a b c).2.1 - (sort3 a b c).1) = (sort3 a b c).2.1 := by omega
-    have hadd2 : (sort3 a b c).2.1 + ((sort3 a b c).2.2 - (sort3 a b c).2.1) = (sort3 a b c).2.2 := by omega
+    have hx := h (sos3Sort3 a b c).1 h1 ((sos3Sort3 a b c).2.1 - (sos3Sort3 a b c).1) (by omega)
+      ((sos3Sort3 a b c).2.2 - (sos3Sort3 a b c).2.1) (by omega)
+    have hadd1 : (sos3Sort3 a b c).1 + ((sos3Sort3 a b c).2.1 - (sos3Sort3 a b c).1) = (sos3Sort3 a b c).2.1 := by omega
+    have hadd2 : (sos3Sort3 a b c).2.1 + ((sos3Sort3 a b c).2.2 - (sos3Sort3 a b c).2.1) = (sos3Sort3 a b c).2.2 := by omega
     rw [hadd1, hadd2] at hx
     rw [hidx_eq]
     refine ⟨hx.1, ?_⟩
@@ -481,7 +481,7 @@ theorem evalQRowsUpper_eq_LDLT {kp1 : Nat} (Z : Fin kp1 → Int)
 /-! ### 4. Generic `BitTrie` Polynomial Accumulators (`T2`, `T1`, `f`, `Az`, `R`, `eps`) -/
 
 /-- Check well-formedness of `BitTrie` preservation under `upd` (re-exporting helper). -/
-lemma evalMonTrie_upd_sort3 {kp1 : Nat} (Z : Fin kp1 → Int)
+lemma evalMonTrie_upd_sos3Sort3 {kp1 : Nat} (Z : Fin kp1 → Int)
     {mon3 : List (Nat × Nat × Nat)} (hmon : checkMon3Exact kp1 mon3 = true)
     {t : BitTrie Int} (hwf : t.WF 10)
     (a b c : Nat) (ha : a < kp1) (hb : b < kp1) (hc : c < kp1) (v : Int) :
@@ -491,7 +491,7 @@ lemma evalMonTrie_upd_sort3 {kp1 : Nat} (Z : Fin kp1 → Int)
   obtain ⟨hlt, heq⟩ := hget a b c ha hb hc
   have h := evalMonTrie_upd_at Z hwf mon3 hlen (mon3Idx kp1 a b c) hlt v
   dsimp only at h
-  rw [h, heq, sort3_mul]
+  rw [h, heq, sos3Sort3_mul]
 
 /-- Empty depth-`d` `BitTrie Int` filled with `0`. -/
 def zeroTrie : Nat → BitTrie Int
@@ -556,7 +556,7 @@ lemma evalMonTrie_foldMon3Terms {kp1 : Nat} (Z : Fin kp1 → Int)
       have hrest : ∀ r ∈ rest, r.1 < kp1 ∧ r.2.1 < kp1 ∧ r.2.2.1 < kp1 :=
         fun r hr => hbounds r (List.mem_cons_of_mem _ hr)
       rw [foldMon3Terms, ih hrest (BitTrie.wf_upd ht _ _)]
-      rw [evalMonTrie_upd_sort3 Z hmon ht a b c hq.1 hq.2.1 hq.2.2 v]
+      rw [evalMonTrie_upd_sos3Sort3 Z hmon ht a b c hq.1 hq.2.1 hq.2.2 v]
       simp only [List.map_cons, List.sum_cons]
       ring
 
@@ -667,7 +667,7 @@ lemma evalMonTrie_addQRowTerms {kp1 : Nat} (Z : Fin kp1 → Int)
         ring
       · rw [if_neg hq]
         rw [ih (b + 1) (by omega) (BitTrie.wf_upd ht _ _)]
-        rw [evalMonTrie_upd_sort3 Z hmon ht a b c ha (by omega) hc]
+        rw [evalMonTrie_upd_sos3Sort3 Z hmon ht a b c ha (by omega) hc]
         ring
 
 lemma evalMonTrie_addQRowsTerms {kp1 : Nat} (Z : Fin kp1 → Int)
@@ -1118,7 +1118,7 @@ private lemma evalMonTrie_foldT1Pi {kp1 : Nat} (Z : Fin kp1 → Int)
       have hrest : ∀ q ∈ rest, q.1 < kp1 := fun q hq => hpi q (List.mem_cons_of_mem _ hq)
       rw [List.foldl_cons, evalSparseDot]
       rw [ih hrest (BitTrie.wf_upd ht _ _)]
-      rw [evalMonTrie_upd_sort3 Z hmon ht a b c ha hb hc (vbc * va)]
+      rw [evalMonTrie_upd_sos3Sort3 Z hmon ht a b c ha hb hc (vbc * va)]
       ring
 
 lemma wf_addT1ToTrie10 (kp1 : Nat) (pi : List (Nat × Int)) (t1 : List (Nat × Nat × Int)) :
@@ -1235,9 +1235,9 @@ lemma residual_le_bound {kp1 : Nat} (hkp1 : 0 < kp1) (Z : Fin kp1 → Int) (t : 
       linarith
 
 /-- Check the exact algebraic identity of symmetric triple sums:
-`∑ i j l < d, w(sort3 i j l) * x i * x j * x l = ∑_{i ≤ j ≤ l < d} mult3 i j l * w(i, j, l) * x i * x j * x l`. -/
+`∑ i j l < d, w(sos3Sort3 i j l) * x i * x j * x l = ∑_{i ≤ j ≤ l < d} mult3 i j l * w(i, j, l) * x i * x j * x l`. -/
 lemma sum_triple_symm_eq {d : Nat} (w : Nat → Nat → Nat → Int)
-    (hsym : ∀ i j l, w i j l = w (sort3 i j l).1 (sort3 i j l).2.1 (sort3 i j l).2.2)
+    (hsym : ∀ i j l, w i j l = w (sos3Sort3 i j l).1 (sos3Sort3 i j l).2.1 (sos3Sort3 i j l).2.2)
     (x : Nat → Int) :
     (∑ i ∈ Finset.range d, ∑ j ∈ Finset.range d, ∑ l ∈ Finset.range d,
       w i j l * (x i * x j * x l)) =
@@ -1294,14 +1294,14 @@ lemma sum_triple_symm_eq {d : Nat} (w : Nat → Nat → Nat → Int)
     exact hbij
   rw [hlhs, hrhs]
   have hfib : ∑ p ∈ S, term p =
-      ∑ q ∈ U, ∑ p ∈ S.filter (fun p => sort3 p.1 p.2.1 p.2.2 = q), term p := by
+      ∑ q ∈ U, ∑ p ∈ S.filter (fun p => sos3Sort3 p.1 p.2.1 p.2.2 = q), term p := by
     rw [← Finset.sum_biUnion]
     · refine Finset.sum_congr ?_ (fun _ _ => rfl)
       ext p; simp only [Finset.mem_biUnion, Finset.mem_filter, U, S, Finset.mem_product, Finset.mem_range]
       constructor
       · intro hp
-        have hs := sort3_lt hp.1 hp.2.1 hp.2.2
-        exact ⟨sort3 p.1 p.2.1 p.2.2, ⟨⟨by omega, by omega, by omega⟩, hs.1, hs.2.1⟩, hp, rfl⟩
+        have hs := sos3Sort3_lt hp.1 hp.2.1 hp.2.2
+        exact ⟨sos3Sort3 p.1 p.2.1 p.2.2, ⟨⟨by omega, by omega, by omega⟩, hs.1, hs.2.1⟩, hp, rfl⟩
       · rintro ⟨_, _, hp, _⟩; exact hp
     · intro q1 _ q2 _ hne
       dsimp only [Function.onFun]
@@ -1314,16 +1314,16 @@ lemma sum_triple_symm_eq {d : Nat} (w : Nat → Nat → Nat → Int)
   simp only [U, S, Finset.mem_filter, Finset.mem_product, Finset.mem_range] at hq
   rcases q with ⟨a, b, c⟩
   rcases hq with ⟨⟨ha, hb, hc⟩, hab, hbc⟩
-  have hconst : ∀ p ∈ S.filter (fun p => sort3 p.1 p.2.1 p.2.2 = (a, b, c)),
+  have hconst : ∀ p ∈ S.filter (fun p => sos3Sort3 p.1 p.2.1 p.2.2 = (a, b, c)),
       term p = term (a, b, c) := by
     intro p hp
-    have hsp : sort3 p.1 p.2.1 p.2.2 = (a, b, c) := (Finset.mem_filter.mp hp).2
+    have hsp : sos3Sort3 p.1 p.2.1 p.2.2 = (a, b, c) := (Finset.mem_filter.mp hp).2
     dsimp only [term]
     rw [hsym p.1 p.2.1 p.2.2, hsp]
     have hmul : x p.1 * x p.2.1 * x p.2.2 = x a * x b * x c := by
-      have h1 : x (sort3 p.1 p.2.1 p.2.2).1 * x (sort3 p.1 p.2.1 p.2.2).2.1 * x (sort3 p.1 p.2.1 p.2.2).2.2 =
+      have h1 : x (sos3Sort3 p.1 p.2.1 p.2.2).1 * x (sos3Sort3 p.1 p.2.1 p.2.2).2.1 * x (sos3Sort3 p.1 p.2.1 p.2.2).2.2 =
           x p.1 * x p.2.1 * x p.2.2 := by
-        unfold sort3
+        unfold sos3Sort3
         by_cases c1 : p.1 ≤ p.2.1 <;> by_cases c2 : p.2.1 ≤ p.2.2 <;> by_cases c3 : p.1 ≤ p.2.2 <;>
           simp only [c1, c2, c3, ↓reduceIte] <;> ring
       rw [← h1, hsp]
@@ -1331,30 +1331,30 @@ lemma sum_triple_symm_eq {d : Nat} (w : Nat → Nat → Nat → Int)
   rw [Finset.sum_congr rfl hconst, Finset.sum_const, nsmul_eq_mul]
   congr 1
   -- Count permutations of `(a, b, c)` in `S`
-  have hperm_set : S.filter (fun p => sort3 p.1 p.2.1 p.2.2 = (a, b, c)) =
+  have hperm_set : S.filter (fun p => sos3Sort3 p.1 p.2.1 p.2.2 = (a, b, c)) =
       ({(a, b, c), (a, c, b), (b, a, c), (b, c, a), (c, a, b), (c, b, a)} : Finset (Nat × Nat × Nat)) := by
     ext ⟨i, j, l⟩
     simp only [Finset.mem_filter, S, Finset.mem_product, Finset.mem_range, Finset.mem_insert,
       Finset.mem_singleton]
     constructor
     · rintro ⟨_, hsp⟩
-      unfold sort3 at hsp
+      unfold sos3Sort3 at hsp
       by_cases c1 : i ≤ j <;> by_cases c2 : j ≤ l <;> by_cases c3 : i ≤ l <;>
         simp [c1, c2, c3] at hsp <;> rcases hsp with ⟨rfl, rfl, rfl⟩ <;> simp
     · have hperm_eq : ∀ u v w : Nat, (u = a ∧ v = c ∧ w = b ∨ u = b ∧ v = a ∧ w = c ∨
           u = b ∧ v = c ∧ w = a ∨ u = c ∧ v = a ∧ w = b ∨ u = c ∧ v = b ∧ w = a) →
-          sort3 u v w = (a, b, c) := by
+          sos3Sort3 u v w = (a, b, c) := by
         have hs_eq : ∀ u v w : Nat, u ≤ v → v ≤ w →
-            sort3 u v w = (u, v, w) ∧ sort3 u w v = (u, v, w) ∧
-            sort3 v u w = (u, v, w) ∧ sort3 v w u = (u, v, w) ∧
-            sort3 w u v = (u, v, w) ∧ sort3 w v u = (u, v, w) := by
+            sos3Sort3 u v w = (u, v, w) ∧ sos3Sort3 u w v = (u, v, w) ∧
+            sos3Sort3 v u w = (u, v, w) ∧ sos3Sort3 v w u = (u, v, w) ∧
+            sos3Sort3 w u v = (u, v, w) ∧ sos3Sort3 w v u = (u, v, w) := by
           intro x y z hxy hyz
-          have hsort_def : ∀ p q r : Nat, sort3 p q r =
+          have hsort_def : ∀ p q r : Nat, sos3Sort3 p q r =
               if p ≤ q then
                 if q ≤ r then (p, q, r) else if p ≤ r then (p, r, q) else (r, p, q)
               else
                 if p ≤ r then (q, p, r) else if q ≤ r then (q, r, p) else (r, q, p) := by
-            intro p q r; unfold sort3; by_cases hpq : p ≤ q <;> simp [hpq]
+            intro p q r; unfold sos3Sort3; by_cases hpq : p ≤ q <;> simp [hpq]
           rw [hsort_def, hsort_def, hsort_def, hsort_def, hsort_def, hsort_def]
           have hxz : x ≤ z := le_trans hxy hyz
           refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -1406,7 +1406,7 @@ lemma sum_triple_symm_eq {d : Nat} (w : Nat → Nat → Nat → Int)
         · exact hall.2.2.2.2.2
       rintro (⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ |
               ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩)
-      · exact ⟨⟨ha, hb, hc⟩, by unfold sort3; dsimp only at hab hbc; simp [hab, hbc]⟩
+      · exact ⟨⟨ha, hb, hc⟩, by unfold sos3Sort3; dsimp only at hab hbc; simp [hab, hbc]⟩
       · exact ⟨⟨ha, hc, hb⟩, hperm_eq _ _ _ (Or.inl ⟨rfl, rfl, rfl⟩)⟩
       · exact ⟨⟨hb, ha, hc⟩, hperm_eq _ _ _ (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩))⟩
       · exact ⟨⟨hb, hc, ha⟩, hperm_eq _ _ _ (Or.inr (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩)))⟩

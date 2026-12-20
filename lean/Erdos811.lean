@@ -15,6 +15,9 @@ import Erdos811.Negative
 import Erdos811.TwoK3Bowtie
 import Erdos811.CkUniform
 import Erdos811.C6m9Plus
+import Erdos811.C7m10
+import Erdos811.K5MinusP4Mono
+import Erdos811.K23m6
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -27,11 +30,13 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `hasRainbow_K4Minus_all` ($m \ge 5, t \ge 1$, **zero exceptions!**)
    - `hasRainbow_C5_all` ($m \ge 5$, with `t0_C5 5 = 375`, `t0_C5 6 = 31`, `t0_C5 7 = 2` [SHARP vs `f2_3_no_C5`], `t0_C5 m = 1` for $m \ge 8$)
    - `hasRainbow_House_all` ($m \ge 6$, with `t0_House 6 = 366`, `t0_House 7 = 2` [SHARP vs `f2_3_no_House`], `t0_House m = 1` for $m \ge 8$)
-   - `hasRainbow_K23_ge7` ($m \ge 7, t \ge 1$, **zero exceptions!**, completely elementary!)
+   - `hasRainbow_K23_all` ($m \ge 6$, with `t0_K23 6 = 1048` via `hasRainbow_K23_m6` / `hasRainbow_K23_m6_n` [$n_0 = 6288$] and `t0_K23 m = 1` for $m \ge 7$ via `hasRainbow_K23_ge7`, **zero exceptions for $m \ge 7$!**)
    - `hasRainbow_Bowtie_ge8` ($m \ge 8, t \ge 1$, **zero exceptions!** via vertex-rainbow out-neighbor Goodman bound)
    - `hasRainbow_2K3_ge8` ($m \ge 8, t \ge t_0^{2K_3}(m)$ with $t_0^{2K_3}(8)=28, 9\mapsto 9, 10\mapsto 7, 11\dots 14\mapsto 6, \ge 15\mapsto 5$)
    - `hasRainbow_C6_ge9` ($m \ge 9, t \ge \mathrm{t0\_C6\_ge9}(m)$ with $9\mapsto 42, 10\mapsto 26, 11\mapsto 22, 12\mapsto 21, 13\dots 17\mapsto 20, m\ge 18\mapsto m+3$)
+   - `hasRainbow_C7_m10` ($m = 10, t \ge 1266$ [$n_0 = 12661$] via exact vertex-cover + DPLL refutation)
    - `hasRainbow_C7_m11` ($m = 11, t \ge 77$, sharpened from $m \ge 12$ via 2-set saving)
+   - `k5MinusP4_monoTri_lb`, `k5MinusP4_monoTri_lb_n` ($m = 7, t \ge 1418$ [$n_0 = 9924$], $M(G) > 1/2500$ monochromatic triangle lower bound for rainbow-$(K_5 - (P_3 \sqcup K_2))$-free colorings)
    - `hasRainbow_Ck_ge_2k_sub_2` (ALL cycles $C_k, k \ge 6, m \ge 2k - 2, t \ge 2(k - 4)m + (k - 4)(k - 3)/2$)
    - `hasRainbow_Ck_ge_2k_sub_3` (ALL cycles $C_k, k \ge 7, m \ge 2k - 3, t \ge 3(k - 4)m + (k - 4)(k - 3)$ via Johnson $t_*$-packing)
    - `hasRainbow_Ck_ge_2k_sub_4` (ALL cycles $C_k, k \ge 14, m \ge 2k - 4, t \ge 4(k - 4)m + (k - 4)(k - 3)$ via Johnson + Hamming-ball)
@@ -39,9 +44,9 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `hasRainbow_Ck_ge_2k_sub_5` (ALL cycles $C_k, k \ge 25, m \ge 2k - 5, t \ge 4(k - 4)m + (k - 4)(k - 3)$ via Johnson-Ball)
 
 2. **Exact `HasBalancedRainbowProperty` for Core Graphs and Infinite 2-Core Families**:
-   - `hasBalancedRainbowProperty_K3`, `_C4`, `_K4Minus`, `_C5`, `_House`
+   - `hasBalancedRainbowProperty_K3`, `_C4`, `_K4Minus`, `_C5`, `_House`, `_K23`
    - `hasBalancedRainbowProperty_of_isForest` (2-core $\emptyset$)
-   - `hasBalancedRainbowProperty_of_core_K3`, `_C4`, `_K4Minus`, `_C5`, `_House`, `_K23_ge7`, `_Bowtie_ge8`, `_2K3_ge8`, `_C6_ge9`, `_C7_m11`, `_Ck_ge_2k_sub_2`, `_Ck_ge_2k_sub_3`, `_Ck_ge_2k_sub_4`, `_Ck_ge_2k_sub_4_ge11`, `_Ck_ge_2k_sub_5`
+   - `hasBalancedRainbowProperty_of_core_K3`, `_C4`, `_K4Minus`, `_C5`, `_House`, `_K23`, `_K23_ge7`, `_Bowtie_ge8`, `_2K3_ge8`, `_C6_ge9`, `_C7_m10`, `_C7_m11`, `_Ck_ge_2k_sub_2`, `_Ck_ge_2k_sub_3`, `_Ck_ge_2k_sub_4`, `_Ck_ge_2k_sub_4_ge11`, `_Ck_ge_2k_sub_5`
 
 3. **Negative Theorems, Obstructions, and Explicit Constructions** (re-exported from `Erdos811.Negative`,
    `Erdos811.Elementary`, and `Erdos811.TwoK3Bowtie`):
@@ -127,6 +132,26 @@ theorem hasRainbow_House_all {n m t : ℕ} (c : BalancedColoring n m t)
     · exact hasRainbow_House_m7 c hn (by simpa [t0_House] using ht)
     · exact hasRainbow_House_m8 c hn (by simpa [t0_House] using ht)
 
+/-- Pure-kernel degree threshold for rainbow $K_{2,3}$ across all $m \ge 6$. -/
+def t0_K23 (m : ℕ) : ℕ :=
+  if m = 6 then 1048 else 1
+
+/-- **Unified $K_{2,3}$ Theorem**: For EVERY $m \ge 6$ and every $t \ge \mathrm{t0\_K23}(m)$,
+every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $K_{2,3}$! -/
+theorem hasRainbow_K23_all {n m t : ℕ} (c : BalancedColoring n m t)
+    (hn : n = m * t + 1) (hm : 6 ≤ m) (ht : t0_K23 m ≤ t) :
+    HasRainbow c graphK23 := by
+  by_cases hm7 : 7 ≤ m
+  · have ht1 : 1 ≤ t := by
+      unfold t0_K23 at ht
+      have h6 : m ≠ 6 := by omega
+      simp [h6] at ht
+      exact ht
+    exact hasRainbow_K23_ge7 c hn hm7 ht1
+  · have hm6 : m = 6 := by omega
+    subst hm6
+    exact hasRainbow_K23_m6 c hn (by simpa [t0_K23] using ht)
+
 /-! ### Section 2: Balanced Rainbow Property for Core Graphs & 2-Core Lifting -/
 
 /-- Helper: transporting a rainbow copy of `C` to `HasRainbowOn c H S` whenever `H[S]`
@@ -191,7 +216,7 @@ theorem hasBalancedRainbowProperty_of_peelsFrom_core {k r : ℕ}
   exact hasRainbow_of_hasRainbowOn_univ
     (greedy_forest_extension c H rfl le_rfl hm_pos htk hpeel hbase)
 
-/-! #### Exact `HasBalancedRainbowProperty` on the 5 Non-Forest Core Graphs -/
+/-! #### Exact `HasBalancedRainbowProperty` on the 6 Non-Forest Core Graphs -/
 
 private def castBalancedM {m m' t : ℕ} (h : m = m')
     (c : BalancedColoring (m * t + 1) m t) : BalancedColoring (m' * t + 1) m' t :=
@@ -224,7 +249,12 @@ theorem hasBalancedRainbowProperty_House : HasBalancedRainbowProperty graphHouse
   have hc := hasRainbow_House_m6 (castBalancedM card_edges_House c) rfl ht
   exact (hasRainbow_castBalancedM card_edges_House c graphHouse).mp hc
 
-/-! #### Six Complete Infinite 2-Core Families + Seventh ($K_{2,3}, m \ge 7$) -/
+theorem hasBalancedRainbowProperty_K23 : HasBalancedRainbowProperty graphK23 := by
+  refine ⟨1048, fun t ht c => ?_⟩
+  have hc := hasRainbow_K23_m6 (castBalancedM card_edges_K23 c) rfl ht
+  exact (hasRainbow_castBalancedM card_edges_K23 c graphK23).mp hc
+
+/-! #### Seven Complete Infinite 2-Core Families (including full $K_{2,3}, m \ge 6$) -/
 
 theorem hasBalancedRainbowProperty_of_core_K3 {k : ℕ}
     (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
@@ -275,6 +305,16 @@ theorem hasBalancedRainbowProperty_of_core_House {k : ℕ}
     HasBalancedRainbowProperty H :=
   hasBalancedRainbowProperty_of_peelsFrom_core H graphHouse S e himg hadj hpeel (by omega)
     (t0_House H.edgeFinset.card) (fun _ ht c => hasRainbow_House_all c rfl hm ht)
+
+theorem hasBalancedRainbowProperty_of_core_K23 {k : ℕ}
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (S : Finset (Fin k)) (e : Fin 5 ↪ Fin k)
+    (himg : Finset.univ.image e = S)
+    (hadj : ∀ u v : Fin 5, H.Adj (e u) (e v) → graphK23.Adj u v)
+    (hpeel : PeelsFrom H S Finset.univ) (hm : 6 ≤ H.edgeFinset.card) :
+    HasBalancedRainbowProperty H :=
+  hasBalancedRainbowProperty_of_peelsFrom_core H graphK23 S e himg hadj hpeel (by omega)
+    (t0_K23 H.edgeFinset.card) (fun _ ht c => hasRainbow_K23_all c rfl hm ht)
 
 theorem hasBalancedRainbowProperty_of_core_K23_ge7 {k : ℕ}
     (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]

@@ -328,8 +328,8 @@ private lemma sum_allowed_triple_eq {allowed : List Nat} (hnodup : allowed.Nodup
 
 private lemma wOf_symm (allowed : List Nat) (i j l : Nat) :
     dir3Weight allowed[i]! allowed[j]! allowed[l]! =
-    dir3Weight allowed[(sort3 i j l).1]! allowed[(sort3 i j l).2.1]! allowed[(sort3 i j l).2.2]! := by
-  unfold sort3
+    dir3Weight allowed[(sos3Sort3 i j l).1]! allowed[(sos3Sort3 i j l).2.1]! allowed[(sos3Sort3 i j l).2.2]! := by
+  unfold sos3Sort3
   by_cases h1 : i ≤ j
   · simp only [h1, ↓reduceIte]
     by_cases h2 : j ≤ l
