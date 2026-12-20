@@ -1,0 +1,88 @@
+# Erdős Problem #811 — Verification & Audit Ledger (`VERIFY_BY_AI.md`)
+
+This ledger provides an exact, auditable map between every mathematical claim in [`erdos811.tex`](erdos811.tex) / [`README.md`](../README.md) and its machine-checked or zero-float computational witness, cleanly separating **Tier A** (pure-kernel Lean 4.33.1) from **Tier B** (zero-float pure-`int`/`fractions.Fraction` Python stdlib verifiers).
+
+---
+
+## 1. Verification Tiers
+
+| Tier | Technology & Trust Base | Strict Rules | Current Audited Scope |
+|---|---|---|---|
+| **Tier A** | **Lean 4.33.1 + Mathlib v4.33.1** (`lean/`) | `0 sorry`, `0 native_decide`, `0 custom axiom`, `0 warnings` (`lake build --wfail`, `3,558` jobs); `AxiomAudit.lean` verifies `#print axioms` $\subseteq$ `[propext, Classical.choice, Quot.sound]` | **534 `.lean` files** (**532** files under `lean/Erdos811/` + `Erdos811.lean` + `AxiomAudit.lean`; **75,792 lines**), **114 audited theorems** |
+| **Tier B** | **Pure Python Stdlib** (`int`, `fractions.Fraction`, bitmasks) (`research/v1_5/` & `research/`) | Zero `float` literals, zero `float()` calls, zero NumPy/SciPy in verification assertions; independent re-enumeration and identity audits on finite balanced colorings | **15/15 PASS** in `research/v1_5/run_all_verifiers.py` (auditing **11** certs in `research/v1_5/certs/`) + **18** JSON certs in `research/` (`audit_all_certs.py` [14], `audit_classA_reduction_certs.py` [4]) + structural/UNSAT verifiers |
+
+> **Label Clarification (`K5_minus_P4`):** Throughout `research/`, `research/v1_5/`, and `lean/Erdos811/K5MinusP4*`, the identifier `K5_minus_P4` (and `k5p4_*` / `graphK5MinusP4`) refers to the $5$-vertex $7$-edge graph with edge list `[(0,1),(0,2),(0,3),(1,2),(1,3),(2,4),(3,4)]` and degree sequence `(2,3,3,3,3)`, whose edge-complement in $K_5$ is $P_3 \sqcup K_2$ (`(0,4),(1,4),(2,3)`), i.e. **$K_5 - (P_3 \sqcup K_2)$**. (By contrast, removing a $4$-vertex path $P_4$ from $K_5$ would yield degree sequence `(2,2,3,3,4)`, which contains $K_4^-$ and is already positive for all $m \ge 7$ by `hasRainbow_K4Minus_all`.)
+
+---
+
+## 2. Tier A — Pure-Kernel Lean 4.33.1 Inventory (`lean/`)
+
+Run from `lean/`:
+```powershell
+lake build --wfail
+lake env lean AxiomAudit.lean
+```
+
+| File / Sharded Group | Files | Lines | Scope & Key Theorems |
+|---|---:|---:|---|
+| `Erdos811/Core.lean` | 1 | 823 | `BalancedColoring`, `order_eq`, `even_t_of_even_m`, `HasRainbow`, `PeelsFrom`, `greedy_forest_extension`, `hasBalancedRainbowProperty_of_isForest`, `theorem_A_triangle_identity`, `hasRainbow_K3` ($m \ge 3, t \ge 1$) |
+| `Erdos811/Elementary.lean` | 1 | 1,881 | Uniform `hasRainbow_C4_ge5`, `hasRainbow_C4_m4` ($t \ne 2$), `hasRainbow_K4Minus_ge6`, `hasRainbow_C5_ge8`, `hasRainbow_House_ge9`, `no_lex_amplification_K23` |
+| `Erdos811/K23Uniform.lean` | 1 | 1,667 | Complete zero-exception proof of `hasRainbow_K23_ge7` ($m \ge 7, t \ge 1$) via Tutte–Berge pair bound, $m \ge 8$, $m=7, t \ge 3$, $K_{15}$, and $K_8$ |
+| `Erdos811/FlagBridge.lean` | 1 | 3,315 | Pure-integer ordered-5-tuple bridge: `exists_canon5`, `mem_of_checkRGSComplete`, `sum_balance_eq_zero`, `sum_rain_psd_nonneg`, `hasRainbow_of_pureLP_cert`, `hasRainbow_of_rainPSD_cert` |
+| `Erdos811/FastKernel.lean` | 1 | 2,234 | Pure-kernel accelerators: `Pat5Tree`, `mem_of_checkRGSWitness`, Bell-203 trie, `rainEvalPack_eq`, `hasRainbow_of_pureLP_fast`, `hasRainbow_of_rainPSD_fast` |
+| `Erdos811/Orbits5.lean` | 1 | 192 | `orbits5_complete` (RGS completeness for $m = 5$) |
+| `Erdos811/Orbits6.lean` | 1 | 222 | `orbits6_complete` (RGS completeness for $m = 6$) |
+| `Erdos811/Orbits7.lean` | 1 | 231 | `orbits7_complete` (RGS completeness for $m = 7$) |
+| `Erdos811/Orbits8.lean` | 1 | 232 | `orbits8_complete` (RGS completeness for $m = 8$) |
+| `Erdos811/CertK4Minus5.lean` | 1 | 492 | `hasRainbow_K4Minus_m5` ($m = 5$, all $t \ge 1$, $n_0 = 5$, 15 `rain` cuts) |
+| `Erdos811/CertC5m5.lean` | 1 | 514 | `hasRainbow_C5_m5` ($m = 5, t \ge 375, n_0 = 1{,}875$, 17 `rain` cuts) |
+| `Erdos811/CertC5m67.lean` | 1 | 861 | `hasRainbow_C5_m6` ($t \ge 31, n_0 = 187$, adm. $t \ge 32$) and `hasRainbow_C5_m7` ($t \ge 2, n_0 = 15$, sharp vs $K_8$) |
+| `Erdos811/CertHouse678.lean` | 1 | 1,297 | `hasRainbow_House_m6` ($t \ge 366, n_0 = 2{,}197$), `hasRainbow_House_m7` ($t \ge 2$, sharp vs $K_8$), `hasRainbow_House_m8` (all $t \ge 1$) |
+| `Erdos811/Negative.lean` | 1 | 1,150 | `noRainbow_lexProd_of_twoPercolating`, `not_hasBalancedRainbowProperty_of_base`, `isTwoPercolating_Kaaa`, `cyclic_edge_stabilizer_trivial`, `cyclic_criterion_K11_r3`, `cyclic_criterion_K777_r4`, `cyclic_criterion_K888_r3`, `eulerian_parity_cut_obstruction`, `hasRainbow_Bowtie_lexSquare_of_not_complementFree`, `ag23_no_C4`, `f2_3_no_C5`, `f2_3_no_House`, `ag25_no_K23`, `w12_*` |
+| `Erdos811/TwoK3Bowtie.lean` | 1 | 4,090 | `gallai_exists_disconnected_color`, `exists_rainbow_triangle_of_color`, `erdos_lovasz_tau3_card_le_7`, `hasRainbow_Bowtie_ge8` ($m \ge 8, t \ge 1$), `hasRainbow_2K3_ge8` ($m \ge 8, t \ge t_0^{2K_3}(m)$), `f2_3_lexPow_no_2K3`, `f2_3_lexPow_no_Bowtie`, 7 negative $e=7$ theorems ($2K_3$/$\mathrm{Bowtie}$/$K_1 \vee P_4$), `w6_*` |
+| `Erdos811/CkUniform.lean` | 1 | 3,037 | `hasRainbow_graphCycle6_iff`, `hasRainbow_Ck_ge_2k_sub_2` ($k \ge 6, m \ge 2k-2$), `hasRainbow_Ck_ge_2k_sub_3` ($k \ge 7, m \ge 2k-3$), `hasRainbow_Ck_ge_2k_sub_4` ($k \ge 14, m \ge 2k-4$), `hasRainbow_Ck_ge_2k_sub_4_ge11` ($k \ge 11, m \ge 2k-4$), `hasRainbow_Ck_ge_2k_sub_5` ($k \ge 25, m \ge 2k-5$), `hasRainbow_C7_m11` ($t \ge 77, n_0 = 848$) |
+| `Erdos811/C6m9Plus.lean` | 1 | 740 | `hasRainbow_C6_ge9` ($m \ge 9$, exact `t0_C6_ge9`: $9\mapsto 42, 10\mapsto 26, 11\mapsto 22, 12\mapsto 21, 13..17\mapsto 20, m\ge 18\mapsto m+3$) |
+| `Erdos811/C7m10.lean` + `C7m10*.lean` | 251 | 29,252 | `hasRainbow_C7_m10` ($m = 10, t \ge 1{,}266, n_0 = 12{,}661$) and `hasBalancedRainbowProperty_of_core_C7_m10` via 32,768 $K_6$-subgraph covers, 812 canonical `F_0` classes, and sharded pure-kernel DPLL refutation |
+| `Erdos811/K5MinusP4Mono.lean` + `K5MinusP4*.lean` | 103 | 12,823 | `k5MinusP4_monoTri_lb` ($m = 7, t \ge 1{,}418$) and `k5MinusP4_monoTri_lb_n` ($n \ge 9{,}924$) proving $n(n-1)(n-2) < 2500 \cdot \mathrm{orderedMonoTri}(c)$, i.e. $M(G) > 1/2500$ for $K_5 - (P_3 \sqcup K_2)$ |
+| `Erdos811/K23m6.lean` + `K23m6*.lean` | 161 | 10,168 | `hasRainbow_K23_m6` ($m = 6, t \ge 1{,}048$) and `hasRainbow_K23_m6_n` ($n \ge 6{,}288$) via Tutte–Berge ($\nu \le 2$ on `Fin 6`), Birkhoff affine form, Putinar SOS3 ($\mu_0 + \varepsilon_{\mathrm{res}} \le 57149/500000$), `H3_dir`, and 5-vertex Flag+TB Farkas contradiction |
+| `Erdos811.lean` | 1 | 429 | Master unified exports (`t0_K23`, `hasRainbow_K23_all`, `hasBalancedRainbowProperty_K23`, `hasBalancedRainbowProperty_of_core_K23`, and all 2-core lifting theorems) |
+| `AxiomAudit.lean` | 1 | 142 | `#print axioms` audit on **114** exported theorems (`[propext, Classical.choice, Quot.sound]`) |
+| **Total** | **534** | **75,792** | **534 `.lean` files (532 in `Erdos811/`) — 114 audited theorems (`lake build --wfail`: 3,558 jobs)** |
+
+---
+
+## 3. Tier B — Zero-Float `v1.5` Verification Suite (`15/15 PASS`)
+
+Run from repo root:
+```powershell
+python research/v1_5/run_all_verifiers.py
+```
+
+| # | Script (`research/v1_5/`) | Certificate (`certs/`) | Verified Claim & Exact Audited Constants | Log (`research/v1_5/logs/`) |
+|---:|---|---|---|---|
+| 1 | `verifiers/verify_k23_m6_exact.py` | `k23_m6_sharpened_cert.json` | **$K_{2,3}$ ($m=6$) POSITIVE (promoted to Tier A: `K23m6.lean`)**: **$t_0 = 1{,}048, n_0 = 6{,}288$** ($n = 6t+1 \ge 6{,}289$); Tutte–Berge $\nu \le 2$ (91 maximal, 4 orbits), `H3_dir` (`1,100` orbits), Birkhoff affine form, Putinar SOS3 ($\mu_0 + \varepsilon_{\mathrm{res}} \le \mu_{\mathrm{cert}} = 57149/500000$), $\Delta = 1574942370739259/1500000000000000 > 0$, $\mathrm{AG}(2,5)$ audit | `verify_k23_m6_sharpened.log` |
+| 2 | `verifiers/verify_c6_m8_exact.py` | `c6_m8_rigorous_cert.json` | **$C_6$ ($m=8$) POSITIVE (Tier B)**: sharp even **$t_0 = 6{,}722, n_0 = 53{,}777$**; 15 intersecting 3-graphs on $[7]$, 7 non-Fano $\tau=3$ duals ($t \ge 426$), two `16,640`-row stability matrices ($g_* \in \{0,1\}$), `30/30` order-8 exponent-2 loops $= \mathbb{F}_2^3$ ($0, 360, 48$ defect paths), $K_{17}/K_{33}$ audits | `verify_c6_m8_exact.log` |
+| 3 | `verifiers/verify_k3c4_m7_exact.py` | `k3c4_m7_rigorous_cert.json` | **$K_3 \sqcup C_4$ ($m=7$) POSITIVE (Tier B)**: **$t_0 = 1{,}285{,}577{,}868, n_0 = 8{,}999{,}045{,}077$**; 15/15 cycle-type hierarchy, 9 B&B trees (`3,119` nodes, `1,552` Farkas leaves, $t_{\text{tree}} = 2{,}613{,}418$), Orbit A/B/C/D duals (`21,168` Orbit D duals), cyclic $K_{15}$ audit | `verify_k3c4_m7_exact.log` |
+| 4 | `verifiers/verify_k5p4_m7_mono_exact.py` | `k5p4_m7_mono_cert.json` | **$K_5 - (P_3 \sqcup K_2)$ (`K5_minus_P4`, $m=7$, promoted to Tier A: `K5MinusP4Mono.lean`)**: **$M(G) > 1/2500$** for all $n \ge 9{,}924$ (balanced $n = 7t+1 \ge 9{,}927, t \ge 1{,}418$); `1,222` free orbits, exact $LDL^T \ge 0$ on `bi/mono/rain` ($343\times 343$) & `v1` ($196\times 196$), cyclic $K_{15}$ audit | `verify_k5p4_m7_mono_exact.log` |
+| 5 | `verifiers/verify_c7_ck_uniform_exact.py` | *(pure math)* | Audits $C_k$ ($m \ge 2k-2, 2k-3, 2k-4$) and sharpened $C_7(11)$ **$t_0 = 77$ ($n_0 = 848$)** (Tier A: `CkUniform.lean`) + cyclic $K_{23}, K_{25}, K_{27}$ audits | `verify_c7_ck_uniform_exact.log` |
+| 6 | `verifiers/verify_c7_m10_exact.py` | `c7_m10_rigorous_cert.json` | **$C_7$ ($m=10$) POSITIVE (promoted to Tier A: `C7m10.lean`)**: **$t_0 = 1{,}266, n_0 = 12{,}661$**; one explicit `12`-bit minimal bipartite cover for each of the `32,768` ($2^{15}$) subgraphs of $K_6$, `812` canonical $F_0$ classes, `288,476` zero-search proof tree nodes, Case A/B/C polynomials, cyclic $K_{21}$ audit | `verify_c7_m10_exact.log` |
+| 7 | `verifiers/verify_ck_2k4_complete_and_percolor_exact.py` | *(pure math)* | Closes **$C_8(12)$ ($t_0=3{,}242$)**, **$C_9(14)$ ($t_0=6{,}922$)**, **$C_{10}(16)$ ($t_0=749$)**; Per-Color Saving onsets $d=1..10$ and $k=400$ slope $753/400 < 1.883$; $K_{25}, K_{29}, K_{33}$ audits | `verify_ck_2k4_complete_and_percolor_exact.log` |
+| 8 | `verifiers/verify_c6_m7_flag6_fano_exact.py` | `c6_m7_flag6_fano_cert.json` | Precursor conditional `Flag6` $C_6(m=7)$ certificates (`K3_Orb14_Fano`, `P3_Orb14_Fano`, `P3_Orb13_K6lift`) + $K_8$ identity audit | `verify_c6_m7_flag6_fano_exact.log` |
+| 9 | `verifiers/verify_c6_m7_flag6_all3_exact.py` | `c6_m7_flag6_all3_cert.json` | Precursor remaining 3/6 conditional `Flag6` $C_6(m=7)$ regimes (`P3_Orb11_6666222`, `K3_Orb13_K6lift`, `K3_Orb11_6666222`) + $K_8$ audit | `verify_c6_m7_flag6_all3_exact.log` |
+| 10 | `verifiers/verify_c6_m7_unconditional_exact.py` | `c6_m7_unconditional_cert.json` | **UNCONDITIONAL $C_6$ ($m=7$) POSITIVE**: sharp **$t_0 = 19, n_0 = 134$**, asymp $\rho_{C_6} \ge 26/2813 \approx 0.9243\%$; `1,281` $K_5$ orbits, `30,408` compressed rows, **`3,198,993`** deduped (`4,133,046` ub) extensions (`g_min_int = +52`, `0` violators); + **`C_6 + pendant`** & **`C_6 \sqcup K_2`** ($e=7$) | `verify_c6_m7_unconditional_exact.log` |
+| 11 | `verifiers/verify_core6_222233a_m7_unconditional_exact.py` | `core6_222233a_m7_unconditional_cert.json` | **UNCONDITIONAL `Core6_222233a` ($m=7$) POSITIVE**: sharp **$t_0 = 20, n_0 = 141$**, asymp $\rho \ge 47/8025 \approx 0.5857\%$; **`5,896,078`** deduped (`7,507,531` ub) extensions (`g_min_int = +282`, `0` violators); $K_8$ & $K_{15}$ audits | `verify_core6_222233a_m7_unconditional_exact.log` |
+| 12 | `verifiers/verify_ck_spectral_mobius_exact.py` | *(pure math)* | **Distinct-Block Spectral Möbius**: $m=2k-6$ for ALL $k \ge 15$ ($15 \le k \le 26$ + induction $k \ge 26$; $C_{15}(24)$ $t_0=9{,}878$, $C_{26}(46)$ $t_0=15{,}178$), **$c_* < 1.385$** ($277/200$), 2-regular $2C_8 \dots 2C_{35}$, expander $\lambda_*(k,k) \ge 0.51413 > 1/2$ | `verify_ck_spectral_mobius_exact.log` |
+| 13 | `verifiers/verify_ck_sos_exact.py` | `ck_sos_exact_cert.json` | **18 MultiDeg PSD Cycle Theorems** closing $m=2k-6$ for $7 \le k \le 14$ + $C_7(8)$ ($t_0=700$), $C_8(9)$ ($t_0=1{,}103$), $C_9(11)$ ($t_0=623$), $C_{10}(14)$ ($886$), $C_{11}(16)$ ($1{,}046$), $C_{12}(18)$ ($4{,}923$), $C_{13}(20)$ ($10{,}854$), $C_{14}(22)$ ($18{,}848$); + **Universal Commuting-Diagonal Spectral Barriers** | `verify_ck_sos_exact.log` |
+| 14 | `verifiers/verify_c8_m8_exact.py` | `c8_m8_exact_cert.json` | **$C_8$ ($m=8$) Level-5 Pure-Spectral POSITIVE**: `13` irrep blocks ($P^2 = P$), `176` rank-1 terms, **`ratio_0 = 0.9973260 < 1`**, sharp factorized **$t_0 = 17{,}863, n_0 = 142{,}905$** (loose $t_0 = 94{,}951$) | `verify_c8_m8_exact.log` |
+| 15 | `builders/phase7_c6_m8_m9_breakthrough.py` | *(pure math)* | $C_6$ ($m \ge 9$) `t0_C6_ge9` check + $m=8$ 7 non-Fano duals + $40,320$ $S_8$ permutation classification ($8$ zero-escape translations) | `phase7_c6_m8_m9.log` |
+
+---
+
+## 4. Base `research/` Exact Suite & Barrier Diagnostics
+
+- **18 Base JSON Certificates (`research/audit_all_certs.py` & `research/audit_classA_reduction_certs.py`):** 14 core 5-vertex certificates (7 starred certificates additionally verified in Lean 4.33.1) + 4 Class A reduction certificates (`orbit1_4v_lp`, `orbit6_4v_lp`, `F9_4v_sdp`, `orbit13_5v_rain1cut`), all audited in zero-NumPy `Fraction` arithmetic.
+- **Exhaustive Census & Structural Scripts (`research/`):** `verify_k13_complement_free.py` (`34,345` nodes), `verify_constructions_and_census.py` ($e(G) \le 6$ census), `verify_review_breakthroughs.py` (Convex-Mixture No-Go, cyclic $r$-partitions, finite defect bounds), `verify_2k3_bowtie_breakthroughs.py` ($e(G)=7$ 177-graph Fano census, `W_8^Fano`, `K_13` direct Bowtie-free UNSAT `295,405` nodes, `CORE7` UNSAT `26,208` nodes, `N=12` Class A profiles).
+- **Barrier Diagnostics (`research/v1_5/logs/` & `research/v1_5/README.md`):**
+  - **Universal Commuting-Diagonal Spectral Barrier (`verify_ck_sos_exact.py`):** $\ge 1$ (blocks pure spectral proofs) at $C_5(5) \ge 16/9$, $C_6(8) \ge 1$, $C_7(7) \ge 81/32$, $C_9(9) \ge 2048/625$, $C_{11}(11) \ge 15625/3888$, $C_{12}(12) \ge 171875/117649$, and all $k \equiv 2 \pmod 4$ at $m = k + 2$ ($= 1$); $< 1$ at $C_8(8)$ ($567/625 = 0.9072$).
+  - **Exhaustive `Flag6` Pure-LP Primal Feasibility Sweep ($\lambda = 0$ L-BFGS / LSQR):** Proves `Flag6` Pure-LP alone is primal feasible on $K_4$ ($\|Ap\|_2 = 2.18\times 10^{-5}$, `5,701,792` exts), $K_5 - (P_3 \sqcup K_2)$ ($2.91\times 10^{-5}$ for $M \ge 0$, `6,383,962` exts; **$6.70\times 10^{-7}$ even at $M = 0$**, `3,598,723` exts), $K_2 + \overline{K_3}$ ($9.23\times 10^{-5}$, `7,281,406` exts), `Core6_222224` ($2.84\times 10^{-5}$, `6,099,117` exts), `Core6_222233b` Domino ($1.11\times 10^{-5}$, `6,457,636` exts), and `Core6_222233c` $\Theta(2,2,3)$ ($2.80\times 10^{-5}$, `6,223,837` exts).
+  - **Class A Abelian/Equivariant & Non-Abelian Cayley Probes:** Exact UNSAT on $\mathbb{Z}_{25}, \mathbb{Z}_5^2, \mathbb{Z}_{37}, \mathbb{Z}_{49}, \mathbb{Z}_7^2$ (`FORB_FA`) and $K_{25}$ (`Z3/Z6/S3 trivial`, `Z6->ord2`), $K_{25}$ LNS `best_bal0_FORB = 473`, and zero rainbow-free Cayley witnesses on $D_{22}, D_{36}, S_3 \times S_3, \mathbb{Z}_{19} \rtimes \mathbb{Z}_3$ across all 11 open $e(G)=7$ targets (`probe_spectral_and_nonabelian_frontier.log`, `probe_k25_equivariant_bitmask.log`, `probe_classA_k25_k37_equivariant.log`, `probe_k25_w6_w12_lns.log`).
