@@ -48,72 +48,189 @@ jobs:
       - name: Run all v1.5 zero-float & C6 (m>=9) verifiers
         run: python research/v1_5/run_all_verifiers.py
 
-  lean-build:
-    name: Lean 4.33.1 Build and Axiom Audit
+  lean-base:
+    name: Lean 4.33.1 Base & Shared Modules
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Configure swap space (memory-safe)
-        run: |
-          set +e
-          AVAIL_GB=$(df -BG /mnt 2>/dev/null | awk 'NR==2{gsub(/G/,"",$4); print $4}')
-          SWAP_TARGET="/mnt/ci-swapfile"
-          if [ -z "$AVAIL_GB" ]; then
-            AVAIL_GB=$(df -BG / | awk 'NR==2{gsub(/G/,"",$4); print $4}')
-            SWAP_TARGET="/ci-swapfile"
-          fi
-          if [ "${AVAIL_GB:-0}" -ge 10 ]; then
-            SWAP_SIZE="8G"
-          elif [ "${AVAIL_GB:-0}" -ge 6 ]; then
-            SWAP_SIZE="4G"
-          else
-            SWAP_SIZE=""
-          fi
-          if [ -n "$SWAP_SIZE" ]; then
-            echo "Allocating ${SWAP_SIZE} swap at ${SWAP_TARGET} (free: ${AVAIL_GB}G)"
-            sudo fallocate -l "$SWAP_SIZE" "$SWAP_TARGET" || sudo dd if=/dev/zero of="$SWAP_TARGET" bs=1M count=4096 status=none
-            sudo chmod 600 "$SWAP_TARGET" && sudo mkswap "$SWAP_TARGET" && sudo swapon "$SWAP_TARGET"
-          else
-            echo "Skipping swapfile (available disk: ${AVAIL_GB:-unknown}G)"
-          fi
-          free -h
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
           auto-config: false
           use-mathlib-cache: true
-          use-github-cache: true
+          use-github-cache: false
           build: false
           test: false
           lint: false
-      - name: Build core, orbit, and uniform modules
-        working-directory: lean
-        run: taskset -c 0,1 lake build Erdos811.Core Erdos811.Elementary Erdos811.Negative Erdos811.FlagBridge Erdos811.K23Uniform Erdos811.FastKernel Erdos811.TwoK3Bowtie Erdos811.Orbits5 Erdos811.Orbits6 Erdos811.Orbits7 Erdos811.Orbits8 Erdos811.CkUniform Erdos811.C6m9Plus
-      - name: Build base certificate modules (memory-safe)
-        working-directory: lean
+      - name: Build base and shared modules (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets Core Elementary Negative FlagBridge K23Uniform FastKernel
+          TwoK3Bowtie Orbits5 Orbits6 Orbits7 Orbits8 CkUniform C6m9Plus
+          CertK4Minus5 CertC5m5 CertC5m67 CertHouse678
+          K5MinusP4OrbitsBridge K5MinusP4FastList K5MinusP4FastLookup
+          K5MinusP4CheckHelpers K5MinusP4FastShard K5MinusP4FlatCanon
+          --workers 2
+          --pack-tar /tmp/lean-base.tar
+          --pack-all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp/lean-base.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-k5p4:
+    name: Lean 4.33.1 K5MinusP4Mono
+    needs: lean-base
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - name: Unpack base artifacts
+        run: tar -xf /tmp/lean-base.tar -C lean
+      - name: Build K5MinusP4Mono (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets K5MinusP4Mono
+          --workers 2
+          --pack-tar /tmp/lean-k5p4.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-k5p4-build
+          path: /tmp/lean-k5p4.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-k23m6:
+    name: Lean 4.33.1 K23m6
+    needs: lean-base
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - name: Unpack base artifacts
+        run: tar -xf /tmp/lean-base.tar -C lean
+      - name: Build K23m6 (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets K23m6
+          --workers 2
+          --pack-tar /tmp/lean-k23m6.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-k23m6-build
+          path: /tmp/lean-k23m6.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-c7m10:
+    name: Lean 4.33.1 C7m10
+    needs: lean-base
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - name: Unpack base artifacts
+        run: tar -xf /tmp/lean-base.tar -C lean
+      - name: Build C7m10 (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets C7m10
+          --workers 2
+          --pack-tar /tmp/lean-c7m10.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-c7m10-build
+          path: /tmp/lean-c7m10.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-final:
+    name: Lean 4.33.1 Final Build & Axiom Audit
+    needs: [lean-base, lean-k5p4, lean-k23m6, lean-c7m10]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k5p4-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k23m6-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-build
+          path: /tmp
+      - name: Unpack all Lean build artifacts
         run: |
-          taskset -c 0 lake build Erdos811.CertK4Minus5
-          taskset -c 0 lake build Erdos811.CertC5m5
-          taskset -c 0 lake build Erdos811.CertC5m67
-          taskset -c 0 lake build Erdos811.CertHouse678
-      - name: Build K5MinusP4Mono modules (memory-safe)
-        working-directory: lean
-        run: |
-          taskset -c 0 lake build Erdos811.K5MinusP4OrbitsBridge Erdos811.K5MinusP4CertMatData Erdos811.K5MinusP4CertEvalData Erdos811.K5MinusP4QTreeData
-          taskset -c 0,1 lake build Erdos811.K5MinusP4Mono
-      - name: Build K23m6 modules (memory-safe)
-        working-directory: lean
-        run: |
-          taskset -c 0 lake build Erdos811.K23m6SOS3Core Erdos811.K23m6SOS3Data_0 Erdos811.K23m6SOS3Data_1 Erdos811.K23m6SOS3Data_2 Erdos811.K23m6SOS3Data_3 Erdos811.K23m6SOS3Snap_0 Erdos811.K23m6SOS3Snap_1 Erdos811.K23m6SOS3Snap_2 Erdos811.K23m6SOS3Snap_3 Erdos811.K23m6SOS3Sound Erdos811.K23m6CertMatData Erdos811.K23m6CertEvalData Erdos811.K23m6QTreeData
-          taskset -c 0,1 lake build Erdos811.K23m6
-      - name: Build C7m10 modules (memory-safe)
-        working-directory: lean
-        run: |
-          taskset -c 0 lake build Erdos811.C7m10CoversData Erdos811.C7m10CovBDD Erdos811.C7m10Stage2BData Erdos811.C7m10Stage2B Erdos811.C7m10DPLLCore Erdos811.C7m10DPLLHeavyData0 Erdos811.C7m10DPLLHeavyData1 Erdos811.C7m10DPLLHeavyData2 Erdos811.C7m10DPLLHeavyData3 Erdos811.C7m10DPLL
-          taskset -c 0,1 lake build Erdos811.C7m10
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-k5p4.tar -C lean
+          tar -xf /tmp/lean-k23m6.tar -C lean
+          tar -xf /tmp/lean-c7m10.tar -C lean
       - name: Build full Erdos811 library
         working-directory: lean
-        run: taskset -c 0,1 lake build --wfail
+        run: lake build --wfail
       - name: Run AxiomAudit.lean
         working-directory: lean
         run: lake env lean AxiomAudit.lean
