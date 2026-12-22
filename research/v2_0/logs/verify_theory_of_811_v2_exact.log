@@ -1,0 +1,57 @@
+
+=== [Ext 1] F_2^d Double Extension (d >= 3, Eulerian 2-perc, e(C) in {2^d-2, 2^d-3}) ===
+  [PASS] F_2^3 (K_8, m=7, t=1): balanced, sum=0, 1-missing & 2-missing obstructions verified
+  [PASS] F_2^4 (K_16, m=15, t=1): balanced, sum=0, 1-missing & 2-missing obstructions verified
+  [PASS] F_2^5 (K_32, m=31, t=1): balanced, sum=0, 1-missing & 2-missing obstructions verified
+  [PASS] K_3: v=3, e=3, Eulerian=True, 2-percolating=True, XOR=0
+  [PASS] K_5: v=5, e=10, Eulerian=True, 2-percolating=True, XOR=0
+  [PASS] K_7 - C_7: v=7, e=14, Eulerian=True, 2-percolating=True, XOR=0
+  [PASS] j=2, d=4: K_5 ⊔ 1*K_3 (e(C)=13 = 2^4-3), m=15, m_0 >= 16 (+3 slack hole)
+  [PASS] j=3, d=6: K_5 ⊔ 17*K_3 (e(C)=61 = 2^6-3), m=63, m_0 >= 64 (+3 slack hole)
+  [PASS] j=4, d=8: K_5 ⊔ 81*K_3 (e(C)=253 = 2^8-3), m=255, m_0 >= 256 (+3 slack hole)
+  [PASS] Infinite even-d family K_5 ⊔ ((2^{2j}-13)/3) K_3 verified for j=2..8 (min: K_5 ⊔ K_3, e=13, m_0>=16)
+  [PASS] d=4 hole: (K_7 - C_7) + e has e(C)=14 = 2^4-2, m=15 = 2^4-1 (m_0 >= 16)
+
+=== [Ext 2] Bounded-Degeneracy K_{6,b} Lower Bounds & 5-Line Zero-Exc Upper Bound ===
+  [PASS] K_{6,80} (r=3, N=2881): H=0.014253 + H*=0.816243 = 0.830496 < 1
+  [PASS] K_{6,81} (r=3, N=2917): H=0.009469 + H*=0.549062 = 0.558532 < 1
+  [PASS] K_{6,82} (r=3, N=2953): H=0.006287 + H*=0.368999 = 0.375286 < 1
+  [PASS] K_{6,85} (r=3, N=3061): H=0.001831 + H*=0.111415 = 0.113246 < 1
+  [PASS] K_{6,90} (r=3, N=3241): H=0.000231 + H*=0.014894 = 0.015125 < 1
+  [PASS] K_{6,100} (r=3, N=3601): H=0.000004 + H*=0.000252 = 0.000256 < 1
+  [PASS] K_{6,80} Lean bound: H=0.014402 (< 1/50), H*=0.821937 (< 49/50), sum=0.836340 < 1
+  [PASS] Telescoping identities (b=2..99) and choose_3m_step (13*C(3m,m) <= 2*C(3(m+1),m+1), m>=20) verified
+  [PASS] K_{7,35} (r=3, N=1471): H=0.018404 + H*=0.535397 = 0.553801 < 1
+  [PASS] K_{8,24} (r=3, N=1153): H=0.013663 + H*=0.310521 = 0.324184 < 1
+  [PASS] K_{12,13} (r=3, N=937): H=0.009136 + H*=0.167822 = 0.176958 < 1
+  [PASS] 5-line zero-exception K_{a,b} upper bound verified for all a,b in [1..20], t in [1..20]
+
+=== [Ext 3] Dirac Boundary delta(H) >= v/2 Quotient Classification & Disproofs ===
+  [PASS] Quotient audit K_{2,2} (v=4): ['H', 'H/e', 'single']
+  [PASS] Quotient audit K_{3,3} (v=6): ['H', 'H/e', 'single']
+  [PASS] Quotient audit K_3 □ K_2 (v=6): ['H', 'H/e', 'K_{a+1}', 'single']
+  [PASS] Quotient audit K_6 - M_3 (v=6): ['H', 'single']
+  [PASS] Non-prism v=38, m=361 (r=5): H+m*H*=3.118e-06 < 1, Lean=(m+1)*H=3.775e-05 < 1
+  [PASS] Non-prism v=40, m=400 (r=5): H+m*H*=1.967e-12 < 1, Lean=(m+1)*H=2.389e-11 < 1
+  [PASS] Non-prism v=42, m=441 (r=5): H+m*H*=2.538e-19 < 1, Lean=(m+1)*H=3.091e-18 < 1
+  [PASS] Non-prism v=50, m=625 (r=5): H+m*H*=7.558e-54 < 1, Lean=(m+1)*H=9.274e-53 < 1
+  [PASS] Prism a=53 (v=106, m=2809, r=7): K_54 desc=0.8016, pow=0.8302, (m+1)H=0.00e+00
+  [PASS] Prism a=54 (v=108, m=2916, r=7): K_55 desc=0.0017, pow=0.0017, (m+1)H=0.00e+00
+  [PASS] Prism a=55 (v=110, m=3025, r=7): K_56 desc=0.0000, pow=0.0000, (m+1)H=0.00e+00
+  [PASS] Prism a=60 (v=120, m=3600, r=7): K_61 desc=0.0000, pow=0.0000, (m+1)H=0.00e+00
+  [PASS] Prism a=53 16-block sym-pair ub = 0.941493 < 19/20; A=a(a+1) step constants exact
+
+=== [Ext 4] Log-Degree (v>=418), Spectral-Codegree Paley (q>=37), K_{2^7} ===
+  [PASS] LogDeg v=418, m=5046 (r=8): pow ratio = 0.597074 < 1
+  [PASS] LogDeg v=420, m=5074 (r=8): pow ratio = 0.170565 < 1
+  [PASS] LogDeg v=500, m=6215 (r=8): pow ratio = 0.000000 < 1
+  [PASS] LogDeg v=1000, m=13816 (r=8): pow ratio = 0.000000 < 1
+  [PASS] Paley P_q spectral-codegree (q^2-5q)^2 > (q+3)^2*q verified (q>=13) & P_13 exhaustively 2-percolating
+  [PASS] Paley P_37 (m=333, r=5): |Aut|=1 ratio=1.0834e-01, |Aut|>=q(q-1)/2 ratio=1.6268e-04
+  [PASS] Paley P_41 (m=410, r=5): |Aut|=1 ratio=8.6104e-14, |Aut|>=q(q-1)/2 ratio=1.0500e-16
+  [PASS] Paley P_49 (m=588, r=5): |Aut|=1 ratio=2.7047e-46, |Aut|>=q(q-1)/2 ratio=2.2999e-49
+  [PASS] Paley P_53 (m=689, r=5): |Aut|=1 ratio=9.3794e-67, |Aut|>=q(q-1)/2 ratio=6.8065e-70
+  [PASS] K_{2^7} (v=14, m=84, r=4, N=673): 1-nbr ratio = 0.959079 < 1
+  [PASS] K_{2^7} (v=14, m=84, r=3, N=505): Pair N2 ratio = 0.689095 < 1
+
+ALL 4 EXTENSIONS PASSED ZERO-FLOAT EXACT VERIFICATION!

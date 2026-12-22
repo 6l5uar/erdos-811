@@ -1,0 +1,42 @@
+
+=== [Theorem 1] Odd D_N Free Action + Tri-Block IE ===
+  [PASS] Block 0 exact count = (N-1)(N-5) for odd N in {23, 25, 29, 31} with gcd(6,N)=1
+  [PASS] Brute-force audits: 30 Pair + 18 Triple checks, 0 violations
+  [PASS] K_{6,6,6} (N=649, r=3, uncond M=N-f0): ratio = 0.99287437 < 1 (margin +0.71%)
+  [PASS] K_{6,6,6} (N=649, r=3, tight M=N-f0-2d): ratio = 0.96312927 < 1 (margin +3.69%)
+  [PASS] K_10 (N=271, r=3): 1-nbr ratio = 0.768192 < 1, tri-block ratio = 0.580581 < 1
+
+=== [Theorem 2] Quotient Lexicographic Amplification & K_{a,a} (a >= 12) ===
+  [PASS] Exhaustive quotient audit on (2,2),(2,3),(3,3),(3,4): Q(K_{a,b}) = {single, K_{a,b}, K_{a,b}/e} & K_{a,b}/e is 2-percolating
+  [PASS] K_{13,13} (N=1353, r=4, pure D_N): H=0.000124 + H*=0.002005 = 0.002129 < 1
+  [PASS] K_{13,13} pow base = 0.002618 < 1; 9*C(4m,m) <= C(4(m+1),m+1) holds for m >= 20 (all a >= 13)
+  [PASS] K_{12,12} (N=865, r=3, Pair S1..S4): H=0.03381 + H*=0.58572 = 0.619523 < 1 (margin +38.0%)
+  [PASS] K_{12,12} Lean bound (1-nbr H + N2 H*): H=0.11127 + H*=0.58572 = 0.696988 < 1
+
+=== [Theorem 3] Zero-Gap Matching Law ===
+  [PASS] K_11 (e=55): exact m=55 ruled out (r=2) => m_0(K_11) >= 56 (ratio to k^3/(16 ln k) = 1.6142)
+  [PASS] K_20 (e=190): exact m=228 ruled out (r=4) => m_0(K_20) >= 229 (ratio to k^3/(16 ln k) = 1.3720)
+  [PASS] K_50 (e=1225): exact m=2299 ruled out (r=7) => m_0(K_50) >= 2300 (ratio to k^3/(16 ln k) = 1.1517)
+  [PASS] K_100 (e=4950): exact m=14451 ruled out (r=9) => m_0(K_100) >= 14452 (ratio to k^3/(16 ln k) = 1.0649)
+  [PASS] K_500 (e=124750): strict bound confirms m_0(K_500) >= 1239612 (r=13, ratio to k^3/(16 ln k) = 0.9861)
+  [PASS] K_{13,13} (e=169): exact m=170 ruled out (r=3, sum=0.3427) => m_0 >= 171 (ratio to a^3/(8 ln a) = 1.5971)
+  [PASS] K_{20,20} (e=400): exact m=457 ruled out (r=5, sum=0.7767) => m_0 >= 458 (ratio to a^3/(8 ln a) = 1.3720)
+  [PASS] K_{50,50} (e=2500): exact m=4423 ruled out (r=7, sum=0.8682) => m_0 >= 4424 (ratio to a^3/(8 ln a) = 1.1076)
+  [PASS] K_{100,100} (e=10000): exact m=27554 ruled out (r=9, sum=0.9614) => m_0 >= 27555 (ratio to a^3/(8 ln a) = 1.0152)
+
+=== [Theorem 4] Sharp Dirac 2-Bootstrap Percolation & v >= 34 Disproof ===
+  [PASS] Dirac inequality & sharpness counterexamples (K_{3,3}, K_3 ⊔ K_3 + M_3) verified
+  [PASS] Dirac v=34, e_min=306 (N=3061, r=5): desc=0.004249, pow=0.005053, step_m=0.4569
+  [PASS] Dirac v=35, e_min=315 (N=3151, r=5): desc=0.011408, pow=0.013640, step_m=0.4569
+  [PASS] Dirac v=36, e_min=342 (N=3421, r=5): desc=0.000000, pow=0.000000, step_m=0.4543
+  [PASS] Dirac v=37, e_min=352 (N=3521, r=5): desc=0.000000, pow=0.000000, step_m=0.4543
+  [PASS] Dirac v=38, e_min=380 (N=3801, r=5): desc=0.000000, pow=0.000000, step_m=0.4520
+  [PASS] choose_5m_step: 23*C(5m,m) <= 2*C(5(m+1),m+1) verified (all v >= 34, all e >= e_min(v) covered)
+
+=== [Theorem 5] Universal F_2^{2j+1} Triangle-Decomposable Projective Holes ===
+  [PASS] F_2^3 XOR on K_8 (m=7, t=1): balanced, TriangleXorZero, sum=0, hole r_j=2 (m_0(2 K_3) >= 8)
+  [PASS] F_2^5 XOR on K_32 (m=31, t=1): balanced, TriangleXorZero, sum=0, hole r_j=10 (m_0(10 K_3) >= 32)
+  [PASS] (F_2^3)^{o2} on K_64 (m=7, t=9): exact deg=9, TriangleXorZero verified
+  Hole family r_j = (2^{2j+1}-2)/3: (j=1,d=3,m=7,r_j=2), (j=2,d=5,m=31,r_j=10), (j=3,d=7,m=127,r_j=42), (j=4,d=9,m=511,r_j=170), (j=5,d=11,m=2047,r_j=682), (j=6,d=13,m=8191,r_j=2730)
+
+ALL 5 THEOREMS PASSED ZERO-FLOAT EXACT VERIFICATION!

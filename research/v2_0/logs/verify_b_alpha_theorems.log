@@ -1,0 +1,72 @@
+=== 0. Core B_alpha Identity & Markov Pruning ===
+  sum_{u<v} same(u,v) = C(n,2)*(t-1)  [EXACT SymPy]
+  sum_v deg_{B_alpha}(v) <= n * m * (t-1) / alpha  [EXACT SymPy]
+  => r-th smallest degree d_r <= (n / (n - r + 1)) * m * (t-1) / alpha  [EXACT Markov]
+    K4 (m=3, t=1)         : sum same =    0 == C(4,2)*(1-1) | all d_r <= Markov UB  [EXACT]
+    K8 F2^3 (m=7, t=1)    : sum same =    0 == C(8,2)*(1-1) | all d_r <= Markov UB  [EXACT]
+    K9 AG(2,3) (m=4, t=2) : sum same =   36 == C(9,2)*(2-1) | all d_r <= Markov UB  [EXACT]
+    Cyclic K13 (6,2)      : sum same =   78 == C(13,2)*(2-1) | all d_r <= Markov UB  [EXACT]
+    Cyclic K15 (7,2)      : sum same =  105 == C(15,2)*(2-1) | all d_r <= Markov UB  [EXACT]
+
+=== 1. Theorem 1: All 2-Regular 2-Cores C = C_{k1} + ... + C_{kr} (m >= 2e - 2) ===
+  [PASS] Claimed bound t >= e*(e-1) + 1 PASSED for ALL 3<=e<=60, ALL 1<=r<=e//3, m=2e-2!
+
+  Check even tighter t_0 = e*(e-2) + 1 AND t_0 = e*(e-1) + 1:
+  t_0 = e*(e-2) + 1 failures for 3<=e<=60: []
+  Verified monotonicity in m for 3<=e<=20, m in [2e-2..2e+9] at t_0=e*(e-2)+1! [EXACT]
+
+  --- Side-by-Side Comparison vs erdos811.tex v1.5 Spectral Results ---
+    K3 + C4 (e=7)     : Thm1 m>= 12, t0=  36 (claim   43, exact   35) | v1.5: m=7: t0=1,285,577,868
+    C7 (e=7)          : Thm1 m>= 12, t0=  36 (claim   43, exact   35) | v1.5: m=10: t0=1,266 | m=8: t0=700
+    2C8 (e=16)        : Thm1 m>= 30, t0= 225 (claim  241, exact  224) | v1.5: m>=32: t0=827,056
+    2C10 (e=20)       : Thm1 m>= 38, t0= 361 (claim  381, exact  360) | v1.5: m>=37 (spectral)
+    2C15 (e=30)       : Thm1 m>= 58, t0= 841 (claim  871, exact  840) | v1.5: m>=51 (spectral)
+    C10 + C20 (e=30)  : Thm1 m>= 58, t0= 841 (claim  871, exact  840) | v1.5: m>=51 (spectral)
+    3C10 (e=30)       : Thm1 m>= 58, t0= 841 (claim  871, exact  840) | v1.5: m>=60 (spectral)
+    2C25 (e=50)       : Thm1 m>= 98, t0=2401 (claim 2451, exact 2400) | v1.5: m>=79 (spectral)
+    2C35 (e=70)       : Thm1 m>=138, t0=4761 (claim 4831, exact 4761) | v1.5: m>=107: t0=7,732,795,147
+  Check 2C8 (e=16, r=2, m=30, t=224): A=True, B=True, C=True
+  Check 2C8 (e=16, r=2, m=30, t=225): A=True, B=True, C=True
+  Check 2C8 (e=16, r=2, m=30, t=241): A=True, B=True, C=True
+  Check 3C10 (e=30, r=3, m=58, t=840): A=True, B=True, C=True
+  Check 3C10 (e=30, r=3, m=58, t=841): A=True, B=True, C=True
+  Check 3C10 (e=30, r=3, m=58, t=871): A=True, B=True, C=True
+
+  Symbolic check of Step B exact margin at t = e*(e-2) + 1 (worst case r = floor(e/3)):
+    e=  3, r= 1, t=    4: Step B margin =     +7.800 > 0  [EXACT]
+    e=  6, r= 2, t=   25: Step B margin =    +39.567 > 0  [EXACT]
+    e=  9, r= 3, t=   64: Step B margin =    +98.310 > 0  [EXACT]
+    e= 16, r= 5, t=  225: Step B margin =   +340.557 > 0  [EXACT]
+    e= 30, r=10, t=  841: Step B margin =  +1265.547 > 0  [EXACT]
+    e= 50, r=16, t= 2401: Step B margin =  +3607.548 > 0  [EXACT]
+    e=100, r=33, t= 9801: Step B margin = +14711.544 > 0  [EXACT]
+
+=== 2. Theorem 2: Bounded-Degeneracy Linear Slack Color Theorem ===
+  Markov check: Gamma_2 * deg_{B_alpha}(u) <= (eta/2) * m * (t-1)  [EXACT SymPy]
+  Surviving count formula MATCHES EXACTLY:  [EXACT SymPy]
+    surv > ((1-eta)*m - d*(e-1) - 4*C(d,2)*G2/eta^2)*t + eta*m/2 + 1 - eta/2 - (k-1)
+  At eta = 1/2: m > 2*d*(8*G2*d - 8*G2 + e - 1)  [EXACT SymPy]
+
+  --- Unified min(Union C(e,2), Thm2 Linear) Table (eta=1/2 & optimal eta) ---
+    C_20 (d=2)                : C(e,2)=   190 | Thm2(1/2)>  140 | Thm2(opt)>  140 | G2=2
+    C_50 (d=2)                : C(e,2)=  1225 | Thm2(1/2)>  260 | Thm2(opt)>  247 | G2=2
+    C_200 (d=2)               : C(e,2)= 19900 | Thm2(1/2)>  860 | Thm2(opt)>  695 | G2=2
+    K_{2,10} (d=2)            : C(e,2)=   190 | Thm2(1/2)>  396 | Thm2(opt)>  373 | G2=10
+    K_{2,50} (d=2)            : C(e,2)=  4950 | Thm2(1/2)> 1996 | Thm2(opt)> 1884 | G2=50
+    Prism_60 (d=3)            : C(e,2)=  4005 | Thm2(1/2)> 1110 | Thm2(opt)> 1110 | G2=6
+    Prism_200 (d=3)           : C(e,2)= 44850 | Thm2(1/2)> 2370 | Thm2(opt)> 2246 | G2=6
+    Planar G (d=5,e=500,D=6)  : C(e,2)=124750 | Thm2(1/2)>12670 | Thm2(opt)>12579 | G2=24
+    K_4 (d=3,e=6)             : C(e,2)=    15 | Thm2(1/2)>  222 | Thm2(opt)>  204 | G2=2
+    K_10 (d=9,e=45)           : C(e,2)=   990 | Thm2(1/2)>10008 | Thm2(opt)> 8912 | G2=8
+
+=== 3. Theorem 3: K_4 2-Core Averaging Hierarchy ===
+  6-line (crude R(e)<=mt): LHS - RHS = (-3*m*t*(t - 1) + (t*(m - 9) + 4)*(t*(m - 3) + 2))/(t*(m - 3) + 2)
+    m=12: crude R(e)<=mt beats 0 for all tested t>=1? False | asymp (m-9) - 3m/(m-3) = -1.0000
+    m=13: crude R(e)<=mt beats 0 for all tested t>=1? True | asymp (m-9) - 3m/(m-3) = +0.1000
+    m=14: crude R(e)<=mt beats 0 for all tested t>=1? True | asymp (m-9) - 3m/(m-3) = +1.1818
+  Comparison of K_4 elementary/exact thresholds:
+    - User 6-line averaging (R(e) <= mt)           : m >= 13, t >= 1 (ZERO exceptions!)
+    - Our 10-line Cauchy-Schwarz (b0 - m identity) : m >= 12, t >= 1 (ZERO exceptions!)
+    - Our exact zero-float 4v Edge-Rooted SDP cert : m =  11, t >= 1 (ZERO exceptions!)
+
+ALL B_ALPHA VERIFICATIONS COMPLETED.

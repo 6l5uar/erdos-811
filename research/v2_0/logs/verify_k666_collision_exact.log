@@ -1,0 +1,36 @@
+=== [1] Odd-Order Dihedral D_N Free-Action Sanity Check ===
+  N=11: checked 30 distinct-distance K_3 copies, ALL have |D_N-orbit| = 22
+  N=13: checked 30 distinct-distance K_3 copies, ALL have |D_N-orbit| = 26
+  N=15: checked 30 distinct-distance K_3 copies, ALL have |D_N-orbit| = 30
+  N=27: checked 15 distinct-distance K_2,2,2 copies, ALL have |D_N-orbit| = 54
+  N=29: checked 15 distinct-distance K_2,2,2 copies, ALL have |D_N-orbit| = 58
+  PASS: |Stab_{D_N}(H')| = 1 verified on all sampled copies.
+
+=== [2] Exhaustive Brute-Force Unit Audit (N in {23, 25, 29, 31}) ===
+  N=23: Block 0 EXACT = 396 = (23-1)(23-5)
+  N=25: Block 0 EXACT = 480 = (25-1)(25-5)
+  N=29: Block 0 EXACT = 672 = (29-1)(29-5)
+  N=31: Block 0 EXACT = 780 = (31-1)(31-5)
+  PASS: 72 Pair checks + 20 Triple checks, 0 violations!
+
+=== [3] Exact Zero-Float Fraction Proofs ===
+  K_{6,6,6} at N=649, r=3, m=108, |Aut|=2239488000:
+    Block 0 (A0=0,B0,C0): 417312
+    Block 1 (f0=  7, d= 2): N3 = 249775078
+    Block 2 (f0= 25, d= 4): N3 = 206469808
+    Block 3 (f0= 55, d= 6): N3 = 151397598
+    Block 4 (f0= 97, d= 8): N3 = 100396408
+    Block 5 (f0=151, d=10): N3 = 68020294
+    LHS bit_length = 326, RHS bit_length = 326
+    Exact ratio = 0.9740890005 < 1  (margin = +2.5911%)
+    => Exists rainbow-K_{6,6,6}-free balanced 108-coloring of K_649!
+    => Since K_{6,6,6} is 2-bootstrap percolating, K_{649^k} disproves K_{6,6,6}!
+
+  K_10 at N=271, r=3, m=45, |Aut|=3628800:
+    Pure 1-neighbor (k=1..9):  ratio = 0.7681919400 < 1
+    Block0 + 1-nbr  (k=3..9):  ratio = 0.7624591643 < 1
+    Tri-block (3+2+2+3):       ratio = 0.4522013056 < 1
+    Tri-block (3+3+3+1):       ratio = 0.4999118910 < 1
+    => Sharpens erdos811.tex Thm 1.6(iii) from K_11 to K_10 (single-step cyclic).
+
+ALL TRACK A.1 EXACT ZERO-FLOAT CHECKS PASSED!

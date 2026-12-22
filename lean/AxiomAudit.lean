@@ -140,3 +140,88 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.k5MinusP4_monoTri_lb_n
 #print axioms Erdos811.hasRainbow_K23_m6
 #print axioms Erdos811.hasRainbow_K23_m6_n
+
+-- v2.0 General Structural Theory: SlackTheorems (23)
+#print axioms Erdos811.Slack.sum_same_eq
+#print axioms Erdos811.Slack.sum_card_badNbrs_mul_le
+#print axioms Erdos811.Slack.hasRainbow_K4_ge12
+#print axioms Erdos811.Slack.hasRainbow_K4_ge13
+#print axioms Erdos811.Slack.sum_adj_coll_eq
+#print axioms Erdos811.Slack.sum_disj_coll_eq
+#print axioms Erdos811.Slack.hasRainbow_2regular_ge_2e_sub_2
+#print axioms Erdos811.Slack.hasRainbow_degenerate_linear
+#print axioms Erdos811.Slack.hasRainbow_degenerate_linear_no_delta
+#print axioms Erdos811.Slack.hasRainbow_of_union_bound
+#print axioms Erdos811.Slack.hasRainbow_of_vertex_peeling
+#print axioms Erdos811.Slack.sum_nonloop_eq
+#print axioms Erdos811.Slack.tutte_berge_weighted_le
+#print axioms Erdos811.Slack.rK3_round1_arith
+#print axioms Erdos811.Slack.sum_rainbow_cherries_in_set_eq
+#print axioms Erdos811.Slack.exists_good_closing_vertex_of_reverse_markov
+#print axioms Erdos811.Slack.hasRainbow_2regular_linear_t0
+#print axioms Erdos811.Slack.rK2q_sparse_C0_contra
+#print axioms Erdos811.Slack.mixed_cherry_cascade_unroll
+#print axioms Erdos811.Slack.mixed_cherry_cascade_contra
+#print axioms Erdos811.Slack.mixed_cherry_cascade_sqrt_log_sufficient
+#print axioms Erdos811.Slack.card_fun_color_coll_le
+#print axioms Erdos811.Slack.cluster_expansion_lll_arith
+
+-- v2.0 General Structural Theory: SlackEndToEnd (12)
+#print axioms Erdos811.EndToEnd.tutte_berge_of_no_large_matching
+#print axioms Erdos811.EndToEnd.hasRainbow_K2r_zero_exc
+#print axioms Erdos811.EndToEnd.hasRainbow_Book_Br_zero_exc
+#print axioms Erdos811.EndToEnd.hasRainbow_rK2q_sparse
+#print axioms Erdos811.EndToEnd.finset_asymmetric_lll
+#print axioms Erdos811.EndToEnd.finPr_inter_of_disjoint_supp
+#print axioms Erdos811.EndToEnd.hasRainbow_of_lll
+#print axioms Erdos811.EndToEnd.hasRainbow_clique_lll
+#print axioms Erdos811.EndToEnd.hasBalancedRainbowProperty_iff_fc
+#print axioms Erdos811.EndToEnd.fc_hasRainbow_K2r_zero_exc
+#print axioms Erdos811.EndToEnd.fc_hasRainbow_Book_Br_zero_exc
+#print axioms Erdos811.EndToEnd.fc_hasRainbow_of_lll
+
+-- v2.0 General Structural Theory: CollisionNegative (13)
+#print axioms Erdos811.CollisionNegative.dihedral_stabilizer_trivial_of_distinct_dist
+#print axioms Erdos811.CollisionNegative.exists_rainbow_free_cyclic_of_bound
+#print axioms Erdos811.CollisionNegative.finset_bonferroni_le
+#print axioms Erdos811.CollisionNegative.card_block0_le
+#print axioms Erdos811.CollisionNegative.card_valid_pair_le
+#print axioms Erdos811.CollisionNegative.card_valid_triple_le
+#print axioms Erdos811.CollisionNegative.arith_K666_N649
+#print axioms Erdos811.CollisionNegative.arith_K10_N271
+#print axioms Erdos811.CollisionNegative.card_Idist0_K666_le
+#print axioms Erdos811.CollisionNegative.exists_rainbow_free_K666_N649
+#print axioms Erdos811.CollisionNegative.not_hasBalancedRainbowProperty_K666
+#print axioms Erdos811.CollisionNegative.not_fcHasRainbowProperty_K666
+#print axioms Erdos811.CollisionNegative.exists_rainbow_free_K10_N271
+
+-- v2.0 General Structural Theory: TheoryOf811 (16)
+#print axioms Erdos811.TheoryOf811.isTwoPercolating_of_dirac
+#print axioms Erdos811.TheoryOf811.f2XorColoring
+#print axioms Erdos811.TheoryOf811.triangleXorZero_f2XorColoring
+#print axioms Erdos811.TheoryOf811.triangleXorZero_lexProd
+#print axioms Erdos811.TheoryOf811.xor_all_nonzero_eq_zero
+#print axioms Erdos811.TheoryOf811.noRainbow_of_triangleXorZero_triDecomp
+#print axioms Erdos811.TheoryOf811.not_hasBalancedRainbowProperty_of_f2_tri_decomp
+#print axioms Erdos811.TheoryOf811.isTwoPercolating_graphKabContract
+#print axioms Erdos811.TheoryOf811.noRainbow_lexProd_graphKab
+#print axioms Erdos811.TheoryOf811.not_hasBalancedRainbowProperty_of_Kab_base
+#print axioms Erdos811.TheoryOf811.exists_rainbow_free_cyclic_sub_of_bound
+#print axioms Erdos811.TheoryOf811.exists_rainbow_free_cyclic_two_of_bound
+#print axioms Erdos811.TheoryOf811.not_hasBalancedRainbowProperty_of_dirac_ge_34
+#print axioms Erdos811.TheoryOf811.not_hasBalancedRainbowProperty_Kaa_ge_13
+#print axioms Erdos811.TheoryOf811.not_hasBalancedRainbowProperty_K12_12
+#print axioms Erdos811.TheoryOf811.not_hasBalancedRainbowProperty_Kaa_ge_12
+
+-- v2.0 General Structural Theory: TheoryOf811Extensions (11)
+#print axioms Erdos811.TheoryOf811Ext.eulerian2PercXorZero_f2XorColoring
+#print axioms Erdos811.TheoryOf811Ext.eulerian2PercXorZero_lexProd
+#print axioms Erdos811.TheoryOf811Ext.noRainbow_of_eulerian2Perc_decomp
+#print axioms Erdos811.TheoryOf811Ext.not_hasBalancedRainbowProperty_of_f2_eulerian2perc
+#print axioms Erdos811.TheoryOf811Ext.not_hasBalancedRainbowProperty_K5_disj_rK3_plus_2K2
+#print axioms Erdos811.TheoryOf811Ext.hasRainbow_Kab_zero_exc
+#print axioms Erdos811.TheoryOf811Ext.not_hasBalancedRainbowProperty_K6b
+#print axioms Erdos811.TheoryOf811Ext.dirac_boundary_quotient_classification
+#print axioms Erdos811.TheoryOf811Ext.not_hasBalancedRainbowProperty_dirac_boundary_nonprism_ge_38
+#print axioms Erdos811.TheoryOf811Ext.not_hasBalancedRainbowProperty_prism_ge_53
+#print axioms Erdos811.TheoryOf811Ext.not_hasBalancedRainbowProperty_dirac_boundary_ge_106
