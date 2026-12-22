@@ -2,12 +2,16 @@
 
 A complete, self-contained mathematical, computational, and machine-checked investigation of **Erdős Problem #811** (Erdős–Tuza, 1993): characterizing which finite graphs $G$ with $m = e(G)$ edges satisfy the **balanced rainbow property** (every balanced $m$-coloring of $K_{mt+1}$ with $t \ge t_0(G)$ contains a rainbow copy of $G$).
 
-> **Verification Status (`v1.5` — Tier A vs. Tier B):**
-> - **Tier A — Pure-Kernel Lean 4.33.1 (`lean/`):** **534 `.lean` files** (**532** files under `lean/Erdos811/`—17 core modules plus sharded `C7m10*` [251], `K5MinusP4*` [103], and `K23m6*` [161]—plus `lean/Erdos811.lean` and `lean/AxiomAudit.lean`; **75,792 lines**), `lake build --wfail` (`3,558` jobs), 0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom `axiom`. All **114** audited theorems in `AxiomAudit.lean` depend solely on `[propext, Classical.choice, Quot.sound]`, including **all 65/68 settled $e(G)=6$ graphs** and **all seven complete infinite 2-core families** $\{\emptyset, K_3, C_4, K_4^-, C_5, \mathrm{House}, K_{2,3}\}$ (with $K_{2,3}$ at $m = 6$ in `K23m6.lean` + unified `hasRainbow_K23_all` / `hasBalancedRainbowProperty_of_core_K23`), $C_7(10)$ ($t_0 = 1{,}266, n_0 = 12{,}661$ in `C7m10.lean`), $K_5 - (P_3 \sqcup K_2)$ monochromatic-triangle forcing ($M(c)/\binom{n}{3} > 1/2500$ for $n \ge 9{,}924, t \ge 1{,}418$ in `K5MinusP4Mono.lean`), uniform $C_6$ for all $m \ge 9$ (`C6m9Plus.lean`), uniform $C_k$ for $m \ge 2k - 2 \dots 2k - 5$ and $C_7(11)$ ($t_0 = 77$, `CkUniform.lean`), $\mathrm{Bowtie}$/$2K_3$ ($m \ge 8$ positive, $m=7$ Fano disproofs), 7 starred core certificates, percolation/cyclic bases, and $\mathrm{AG}(2,3)/\mathbb{F}_2^3/\mathrm{AG}(2,5)/W_{12}/W_6$.
-> - **Tier B — Zero-Float Exact `int`/`fractions.Fraction` Python Stdlib Verifiers (`research/v1_5/` & `research/`):**
->   - `research/v1_5/run_all_verifiers.py`: **15/15 PASS** (14 standalone zero-float verifiers under `research/v1_5/verifiers/` + `builders/phase7_c6_m8_m9_breakthrough.py`), independently auditing all 11 rational/integer certificates in `research/v1_5/certs/` (covering the remaining Tier B breakthroughs: unconditional $C_6(m=7)$, $C_6(m=8)$, unconditional `Core6_222233a` at $m=7$, $K_3 \sqcup C_4$ at $m=7$, Level-5 pure-spectral $C_8(m=8)$, 18 MultiDeg PSD + Distinct-Block Spectral Möbius $C_k$ for $m \ge 2k-6$ with slope $< 1.385$, and barrier diagnostics, plus independent cross-checks of Tier A modules).
+> **Verification Status (`v2.0-dev` — Tier A vs. Tier B):**
+> - **Tier A — Pure-Kernel Lean 4.33.1 (`lean/`):** **539 `.lean` files** (**537** files under `lean/Erdos811/`—22 core/general-theory modules including the 5 new `v2.0` modules `SlackTheorems`, `SlackEndToEnd`, `CollisionNegative`, `TheoryOf811`, and `TheoryOf811Extensions`, plus sharded `C7m10*` [251], `K5MinusP4*` [103], and `K23m6*` [161]—plus `lean/Erdos811.lean` and `lean/AxiomAudit.lean`; **97,774 lines**), `lake build --wfail` (`3,689` jobs), 0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom `axiom`. All **189** audited theorems in `AxiomAudit.lean` (**114** from Paper I + **75** from Paper II) depend solely on `[propext, Classical.choice, Quot.sound]`, including **all 65/68 settled $e(G)=6$ graphs**, **all seven complete infinite 2-core families** $\{\emptyset, K_3, C_4, K_4^-, C_5, \mathrm{House}, K_{2,3}\}$, $C_7(10)$, `K5MinusP4Mono`, uniform cycles, and the full **`v2.0` General Structural Theory** (Reverse-Markov Long-Ear, hypothesis-free Tutte–Berge $K_{2,r}/B_r/rK_{2,q}$, $K_{a,b}$ upper bound, LLL + `FormalConjectures` bridge, $K_{6,6,6}$ and $K_{10}$ disproofs, first bipartite disproofs $K_{a,a}$ [$a \ge 12$] and $K_{6,b}$ [$b \ge 80$], universal Dirac $v \ge 34$ and exception-free boundary $v \ge 106$ disproofs, and $\mathbb{F}_2^d$ double projective holes).
+> - **Tier B — Zero-Float Exact `int`/`fractions.Fraction` & `SymPy` Python Verifiers:**
+>   - `research/v2_0/run_all_verifiers.py`: **3/3 pure-stdlib PASS** (**6/6 PASS** with `--include-symbolic`), verifying the `v2.0` general theory, scaling laws ($m_0(K_k) = \Theta(k^3/\ln k)$, $m_0(K_{a,a}) = \Theta(a^3/\ln a)$), log-degree ($v \ge 418$), Paley $P_q$ ($q \ge 37$), and $K_{2^7}$ ($m=84$).
+>   - `research/v1_5/run_all_verifiers.py`: **15/15 PASS** (14 standalone zero-float verifiers under `research/v1_5/verifiers/` + `builders/phase7_c6_m8_m9_breakthrough.py`), independently auditing all 11 rational/integer certificates in `research/v1_5/certs/`.
 >   - `research/` base suite: all 18 JSON certificates (14 core + 4 Class A reduction) pass independent zero-NumPy `int`/`Fraction` verification (`audit_all_certs.py`, `audit_classA_reduction_certs.py`), alongside `verify_k13_complement_free.py`, `verify_constructions_and_census.py`, `verify_review_breakthroughs.py`, and `verify_2k3_bowtie_breakthroughs.py`.
-> - **Manuscript & Audit (`paper/`):** [`paper/erdos811.pdf`](paper/erdos811.pdf) compiles cleanly with `pdflatex` (0 errors, 0 warnings, 0 undefined references, 0 overfull hboxes), and [`paper/VERIFY_BY_AI.md`](paper/VERIFY_BY_AI.md) records the complete claim-by-claim Tier A / Tier B audit ledger. Remaining Lean formalization targets (`C6m8.lean`, `K3DisjC4m7.lean`, and post-roadmap spectral/`Flag6` targets) are specified in [`research/v1_5/LEAN_ROADMAP.md`](research/v1_5/LEAN_ROADMAP.md).
+> - **Companion Manuscripts (`paper/`):**
+>   - **Paper I (`v1.5` classification & certificates):** [`paper/erdos811.pdf`](paper/erdos811.pdf) (preserved untouched; 0 errors, 0 warnings, 0 overfull hboxes).
+>   - **Paper II (`v2.0` general structural theory):** [`paper/erdos811_general_theory.pdf`](paper/erdos811_general_theory.pdf) (companion monograph covering the 5 new Lean 4.33.1 modules and `research/v2_0/` suite; 0 errors, 0 warnings, 0 overfull hboxes).
+>   - **Audit Ledger:** [`paper/VERIFY_BY_AI.md`](paper/VERIFY_BY_AI.md) records the complete claim-by-claim Tier A / Tier B audit ledger across both papers. Remaining Lean formalization targets are tracked in [`research/v1_5/LEAN_ROADMAP.md`](research/v1_5/LEAN_ROADMAP.md).
 
 ---
 
@@ -61,12 +65,26 @@ Via the **Greedy Forest-Extension Lemma** (`greedy_forest_extension`), every fin
 - **2-Bootstrap Percolation Lexicographic Amplification** + **Odd-Order Free-Edge-Action Stabilizer Lemma** + **Random Cyclic $r$-Partition Criterion** (`Negative.lean`):
   - Disproves the balanced rainbow property for complete tripartite graphs $K_{a,a,a}$ for all $a \ge 7$ (uniformly at $r=3$, non-asymptotic proof), all $2$-percolating graphs with $m \ge (1+o(1)) v \ln v$, and extends the single-step random cyclic $r$-partition threshold on cliques from $r=2$ ($K_{12}$) to **$K_{11}$ ($r=3, N=331$)**.
 
+### 5. General Structural Theory (`v2.0-dev` — Companion Paper II: [`paper/erdos811_general_theory.pdf`](paper/erdos811_general_theory.pdf))
+- **Positive Slack Theory (Tier A `SlackTheorems.lean`, `SlackEndToEnd.lean`, `TheoryOf811Extensions.lean`):**
+  - **6-line Reverse-Markov Long-Ear Theorem:** Every 2-core with a length-$\ge 3$ ear decomposition (all 2-regular graphs, cacti, ladders, Domino, $C_{\ge 4}$-books, $(\ge 3)$-subdivisions) has a rainbow copy whenever $m \ge 2e - 2$ and $t \ge \max(1, 2e - 4)$.
+  - **Degeneracy, Peeling, & $K_4$:** $\Delta$-free linear degeneracy bound $m > 2d(e-1) + 32\binom{d}{2}(e-2) = O(d^2 e)$, zero-exception union bound, multiplicative vertex-peeling recurrence, and 10-line Cauchy–Schwarz zero-exception proof of $K_4$ at $m \ge 12$.
+  - **Hypothesis-Free Tutte–Berge (`SimpleGraph.tutte`):** Zero-exception $K_{2,r}$ ($m \ge 3r-1$) and $B_r$ ($m \ge 3r$, independently proved by `QingCaiA`), Sparse-$C_0$ $rK_{2,q}$ ($m = 2qr + O(\sqrt{r})$, zero swaps), and 5-line zero-exception $K_{a,b}$ upper bound ($m \ge a^2(b-1)+\binom{a}{2}+1$, all $t \ge 1$).
+  - **Mixed-Cherry Cascade & LLL:** Linear-branching cascade for unicyclic $rU_0$ ($m = kr + O_k(\sqrt{r\ln r})$, breaking $r^{2/3}$), self-contained finite-`Finset` asymmetric LLL ($m \ge e(4\Delta - 2)e$), Cluster-Expansion LLL arithmetic ($m > \frac{256}{27}M_B \le 9.48\Delta e$; $4.74k^3$ for $K_k$), and exact equivalence bridge to DeepMind's `FormalConjectures` `811.lean`.
+- **Universal Negative Theory & Matching Laws (Tier A `CollisionNegative.lean`, `TheoryOf811.lean`, `TheoryOf811Extensions.lean` + Tier B `research/v2_0/`):**
+  - **$K_{6,6,6}$ Disproof & $K_{10}$ Sharpening (Tier A):** Odd-$D_N$ free action + Bonferroni pair/triple bounds disprove $K_{6,6,6}$ ($N=649, r=3$, solving Paper I Open Problem #3) and sharpen single-step cyclic cliques from $K_{11}$ to $K_{10}$ ($N=271$).
+  - **First Bipartite Disproofs & Linear Matching Law (Tier A):** Quotient-lexicographic amplification ($Q(K_{a,b}) = \{K_{a,b}, K_{a,b}/e\}$) disproves all **$K_{a,a}$ ($a \ge 12$)** and all bounded-degeneracy **$K_{6,b}$ ($b \ge 80$)**, yielding **$m_0(K_{6,b}) = \Theta(b)$**.
+  - **Universal Dirac & Boundary Disproofs (Tier A):** Sharp Dirac 2-percolation ($\delta > v/2$) disproves every Dirac graph with $v \ge 34$; complete quotient classification at $\delta \ge v/2$ disproves every non-prism with $v \ge 38$, every prism $K_a \square K_2$ with $a \ge 53$, and hence **every graph with $\delta \ge v/2$ and $v \ge 106$** without exception.
+  - **$\mathbb{F}_2^d$ Double Projective Holes (Tier A):** For every $d \ge 3$ (even & odd) and $e(C) \in \{2^d-2, 2^d-3\}$, every $m=(2^d-1)$-edge graph containing an Eulerian 2-percolating-decomposable core $C$ fails (including $K_5 \sqcup \frac{2^{2j}-13}{3}K_3 \sqcup 2K_2$ for all $j \ge 2$).
+  - **Tier B Scaling Laws (`research/v2_0/`):** Zero-gap balanced matching laws $m_0(K_k) = \Theta(k^3/\ln k)$ (matching AJMP 2003 upper bound) and $m_0(K_{a,a}) = \Theta(a^3/\ln a)$, log-degree disproof ($e(H) \ge 2v\ln v, v \ge 418$), Paley $P_q$ ($q \ge 37$), and $K_{2^7}$ ($m=84$).
+
 ### Contemporaneous Developments (Sept–Dec 2026)
 While our `v1.5` release provides the self-contained unrestricted Lean 4.33.1 resolution of $K_{2,3}$ ($m = 6$), the $e(G)=7$ `169/177` census, the $C_8(8)$ and $C_k$ ($m \ge 2k - 6$) spectral theory, the Class A Convex-Mixture No-Go Meta-Theorem, and the 534-file pure-kernel Lean 4 library, several independent projects posted results on specific subcases of Erdős Problem #811 between September and December 2026:
 - **All cliques $K_q$ ($q \ge 4$):** Kenta Kitamura (`KitaKen1/erdos-811-lean`, Sept 2026, pure-kernel Lean 4.27.0) formalized the Axenovich–Clemen all-cliques counterexample conjecture.
 - **Rainbow $C_6$ ($m = 6$):** Chuang Wang (Nov 2026, Zenodo `10.5281/zenodo.24464890`) gave a DRAT-checked SAT proof at $K_{13}$ and resolved vertex-transitive (including Cayley) balanced $6$-colorings. Samson Fraser (`samsonmaximus/c6-proof`, Dec 8, 2026, Zenodo `10.5281/zenodo.24987537`, Lean 4 with `native_decide` across 14,101,731 LP+SAT cases) and `OurGoldbachProofs`/`@woainiaki13` (`OurGoldbachProofs/erdos-811-rainbow-cycle`, Dec 14, 2026, pure-kernel Lean 4.36.0) independently proved rainbow $C_6$ for all sufficiently large $t$ (non-explicit $t_0$).
 - **Rainbow $2K_3$ ($m = 6$):** Cinna Davis & OpenAI Codex (`1337isnot1337/solved-conjectures`, Dec 12, 2026) posted a computer-assisted proof for all $t \ge 104$ ($n \ge 625$) using a zero-expectation, nonnegative $6$-point integer score checked in C++ `Boost.Multiprecision` (not yet Lean-formalized or peer-reviewed), bypassing our Class A Convex-Mixture No-Go Meta-Theorem (cited from our `v1.0.0` deposit) via a finite-base positive-probability event in the infinite lexicographic power.
-- **Books & bicliques:** `QingCaiA` (`balanced-rainbow-books`, `balanced-six`, Dec 12, 2026, Lean 4.19.0) classified $B_r$ and $K_{2,r}$ along $m = 3s+1$ ($s=(3^k-1)/2$) and proved the sharp cutoff $t > 4$ for vertex-transitive $K_{2,3}$ ($m = 6$), explicitly crediting our `v1.5` development branch for the unrestricted $K_{2,3}$ ($m = 6$) resolution at $t \ge 1{,}048$.
+- **Books & bicliques:** `QingCaiA` (`balanced-rainbow-books`, `balanced-six`, Dec 12–13, 2026, Lean 4.19.0) classified $B_r$ and $K_{2,r}$ along $m = 3s+1$ ($s=(3^k-1)/2$), independently proved $B_r$ ($m \ge 3r, t \ge 1$) and $K_{2,r}$ ($m \ge 3r-2, t \ge 3$), and proved the sharp cutoff $t > 4$ for vertex-transitive $K_{2,3}$ ($m = 6$), explicitly crediting our `v1.5` development branch for the unrestricted $K_{2,3}$ ($m = 6$) resolution at $t \ge 1{,}048$.
+- **Quantitative $C_6$ density & leaf extensions:** Fernando Moreno Ruiz (`f3rnandomoreno/erdos-811-rainbow-six-cycles`, Dec 21, 2026) bounded the minimum rainbow $C_6$ count $r(d)$ in balanced 6-colorings of $K_{6d+1}$ by $(9 - \frac{3\sqrt{10}}{2} - o(1))d^5 \le r(d) < 162 d^5$; `xsyg490423/erdos811-rainbow-leaf-extension` (Dec 16, 2026, Lean 4) analyzed leaf extensions around a prescribed rainbow $C_6$ in balanced 12-colorings.
 
 Together with these contemporaneous results, **$\mathrm{Bowtie}$ at $m = 6$** is now the sole remaining open $6$-edge graph globally (note that non-lexicographic $\mathrm{Bowtie}$-avoidance does not force complement-free triangles, so ruling out Class A does not settle $\mathrm{Bowtie}$ itself).
 
@@ -79,15 +97,17 @@ erdos-811/
 ├── LICENSE
 ├── README.md
 ├── paper/
-│   ├── erdos811.tex              # Journal-grade LaTeX manuscript (updated for v1.5)
-│   ├── erdos811.pdf              # Compiled PDF (0 errors, 0 undefined references)
-│   └── VERIFY_BY_AI.md           # Claim-by-claim Tier A / Tier B audit ledger
+│   ├── erdos811.tex              # Paper I: e <= 7 classification & certificates (v1.5, untouched)
+│   ├── erdos811.pdf              # Compiled Paper I PDF (0 errors, 0 warnings, 0 overfull hboxes)
+│   ├── erdos811_general_theory.tex # Paper II: General Structural Theory (v2.0)
+│   ├── erdos811_general_theory.pdf # Compiled Paper II PDF (0 errors, 0 warnings, 0 overfull hboxes)
+│   └── VERIFY_BY_AI.md           # Claim-by-claim Tier A / Tier B audit ledger (v1.5 + v2.0)
 ├── lean/
 │   ├── lakefile.toml             # Lean 4.33.1 project config (Mathlib v4.33.1)
 │   ├── lean-toolchain            # leanprover/lean4:v4.33.1
-│   ├── Erdos811.lean             # Master theorem exports (429 lines)
-│   ├── AxiomAudit.lean           # #print axioms audit on 114 exported theorems (142 lines)
-│   └── Erdos811/                 # 532 pure-kernel files (75,792 total lines across 534 .lean files)
+│   ├── Erdos811.lean             # Master theorem exports (441 lines)
+│   ├── AxiomAudit.lean           # #print axioms audit on 189 exported theorems (227 lines)
+│   └── Erdos811/                 # 537 pure-kernel files (97,774 total lines across 539 .lean files)
 │       ├── Core.lean             # BalancedColoring, PeelsFrom, greedy forest, Theorem A
 │       ├── Elementary.lean       # Uniform C4, K4^-, C5 (m>=8), House (m>=9), K23 non-amp
 │       ├── K23Uniform.lean       # Zero-exception proof of K23 for ALL m>=7, t>=1
@@ -104,7 +124,12 @@ erdos-811/
 │       ├── C6m9Plus.lean         # Uniform C6 for ALL m>=9 (piecewise t0_C6_ge9)
 │       ├── C7m10.lean (+ C7m10*.lean, 251 files)           # C7 at m=10 (t0=1,266, n0=12,661)
 │       ├── K5MinusP4Mono.lean (+ K5MinusP4*.lean, 103)     # K5-(P3 disj K2) M(c)/C(n,3)>1/2500 (n>=9,924)
-│       └── K23m6.lean (+ K23m6*.lean, 161 files)           # K23 at m=6 (t0=1,048, n0=6,288)
+│       ├── K23m6.lean (+ K23m6*.lean, 161 files)           # K23 at m=6 (t0=1,048, n0=6,288)
+│       ├── SlackTheorems.lean    # v2.0: B_alpha, K4 m>=12, peeling, Rev-Markov Long-Ear, cascade, CE-LLL
+│       ├── SlackEndToEnd.lean    # v2.0: Tutte-Berge K_{2,r}/B_r/rK_{2,q}, Finset LLL, FormalConjectures
+│       ├── CollisionNegative.lean # v2.0: odd D_N, Bonferroni N2/N3, K_{6,6,6} (N=649), K_{10} (N=271)
+│       ├── TheoryOf811.lean      # v2.0: Sharp Dirac, F_2^{2j+1}, K_{a,b} quotients, Dirac>=34, K_{a,a}>=12
+│       └── TheoryOf811Extensions.lean # v2.0: F_2^d double, K_{a,b} UB, K_{6,b}>=80, Dirac bdry>=106
 └── research/
     ├── ROUND2_REPORT.md          # Detailed v1.0.0 mathematical & computational report
     ├── audit_all_certs.py        # Zero-NumPy pure-Python exact Fraction auditor (14 base certs)
@@ -113,15 +138,13 @@ erdos-811/
     ├── verify_constructions_and_census.py
     ├── verify_review_breakthroughs.py
     ├── verify_2k3_bowtie_breakthroughs.py
-    └── v1_5/                     # Post-v1.0.0 breakthroughs, 11 JSON certs, 15/15 zero-float checks
-        ├── README.md             # v1.5 status table & Tier 3-4 frontier
-        ├── LEAN_ROADMAP.md       # Lean 4.33.1 formalization blueprint
-        ├── run_all_verifiers.py  # Master zero-float runner (15/15 PASS)
-        ├── certs/                # 11 audited rational/integer certificates
-        ├── verifiers/            # 14 standalone zero-float Fraction/int auditors
-        ├── builders/             # Certificate generators + phase7_c6_m8_m9_breakthrough.py
-        ├── probes/               # Barrier diagnostics & Tier 3-4 starting scripts
-        └── logs/                 # Fresh verifier & probe logs
+    ├── v1_5/                     # v1.5 breakthroughs, 11 JSON certs, 15/15 zero-float checks
+    └── v2_0/                     # v2.0 general-theory suite (3 stdlib + 3 SymPy verifiers, 6/6 PASS)
+        ├── README.md
+        ├── run_all_verifiers.py  # Master runner (3/3 stdlib; 6/6 with --include-symbolic)
+        ├── verifiers/            # 3 pure-stdlib zero-float int/Fraction auditors
+        ├── symbolic/             # 3 exact SymPy/Fraction verifiers
+        └── logs/                 # Audited verifier logs
 ```
 
 ---
@@ -135,8 +158,10 @@ lake build --wfail
 lake env lean AxiomAudit.lean
 ```
 
-### 2. Tier B — Exact Pure-Python Zero-Float Verification (`v1.5` 15/15 + Base Suite)
+### 2. Tier B — Exact Pure-Python Zero-Float Verification (`v2.0` 6/6 + `v1.5` 15/15 + Base Suite)
 ```powershell
+python research/v2_0/run_all_verifiers.py                    # 3/3 pure-stdlib PASS
+python research/v2_0/run_all_verifiers.py --include-symbolic # 6/6 with SymPy PASS
 python research/v1_5/run_all_verifiers.py
 python research/audit_all_certs.py
 python research/audit_classA_reduction_certs.py
@@ -146,11 +171,13 @@ python research/verify_review_breakthroughs.py
 python research/verify_2k3_bowtie_breakthroughs.py
 ```
 
-### 3. Build PDF Manuscript
+### 3. Build PDF Manuscripts
 ```powershell
 cd paper
 pdflatex -interaction=nonstopmode erdos811.tex
 pdflatex -interaction=nonstopmode erdos811.tex
+pdflatex -interaction=nonstopmode erdos811_general_theory.tex
+pdflatex -interaction=nonstopmode erdos811_general_theory.tex
 ```
 
 ---

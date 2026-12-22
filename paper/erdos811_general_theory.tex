@@ -1,0 +1,618 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=ForestGreen,urlcolor=NavyBlue]{hyperref}
+\emergencystretch=2em
+\urlstyle{tt}
+\newcommand{\id}[1]{\texttt{\detokenize{#1}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Bowtie}{\mathrm{Bowtie}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\SL}{\mathrm{SL}}
+
+\title{\textbf{A General Structural Theory of Erd\H{o}s Problem~\#811:\\
+Linear Slack Bounds, Quotient-Lexicographic Amplification,\\
+and Universal Disproofs for Bipartite and Dirac Graphs}}
+\author{\texttt{6l5uar}\thanks{Code, exact verifiers, and Lean~4.33.1 formalization: \url{https://github.com/6l5uar/erdos-811} (branch \texttt{v2.0-dev}).}\\[2pt]
+\small Companion Paper~II to \emph{Sharp Thresholds, Exact Finite-Graph Certificates,}\\
+\small \emph{and Structural Obstructions for Erd\H{o}s Problem~\#811}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a finite simple graph with $m = e(G)$ edges. A \emph{balanced $m$-coloring} of $K_{mt+1}$ assigns each edge a color in $[m]$ so that every color induces a $t$-regular spanning subgraph. Erd\H{o}s and Tuza (1993; Erd\H{o}s Problem~\#811) asked which graphs $G$ satisfy the \emph{balanced rainbow property}: for all sufficiently large $t \ge t_0(G)$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow copy of $G$.
+Whereas our companion paper (\texttt{erdos811.tex}, \texttt{v1.5}) classifies small-edge graphs ($e(G) \le 6$ up to the Eulerian triple and $169/177$ graphs at $e(G)=7$) using exact Flag Algebra, SDP, and spectral certificates, the present paper develops a \emph{search-free general structural theory} governing arbitrary finite graphs across both positive (slack-color) and negative (universal obstruction) regimes.
+
+All core theorems are verified under two clean tiers: \textbf{Tier~A} (pure-kernel Lean~4.33.1 across five new library modules---$21{,}885$ lines and $75$ newly audited theorems, bringing the full \texttt{Erdos811} library to $539$ files, $97{,}774$ lines, and $189$ audited theorems depending solely on \texttt{[propext, Classical.choice, Quot.sound]} with $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $0$ warnings) and \textbf{Tier~B} (exact zero-float \texttt{int}/\texttt{Fraction} and \texttt{SymPy} verifiers in \path{research/v2_0/}, $6/6$ passing).
+
+On the \textbf{positive side}, we prove:
+(i)~a $6$-line \emph{Reverse-Markov Long-Ear Theorem} forcing every $2$-core with a length-$\ge 3$ ear decomposition (all $2$-regular graphs, cacti, ladders, Domino, $C_{\ge 4}$-books, and $(\ge 3)$-subdivisions) whenever $m \ge 2e-2$ and $t \ge \max(1, 2e-4)$;
+(ii)~a $\Delta$-free linear degeneracy bound $m = O(d^2 e)$, a zero-exception union bound, multiplicative vertex-peeling, and a $10$-line Cauchy--Schwarz zero-exception proof of rainbow $K_4$ for all $m \ge 12$;
+(iii)~a hypothesis-free Tutte--Berge framework built on Mathlib's \texttt{SimpleGraph.tutte} covering zero-exception $K_{2,r}$ ($m \ge 3r-1$) and books $B_r$ ($m \ge 3r$, independently proved by \texttt{QingCaiA}), a $5$-line Sparse-$C_0$ theorem for $rK_{2,q}$ ($m = 2qr + O(\sqrt{r})$, zero swaps), and a $5$-line zero-exception upper bound for all $K_{a,b}$ ($m \ge a^2(b-1)+\binom{a}{2}+1$);
+(iv)~a linear-branching \emph{Mixed-Cherry Cascade} pushing unicyclic unions $rU_0$ ($rK_3, rC_k$) from $r^{2/3}$ down to $m = kr + O_k(\sqrt{r\log r})$; and
+(v)~a self-contained finite-\texttt{Finset} asymmetric Lov\'asz Local Lemma ($m = O(\Delta e)$), Cluster-Expansion LLL arithmetic ($m > \frac{256}{27}M_B \le 9.48\Delta e$; $4.74k^3$ for $K_k$), and an exact equivalence bridge to DeepMind's \texttt{FormalConjectures} specification of Problem~\#811.
+
+On the \textbf{negative side}, we prove:
+(vi)~an odd-order dihedral $D_N$ free-action lemma with Bonferroni pair/triple collision bounds disproving \textbf{$K_{6,6,6}$} ($N=649$, resolving Open Problem~\#3 of Paper~I) and sharpening the single-step cyclic clique threshold from $K_{11}$ to \textbf{$K_{10}$} ($N=271$);
+(vii)~via \emph{Quotient-Lexicographic Amplification} ($Q(K_{a,b}) = \{K_{a,b}, K_{a,b}/e\}$), the \textbf{first counterexamples among bipartite graphs}: all balanced bicliques \textbf{$K_{a,a}$ ($a \ge 12$)} and all bounded-degeneracy bicliques \textbf{$K_{6,b}$ ($b \ge 80$)}, pinning down the exact linear matching law \textbf{$m_0(K_{6,b}) = \Theta(b)$} (all Tier~A);
+(viii)~a sharp Dirac $2$-bootstrap percolation theorem ($\delta(H) > v/2$) disproving every Dirac graph with $v \ge 34$, together with a complete \emph{Dirac boundary quotient classification} ($\delta(H) \ge v/2$) disproving every non-prism graph with $v \ge 38$, every prism $K_a \square K_2$ with $a \ge 53$, and hence \textbf{every graph with $\delta(H) \ge v/2$ and $v \ge 106$} without exception (all Tier~A);
+(ix)~a universal $\F_2^d$ Eulerian $2$-percolating projective-hole theorem for \emph{all} $d \ge 3$ (even and odd) and both $e(C) \in \{2^d-2, 2^d-3\}$, yielding the infinite even-$d$ family $K_5 \sqcup \frac{2^{2j}-13}{3}K_3$ (Tier~A); and
+(x)~in Tier~B, zero-gap balanced matching laws $m_0(K_k) = \Theta(k^3/\ln k)$ and $m_0(K_{a,a}) = \Theta(a^3/\ln a)$, a log-degree disproof ($e(H) \ge 2v\ln v, v \ge 418$), spectral-codegree $2$-percolation for Paley graphs $P_q$ ($q \ge 37$), and the cocktail-party graph $K_{2^7}$ ($m=84$).
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\section{Introduction, Summary Table, and Literature Positioning}
+
+A \emph{balanced $m$-coloring} of $K_n$ with degree parameter $t \ge 1$ is a symmetric edge-coloring $c : E(K_n) \to [m]$ such that every color class induces a $t$-regular spanning subgraph of $K_n$ (forcing $n = mt + 1$, and forcing $t$ even whenever $m$ is even). A subgraph copy of $G$ is \emph{rainbow} if all $e(G)$ of its edges receive distinct colors.
+
+\begin{definition}[Balanced Rainbow Property and Slack Threshold]\label{def:slack}
+A finite graph $G$ with $m = e(G) \ge 1$ edges has the \emph{balanced rainbow property} (Erd\H{o}s--Tuza~\cite{ErTu93}, Erd\H{o}s Problem~\#811) if there exists $t_0(G) \ge 1$ such that for all admissible $t \ge t_0(G)$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow copy of $G$. For a fixed $2$-core $C$, we define its \emph{slack threshold}
+\[
+  \begin{aligned}
+  m_0(C) := \min\bigl\{ m \ge e(C) : &\ \exists t_0 \ge 1,\ \forall m' \ge m,\ \forall t \ge t_0,\\
+  &\ \text{every balanced } m'\text{-coloring of } K_{m't+1}\text{ contains a rainbow } C \bigr\},
+  \end{aligned}
+\]
+so that by the Greedy Forest-Extension Lemma (Paper~I~\cite{P1}), every graph $G$ with $2$-core $C$ and $e(G) \ge m_0(C)$ satisfies the balanced rainbow property. We write $m_0^{\mathrm{fail}}(C)$ for the largest $m$ at which a counterexample avoiding rainbow $C$ exists at arbitrarily large orders (so $m_0(C) > m_0^{\mathrm{fail}}(C)$).
+\end{definition}
+
+Note that in Definition~\ref{def:slack}, the monotonicity requirement $\forall m' \ge m$ is nontrivial: our $\F_2^d$ projective-hole theorem (Theorem~\ref{thm:f2d}) demonstrates infinite families of graphs exhibiting genuine non-monotone ``holes'' where balanced rainbow forcing fails at $m = 2^d - 1$ even after succeeding at smaller edge counts.
+
+\subsection{Master Overview of Main Theorems}
+
+Table~\ref{tab:overview} summarizes every theorem in this paper, its verification tier, and its exact Lean~4.33.1 module/theorem name (or Tier~B verifier).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}l p{5.3cm} l p{4.2cm}@{}}
+\toprule
+Ref. & Main Result & Tier & Lean~4 Module / Verifier \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Part I — Universal Positive Slack Theory}} \\
+Thm.~\ref{thm:slack_core} & Union bound, vertex peeling, $\Delta$-free $O(d^2 e)$, $K_4$ ($m \ge 12$, $t_0=1$) & A & \path{SlackTheorems.lean} \\
+Thm.~\ref{thm:long_ear} & Reverse-Markov Long-Ear ($m \ge 2e-2$, $t_0 = \max(1, 2e-4)$) & A & \path{SlackTheorems.lean} \\
+Thm.~\ref{thm:tb_all} & Tutte--Berge $K_{2,r}$ ($m \ge 3r-1$), $B_r$ ($m \ge 3r$), zero exc. & A & \path{SlackEndToEnd.lean} \\
+Thm.~\ref{thm:rk2q} & Sparse-$C_0$ $rK_{2,q}$ ($m = 2qr + O(\sqrt{r})$, $0$ swaps) & A & \path{SlackEndToEnd.lean} \\
+Thm.~\ref{thm:kab_upper} & Zero-exc.\ $K_{a,b}$ upper bound ($m \ge a^2(b-1)+\binom{a}{2}+1$) & A & \path{TheoryOf811Extensions.lean} \\
+Thm.~\ref{thm:cascade} & Mixed-Cherry Cascade for $rU_0$: $m = kr + O_k(\sqrt{r\log r})$ & A/B & \path{SlackTheorems.lean}, \path{verify_4_breakthroughs_exact.py} \\
+Thm.~\ref{thm:lll} & Finite-\texttt{Finset} LLL ($O(\Delta e)$), CE-LLL ($9.48\Delta e$), FC bridge & A & \path{SlackEndToEnd.lean}, \path{SlackTheorems.lean} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Part II — Universal Negative Theory \& Matching Laws}} \\
+Thm.~\ref{thm:k666} & Disproof of $K_{6,6,6}$ ($N=649$) \& $K_{10}$ ($N=271$) sharpening & A & \path{CollisionNegative.lean} \\
+Thm.~\ref{thm:bipartite} & \textbf{First bipartite disproofs:} $K_{a,a}$ ($a \ge 12$), $K_{6,b}$ ($b \ge 80$) & A & \path{TheoryOf811.lean}, \path{TheoryOf811Extensions.lean} \\
+Cor.~\ref{cor:k6b_theta} & Exact linear matching law: $m_0(K_{6,b}) = \Theta(b)$ & A & \path{TheoryOf811Extensions.lean} \\
+Thm.~\ref{thm:dirac} & Sharp Dirac ($\delta > v/2$) $2$-perc.\ \& universal $v \ge 34$ disproof & A & \path{TheoryOf811.lean} \\
+Thm.~\ref{thm:dirac_bdry} & Dirac boundary ($\delta \ge v/2$): $Q(H)$, $v \ge 38$ / $a \ge 53$ / $v \ge 106$ & A & \path{TheoryOf811Extensions.lean} \\
+Thm.~\ref{thm:f2d} & $\F_2^d$ Eulerian $2$-perc.\ holes ($e(C) \in \{2^d-2, 2^d-3\}$), $K_5 \sqcup r'K_3$ & A & \path{TheoryOf811Extensions.lean} \\
+Thm.~\ref{thm:tierb_laws} & $m_0(K_k) = \Theta(k^3/\ln k)$, $m_0(K_{a,a}) = \Theta(a^3/\ln a)$, LogDeg, Paley, $K_{2^7}$ & B & \path{verify_theory_of_811*.py} \\
+\bottomrule
+\end{tabular}
+\caption{Overview of the general structural theory formalized in \texttt{v2.0-dev}. Tier~A denotes pure-kernel Lean~4.33.1 verification audited in \texttt{lean/AxiomAudit.lean}; Tier~B denotes zero-float pure-\texttt{int}/\texttt{Fraction} (or \texttt{SymPy}) verification in \texttt{research/v2\_0/}.}
+\label{tab:overview}
+\end{table}
+
+\subsection{Prior Work, Contemporaneous Developments, and Overlap Audit}
+
+Prior to finalizing this manuscript, we conducted a comprehensive literature and repository survey (through 22 December 2026) across arXiv, journals, \texttt{erdosproblems.com/811}, and GitHub:
+
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Classical Foundations:} Erd\H{o}s and Tuza~\cite{ErTu93} introduced the balanced rainbow property and established the elementary cases (forests, $K_3$, bounds for $C_4$). Alon, Jiang, Miller, and Pritikin~\cite{AJMP03} studied $t$-good edge-colorings (every color has maximum degree $\le t$) and proved $c_1 t k^3/\ln k \le g(t, K_k) \le c_2 t k^3/\ln k$. Crucially, their \emph{upper bound} implies $m_0(K_k) = O(k^3/\ln k)$ for balanced colorings (since a balanced $m$-coloring of $K_{mt+1}$ is $t$-good), whereas their \emph{lower bound} constructs unrestricted $t$-good colorings rather than balanced $m$-colorings. Our balanced cyclic lower bound (Theorem~\ref{thm:tierb_laws}(i)) supplies the matching balanced lower bound, confirming $m_0(K_k) = \Theta(k^3/\ln k)$ with explicit constant $1/16 - o(1)$ and zero parity/divisibility gaps. For probabilistic embeddings, we build on the Cluster-Expansion Lov\'asz Local Lemma of Bissacot, Fern\'andez, Procacci, and Scoppola~\cite{BFPS11} (cf.\ B\"ottcher, Kohayakawa, and Procacci~\cite{BKP12} for bounded-degree rainbow copies via the lopsided LLL).
+
+\item \textbf{Negative Foundations (Cliques):} Clemen and Wagner~\cite{ClWa23} disproved $K_4$ ($m=6$) via $K_{13}^k$. Axenovich and Clemen~\cite{AxCl24} (\texttt{arXiv:2209.13867}) introduced iterated lexicographic products and weak-$2$-Sidon cyclic constructions for odd $\ell \ge 3$ yielding balanced $\ell$-colorings avoiding $K_q$ for $q \le \lfloor \sqrt{\ell} + 7/2 \rfloor$ (settling $q \ge 10$, $q \equiv 2,3 \pmod 4$, and Question~2 with $\ell+1$ colors for $q \equiv 0,1 \pmod 4$), and Kitamura~\cite{Kit26} formalized all cliques $K_q$ ($q \ge 4$) in pure-kernel Lean~4.27.0. Our companion Paper~I~\cite{P1} extended the negative side to non-cliques ($K_{a,a,a}$ for $a \ge 7$, $2$-percolating graphs with $m \ge (1+o(1))v\ln v$, and cyclic $K_{11}$ at $r=3$). See also Jiang, Zhang, Yu, Tao, et~al.~\cite[Appendix~B]{JTW26}.
+
+\item \textbf{Contemporaneous Late-2026 Subcase Results:} Several independent repositories posted results on specific subcases in Sept--Dec 2026: Wang~\cite{Wan26} ($C_6$ at $K_{13}$ and transitive $m=6$), Fraser~\cite{Fra26} and \texttt{OurGoldbachProofs}~\cite{OGP26} (asymptotic rainbow $C_6$ at $m=6$), Davis and OpenAI Codex~\cite{Dav26} (rainbow $2K_3$ at $m=6, t \ge 104$, bypassing Paper~I's Class~A No-Go Meta-Theorem via \texttt{coleski}~\cite{Col26}), Moreno Ruiz~\cite{Mor26} (quantitative rainbow $C_6$ density $r(d) \in [(9 - \frac{3\sqrt{10}}{2} - o(1))d^5, 162d^5)$), and \texttt{xsyg490423}~\cite{Xsy26} (leaf extensions around a prescribed rainbow $C_6$ in $m=12$).
+
+\item \textbf{Overlap with \texttt{QingCaiA} (Books and Bicliques $K_{2,r}$):} \texttt{QingCaiA}~\cite{Qin26a,Qin26b} (12--13 Dec 2026, Lean~4.19.0) independently proved that every balanced $m$-coloring contains a rainbow book $B_r$ for $m \ge 3r, t \ge 1$ and a rainbow $K_{2,s+1}$ for $m \ge 3s+1, t \ge 3$, together with exact ternary sharpness along $m = (3^{k+1}-1)/2 = 3s+1$ (and transitive $K_{2,3}$ cutoff $t > 4$ at $m=6$, citing Paper~I's unrestricted $K_{2,3}$ proof at $t \ge 1{,}048$). In Section~\ref{sec:tb}, we explicitly credit~\cite{Qin26a} for single $B_r$ and $K_{2,r}$; our contribution there is an independent hypothesis-free Mathlib \texttt{SimpleGraph.tutte} unification (adding zero-exception $K_{2,r}$ at $m \ge 3r-1, t \ge 1$) together with new extensions strictly beyond single books/bicliques: Sparse-$C_0$ disjoint unions $rK_{2,q}$ ($O(\sqrt{r})$ slack, zero swaps) and the universal zero-exception $K_{a,b}$ upper bound.
+
+\item \textbf{Novelty Check (Zero Prior Overlap):} To the best of our search across arXiv, journals, \texttt{erdosproblems.com/811}, and GitHub as of 22 December 2026, \emph{no prior or contemporaneous paper or repository} proves: (a)~any counterexample among bipartite graphs ($K_{a,a}$ for $a \ge 12$, $K_{6,b}$ for $b \ge 80$) or the matching law $m_0(K_{6,b}) = \Theta(b)$; (b)~universal Dirac ($\delta > v/2, v \ge 34$) or exception-free Dirac boundary ($\delta \ge v/2, v \ge 106$) disproofs or the prism quotient classification; (c)~$K_{6,6,6}$ ($N=649$) or single-step cyclic $K_{10}$ ($N=271$); (d)~$\F_2^d$ Eulerian $2$-percolating double projective holes ($e(C) \in \{2^d-2, 2^d-3\}$); (e)~the Reverse-Markov Long-Ear theorem ($m \ge 2e-2$, linear $t_0$); (f)~Sparse-$C_0$ $rK_{2,q}$ or the $O_k(\sqrt{r\log r})$ Mixed-Cherry Cascade for $rU_0$; or (g)~the zero-gap balanced lower bounds for $K_k$ and $K_{a,a}$, log-degree disproof, Paley $P_q$ ($q \ge 37$), or $K_{2^7}$.
+\end{itemize}
+
+\newpage
+\part{Universal Positive Slack Theory}
+
+\section{Monochromatic-Cherry Pruning, Peeling, Degeneracy, and \texorpdfstring{$K_4$ ($m \ge 12$)}{K4 (m >= 12)}}\label{sec:slack_core}
+
+For a balanced $m$-coloring $c$ of $K_n$ ($n = mt + 1$) and distinct vertices $u, v \in V(K_n)$, let
+\[
+  \mathrm{same}_c(u, v) := \bigl|\{w \in V(K_n) \setminus \{u, v\} : c(u, w) = c(v, w)\}\bigr|
+\]
+denote the number of monochromatic cherries joining $u$ and $v$. Counting at the middle vertex $w$ (which sees $m$ color classes of size $t$) gives the exact identity (\texttt{sum\_same\_eq}):
+\begin{equation}\label{eq:sum_same}
+  \sum_{u \in V} \sum_{v \ne u} \mathrm{same}_c(u, v) = n m t (t - 1) = n(n - 1)(t - 1).
+\end{equation}
+For any threshold $\alpha > 0$, define the bad-pair graph $B_\alpha := \{uv \in \binom{V}{2} : \mathrm{same}_c(u, v) \ge \alpha t\}$. Markov's inequality applied to~\eqref{eq:sum_same} yields the degree-sum bound (\texttt{sum\_card\_badNbrs\_mul\_le}):
+\begin{equation}\label{eq:markov_balpha}
+  \sum_{u \in V} \deg_{B_\alpha}(u) \cdot \alpha t \le n(n - 1)(t - 1),
+\end{equation}
+so for any $\eta \in (0, 1)$, at least $(1 - \eta)n$ vertices have $\deg_{B_\alpha}(u) \le \frac{(n-1)(t-1)}{\eta \alpha t}$.
+
+\begin{theorem}[Elementary Slack Arsenal — Tier~A, \textup{\texttt{SlackTheorems.lean}}]\label{thm:slack_core}
+Let $c$ be a balanced $m$-coloring of $K_{mt+1}$, and let $C$ be a finite simple graph with $v = v(C)$ vertices, $e = e(C)$ edges, and degeneracy $d$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Zero-Exception Union Bound, \texttt{hasRainbow\_of\_union\_bound})}
+  Let $\mathrm{sum\_adj\_coll\_eq}$ and $\mathrm{sum\_disj\_coll\_eq}$ record the exact color-collision counts for adjacent and disjoint edge pairs. If $m > \binom{e}{2}$, then for every sufficiently large $t$ (with explicit finite threshold $t_0(e, m, v)$), $c$ contains a rainbow copy of $C$.
+\item \textbf{(Multiplicative Vertex Peeling, \texttt{hasRainbow\_of\_vertex\_peeling})}
+  Order $V(C)$ as $v_1, \dots, v_v$ with back-degrees $d_i = |N_C(v_i) \cap \{v_1, \dots, v_{i-1}\}|$ and cumulative edge counts $e_i = \sum_{j \le i} d_j$. Define $p_1(m) = 1$ and
+  \[
+    p_i(m) := p_{i-1}(m)\!\left(1 - \frac{d_i e_{i-1}}{m}\right) - \frac{\binom{d_i}{2}}{m}.
+  \]
+  If $p_v(m) > 0$, then $c$ contains a rainbow copy of $C$ for all sufficiently large $t$ (exact finite threshold computed in \path{verify_6_weapons_exact.py}; Table~\ref{tab:peeling}).
+\item \textbf{($\Delta$-Free Linear Degeneracy Bound, \texttt{hasRainbow\_degenerate\_linear\_no\_delta})}
+  Via $B_\alpha$-pruning (\texttt{hasRainbow\_degenerate\_linear}), writing $\Gamma_2 := \min(\Delta(d-1), v-2) \le e - 2$, every $d$-degenerate $2$-core $C$ satisfies the balanced rainbow property whenever
+  \[
+    m > 2d(e - 1) + 32\binom{d}{2}(e - 2) = O(d^2 e),
+  \]
+  with no dependence on maximum degree $\Delta$. In particular, all planar ($d \le 5$), outerplanar ($d \le 2$), wheel ($d = 3$), and $K_r$-minor-free graphs satisfy linear slack thresholds $m = O_r(e)$.
+\item \textbf{($K_4$ at $m \ge 12$, Zero Exceptions, \texttt{hasRainbow\_K4\_ge12})}
+  For every $m \ge 12$ and every $t \ge 1$ (zero exceptions), every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $K_4$. (The simpler $6$-line averaging bound \texttt{hasRainbow\_K4\_ge13} proves $m \ge 13$ for all $t \ge 1$; the $m \ge 12$ proof sharpens $R(e) \le mt$ using the exact identity $b_0(e) - m(e) = (m-2)t + 1 - R(e)$ and Cauchy--Schwarz.)
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l r r r r l r r@{}}
+\toprule
+Graph & $v$ & $e$ & $\binom{e}{2}$ & $m_{\mathrm{peel}}$ & Back-degree sequence $(d_1,\dots,d_v)$ & $t_0 @ m_{\mathrm{peel}}$ & $p_v(m_{\mathrm{peel}})$ \\
+\midrule
+$K_4$ & 4 & 6 & 15 & 13 & $(0,1,2,3)$ & 1 & $0.005917$ \\
+$K_5$ & 5 & 10 & 45 & 35 & $(0,1,2,3,4)$ & 1 & $0.015090$ \\
+$K_6$ & 6 & 15 & 105 & 73 & $(0,1,2,3,4,5)$ & 1 & $0.006218$ \\
+$K_5 - (P_3 \sqcup K_2)$ & 5 & 7 & 21 & 13 & $(0,1,2,2,2)$ & 2 & $0.000910$ \\
+$B_3 = K_2 + \overline{K_3}$ & 5 & 7 & 21 & 13 & $(0,1,2,2,2)$ & 2 & $0.000910$ \\
+\texttt{Core6\_222224} & 6 & 7 & 21 & 13 & $(0,1,2,1,1,2)$ & 4 & $0.017611$ \\
+\texttt{Core6\_222233b} (Domino) & 6 & 7 & 21 & 13 & $(0,1,1,2,1,2)$ & 4 & $0.012885$ \\
+\texttt{Core6\_222233c} ($\Theta(2,2,3)$) & 6 & 7 & 21 & 13 & $(0,1,1,2,1,2)$ & 4 & $0.012885$ \\
+$C_7$ & 7 & 7 & 21 & 13 & $(0,1,1,1,1,1,2)$ & 6 & $0.019066$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact multiplicative vertex-peeling thresholds $m_{\mathrm{peel}}$ vs.\ the quadratic union bound $\binom{e}{2}$, audited in \texttt{research/v2\_0/symbolic/verify\_6\_weapons\_exact.py}. Note that $K_4$ is further sharpened to $m \ge 12$ ($t_0=1$) by Theorem~\ref{thm:slack_core}(iv) and to $m=11$ by the $4$-vertex SDP certificate of Paper~I.}
+\label{tab:peeling}
+\end{table}
+
+\section{The 6-Line Reverse-Markov Long-Ear Theorem}\label{sec:long_ear}
+
+The original $B_\alpha$-based $2$-regular bound (\texttt{hasRainbow\_2regular\_ge\_2e\_sub\_2}, requiring $t \ge e(e-2)+1$) can be completely replaced and dramatically strengthened by a $6$-line reverse-Markov argument that avoids $B_\alpha$, $\alpha$, $\eta$, and minimum-degree vertex reservation altogether.
+
+For a fixed vertex $a \in V(K_n)$ and a color subset $U \subseteq [m]$ of size $u = |U|$, define for every $v \ne a$:
+\[
+  g_U(a, v) := \bigl|\{x \in V \setminus \{a, v\} : c(ax) \in U,\ c(vx) \in U,\ c(ax) \ne c(vx)\}\bigr|.
+\]
+Then we have the exact identity (\texttt{sum\_rainbow\_cherries\_in\_set\_eq}) and pointwise upper bound:
+\begin{equation}\label{eq:gU}
+  \sum_{v \ne a} g_U(a, v) = u(u - 1)t^2, \qquad g_U(a, v) \le u t.
+\end{equation}
+
+\begin{theorem}[Reverse-Markov Closing Lemma \& Linear-$t_0$ Long-Ear Theorem — Tier~A]\label{thm:long_ear}
+Let $e \ge 3$, $m \ge 2e - 2$, and $t \ge \max(1, 2e - 4)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(\texttt{exists\_good\_closing\_vertex\_of\_reverse\_markov})}
+  Let $V_{\mathrm{used}} \subset V(K_{mt+1})$ contain at most $e - 2$ vertices, let $a, w \in V_{\mathrm{used}}$ (possibly $a = w$ for a cycle), and let $U \subseteq [m]$ have size $u \ge m - (e - 3)$. Writing $B := \{v \in V \setminus \{a\} : g_U(a, v) < 2t + e - 1\}$, reverse Markov applied to~\eqref{eq:gU} yields
+  \[
+    |B|\bigl((u - 2)t - (e - 2)\bigr) \le u(m - u + 1)t^2.
+  \]
+  Since $|N_U(w) \setminus V_{\mathrm{used}}| \ge ut - (e - 1)$ and the worst-case difference at $(m, u, t) = (2e-2, e+1, 2e-4)$ evaluates to $(e-2)(3e-7) = 3e^2 - 13e + 14 > 0$ for all $e \ge 3$ (strictly monotone in $m, u, t$), there exists $v \in N_U(w) \setminus V_{\mathrm{used}}$ and $x \in V \setminus (V_{\mathrm{used}} \cup \{v\})$ such that $c(wv), c(vx), c(xa)$ are three pairwise distinct colors in $U$.
+\item \textbf{(\texttt{hasRainbow\_2regular\_linear\_t0} + Long-Ear Corollary)}
+  Every $2$-core $C$ with $e \ge 3$ edges that admits an ear decomposition whose ears all have length $\ge 3$ (including all $2$-regular graphs $C_{k_1} \sqcup \cdots \sqcup C_{k_r}$, all cacti, all ladders $P_\ell \square K_2$, all $C_{\ge 4}$-books, Domino, and all $(\ge 3)$-subdivisions $H_0^{(\ge 2)}$) embeds rainbow into every balanced $m$-coloring of $K_{mt+1}$ whenever $m \ge 2e - 2$ and $t \ge \max(1, 2e - 4)$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:long_ear} illustrates the linear-$t_0$ speedup over both the earlier $B_\alpha$ bound and the spectral bounds from Paper~I (verified exhaustively for $3 \le e \le 100$ across $19{,}404$ exact \texttt{Fraction} cases in \path{verify_4_breakthroughs_exact.py}).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l r r r r r l@{}}
+\toprule
+Graph & $e$ & $m_{\min} = 2e-2$ & RevMarkov $t_0$ & $B_\alpha$ $t_0$ & Speedup & Paper~I Spectral \\
+\midrule
+$C_3$ & 3 & 4 & 2 & 4 & $2.0\times$ & --- \\
+$C_4$ & 4 & 6 & 4 & 9 & $2.2\times$ & --- \\
+$C_5$ & 5 & 8 & 6 & 16 & $2.7\times$ & --- \\
+Domino & 7 & 12 & 10 & 36 & $3.6\times$ & --- \\
+$2C_8$ & 16 & 30 & 28 & 225 & $8.0\times$ & $t_0=827{,}056$ ($m=32$) \\
+$3C_{10}$ & 30 & 58 & 56 & 841 & $15.0\times$ & $m \ge 60$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact threshold comparison at $m = 2e - 2$ between the Reverse-Markov Long-Ear Theorem, the earlier $B_\alpha$ bound, and Paper~I's spectral Möbius bounds.}
+\label{tab:long_ear}
+\end{table}
+
+\section{Hypothesis-Free Tutte--Berge Theory: \texorpdfstring{$K_{2,r}$, $B_r$, $rK_{2,q}$, and $K_{a,b}$}{K\_\{2,r\}, B\_r, rK\_\{2,q\}, and K\_\{a,b\}}}\label{sec:tb}
+
+By adjoining $m - 2k - 2$ (parity-adjusted) universal dummy vertices to a simple graph $H$ on $m$ vertices with matching number $\nu(H) \le k$ and invoking Mathlib's \texttt{SimpleGraph.tutte}, we obtain a completely hypothesis-free Lean~4.33.1 formalization of the Tutte--Berge formula (\texttt{tutte\_berge\_of\_no\_large\_matching}), which connects directly to the weighted cherry bound \texttt{tutte\_berge\_weighted\_le}.
+
+\begin{theorem}[Zero-Exception $K_{2,r}$ and Books $B_r$ — Tier~A, \textup{\texttt{SlackEndToEnd.lean}}]\label{thm:tb_all}
+Let $c$ be a balanced $m$-coloring of $K_{mt+1}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(\texttt{hasRainbow\_K2r\_zero\_exc})} For every $r \ge 2$, $m \ge 3r - 1$, and $t \ge 1$ (zero exceptions), $c$ contains a rainbow $K_{2,r}$.
+\item \textbf{(\texttt{hasRainbow\_Book\_Br\_zero\_exc})} For every $r \ge 1$, $m \ge 3r$, and $t \ge 1$ (zero exceptions), $c$ contains a rainbow book $B_r = K_2 + \overline{K_r}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Credit to \texttt{QingCaiA}]\label{rem:qingcaia}
+Both single-component bounds in Theorem~\ref{thm:tb_all} were independently proved and formalized in Lean~4.19.0 by \texttt{QingCaiA}~\cite{Qin26a} (13 Dec 2026), who proved $B_r$ for $m \ge 3r, t \ge 1$, $K_{2,r}$ for $m \ge 3r - 2, t \ge 3$, and exact ternary sharpness along $m = (3^{k+1}-1)/2 = 3s+1$. Our Lean~4.33.1 proof via Mathlib's \texttt{SimpleGraph.tutte} provides an independent unified engine (adding zero-exception $K_{2,r}$ at $m \ge 3r-1, t \ge 1$) and powers the multi-component generalization below.
+\end{remark}
+
+\begin{theorem}[$5$-Line Sparse-$C_0$ Tutte--Berge for $rK_{2,q}$ — Tier~A, \textup{\texttt{SlackEndToEnd.lean}}]\label{thm:rk2q}
+Let $q \ge 2$, $r \ge 1$, and $m \ge 2qr$. Suppose $H_1, \dots, H_s$ ($s \le r - 1$) is a maximum vertex-disjoint collection of rainbow $K_{2,q}$ copies in a balanced $m$-coloring $c$ of $K_n$ ($n = mt+1$), leaving vertex set $W = \bigcup_{i=1}^s V(H_i)$ ($|W| = (q+2)s$) and unused color set $C_0$ ($m_0 = m - 2qs$). Double-counting bichromatic $C_0$-cherries outside $W$ against \texttt{tutte\_berge\_weighted\_le} forces a contradiction (\texttt{rK2q\_sparse\_C0\_contra}, \texttt{hasRainbow\_rK2q\_sparse}) whenever
+\[
+  (n - 3(q+2)s) m_0 (m_0 - 1) > 3(q - 1) n m.
+\]
+In particular, with \emph{zero swaps}, $rK_{2,q}$ satisfies the balanced rainbow property whenever $m \ge 2qr + \sqrt{6q(q-1)r} + O(q)$ (e.g., $2C_4$: $m \ge 11, t_0=6$; $3C_4$: $m \ge 16, t_0=11$; $10C_4$: $m \ge 49, t_0=39$; $2K_{2,3}$: $m \ge 17, t_0=13$).
+\end{theorem}
+
+\begin{theorem}[$5$-Line Zero-Exception $K_{a,b}$ Upper Bound — Tier~A, \textup{\texttt{TheoryOf811Ext.}}]\label{thm:kab_upper}
+For \emph{every} $a \ge 2$, $b \ge 1$, $t \ge 1$ (zero exceptions!), and
+\[
+  m \ge a^2(b - 1) + \binom{a}{2} + 1,
+\]
+every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow copy of $K_{a,b}$ (\texttt{hasRainbow\_Kab\_zero\_exc}).
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Fix an arbitrary $a$-set $A$ forming a rainbow clique (or any $a$-set with $\le \binom{a}{2}$ internal colors; greedily selecting $A$ uses at most $\binom{a}{2}$ colors, blocking at most $\binom{a}{2}(t-1)$ external vertices via edges of those colors). Greedily add vertices $v_1, \dots, v_b \notin A$ that form rainbow $K_{a,1}$ stars to $A$ with pairwise disjoint color sets; each chosen $v_j$ forbids at most $a$ colors incident to each of the $a$ vertices of $A$, eliminating at most $a^2 t - a + 1$ remaining candidates. Since $n - a - \binom{a}{2}(t-1) > (b-1)(a^2 t - a + 1)$ whenever $m \ge a^2(b-1) + \binom{a}{2} + 1$, all $b$ vertices exist.
+\end{proof}
+
+As we show in Corollary~\ref{cor:k6b_theta}, Theorem~\ref{thm:kab_upper} combines with our $K_{6,b}$ disproof ($b \ge 80$) to determine the exact linear asymptotic order $m_0(K_{6,b}) = \Theta(b)$.
+
+\section{Mixed-Cherry Cascade, LLL, and \texorpdfstring{\texttt{FormalConjectures}}{FormalConjectures} Bridge}\label{sec:cascade_lll}
+
+\subsection{Linear-Branching Mixed-Cherry Cascade for Unicyclic Unions \texorpdfstring{$rU_0$}{rU0}}
+
+Let $U_0$ be any connected unicyclic graph with $v(U_0) = e(U_0) = k \ge 3$ (in particular, $K_3$ or $C_k$). In a naive $L$-round augmenting cascade, counting pure $C_{\ell-1}$-cherries forces repair trees with branching factor $k - 1$, yielding collision thresholds $K_\ell = O_k((k-1)^{L-\ell})$ and slack $m_0(rU_0) \le kr + C_k r^{2/3}$. Our key structural improvement selects two cycle edges $e^*, e_1 \in E(U_0)$ (so both $U_0 - e^*$ and $U_0 - e_1$ are spanning trees) and counts \emph{mixed trees} using at most \emph{one} color from $C_{\ell-1} \setminus C_0$ and $k-2$ colors from $C_0$. Each repair copy then introduces at most one color outside $C_0$, collapsing the repair tree from $(k-1)^L$ branching to at most $k$ linear paths of length $\le L$, so $K_\ell = O(k^2(L - \ell + 1))$ is \emph{linear} while $S_\ell$ still grows exponentially as $(k-1)^\ell$!
+
+\begin{theorem}[Mixed-Cherry Cascade for $rK_3$ and $rU_0$ — Tier~A Core + Tier~B Exact]\label{thm:cascade}
+For $rK_3$ ($k=3$, Pick-$A_2$-first, $K_\ell = 12(L-\ell)+15$), the closed-form unrolling (\texttt{mixed\_cherry\_cascade\_unroll})
+\[
+  S_L \ge (2^L - 1)(m_0 - 1) - \bigl((12L - 9)2^L + 9\bigr)\frac{s}{m_0}
+\]
+implies the contradiction (\texttt{mixed\_cherry\_\allowbreak cascade\_contra}, \texttt{mixed\_cherry\_\allowbreak cascade\_\allowbreak sqrt\_log\_\allowbreak sufficient}):
+\[
+  m_0(rU_0) \le k r + C_k \sqrt{r \ln r}.
+\]
+Exact \texttt{Fraction} optimization (\path{verify_4_breakthroughs_exact.py}) gives Table~\ref{tab:cascade}, beating the $r^{2/3}$ cascade by $20.98\times$ at $r = 10^9$ ($54.11\times$ for $k=6$).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}r r r r r r r@{}}
+\toprule
+$r$ ($rK_3$) & $L^*$ & $m_0$ & $m = 3r + \text{slack}$ & $m_0/\sqrt{r\ln r}$ & Finite $t_0$ & Savings vs.\ $9r^{2/3}$ \\
+\midrule
+$50$ & 2 & 44 & $3r+41$ & 3.146 & 114 & $2.98\times$ \\
+$100$ & 3 & 65 & $3r+62$ & 3.029 & 207 & $3.13\times$ \\
+$1{,}000$ & 4 & 242 & $3r+239$ & 2.912 & 5{,}006 & $3.77\times$ \\
+$10^4$ & 6 & 885 & $3r+882$ & 2.916 & 6{,}746 & $4.74\times$ \\
+$10^6$ & 9 & 10{,}988 & $3r+10{,}985$ & 2.956 & 67{,}871 & $8.19\times$ \\
+$10^9$ & 15 & 429{,}070 & $3r+429{,}067$ & 2.981 & 1{,}751{,}650 & $20.98\times$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact Mixed-Cherry Cascade thresholds for $rK_3$ (\texttt{verify\_4\_breakthroughs\_exact.log}).}
+\label{tab:cascade}
+\end{table}
+
+\subsection{Hypothesis-Free Finite LLL, Cluster-Expansion LLL, and \texorpdfstring{\texttt{FormalConjectures}}{FormalConjectures} Bridge}
+
+\begin{theorem}[End-to-End LLL, CE-LLL, and Official Bridge — Tier~A]\label{thm:lll}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Finite-\texttt{Finset} Asymmetric LLL, \textup{\texttt{SlackEndToEnd.lean}})}
+  From our self-contained pure-kernel proof of \texttt{finset\_asymmetric\_lll} and exact product-space independence \texttt{finPr\_inter\_\allowbreak of\_disjoint\_\allowbreak supp}, every finite graph $H$ on $k \ge 2$ vertices with $e \ge 1$ edges and maximum degree $\Delta \ge 1$ satisfies (\texttt{hasRainbow\_of\_lll}):
+  \[
+    m \ge \mathrm{e}\,(4\Delta - 2)\,e,\quad t \ge \max(1, 16k) \implies \text{rainbow } H \text{ in } K_{mt+1}.
+  \]
+  In particular, \texttt{hasRainbow\_clique\_lll} gives $m_0(K_k) = O(k^3)$.
+\item \textbf{(Cluster-Expansion LLL Arithmetic, \textup{\texttt{SlackTheorems.lean}})}
+  On the independent uniform map space $(\mathrm{Fin}\,k \to \mathrm{Fin}\,n)$, any two distinct edges collide in color with exact bound $\le m n^{k-2} t^2$ (\texttt{card\_fun\_color\_coll\_le}, so $\Pr[B_{e_1,e_2}] \le mt^2/(mt+1)^2 < 1/m$ with zero error term for all $t \ge 1$). Because each $B_{e_1,e_2}$ neighborhood is covered by $4$ vertex cliques, the Cluster-Expansion LLL condition~\cite{BFPS11} reduces (\texttt{cluster\_expansion\_\allowbreak lll\_arith}) to
+  \[
+    m > \frac{256}{27} M_B \le 9.4815\,\Delta e, \qquad t \ge 188(k-1)+1,
+  \]
+  where $M_B = \max_u |N_B(u)| \le \Delta(e-1)$. For cliques $K_k$, $M_B = (k-2)\binom{k}{2}$ yields $m_0(K_k) \le (\frac{128}{27} + o(1))k^3 \approx 4.74k^3$ (e.g.\ $K_5$: $285$; $K_{20}$: $32{,}427$; $K_{60}$: $973{,}369$). For $\Delta$-regular graphs this improves Theorem~\ref{thm:slack_core}(iii) by a factor of $\Theta(\Delta)$ ($3.19\times$--$6.39\times$ for $\Delta = 3,4,5$).
+\item \textbf{(DeepMind \texttt{FormalConjectures} Bridge, \textup{\texttt{SlackEndToEnd.lean}})}
+  Defining verbatim mirrors \texttt{FCIsRainbow}, \texttt{FCIsBalanced}, and \texttt{FCHasRainbowProperty} of \texttt{google-deepmind/\allowbreak formal-conjectures} (\texttt{ErdosProblems/811.lean}), we prove the equivalence \texttt{hasBalanced\allowbreak RainbowProperty\_\allowbreak iff\_fc} and export \texttt{fc\_hasRainbow\_\allowbreak K2r\_\allowbreak zero\_exc}, \texttt{fc\_hasRainbow\_\allowbreak Book\_Br\_\allowbreak zero\_exc}, and \texttt{fc\_hasRainbow\_\allowbreak of\_lll}.
+\end{enumerate}
+\end{theorem}
+
+\newpage
+\part{Universal Negative Theory and Exact Matching Laws}
+
+\section{Odd-\texorpdfstring{$D_N$}{DN} Free Action, Bonferroni Bounds, \texorpdfstring{$K_{6,6,6}$}{K\_\{6,6,6\}}, and \texorpdfstring{$K_{10}$}{K10}}\label{sec:k666}
+
+Let $N = 2rm + 1$ be odd, and consider a random balanced $m$-coloring of $K_N$ obtained by partitioning the cyclic distances $\{1, \dots, rm\}$ on $\Z_N$ into $m$ blocks of size $r$ uniformly at random. If a graph $H$ on $v$ vertices with $e \le m$ edges satisfies $\Delta(H) \ge 2$, then no nontrivial element of the odd-order dihedral group $D_N = \Z_N \rtimes \{\pm 1\}$ can fix a copy $H'$ whose edges have pairwise distinct cyclic distances!
+
+\begin{lemma}[Odd-Order Dihedral Free Action \& Generalized Cyclic Criterion — Tier~A]\label{lem:dn}
+Let $N = 2rm + 1$ be odd, let $H$ be a simple graph with $\Delta(H) \ge 2$ and $e = e(H) \le m$, and let $\mathcal{I}_{\mathrm{dist}}^0(H, N)$ denote the set of labeled copies of $H$ in $\Z_N$ anchored at vertex $0$ whose edges have pairwise distinct cyclic distances.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(\texttt{dihedral\_stabilizer\_trivial\_of\_distinct\_dist})} Every $H' \in \mathcal{I}_{\mathrm{dist}}^0(H, N)$ has trivial $D_N$-stabilizer ($|\operatorname{Stab}_{D_N}(H')| = 1$).
+\item \textbf{(\texttt{exists\_rainbow\_free\_cyclic\_of\_bound}, \textup{\texttt{CollisionNegative.lean}};\\ \texttt{exists\_rainbow\_free\_cyclic\_sub\_of\_bound}, \textup{\texttt{TheoryOf811.lean}})}
+  If
+  \[
+    |\mathcal{I}_{\mathrm{dist}}^0(H, N)| \cdot \frac{\binom{rm - e}{m - e} r^e}{\binom{rm}{m}} < 2\,|\Aut(H)| \qquad \text{(or using } r^e \le \text{ratio via } \tfrac{r^e}{\binom{rm}{e}}\text{)},
+  \]
+  there exists a balanced $m$-coloring of $K_N$ containing no rainbow copy of $H$. An analogous union bound (\texttt{exists\_rainbow\_free\_cyclic\_two\_of\_bound}) forbids two graphs $H_1, H_2$ simultaneously whenever their contributions sum to $< 1$.
+\end{enumerate}
+\end{lemma}
+
+To bound $|\mathcal{I}_{\mathrm{dist}}^0(H, N)|$ tightly for dense tripartite and complete graphs without losing factors to naive $1$-neighbor exclusion, \path{CollisionNegative.lean} formalizes exact Bonferroni inclusion--exclusion (\texttt{finset\_bonferroni\_le}) across sequential triangle blocks:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item \textbf{Block~0} (\texttt{card\_block0\_le}, $\gcd(6, N) = 1$): exact count $(N - 1)(N - 5)$ for the first triangle $(0, b_0, c_0)$.
+\item \textbf{Pair Bound $N_2(N, f_0, d)$} (\texttt{card\_valid\_pair\_le}): given $f_0$ existing vertices and $d$ previously forbidden distances, the valid pairs $(y, z)$ completing a triangle or $K_{2,1}$ avoid $S_1 = c_1 + F_0$, $S_2 = y + F_0$, $S_3(y) = \{c_1 + b_j - y\}$, and $S_4(y) = \{2y - b_j\}$.
+\item \textbf{Recursive Triple Bound $N_3(N, f_0, d)$} (\texttt{card\_valid\_triple\_le}): extends inclusion--exclusion to triples $(y, z, x)$ using $A_1, A_2, A_3, S_3, S_3', S_4, S_4'$, and $S_5(y, z)$.
+\end{itemize}
+All three formulas were audited exhaustively by brute force across $N \in \{23, 25, 29, 31\}$ with adversarial arithmetic-progression and random $F_0$ ($72$ Pair + $20$ Triple checks, $0$ violations).
+
+\begin{theorem}[Disproof of $K_{6,6,6}$ and $K_{10}$ Sharpening — Tier~A, \textup{\texttt{CollisionNegative.lean}}]\label{thm:k666}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Disproof of $K_{6,6,6}$ — Paper~I Open Problem~\#3)}
+  At $N = 649$ ($r = 3$, $m = 108$, $|\Aut(K_{6,6,6})| = 6\cdot(6!)^3$), sequential Block~0 + five Triple blocks give exact ratio $0.9740890005 < 1$ (margin $+2.5911\%$; \texttt{arith\_K666\_N649}, \texttt{card\_Idist0\_\allowbreak K666\_le}). Hence there exists a rainbow-$K_{6,6,6}$-free balanced $108$-coloring of $K_{649}$ (\texttt{exists\_\allowbreak rainbow\_\allowbreak free\_K666\_N649}). Since $K_{6,6,6}$ is $2$-bootstrap percolating, iterated lexicographic powers $K_{649^k}$ yield
+  \[
+    \neg\,\mathrm{HasBalancedRainbowProperty}(K_{6,6,6})
+  \]
+  (\texttt{not\_hasBalancedRainbowProperty\_\allowbreak K666} and \texttt{not\_fcHasRainbowProperty\_\allowbreak K666}).
+\item \textbf{(Sharpening Single-Step Cyclic Cliques to $K_{10}$)}
+  At $N = 271$ ($r = 3, m = 45, |\Aut(K_{10})| = 10!$), pure $1$-neighbor exclusion gives ratio $0.768192 < 1$ and tri-block $(3+2+2+3)$ gives $0.452201 < 1$ (\texttt{arith\_K10\_N271}, \texttt{exists\_rainbow\_free\_\allowbreak K10\_N271}), sharpening Paper~I's single-step cyclic threshold from $K_{11}$ to $K_{10}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Quotient-Lexicographic Amplification and the First Bipartite Disproofs}\label{sec:bipartite}
+
+Complete bipartite graphs $K_{a,b}$ ($a, b \ge 2$) are \emph{not} $2$-bootstrap percolating (fixing either entire side leaves the other side closed with $0$ neighbors inside it), which blocked all earlier lexicographic amplification proofs. Our key insight is to classify the \emph{valid rainbow quotients} $Q(H)$ arising when a putative rainbow copy of $H$ in a lexicographic product $c_1 \circ c_2$ projects non-injectively onto the outer graph (where vertices sharing an outer fiber receive the same outer color to every vertex in any other fiber).
+
+\begin{lemma}[Quotient-Lexicographic Amplification for $K_{a,b}$ — Tier~A, \textup{\texttt{TheoryOf811.lean}}]\label{lem:kab_quot}
+For any $a, b \ge 2$, every non-trivial quotient of $K_{a,b}$ in which no two edges sharing an outer-vertex pair collide is isomorphic to either $K_{a,b}$ itself or the single-edge-contracted graph $K_{a,b}/e$ (obtained by identifying one vertex in the $a$-part with one vertex in the $b$-part, leaving $e(K_{a,b}/e) = ab - 1$ edges). Moreover, $K_{a,b}/e$ is $2$-bootstrap percolating (\texttt{isTwoPercolating\_\allowbreak graphKabContract}). Consequently (\texttt{noRainbow\_lexProd\_\allowbreak graphKab}, \texttt{not\_hasBalancedRainbowProperty\_\allowbreak of\_Kab\_base}): if a balanced $(ab)$-coloring $c_0$ of $K_N$ avoids \emph{both} rainbow $K_{a,b}$ and rainbow $K_{a,b}/e$, then $c_0^{\circ k}$ avoids rainbow $K_{a,b}$ for all $k \ge 1$, so $\neg\,\mathrm{HasBalancedRainbowProperty}(K_{a,b})$.
+\end{lemma}
+
+\begin{theorem}[First Bipartite Disproofs: $K_{a,a}$ ($a \ge 12$) and $K_{6,b}$ ($b \ge 80$) — Tier~A]\label{thm:bipartite}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Balanced Bicliques $K_{a,a}$ for all $a \ge 12$, \textup{\texttt{TheoryOf811.lean}})}
+  At $K_{13,13}$ ($m=169$, $r=4$, $N=1353$), pure $D_N$ yields $H + H^* = 0.000124 + 0.002005 = 0.002129 < 1$, and the binomial step $9\binom{4m}{m} \le \binom{4(m+1)}{m+1}$ ($m \ge 20$) handles all $a \ge 13$ (\texttt{not\_hasBalanced\allowbreak RainbowProperty\_\allowbreak Kaa\_ge\_13}). At $K_{12,12}$ ($m=144$, $r=3$, $N=865$), applying the Pair $N_2$ bound to $H^*$ yields $H + H^* = 0.03381 + 0.58572 = 0.619523 < 1$ (Lean bound $0.696988 < 1$; \texttt{not\_hasBalanced\allowbreak RainbowProperty\_\allowbreak K12\_12}). Together, \texttt{not\_hasBalanced\allowbreak RainbowProperty\_\allowbreak Kaa\_ge\_12} gives:
+  \[
+    \forall a \ge 12, \quad \neg\,\mathrm{HasBalancedRainbowProperty}(K_{a,a}).
+  \]
+\item \textbf{(Bounded-Degeneracy Bicliques $K_{6,b}$ for all $b \ge 80$, \textup{\texttt{TheoryOf811Extensions.lean}})}
+  At $K_{6,80}$ ($m=480, r=3, N=2881$), the $1$-neighbor bound gives $H + H^* = 0.014253 + 0.816243 = 0.830496 < 1$ (Lean bound $0.836340 < 1$, with $H < 1/50$ and $H^* < 49/50$). Using the exact step inequality $67\binom{3m}{m} \le 10\binom{3(m+1)}{m+1}$ ($m \ge 67$) and induction on $b$ (\texttt{not\_hasBalancedRainbowProperty\_\allowbreak K6b}):
+  \[
+    \forall b \ge 80, \quad \neg\,\mathrm{HasBalancedRainbowProperty}(K_{6,b}).
+  \]
+  (Tier~B \path{verify_theory_of_811_v2_exact.py} further confirms $K_{7,35}$, $K_{8,24}$, and $K_{12,13}$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Exact Linear Matching Law for $K_{6,b}$ — Tier~A]\label{cor:k6b_theta}
+Combining Theorem~\ref{thm:bipartite}(ii) and Theorem~\ref{thm:kab_upper} (with $a = 6$), every $b \ge 80$ satisfies
+\[
+  6b + 1 \le m_0(K_{6,b}) \le 36(b - 1) + 16,
+\]
+establishing the exact asymptotic law \textbf{$m_0(K_{6,b}) = \Theta(b)$} (and demonstrating that even graphs of fixed degeneracy $d = 6$ can fail the balanced rainbow property!).
+\end{corollary}
+
+\section{Universal Dirac and Dirac-Boundary Disproofs (\texorpdfstring{$\delta \ge v/2$}{delta >= v/2})}\label{sec:dirac}
+
+\begin{theorem}[Sharp Dirac $2$-Perc.\ \& $v \ge 34$ Disproof — Tier~A, \textup{\texttt{TheoryOf811.lean}}]\label{thm:dirac}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(\texttt{isTwoPercolating\_of\_dirac})} Every simple graph $H$ on $v \ge 3$ vertices with minimum degree $\delta(H) > v/2$ is $2$-bootstrap percolating. This threshold is sharp: it fails at $\delta = v/2$ for $K_{a,a}$ and for $K_a \sqcup K_a + M_a$ (the prism $K_a \square K_2$).
+\item \textbf{(\texttt{not\_hasBalancedRainbowProperty\_of\_dirac\_ge\_34})} Every simple graph $H$ on $v \ge 34$ vertices with $\delta(H) > v/2$ (no symmetry assumption: $|\Aut(H)| \ge 1$) fails the balanced rainbow property! At $v = 34, e_{\min} = 306, r = 5, N = 3061$, pure $D_N$ yields ratio $0.004249 < 1$ (power bound $0.005053 < 1$), and $23\binom{5m}{m} \le 2\binom{5(m+1)}{m+1}$ closes all $v \ge 34$ and all $e \ge e_{\min}(v)$.
+\end{enumerate}
+\end{theorem}
+
+Remarkably, the exact boundary $\delta(H) \ge v/2$ yields a complete quotient classification isolating the prisms $K_a \square K_2$ as the \emph{sole} exceptional family!
+
+\begin{theorem}[Dirac Boundary Quotients \& $v \ge 106$ Disproof — Tier~A]\label{thm:dirac_bdry}
+Let $H$ be a simple graph on $v \ge 4$ vertices with $\delta(H) \ge v/2$ (formalized in \textup{\texttt{TheoryOf811Extensions.lean}}).
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Quotient Classification, \texttt{dirac\_boundary\_\allowbreak quotient\_\allowbreak classification})}
+  If $H \not\cong K_{v/2} \square K_2$, then every non-trivial valid rainbow quotient of $H$ belongs to $\{H\} \cup \{H/e : e \in E(H)\}$, and every $H/e$ is $2$-bootstrap percolating. If $H \cong K_a \square K_2$ ($v = 2a$), its non-trivial valid quotients are precisely $\{K_a \square K_2, K_{a+1}, (K_a \square K_2)/e\}$.
+\item \textbf{(Non-Prism Disproof)}\\ \textup{\texttt{not\_hasBalancedRainbowProperty\_\allowbreak dirac\_boundary\_\allowbreak nonprism\_ge\_38}}:
+  Every non-prism graph $H$ on $v \ge 38$ vertices with $\delta(H) \ge v/2$ fails the balanced rainbow property (at $v=38, m=361, r=5$: $H + mH^* = 3.118 \times 10^{-6} < 1$, Lean bound $(m+1)H = 3.775 \times 10^{-5} < 1$).
+\item \textbf{(Prism Disproof, \texttt{not\_hasBalanced\allowbreak RainbowProperty\_\allowbreak prism\_ge\_53})}
+  Every prism $K_a \square K_2$ with $a \ge 53$ ($v \ge 106$) fails the balanced rainbow property (at $a = 53, m = 2809, r = 7$: $K_{54}$ gives $0.8016 < 1$ desc.\ / $0.8302 < 1$ pow., and the $16$-block symmetric-pair bound gives $0.941493 < 19/20$).
+\item \textbf{(Exception-Free Corollary, \texttt{not\_hasBalanced\allowbreak RainbowProperty\_\allowbreak dirac\_boundary\_\allowbreak ge\_106})}
+  For \emph{every} $v \ge 106$ and \emph{every} simple graph $H$ on $v$ vertices with $\delta(H) \ge v/2$ (zero exceptions, prisms included), $\neg\,\mathrm{HasBalancedRainbowProperty}(H)$.
+\end{enumerate}
+\end{theorem}
+
+\section{\texorpdfstring{$\F_2^d$}{F2\^{}d} Double Projective Holes and Tier~B Scaling Laws}\label{sec:f2d_laws}
+
+Consider the canonical balanced $(2^d - 1)$-coloring \texttt{f2XorColoring} of $K_{2^d}$ given by $c(u, v) = u \oplus v \in \F_2^d \setminus \{0\}$. Its edge colors satisfy $\bigoplus_{x \in \F_2^d \setminus \{0\}} x = 0$ for all $d \ge 2$ (not only odd $d$), and every Eulerian subgraph has XOR color sum $0$ in every iterated lexicographic power $(\F_2^d)^{\circ k}$.
+
+\begin{theorem}[$\F_2^d$ Eulerian $2$-Perc.\ Double Holes — Tier~A]\label{thm:f2d}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Odd-$d$ Triangle-Decomp Holes, \textup{\texttt{TheoryOf811.lean}})}
+  For every odd $d = 2j+1 \ge 3$ ($m = 2^d - 1 \in \{7, 31, 127, \dots\}$), every $m$-edge graph $G$ containing a triangle-decomposable subgraph $C$ of $2^d - 2$ edges fails the balanced rainbow property (\texttt{not\_hasBalancedRainbowProperty\_\allowbreak of\_f2\_tri\_decomp}). In particular, for $r_j = (2^{2j+1}-2)/3 \in \{2, 10, 42, 170, \dots\}$, $m_0(r_j K_3) \ge 3r_j + 2$.
+\item \textbf{(All-$d$ Double Extension, \textup{\texttt{TheoryOf811Extensions.lean}})}
+  For \emph{every} $d \ge 3$ (even and odd!) and every $m$-edge graph $G$ ($m = 2^d - 1$) containing an Eulerian $2$-percolating-decomposable subgraph $C$ with \emph{either} $e(C) = 2^d - 2$ \emph{or} $e(C) = 2^d - 3$ (since two missing edges force $c_1 \oplus c_2 = 0 \implies c_1 = c_2$, contradicting rainbowness!), $G$ fails the balanced rainbow property (\texttt{eulerian2PercXorZero\_\allowbreak f2XorColoring}, \texttt{eulerian2PercXorZero\_\allowbreak lexProd}, \texttt{noRainbow\_of\_\allowbreak eulerian2Perc\_\allowbreak decomp}, \texttt{not\_hasBalanced\allowbreak RainbowProperty\_\allowbreak of\_f2\_\allowbreak eulerian2perc}).
+\item \textbf{(Infinite Even-$d$ $+3$-Slack Family)}\\ \textup{\texttt{not\_hasBalancedRainbowProperty\_\allowbreak K5\_disj\_\allowbreak rK3\_plus\_2K2}}:
+  For every $j \ge 2$ ($d = 2j \ge 4$), the graph $K_5 \sqcup \frac{2^{2j}-13}{3} K_3 \sqcup 2K_2$ (core $e(C) = 2^{2j} - 3$, $m = 2^{2j} - 1$) fails the balanced rainbow property (minimum case $j=2$: $K_5 \sqcup K_3$ has $e(C) = 13$ and $m_0 \ge 16$; Tier~B also verifies $(K_7 - C_7) + e$ at $d = 4$, $e(C)=14, m_0 \ge 16$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Zero-Gap Balanced Matching Laws and Further Disproofs — Tier~B]\label{thm:tierb_laws}
+Verified via exact zero-float \texttt{int}/\texttt{Fraction} arithmetic in \texttt{verify\_theory\_of\_811\_exact.py} and \texttt{verify\_theory\_of\_811\_v2\_exact.py}:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Zero-Gap Balanced $K_k$ Matching Law)}
+  $m_0(K_k) \ge (\frac{1}{16} - o(1)) k^3 / \ln k$. Combined with Alon--Jiang--Miller--Pritikin's~\cite{AJMP03} $t$-good upper bound $O(k^3/\ln k)$, this gives \textbf{$m_0(K_k) = \Theta(k^3 / \ln k)$} (Table~\ref{tab:scaling}).
+\item \textbf{(Zero-Gap Balanced $K_{a,a}$ Matching Law)}
+  $m_0(K_{a,a}) \ge (\frac{1}{8} - o(1)) a^3 / \ln a$. Since $K_{a,a} \subseteq K_{2a}$, this pins down \textbf{$m_0(K_{a,a}) = \Theta(a^3 / \ln a)$} (Table~\ref{tab:scaling}).
+\item \textbf{(Log-Degree Universal Disproof)} Every $2$-percolating graph $H$ on $v \ge 418$ vertices with $e(H) \ge 2 v \ln v$ fails the balanced rainbow property (at $v=418, m=5046, r=8$: pow.\ ratio $0.597074 < 1$).
+\item \textbf{(Spectral-Codegree $2$-Percolation \& Sub-Dirac Paley $P_q$)}
+  Every $(v, k, \lambda)$-regular graph with $(c+2)(k-\lambda) > v$ is $2$-percolating (verified for $P_{13}$), and every Paley graph $P_q$ ($q \ge 37$) fails the balanced rainbow property (at $P_{37}, m=333, r=5$: $|\Aut|=1$ ratio $0.10834 < 1$, $|\Aut| \ge q(q-1)/2$ ratio $1.627 \times 10^{-4} < 1$).
+\item \textbf{(Cocktail Party $K_{2^7}$)} $K_{14} - 7K_2$ ($v=14, m=84$) fails the balanced rainbow property via $1$-nbr at $r=4, N=673$ ($0.959079 < 1$) and Pair $N_2$ at $r=3, N=505$ ($0.689095 < 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Graph & $e(G)$ & Ruled-out $m$ & $r$ & Lower bound $m_0 \ge$ & Ratio to asymp.\ law \\
+\midrule
+$K_{11}$ & 55 & 55 & 2 & 56 & $1.6142 \times k^3/(16\ln k)$ \\
+$K_{20}$ & 190 & 228 & 4 & 229 & $1.3720 \times k^3/(16\ln k)$ \\
+$K_{50}$ & 1{,}225 & 2{,}299 & 7 & 2{,}300 & $1.1517 \times k^3/(16\ln k)$ \\
+$K_{100}$ & 4{,}950 & 14{,}451 & 9 & 14{,}452 & $1.0649 \times k^3/(16\ln k)$ \\
+$K_{500}$ & 124{,}750 & 1{,}239{,}611 & 13 & 1{,}239{,}612 & $0.9861 \times k^3/(16\ln k)$ \\
+\midrule
+$K_{13,13}$ & 169 & 170 & 3 & 171 & $1.5971 \times a^3/(8\ln a)$ \\
+$K_{20,20}$ & 400 & 457 & 5 & 458 & $1.3720 \times a^3/(8\ln a)$ \\
+$K_{50,50}$ & 2{,}500 & 4{,}423 & 7 & 4{,}424 & $1.1076 \times a^3/(8\ln a)$ \\
+$K_{100,100}$ & 10{,}000 & 27{,}554 & 9 & 27{,}555 & $1.0152 \times a^3/(8\ln a)$ \\
+\bottomrule
+\end{tabular}
+\caption{Zero-gap balanced lower bounds for $K_k$ and $K_{a,a}$ (\texttt{research/v2\_0/logs/verify\_theory\_of\_811\_exact.log}).}
+\label{tab:scaling}
+\end{table}
+
+\section{Open Problems, Reproducibility, and Acknowledgments}\label{sec:open}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Small Tripartite and Bipartite Gaps:} Settle $K_{a,a,a}$ for $2 \le a \le 5$ (especially $K_{2,2,2}$, $m=12$), balanced bicliques $K_{a,a}$ for $3 \le a \le 11$ (the first open bipartite graph is $K_{3,3}$, $m=9$), and bounded-degeneracy families $K_{3,b}, K_{4,b}, K_{5,b}$ (can $K_{3,b}$ fail for large $b$, or does degeneracy $3$ force a positive threshold?).
+\item \textbf{Closing the Logarithmic Gap for General Graphs:} For $K_k$ and $K_{a,a}$ we obtain $\Theta(k^3/\ln k)$ and $\Theta(a^3/\ln a)$. For general $d$-degenerate graphs, narrow the gap between Theorem~\ref{thm:slack_core}(iii) / Theorem~\ref{thm:lll}(ii) ($O(\Delta e)$) and the lower bound $\Omega(d_{\mathrm{avg}} e / \ln e)$—in particular, determine whether $m_0(G) = O(d(G) e(G) / \ln d(G))$ holds uniformly.
+\item \textbf{Sharpness of the Dirac Threshold:} Lower the exception-free Dirac-boundary threshold from $v \ge 106$ (Theorem~\ref{thm:dirac_bdry}(iv)) and the strict-Dirac threshold from $v \ge 34$ (Theorem~\ref{thm:dirac}(ii)), and lift the Tier~B scaling laws of Theorem~\ref{thm:tierb_laws} into Tier~A Lean~4.33.1.
+\item \textbf{Exact Gap for $rU_0$ and $rK_{2,q}$:} Determine whether $m_0(rK_3) = 3r + O(1)$ (closing the $\sqrt{r\ln r}$ factor in Theorem~\ref{thm:cascade}) and whether $m_0(rK_{2,q}) = 2qr + O(q)$ (closing the $\sqrt{r}$ factor in Theorem~\ref{thm:rk2q}).
+\end{enumerate}
+
+\section*{Reproducibility and Machine Verification}
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item \textbf{Tier~A (Pure-Kernel Lean~4.33.1):} Inside \texttt{lean/}, \texttt{lake build --wfail} ($3{,}689$ jobs) compiles all $539$ \texttt{.lean} files ($537$ under \path{lean/Erdos811/}, $97{,}774$ lines) with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $0$ custom axioms. Running \texttt{lake env lean AxiomAudit.lean} confirms all $189$ audited theorems ($114$ from Paper~I + $75$ from Paper~II) depend solely on \texttt{[propext, Classical.choice, Quot.sound]}.
+\item \textbf{Tier~B (\texttt{research/v2\_0/}):} \texttt{python} \path{research/v2_0/run_all_verifiers.py} runs the $3$ pure-stdlib zero-float verifiers ($3/3$ PASS); adding \texttt{--include-symbolic} executes all $6$ exact \texttt{int}/\texttt{Fraction}/\texttt{SymPy} verifiers ($6/6$ PASS, logs under \path{research/v2_0/logs/}).
+\end{itemize}
+
+\section*{Acknowledgments and AI-Assistance Disclosure}
+
+Portions of the theorem exploration, proof drafting, exact verification scripts, and Lean~4.33.1 formalization were developed with AI assistance. Every Tier~A claim is independently machine-checked by the Lean~4.33.1 kernel (\path{lean/AxiomAudit.lean}, $189/189$ standard axioms only), and every Tier~B claim is audited by standalone zero-float \texttt{int}/\texttt{Fraction} (or \texttt{SymPy}) scripts in \path{research/v2_0/}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AJMP03}
+N.~Alon, T.~Jiang, Z.~Miller, and D.~Pritikin,
+\emph{Properly colored subgraphs and rainbow subgraphs in edge-colorings with local constraints},
+Random Structures Algorithms \textbf{23} (2003), no.~4, 409--433.
+
+\bibitem{AxCl24}
+M.~Axenovich and F.~C.~Clemen,
+\emph{Rainbow subgraphs in edge-colored complete graphs: answering two questions by Erd\H{o}s and Tuza},
+J.\ Graph Theory \textbf{106} (2024), no.~4, 770--783 (\texttt{arXiv:2209.13867}).
+
+\bibitem{BFPS11}
+R.~Bissacot, R.~Fern\'andez, A.~Procacci, and B.~Scoppola,
+\emph{An improvement of the Lov\'asz Local Lemma via cluster expansion},
+Combin.\ Probab.\ Comput.\ \textbf{20} (2011), no.~5, 709--719.
+
+\bibitem{BKP12}
+J.~B\"ottcher, Y.~Kohayakawa, and A.~Procacci,
+\emph{Properly coloured copies and rainbow copies of large graphs with small maximum degree},
+Random Structures Algorithms \textbf{40} (2012), no.~4, 425--436.
+
+\bibitem{ClWa23}
+F.~C.~Clemen and A.~Z.~Wagner,
+\emph{Balanced edge-colorings avoiding rainbow cliques of size four},
+Electron.\ J.\ Combin.\ \textbf{30} (2023), no.~3, \#P3.17.
+
+\bibitem{Col26}
+\texttt{coleski},
+\emph{Reduction of rainbow-$2K_3$-free balanced $6$-colorings to Class~A},
+GitHub \texttt{coleski/erdos811-class-a}, Sept.\ 2026.
+
+\bibitem{Dav26}
+C.~Davis and OpenAI Codex,
+\emph{Two disjoint rainbow triangles in completely balanced colorings},
+GitHub \texttt{1337isnot1337/solved-conjectures}, Dec.\ 2026.
+
+\bibitem{ErTu93}
+P.~Erd\H{o}s and Zs.~Tuza,
+\emph{Rainbow subgraphs in edge-colorings of complete graphs},
+Ann.\ Discrete Math.\ \textbf{55}, North-Holland, 1993, pp.~81--88.
+
+\bibitem{Fra26}
+S.~Fraser,
+\emph{Every balanced $6$-colouring of a large complete graph contains a rainbow hexagon for all sufficiently large $d$},
+Zenodo, Dec.\ 2026, doi:10.5281/zenodo.24987537 (\texttt{samsonmaximus/c6-proof}).
+
+\bibitem{JTW26}
+E.~H.~Jiang, J.~Zhang, J.~Yu, T.~Tao, et~al.,
+\emph{Continual Graph Memory and Community Infrastructure for AI-Assisted Mathematical Discovery},
+\texttt{arXiv:2610.02945v2}, Nov.\ 2026 (Appendix~B).
+
+\bibitem{Kit26}
+K.~Kitamura,
+\emph{Erd\H{o}s Problem~\#811 in Lean},
+GitHub \texttt{KitaKen1/erdos-811-lean}, Sept.\ 2026 (Lean~4.27.0).
+
+\bibitem{Mor26}
+F.~Moreno~Ruiz,
+\emph{Quantitative bounds for rainbow six-cycles in completely balanced $6$-colorings},
+GitHub \texttt{f3rnandomoreno/erdos-811-rainbow-six-cycles}, Dec.\ 2026.
+
+\bibitem{OGP26}
+\texttt{OurGoldbachProofs} (\texttt{@woainiaki13}),
+\emph{Rainbow six-cycles in Erd\H{o}s \#811},
+GitHub \texttt{OurGoldbachProofs/\allowbreak erdos-811-rainbow-cycle}, Dec.\ 2026 (Lean~4.36.0).
+
+\bibitem{P1}
+\texttt{6l5uar},
+\emph{Sharp thresholds, exact finite-graph certificates, and structural obstructions for Erd\H{o}s Problem~\#811} (Companion Paper~I, \path{paper/erdos811.tex}),
+GitHub \texttt{6l5uar/erdos-811}, Dec.\ 2026.
+
+\bibitem{Qin26a}
+\texttt{QingCaiA},
+\emph{Completely balanced rainbow books and bicliques},
+GitHub \texttt{QingCaiA/\allowbreak balanced-rainbow-books}, Dec.\ 2026 (Lean~4.19.0).
+
+\bibitem{Qin26b}
+\texttt{QingCaiA},
+\emph{Rainbow $K_{2,3}$ in transitive balanced six-colourings, critical biclique families and resilience},
+GitHub \texttt{QingCaiA/\allowbreak balanced-six}, Dec.\ 2026 (Lean~4.19.0).
+
+\bibitem{Wan26}
+C.~Wang,
+\emph{Data and DRAT proofs for ``Rainbow six-cycles in balanced edge-colourings of complete graphs''},
+Zenodo, Nov.\ 2026, doi:10.5281/zenodo.24464890.
+
+\bibitem{Xsy26}
+\texttt{xsyg490423},
+\emph{Rainbow leaf extensions around a prescribed six-cycle in balanced $12$-colorings},
+GitHub \texttt{xsyg490423/\allowbreak erdos811-rainbow-leaf-extension}, Dec.\ 2026.
+
+\end{thebibliography}
+
+\end{document}

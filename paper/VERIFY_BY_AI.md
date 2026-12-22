@@ -1,6 +1,6 @@
 # Erdős Problem #811 — Verification & Audit Ledger (`VERIFY_BY_AI.md`)
 
-This ledger provides an exact, auditable map between every mathematical claim in [`erdos811.tex`](erdos811.tex) / [`README.md`](../README.md) and its machine-checked or zero-float computational witness, cleanly separating **Tier A** (pure-kernel Lean 4.33.1) from **Tier B** (zero-float pure-`int`/`fractions.Fraction` Python stdlib verifiers).
+This ledger provides an exact, auditable map between every mathematical claim in [`erdos811.tex`](erdos811.tex) / [`erdos811_general_theory.tex`](erdos811_general_theory.tex) / [`README.md`](../README.md) and its machine-checked or zero-float computational witness, cleanly separating **Tier A** (pure-kernel Lean 4.33.1) from **Tier B** (zero-float pure-`int`/`fractions.Fraction` & `SymPy` Python verifiers).
 
 ---
 
@@ -8,8 +8,8 @@ This ledger provides an exact, auditable map between every mathematical claim in
 
 | Tier | Technology & Trust Base | Strict Rules | Current Audited Scope |
 |---|---|---|---|
-| **Tier A** | **Lean 4.33.1 + Mathlib v4.33.1** (`lean/`) | `0 sorry`, `0 native_decide`, `0 custom axiom`, `0 warnings` (`lake build --wfail`, `3,558` jobs); `AxiomAudit.lean` verifies `#print axioms` $\subseteq$ `[propext, Classical.choice, Quot.sound]` | **534 `.lean` files** (**532** files under `lean/Erdos811/` + `Erdos811.lean` + `AxiomAudit.lean`; **75,792 lines**), **114 audited theorems** |
-| **Tier B** | **Pure Python Stdlib** (`int`, `fractions.Fraction`, bitmasks) (`research/v1_5/` & `research/`) | Zero `float` literals, zero `float()` calls, zero NumPy/SciPy in verification assertions; independent re-enumeration and identity audits on finite balanced colorings | **15/15 PASS** in `research/v1_5/run_all_verifiers.py` (auditing **11** certs in `research/v1_5/certs/`) + **18** JSON certs in `research/` (`audit_all_certs.py` [14], `audit_classA_reduction_certs.py` [4]) + structural/UNSAT verifiers |
+| **Tier A** | **Lean 4.33.1 + Mathlib v4.33.1** (`lean/`) | `0 sorry`, `0 native_decide`, `0 custom axiom`, `0 warnings` (`lake build --wfail`, `3,689` jobs); `AxiomAudit.lean` verifies `#print axioms` $\subseteq$ `[propext, Classical.choice, Quot.sound]` | **539 `.lean` files** (**537** files under `lean/Erdos811/` + `Erdos811.lean` + `AxiomAudit.lean`; **97,774 lines**), **189 audited theorems** (**114** Paper I + **75** Paper II) |
+| **Tier B** | **Pure Python Stdlib** (`int`, `fractions.Fraction`, bitmasks; `SymPy` optional for `v2_0/symbolic/`) | Zero `float` literals or `float()` assertions; independent re-enumeration and identity audits on finite balanced colorings | **3/3 stdlib + 6/6 `--include-symbolic` PASS** in `research/v2_0/run_all_verifiers.py` + **15/15 PASS** in `research/v1_5/run_all_verifiers.py` (11 certs) + **18** JSON certs in `research/` |
 
 > **Label Clarification (`K5_minus_P4`):** Throughout `research/`, `research/v1_5/`, and `lean/Erdos811/K5MinusP4*`, the identifier `K5_minus_P4` (and `k5p4_*` / `graphK5MinusP4`) refers to the $5$-vertex $7$-edge graph with edge list `[(0,1),(0,2),(0,3),(1,2),(1,3),(2,4),(3,4)]` and degree sequence `(2,3,3,3,3)`, whose edge-complement in $K_5$ is $P_3 \sqcup K_2$ (`(0,4),(1,4),(2,3)`), i.e. **$K_5 - (P_3 \sqcup K_2)$**. (By contrast, deleting a $4$-vertex path $P_4$ from $K_5$ yields the fan graph $K_5 - P_4 \cong K_1 \vee P_4$ of degree sequence `(2,2,3,3,4)`, which fails the balanced rainbow property via iterated Fano powers in `TwoK3Bowtie.lean`.)
 
@@ -45,9 +45,14 @@ lake env lean AxiomAudit.lean
 | `Erdos811/C7m10.lean` + `C7m10*.lean` | 251 | 29,252 | `hasRainbow_C7_m10` ($m = 10, t \ge 1{,}266, n_0 = 12{,}661$) and `hasBalancedRainbowProperty_of_core_C7_m10` via 32,768 $K_6$-subgraph covers, 812 canonical `F_0` classes, and sharded pure-kernel DPLL refutation |
 | `Erdos811/K5MinusP4Mono.lean` + `K5MinusP4*.lean` | 103 | 12,823 | `k5MinusP4_monoTri_lb` ($m = 7, t \ge 1{,}418$) and `k5MinusP4_monoTri_lb_n` ($n \ge 9{,}924$) proving $n(n-1)(n-2) < 2500 \cdot \mathrm{orderedMonoTri}(c)$, i.e. $M(c)/\binom{n}{3} > 1/2500$ for $K_5 - (P_3 \sqcup K_2)$ |
 | `Erdos811/K23m6.lean` + `K23m6*.lean` | 161 | 10,168 | `hasRainbow_K23_m6` ($m = 6, t \ge 1{,}048$) and `hasRainbow_K23_m6_n` ($n \ge 6{,}288$) via Tutte–Berge ($\nu \le 2$ on `Fin 6`), Birkhoff affine form, Putinar SOS3 ($\mu_0 + \varepsilon_{\mathrm{res}} \le 57149/500000$), `H3_dir`, and 5-vertex Flag+TB Farkas contradiction |
-| `Erdos811.lean` | 1 | 429 | Master unified exports (`t0_K23`, `hasRainbow_K23_all`, `hasBalancedRainbowProperty_K23`, `hasBalancedRainbowProperty_of_core_K23`, and all 2-core lifting theorems) |
-| `AxiomAudit.lean` | 1 | 142 | `#print axioms` audit on **114** exported theorems (`[propext, Classical.choice, Quot.sound]`) |
-| **Total** | **534** | **75,792** | **534 `.lean` files (532 in `Erdos811/`) — 114 audited theorems (`lake build --wfail`: 3,558 jobs)** |
+| `Erdos811/SlackTheorems.lean` | 1 | 4,357 | `v2.0` (`Erdos811.Slack`, 23 audited): `B_α` pruning, $K_4$ ($m \ge 12$, zero exc.), union bound, vertex peeling, $\Delta$-free linear degeneracy, Reverse-Markov Long-Ear ($m \ge 2e-2, t \ge \max(1, 2e-4)$), Sparse-$C_0$ $rK_{2,q}$, mixed-cherry cascade, CE-LLL arithmetic |
+| `Erdos811/SlackEndToEnd.lean` | 1 | 3,176 | `v2.0` (`Erdos811.EndToEnd`, 12 audited): hypothesis-free `tutte_berge_of_no_large_matching` (`SimpleGraph.tutte` + Berge universal vertices), zero-exc. $K_{2,r}$ ($m \ge 3r-1$) & $B_r$ ($m \ge 3r$), $rK_{2,q}$, finite-`Finset` LLL (`hasRainbow_of_lll`, `hasRainbow_clique_lll`), DeepMind `FormalConjectures` `811.lean` equivalence bridge |
+| `Erdos811/CollisionNegative.lean` | 1 | 3,160 | `v2.0` (`Erdos811.CollisionNegative`, 13 audited): odd-$D_N$ free action, Bonferroni pair/triple bounds (`N_2`, `N_3`), disproof of $K_{6,6,6}$ ($N=649, r=3$, `not_hasBalancedRainbowProperty_K666`, `not_fcHasRainbowProperty_K666`), and $K_{10}$ ($N=271$) sharpening |
+| `Erdos811/TheoryOf811.lean` | 1 | 4,354 | `v2.0` (`Erdos811.TheoryOf811`, 16 audited): sharp Dirac 2-percolation ($\delta > v/2$), $\mathbb{F}_2^{2j+1}$ triangle-decomp holes, $K_{a,b}$ quotient amplification, universal Dirac $v \ge 34$ disproof, and $K_{a,a}$ ($a \ge 12$) disproof |
+| `Erdos811/TheoryOf811Extensions.lean` | 1 | 6,838 | `v2.0` (`Erdos811.TheoryOf811Ext`, 11 audited): $\mathbb{F}_2^d$ Eulerian 2-perc. $e(C) \in \{2^d-2, 2^d-3\}$ holes & $K_5 \sqcup \frac{2^{2j}-13}{3}K_3 \sqcup 2K_2$, 5-line zero-exc. $K_{a,b}$ upper bound, $K_{6,b}$ ($b \ge 80$) disproof, Dirac boundary $\delta \ge v/2$ quotient classification + $v \ge 38$ (non-prism) / $a \ge 53$ (prisms) / $v \ge 106$ (exception-free) |
+| `Erdos811.lean` | 1 | 441 | Master unified exports (Paper I 2-core lifting + Paper II `v2.0` imports) |
+| `AxiomAudit.lean` | 1 | 227 | `#print axioms` audit on **189** exported theorems (`[propext, Classical.choice, Quot.sound]`) |
+| **Total** | **539** | **97,774** | **539 `.lean` files (537 in `Erdos811/`) — 189 audited theorems (`lake build --wfail`: 3,689 jobs)** |
 
 ---
 
@@ -86,3 +91,22 @@ python research/v1_5/run_all_verifiers.py
   - **Universal Commuting-Diagonal Spectral Barrier (`verify_ck_sos_exact.py`):** $\ge 1$ (blocks pure spectral proofs) at $C_5(5) \ge 16/9$, $C_6(8) \ge 1$, $C_7(7) \ge 81/32$, $C_9(9) \ge 2048/625$, $C_{11}(11) \ge 15625/3888$, $C_{12}(12) \ge 171875/117649$, and all $k \equiv 2 \pmod 4$ at $m = k + 2$ ($= 1$); $< 1$ at $C_8(8)$ ($567/625 = 0.9072$).
   - **Numerical `Flag6` Pure-LP Barrier Diagnostics ($\lambda = 0$ L-BFGS / LSQR, outside Tiers A & B):** Nonzero floating-point residuals (diagnostic evidence, not exact zero-residual rational proofs) across the six remaining $v \le 6$ $m=7$ targets (excluding $C_7$): $K_4$ ($\|Ap\|_2 = 2.18\times 10^{-5}$, `5,701,792` exts), $K_5 - (P_3 \sqcup K_2)$ ($2.91\times 10^{-5}$ for $M \ge 0$, `1,222` free $K_5$, `6,383,962` exts; **$6.70\times 10^{-7}$ even at $M = 0$**, `3,598,723` exts), $K_2 + \overline{K_3}$ ($9.23\times 10^{-5}$, `7,281,406` exts), `Core6_222224` ($2.84\times 10^{-5}$, `6,099,117` exts), `Core6_222233b` Domino ($1.11\times 10^{-5}$, `6,457,636` exts), and `Core6_222233c` $\Theta(2,2,3)$ ($2.80\times 10^{-5}$, `6,223,837` exts).
   - **Class A Abelian/Equivariant & Non-Abelian Cayley Probes:** Exact UNSAT on $\mathbb{Z}_{25}, \mathbb{Z}_5^2, \mathbb{Z}_{37}, \mathbb{Z}_{49}, \mathbb{Z}_7^2$ (`FORB_FA`) and $K_{25}$ (`Z3/Z6/S3 trivial`, `Z6->ord2`), $K_{25}$ LNS `best_bal0_FORB = 473`, and zero rainbow-free Cayley witnesses on $D_{22}, D_{36}, S_3 \times S_3, \mathbb{Z}_{19} \rtimes \mathbb{Z}_3$ across all 11 $e(G)=7$ targets that were open prior to our `Flag6` breakthroughs (`C_6 + pendant`, `C_6 \sqcup K_2`, `Core6_222233a`, and the 8 still-open graphs) (`probe_spectral_and_nonabelian_frontier.log`, `probe_k25_equivariant_bitmask.log`, `probe_classA_k25_k37_equivariant.log`, `probe_k25_w6_w12_lns.log`).
+
+---
+
+## 5. Tier B — `v2.0` General Structural Theory Suite (`research/v2_0/`, 6/6 PASS)
+
+Run from repo root:
+```powershell
+python research/v2_0/run_all_verifiers.py                    # 3/3 pure-stdlib PASS
+python research/v2_0/run_all_verifiers.py --include-symbolic # 6/6 with SymPy PASS
+```
+
+| # | Script (`research/v2_0/`) | Deps | Verified Claims & Exact Audited Constants | Log (`research/v2_0/logs/`) |
+|---:|---|---|---|---|
+| 1 | `verifiers/verify_k666_collision_exact.py` | stdlib | Odd-$D_N$ free-action audit, $N_2/N_3$ brute-force audit ($N \in \{23,25,29,31\}$, 72 Pair + 20 Triple checks), $K_{6,6,6}$ ($N=649, r=3$, ratio $0.9740890005 < 1$), $K_{10}$ ($N=271$, 1-nbr $0.768192$, tri-block $0.452201$) | `verify_k666_collision_exact.log` |
+| 2 | `verifiers/verify_theory_of_811_exact.py` | stdlib | $Q(K_{a,b}) = \{\text{single}, K_{a,b}, K_{a,b}/e\}$, $K_{13,13}$ ($0.002129$), $K_{12,12}$ ($0.619523$), zero-gap matching laws $m_0(K_k) = \Theta(k^3/\ln k)$ & $m_0(K_{a,a}) = \Theta(a^3/\ln a)$, Dirac $v \ge 34$ ($0.004249$), $\mathbb{F}_2^{2j+1}$ holes | `verify_theory_of_811_exact.log` |
+| 3 | `verifiers/verify_theory_of_811_v2_exact.py` | stdlib | $\mathbb{F}_2^d$ double extension ($e(C) \in \{2^d-2, 2^d-3\}$, $K_5 \sqcup \frac{2^{2j}-13}{3}K_3$), $K_{6,b}$ ($b \ge 80$, $0.830496$), $K_{a,b}$ upper bound, Dirac boundary ($v \ge 38$ non-prism, $a \ge 53$ prism, $v \ge 106$ exception-free), LogDeg ($v \ge 418$), Paley $P_q$ ($q \ge 37$), $K_{2^7}$ ($m=84$) | `verify_theory_of_811_v2_exact.log` |
+| 4 | `symbolic/verify_b_alpha_theorems.py` | `sympy` | `B_α` general theorems 1–3, $K_4$ ($m \ge 12$ vs $13$), optional `--lp-scan` (`numpy`, `scipy`) | `verify_b_alpha_theorems.log` |
+| 5 | `symbolic/verify_6_weapons_exact.py` | `sympy` | Multiplicative vertex-peeling table ($K_4, K_5, K_6, e=7$ cores), `B_α` super-extensions, Long-Ear, $\Delta$-free Theorem 2, Tutte–Berge $K_{2,r}/B_r$, augmenting cascade | `verify_6_weapons_exact.log` |
+| 6 | `symbolic/verify_4_breakthroughs_exact.py` | `sympy` | Reverse-Markov Long-Ear ($19{,}404$ cases), Sparse-$C_0$ $rK_{2,q}$ ($400$ pairs), Mixed-Cherry $O_k(\sqrt{r\ln r})$ cascade ($rK_3, k=4..6$), independent-map CE-LLL ($K_5..K_{60}$ & $\Delta=3,4,5$-regular) | `verify_4_breakthroughs_exact.log` |
