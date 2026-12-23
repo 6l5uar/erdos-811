@@ -239,3 +239,23 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_K5b_odd
 #print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_K11_11
 #print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_Kaa_ge_11
+
+-- v2.5 Linear-Degeneracy O(d*e) & End-to-End rK3 (LinearDegeneracy, 18)
+#print axioms Erdos811.LinearDegeneracy.sum_same_ne_eq
+#print axioms Erdos811.LinearDegeneracy.hasRainbow_of_potential_averaging
+#print axioms Erdos811.LinearDegeneracy.hasRainbow_of_potential_quad
+#print axioms Erdos811.LinearDegeneracy.hasRainbow_of_potential_disc
+#print axioms Erdos811.LinearDegeneracy.hasRainbow_of_degeneracy_linear_O_de
+#print axioms Erdos811.LinearDegeneracy.hasRainbow_planar_1649
+#print axioms Erdos811.LinearDegeneracy.hasRainbow_4deg_1275
+#print axioms Erdos811.LinearDegeneracy.hasRainbow_3deg_9e
+#print axioms Erdos811.LinearDegeneracy.hasRainbow_2deg_5237
+#print axioms Erdos811.LinearDegeneracy.hasRainbow_clique_3_2_k3
+#print axioms Erdos811.LinearDegeneracy.sum_triCount_pair_le
+#print axioms Erdos811.LinearDegeneracy.sum_triCount_subset_ge
+#print axioms Erdos811.LinearDegeneracy.hasRainbow_rK3_of_heavy_matching
+#print axioms Erdos811.LinearDegeneracy.hasRainbow_rK3_linear
+#print axioms Erdos811.LinearDegeneracy.fc_hasRainbow_of_degeneracy_linear_O_de
+#print axioms Erdos811.LinearDegeneracy.fc_hasRainbow_planar_1649
+#print axioms Erdos811.LinearDegeneracy.fc_hasRainbow_clique_3_2_k3
+#print axioms Erdos811.LinearDegeneracy.fc_hasRainbow_rK3_linear

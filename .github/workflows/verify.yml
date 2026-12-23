@@ -2,9 +2,9 @@ name: Verify Certificates and Lean 4 Build
 
 on:
   push:
-    branches: [ main, v1.5-dev, v2.0-dev ]
+    branches: [ main, v1.5-dev, v2.0-dev, v2.5-dev ]
   pull_request:
-    branches: [ main, v1.5-dev, v2.0-dev ]
+    branches: [ main, v1.5-dev, v2.0-dev, v2.5-dev ]
   workflow_dispatch:
 
 concurrency:
@@ -60,6 +60,17 @@ jobs:
         run: python -m pip install --upgrade pip && pip install sympy
       - name: Run all v2.0 zero-float & symbolic verifiers
         run: python research/v2_0/run_all_verifiers.py --include-symbolic
+
+  python-v2_5-audit:
+    name: v2.5 Linear Degeneracy & rK3 Exact Audits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run all v2.5 zero-float verifiers
+        run: python research/v2_5/run_all_verifiers.py
 
   lean-base:
     name: Lean 4.33.1 Base & Shared Modules
@@ -229,7 +240,7 @@ jobs:
         run: >
           python .github/scripts/ci_build_lean.py
           --lean-dir lean
-          --targets SlackTheorems SlackEndToEnd CollisionNegative TheoryOf811 TheoryOf811Extensions DegeneracyTransition
+          --targets SlackTheorems SlackEndToEnd CollisionNegative TheoryOf811 TheoryOf811Extensions DegeneracyTransition LinearDegeneracy
           --workers 2
           --pack-tar /tmp/lean-v2.tar
       - uses: actions/upload-artifact@v4
