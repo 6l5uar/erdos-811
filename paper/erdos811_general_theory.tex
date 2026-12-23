@@ -46,10 +46,10 @@ Degeneracy Phase Transitions, and Universal Disproofs}}
 Let $G$ be a finite simple graph with $m = e(G)$ edges. A \emph{balanced $m$-coloring} of $K_{mt+1}$ assigns each edge a color in $[m]$ so that every color induces a $t$-regular spanning subgraph. Erd\H{o}s and Tuza (1993; Erd\H{o}s Problem~\#811) asked which graphs $G$ satisfy the \emph{balanced rainbow property}: for all sufficiently large $t \ge t_0(G)$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow copy of $G$.
 Whereas our companion paper (\texttt{erdos811.tex}, \texttt{v1.5}) classifies small-edge graphs ($e(G) \le 6$ up to the Eulerian triple and $169/177$ graphs at $e(G)=7$) using exact Flag Algebra, SDP, and spectral certificates, the present monograph develops a \emph{self-contained, search-free general structural theory} governing arbitrary finite graphs across both positive (slack-color) and negative (universal obstruction) regimes.
 
-Every theorem carries an explicit verification tier: \textbf{Tier~A} (pure-kernel Lean~4.33.1 across six \texttt{v2.0} library modules---$26{,}690$ lines and $87$ newly audited theorems, bringing the full \texttt{Erdos811} library to $540$ files, $102{,}595$ lines, and $201$ audited theorems depending solely on \texttt{[propext, Classical.choice, Quot.sound]} with $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $0$ warnings) and \textbf{Tier~B} (exact zero-float \texttt{int}/\texttt{Fraction} and \texttt{SymPy} verifiers in \path{research/v2_0/}, $7/7$ passing).
+Every theorem carries an explicit verification tier: \textbf{Tier~A} (pure-kernel Lean~4.33.1 across six \texttt{v2.0} library modules---$26{,}687$ lines and $87$ newly audited theorems, bringing the full \texttt{Erdos811} library to $540$ files, $102{,}592$ lines, and $201$ audited theorems depending solely on \texttt{[propext, Classical.choice, Quot.sound]} with $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $0$ warnings) and \textbf{Tier~B} (exact zero-float \texttt{int}/\texttt{Fraction} and \texttt{SymPy} verifiers in \path{research/v2_0/}, $7/7$ passing).
 
 On the \textbf{positive side}, we give complete proofs of:
-(i)~the monochromatic-cherry pruning framework yielding a zero-exception union bound ($m > \binom{e}{2}$), multiplicative vertex peeling, a $\Delta$-free linear degeneracy bound $m = O(d^2 e)$, and a zero-exception Cauchy--Schwarz proof of rainbow $K_4$ for all $m \ge 12$;
+(i)~the monochromatic-cherry pruning framework yielding a zero-exception union bound ($m \ge \binom{e}{2}$, all $t \ge 1$), multiplicative vertex peeling, a $\Delta$-free linear degeneracy bound $m = O(d^2 e)$, and a zero-exception Cauchy--Schwarz proof of rainbow $K_4$ for all $m \ge 12$;
 (ii)~a $6$-line \emph{Reverse-Markov Long-Ear Theorem} proving end-to-end \texttt{HasRainbow} for every $2$-core with a length-$\ge 3$ ear decomposition (all $2$-regular graphs, cacti, ladders, Domino, $C_{\ge 4}$-books, and $(\ge 3)$-subdivisions) whenever $m \ge 2e-2$ and $t \ge \max(1, 2e-4)$;
 (iii)~a hypothesis-free Tutte--Berge engine built on Mathlib's \texttt{SimpleGraph.tutte} covering zero-exception $K_{2,r}$ ($m \ge 3r-1$) and books $B_r$ ($m \ge 3r$, independently proved by \texttt{QingCaiA}), a $5$-line Sparse-$C_0$ theorem for $rK_{2,q}$ ($m = 2qr + O(\sqrt{r})$, zero swaps), and a $5$-line zero-exception upper bound for all $K_{a,b}$ ($m \ge a^2(b-1)+\binom{a}{2}+1$);
 (iv)~a linear-branching \emph{Mixed-Cherry Cascade} pushing unicyclic unions $rU_0$ ($rK_3, rC_k$) from $r^{2/3}$ down to $m = kr + O_k(\sqrt{r\log r})$ (Tier~A recurrence/unrolling + self-contained proof + Tier~B exact table); and
@@ -177,7 +177,7 @@ For~\eqref{eq:markov_balpha}, each $v \in N_{B_\tau}(u)$ contributes at least $\
 Let $c$ be a balanced $m$-coloring of $K_{mt+1}$ ($n = mt + 1$), and let $C$ be a finite simple graph with $v = v(C)$ vertices, $e = e(C)$ edges, and degeneracy $d$.
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
 \item \textbf{(Zero-Exception Union Bound, \texttt{hasRainbow\_of\_union\_bound})}
-  If $m > \binom{e}{2}$, then for every sufficiently large $t$ (explicit $t_0(e, m, v)$), $c$ contains a rainbow copy of $C$.
+  If $C$ is a nonempty $2$-core ($\delta(C) \ge 2$, $e \ge 3$) and $m \ge \binom{e}{2}$, then for every $t \ge 1$ (zero exceptions), $c$ contains a rainbow copy of $C$.
 \item \textbf{(Multiplicative Vertex Peeling, \texttt{hasRainbow\_of\_vertex\_peeling})}
   Order $V(C)$ as $v_1, \dots, v_v$ with back-degrees $d_i = |N_C(v_i) \cap \{v_1, \dots, v_{i-1}\}|$ and cumulative edge counts $e_i = \sum_{j \le i} d_j$. Define $p_1(m) = 1$ and
   \[
@@ -196,22 +196,40 @@ Let $c$ be a balanced $m$-coloring of $K_{mt+1}$ ($n = mt + 1$), and let $C$ be 
 \end{theorem}
 
 \begin{proof}
-\textbf{(i)} Choose an injection $\phi : V(C) \hookrightarrow V(K_n)$ uniformly at random. First we count color collisions over ordered pairs of distinct edges of $C$. For an \emph{adjacent} pair of edges sharing a vertex $w$ (mapped to 3 distinct vertices $x, y, z$), fixing $x$ and $y$ leaves $t - 1$ choices for $z$ with $c(x, z) = c(x, y)$ out of $n - 2 = mt - 1$ vertices (\texttt{sum\_adj\_coll\_eq}):
+\textbf{(i)} Since $C$ is a nonempty $2$-core ($\delta(C) \ge 2$), it has $v \ge 3$ vertices and $e \ge 3$ edges; moreover $2v \le \sum_{x \in V(C)} \deg_C(x) = 2e$, giving $v \le e \le \binom{e}{2} \le m < mt + 1 = n$, as well as $m \ge 3$ and $n \ge 4$.
+
+Partition the $e(e-1)$ ordered pairs of distinct edges of $C$ into $a_P$ adjacent pairs (sharing a vertex) and $d_P$ disjoint pairs, so $a_P + d_P = e(e-1) \le 2m$. Because every vertex satisfies $\deg_C(x) \ge 2$, we have $\deg_C(x)(\deg_C(x) - 1) \ge \deg_C(x)$, and hence
 \[
-  \sum_{\text{ordered }(x,y,z)} \mathbf{1}[c(xy)=c(xz)] = n(n-1)(t-1), \qquad
-  \Pr\bigl[c(\phi(e_1)) = c(\phi(e_2))\bigr] = \frac{t-1}{mt-1} < \frac{1}{m}.
+  a_P = \sum_{x \in V(C)} \deg_C(x)\bigl(\deg_C(x) - 1\bigr) \ge \sum_{x \in V(C)} \deg_C(x) = 2e \ge 6,
 \]
-For a \emph{disjoint} pair of edges $e_1 = uv, e_2 = xy$ (mapped to 4 distinct vertices), there are $n(n-1)$ choices for $(\phi(u), \phi(v))$; fixing its color $c_0$, there are $nt - 2(2t - 1) = (n-4)t + 2$ ordered pairs $(\phi(x), \phi(y))$ of color $c_0$ disjoint from $\{\phi(u), \phi(v)\}$ (\texttt{sum\_disj\_coll\_eq}), since the color class $c_0$ has $nt$ directed edges and each of $\phi(u), \phi(v)$ is incident to $t$ directed edges in each direction, with the two edges between $\phi(u)$ and $\phi(v)$ subtracted twice:
+which in turn forces $d_P \le 2m - 6$.
+
+Choose an injection $\phi : V(C) \hookrightarrow V(K_n)$ uniformly at random. For an ordered \emph{adjacent} pair of edges sharing a vertex $w$ (mapped to $3$ distinct vertices $x, y, z$), fixing $x$ and $y$ leaves $t - 1$ choices for $z$ with $c(x, z) = c(x, y)$ out of $n - 2 = mt - 1$ vertices (\texttt{sum\_adj\_coll\_eq}):
+\[
+  \begin{aligned}
+  \sum_{\text{ordered }(x,y,z)} \mathbf{1}[c(xy)=c(xz)] &= n(n-1)(t-1), \\
+  \Pr\bigl[c(\phi(e_1)) = c(\phi(e_2))\bigr] &= \frac{t-1}{n-2} = \frac{(n-3)(t-1)}{(n-2)(n-3)}.
+  \end{aligned}
+\]
+For an ordered \emph{disjoint} pair of edges $e_1 = uv, e_2 = xy$ (mapped to $4$ distinct vertices), there are $n(n-1)$ choices for $(\phi(u), \phi(v))$; fixing its color $c_0$, there are $nt - 2(2t - 1) = (n-4)t + 2$ ordered pairs $(\phi(x), \phi(y))$ of color $c_0$ disjoint from $\{\phi(u), \phi(v)\}$ (\texttt{sum\_disj\_coll\_eq}), since the color class $c_0$ has $nt$ directed edges and each of $\phi(u), \phi(v)$ is incident to $t$ directed edges in each direction, with the two edges between $\phi(u)$ and $\phi(v)$ subtracted twice:
 \[
   \Pr\bigl[c(\phi(e_1)) = c(\phi(e_2))\bigr]
-  = \frac{(n-4)t + 2}{(n-2)(n-3)}
-  = \frac{1}{m}\!\left(1 + \frac{2(m-1)}{(n-2)(n-3)}\right).
+  = \frac{(n-4)t + 2}{(n-2)(n-3)}.
 \]
-By a union bound over all $\binom{e}{2}$ pairs of distinct edges of $C$, the probability of a color collision is at most
+Each colliding injection contributes at least $2$ ordered colliding edge pairs, so the probability of a color collision is at most
 \[
-  \frac{\binom{e}{2}}{m}\!\left(1 + \frac{2(m-1)}{(n-2)(n-3)}\right).
+  \frac{a_P(n-3)(t-1) + d_P\bigl((n-4)t + 2\bigr)}{2(n-2)(n-3)}.
 \]
-Since $m > \binom{e}{2}$, the strict gap $m - \binom{e}{2} \ge 1$ dominates the $O(1/n^2)$ correction for all sufficiently large $t$, leaving a positive probability of a rainbow copy.
+Using $a_P + d_P \le 2m$, $d_P \le 2m - 6$, $(n-3)(t-1) \ge 0$, and $n - t - 1 = (m - 1)t \ge 0$, the numerator satisfies (\texttt{union\_bound\_core\_arith})
+\[
+  \begin{aligned}
+  a_P(n-3)(t-1) + d_P\bigl((n-4)t + 2\bigr)
+  &= (a_P + d_P)(n-3)(t-1) + d_P(n - t - 1) \\
+  &\le 2m(n-3)(t-1) + (2m - 6)(n - t - 1) \\
+  &= 2(n-2)(n-3) - 2(3t - 2)(m - 1) < 2(n-2)(n-3),
+  \end{aligned}
+\]
+since $t \ge 1$ and $m \ge 3$ imply $2(3t - 2)(m - 1) > 0$. Thus the collision probability is strictly less than $1$, so a rainbow copy of $C$ exists for every $t \ge 1$.
 
 \medskip
 \noindent\textbf{(ii)} Let $N_i$ denote the number of rainbow injections of $C_i := C[\{v_1, \dots, v_i\}]$ into $K_n$. Clearly $N_1 = n$, so $N_1 / n^{\underline{1}} = 1 = p_1(m)$. Given any rainbow embedding $\phi$ of $C_{i-1}$, let $P_i = N_C(v_i) \cap \{v_1, \dots, v_{i-1}\}$ ($|P_i| = d_i$) and let $E_{i-1} = E(C_{i-1})$ ($|E_{i-1}| = e_{i-1}$). A vertex $x \in V \setminus \phi(V(C_{i-1}))$ extends $\phi$ to a rainbow copy of $C_i$ unless either:
@@ -236,13 +254,21 @@ with $\varepsilon_i(t) \to 0$ as $t \to \infty$ (and explicit finite $t_0$ in \p
 \]
 Each $w \in \mathrm{CoP}(i)$ shares a later neighbor $v_j$ with $v_i$; trivially $|\mathrm{CoP}(i)| \le v - 2$, and also $|\mathrm{CoP}(i)| \le \Delta(d - 1)$ (at most $\Delta$ choices for $v_j$ and at most $d - 1$ other backward neighbors $w < j$ of $v_j$). Thus $|\mathrm{CoP}(i)| \le \Gamma_2 := \min(\Delta(d-1), v-2)$. If $C$ is a $2$-core, every vertex has degree $\ge 2$ and every edge has at least one vertex contributing to $e$, giving $v \le e$ and hence $\Gamma_2 \le v - 2 \le e - 2$.
 
-Set $\tau := \lfloor 16 \Gamma_2 t \rfloor$ and $U := \{u \in V : \deg_{B_\tau}(u) \le \frac{n}{8 \Gamma_2}\}$. (More precisely, in Lean we take $\tau = 16 \Gamma_2 t$ and apply~\eqref{eq:markov_balpha} with $\eta = 1/2$ to get $|U| \ge n/2$ and $\deg_{B_\tau}(u) \le \frac{2(n-1)(t-1)}{16 \Gamma_2 t} < \frac{n}{8 \Gamma_2}$.) We embed $v_1, \dots, v_v$ greedily into $U$ so that: (a)~the induced subgraph on $\{v_1, \dots, v_i\}$ is rainbow, and (b)~for every pair $a < b < i$ sharing a future neighbor $v_l$ ($l \ge i$), we have $\phi(b) \notin N_{B_\tau}(\phi(a))$. At step $i$, the number of forbidden vertices in $V$ is at most:
+Set $\tau := 16\Gamma_2 t$ and $U := \{u \in V : 4\Gamma_2 \deg_{B_\tau}(u) \le m(t - 1)\}$ (equivalently, $\deg_{B_\tau}(u) \le \frac{m(t-1)}{4\Gamma_2} = \frac{(n-1)(t-1)}{4\Gamma_2 t}$). For $t = 1$, we have $\mathrm{same}_c(u, v) = 0$ identically by~\eqref{eq:sum_same}, so $B_\tau = \emptyset$ and $U = V$ (hence $|V \setminus U| = 0 \le n/4$). For $t \ge 2$, Lemma~\ref{lem:same_markov} (\eqref{eq:markov_balpha}) yields
+\[
+  mt(t-1) \cdot 4|V \setminus U|
+  \le 4t \cdot 4\Gamma_2 \sum_{u \in V} \deg_{B_\tau}(u)
+  = \tau \sum_{u \in V} \deg_{B_\tau}(u)
+  \le n(n-1)(t-1)
+  = mt(t-1)n,
+\]
+and canceling $mt(t-1) > 0$ gives $|V \setminus U| \le n/4$ (corresponding to $\eta = 1/4$ in Lemma~\ref{lem:same_markov}). We embed $v_1, \dots, v_v$ greedily into $U$ so that: (a)~the induced subgraph on $\{v_1, \dots, v_i\}$ is rainbow, and (b)~for every pair $a < b < i$ sharing a future neighbor $v_l$ ($l \ge i$), we have $\phi(b) \notin N_{B_\tau}(\phi(a))$. At step $i$, the number of forbidden vertices in $V$ is at most:
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
-\item $|V \setminus U| \le n/2$;
+\item $|V \setminus U| \le n/4$;
 \item $|\mathrm{UsedV}| = i - 1 \le v - 1$;
 \item $|\mathrm{BadCol}| \le d(e - 1)t$ (avoiding at most $e - 1$ used colors from at most $d$ backward neighbors);
 \item $|\mathrm{BadPair}| \le \binom{d}{2} \cdot \tau = \binom{d}{2} \cdot 16 \Gamma_2 t$ (for each pair of backward neighbors $p, q$ of $v_i$, invariant~(b) guarantees $\mathrm{same}_c(\phi(p), \phi(q)) < \tau$);
-\item $|\mathrm{BadCoP}| \le \Gamma_2 \cdot \frac{m(t-1)}{4\Gamma_2} = \frac{m(t-1)}{4} < \frac{n}{4}$, since in \texttt{hasRainbow\_degenerate\_linear} we set $\tau := 16\Gamma_2 t$ and $U := \{u \in V : 4\Gamma_2 \deg_{B_\tau}(u) \le m(t-1)\}$, so~\eqref{eq:markov_balpha} gives $4|V \setminus U| \le n$, i.e.\ $|V \setminus U| \le n/4$!
+\item $|\mathrm{BadCoP}| \le \Gamma_2 \cdot \frac{m(t-1)}{4\Gamma_2} = \frac{m(t-1)}{4} < \frac{n}{4}$ (since each previously placed co-parent lies in $U$).
 \end{itemize}
 Therefore $|V \setminus U| + |\mathrm{BadCoP}| < \frac{n}{2}$. The remaining $> n/2$ vertices strictly exceed $|\mathrm{UsedV}| + |\mathrm{BadCol}| + |\mathrm{BadPair}| \le (v - 1) + \bigl(d(e-1) + 16\binom{d}{2}\Gamma_2\bigr)t$ whenever
 \[
@@ -255,11 +281,11 @@ since $(m - 2d(e-1) - 32\binom{d}{2}\Gamma_2) t \ge t \ge 2v > 2(v - 1)$, comple
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
 \item $r(u, v)$ vertices have $a, b, c_0$ pairwise distinct (forming a rainbow triangle);
 \item $b_0(u, v)$ vertices have $a = b \ne c_0$;
-\item $m_0(u, v)$ vertices have $a = b = c_0$ (forming a monochromatic triangle).
+\item $\mathrm{mono}(u, v)$ vertices have $a = b = c_0$ (forming a monochromatic triangle).
 \end{itemize}
 By inclusion--exclusion on the events $\{a = c_0\}$ and $\{b = c_0\}$ (each of size $t - 1$), we obtain the exact identity (\texttt{pair\_tri\_identity}):
 \begin{equation}\label{eq:k4_pair}
-  r(u, v) + b_0(u, v) + 2(t - 1) = (n - 2) + m_0(u, v).
+  r(u, v) + b_0(u, v) + 2(t - 1) = (n - 2) + \mathrm{mono}(u, v).
 \end{equation}
 Now fix any rainbow triangle $T = (u, v, w)$ with distinct colors $c_1 = c(uv), c_2 = c(uw), c_3 = c(vw)$. For each $z \notin \{u, v, w\}$, let $h_x(z) := \mathbf{1}[c(xz) \in \{c_1, c_2, c_3\}]$ ($x \in \{u, v, w\}$), let $m_e(z)$ indicate a monochromatic triangle on edge $e \in E(T)$, and let $b_e(z)$ indicate $z$ contributing to $b_0(e)$. Because $T \cup \{z\}$ cannot form a rainbow $K_4$, a direct check of all eight cases for $(h_u(z), h_v(z), h_w(z)) \in \{0, 1\}^3$ yields the exact pointwise inequality (\texttt{k4\_tri\_bound}):
 \[
@@ -270,9 +296,9 @@ Indeed, when $h_u(z) = h_v(z) = h_w(z) = 1$, at most one $m_e(z)$ can equal $1$ 
 
 At each vertex $x \in \{u, v, w\}$, two of $\{c_1, c_2, c_3\}$ already appear on $T$, so $\sum_{z \notin T} h_x(z) \le (t-1) + (t-1) + t = 3t - 2$. Summing the pointwise inequality over all $n - 3 = mt - 2$ vertices $z \notin T$ gives
 \[
-  (mt - 2) + m_0(uv) + m_0(uw) + m_0(vw) \le 3(3t - 2) + b_0(uv) + b_0(uw) + b_0(vw).
+  (mt - 2) + \mathrm{mono}(uv) + \mathrm{mono}(uw) + \mathrm{mono}(vw) \le 3(3t - 2) + b_0(uv) + b_0(uw) + b_0(vw).
 \]
-Adding the three identities~\eqref{eq:k4_pair} gives $\sum_{e \in E(T)} (r(e) + b_0(e)) = 3(m-2)t + 3 + \sum_{e \in E(T)} m_0(e)$. Combining the two inequalities cancels both $\sum m_0(e)$ and $\sum b_0(e)$ identically:
+Adding the three identities~\eqref{eq:k4_pair} gives $\sum_{e \in E(T)} (r(e) + b_0(e)) = 3(m-2)t + 3 + \sum_{e \in E(T)} \mathrm{mono}(e)$. Combining the two inequalities cancels both $\sum \mathrm{mono}(e)$ and $\sum b_0(e)$ identically:
 \[
   r(u, v) + r(u, w) + r(v, w) \le 3(m-2)t + 3 + 3(3t - 2) - (mt - 2) = (2m + 3)t - 1.
 \]
@@ -439,26 +465,21 @@ Both single-component bounds in Theorem~\ref{thm:tb_all} were independently prov
 \end{remark}
 
 \begin{theorem}[$5$-Line Sparse-$C_0$ Tutte--Berge for $rK_{2,q}$ — Tier~A, \textup{\texttt{SlackEndToEnd.lean}}]\label{thm:rk2q}
-Let $q \ge 2$, $r \ge 1$, and $m \ge 2qr$. Suppose $H_1, \dots, H_s$ ($s \le r - 1$) is a maximum vertex-disjoint collection of rainbow $K_{2,q}$ copies in a balanced $m$-coloring $c$ of $K_n$ ($n = mt+1$), leaving vertex set $W = \bigcup_{i=1}^s V(H_i)$ ($|W| = (q+2)s$) and unused color set $C_0$ ($m_0 = m - 2qs$). Then (\texttt{rK2q\_sparse\_C0\_contra}, \texttt{hasRainbow\_rK2q\_sparse}) we must have
+Let $q \ge 2$, $r \ge 1$, and $m \ge 2qr$. Suppose $H_1, \dots, H_s$ ($s \le r - 1$) is a maximum vertex-disjoint collection of rainbow $K_{2,q}$ copies in a balanced $m$-coloring $c$ of $K_n$ ($n = mt+1$), leaving vertex set $W = \bigcup_{i=1}^s V(H_i)$ ($|W| = (q+2)s$) and unused color set $C_0$ ($m_{\mathrm{free}} = m - 2qs$). Then (\texttt{rK2q\_sparse\_C0\_contra}, \texttt{hasRainbow\_rK2q\_sparse}) we must have
 \[
-  (n - 3(q+2)s) m_0 (m_0 - 1) \le 3(q - 1) n m.
+  (n - 3(q+2)s) m_{\mathrm{free}} (m_{\mathrm{free}} - 1) \le 3(q - 1) n m.
 \]
 Consequently, with \emph{zero swaps}, $rK_{2,q}$ satisfies the balanced rainbow property whenever $m \ge 2qr + \sqrt{6q(q-1)r} + O(q)$ (e.g., $2C_4$: $m \ge 11, t_0=6$; $3C_4$: $m \ge 16, t_0=11$; $10C_4$: $m \ge 49, t_0=39$; $2K_{2,3}$: $m \ge 17, t_0=13$).
 \end{theorem}
 
 \begin{proof}
-Consider the set of ordered bichromatic $C_0$-cherries $(u, x, v)$ with $u, v, x \in V \setminus W$ distinct, $c(xu), c(xv) \in C_0$, and $c(xu) \ne c(xv)$. Counting from the middle vertex $x \in V \setminus W$ ($n - |W|$ choices), there are $m_0(m_0 - 1)$ ordered pairs of distinct colors in $C_0$; for each color $c_1 \in C_0$, at most $|W|$ edges of color $c_1$ from $x$ land in $W$, so the number of pairs $(u, v) \in (V \setminus W)^2$ is at least
-\[
-  \sum_{x \in V \setminus W} \bigl(m_0 t - |W|\bigr)\bigl((m_0 - 1)t - |W|\bigr)
-  \ge (n - |W|)\bigl(m_0(m_0 - 1)t^2 - 2 m_0 |W| t\bigr)
-\]
-Let $\mathrm{AllT}$ be the set of ordered triples $(x, u, v)$ of distinct vertices in $V(K_n)$ such that $c(xu), c(xv) \in C_0$ and $c(xu) \ne c(xv)$. Fixing the middle vertex $x$ ($n$ choices) and the two ordered distinct colors in $C_0$ ($m_0(m_0 - 1)$ choices, each with $t$ neighbors of $x$) gives $|\mathrm{AllT}| = n m_0 (m_0 - 1) t^2$. Moreover, for each fixed vertex $w \in W$:
+Let $\mathrm{AllT}$ be the set of ordered triples $(x, u, v)$ of distinct vertices in $V(K_n)$ such that $c(xu), c(xv) \in C_0$ and $c(xu) \ne c(xv)$. Fixing the middle vertex $x$ ($n$ choices) and the two ordered distinct colors in $C_0$ ($m_{\mathrm{free}}(m_{\mathrm{free}} - 1)$ choices, each with $t$ neighbors of $x$) gives $|\mathrm{AllT}| = n m_{\mathrm{free}} (m_{\mathrm{free}} - 1) t^2$. Moreover, for each fixed vertex $w \in W$:
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
-\item there are exactly $m_0(m_0 - 1)t^2$ triples in $\mathrm{AllT}$ with $x = w$ (same count);
-\item there are at most $m_0(m_0 - 1)t^2$ triples in $\mathrm{AllT}$ with $u = w$ (choose $x \in N_{C_0}(w)$ in $m_0 t$ ways, then choose $v \in N_{C_0 \setminus \{c(wx)\}}(x)$ in $(m_0 - 1)t$ ways);
-\item by symmetry, there are at most $m_0(m_0 - 1)t^2$ triples in $\mathrm{AllT}$ with $v = w$.
+\item there are exactly $m_{\mathrm{free}}(m_{\mathrm{free}} - 1)t^2$ triples in $\mathrm{AllT}$ with $x = w$ (same count);
+\item there are at most $m_{\mathrm{free}}(m_{\mathrm{free}} - 1)t^2$ triples in $\mathrm{AllT}$ with $u = w$ (choose $x \in N_{C_0}(w)$ in $m_{\mathrm{free}} t$ ways, then choose $v \in N_{C_0 \setminus \{c(wx)\}}(x)$ in $(m_{\mathrm{free}} - 1)t$ ways);
+\item by symmetry, there are at most $m_{\mathrm{free}}(m_{\mathrm{free}} - 1)t^2$ triples in $\mathrm{AllT}$ with $v = w$.
 \end{itemize}
-By a union bound, at most $3|W|\,m_0(m_0 - 1)t^2$ triples of $\mathrm{AllT}$ meet $W$, leaving at least $(n - 3|W|) m_0(m_0 - 1)t^2$ ordered bichromatic $C_0$-cherries inside $V \setminus W$ (and hence $2|\mathrm{GoodT}| \ge 2(n - 3|W|) m_0(m_0 - 1)t^2$ counting ordered color pairs $(a, b)$). On the other hand, by maximality of $H_1, \dots, H_s$, for every pair $u \ne v$ in $V \setminus W$, the restriction $H_{u,v}^{C_0}$ of $H_{u,v}$ to colors in $C_0$ satisfies $\nu(H_{u,v}^{C_0}) \le q - 1$. Applying Lemma~\ref{lem:tb_core} to each ordered pair $(u, v) \in (V \setminus W)^2$ yields total weight at most $n(n-1) \cdot 6(q-1)t = 6(q-1)nmt^2$. Combining and canceling $2t^2 > 0$ gives $(n - 3(q+2)s) m_0(m_0 - 1) \le 3(q-1)nm$.
+By a union bound, at most $3|W|\,m_{\mathrm{free}}(m_{\mathrm{free}} - 1)t^2$ triples of $\mathrm{AllT}$ meet $W$, leaving at least $(n - 3|W|) m_{\mathrm{free}}(m_{\mathrm{free}} - 1)t^2$ ordered bichromatic $C_0$-cherries inside $V \setminus W$ (and hence $2|\mathrm{GoodT}| \ge 2(n - 3|W|) m_{\mathrm{free}}(m_{\mathrm{free}} - 1)t^2$ counting ordered color pairs $(a, b)$). On the other hand, by maximality of $H_1, \dots, H_s$, for every pair $u \ne v$ in $V \setminus W$, the restriction $H_{u,v}^{C_0}$ of $H_{u,v}$ to colors in $C_0$ satisfies $\nu(H_{u,v}^{C_0}) \le q - 1$. Applying Lemma~\ref{lem:tb_core} to each ordered pair $(u, v) \in (V \setminus W)^2$ yields total weight at most $n(n-1) \cdot 6(q-1)t = 6(q-1)nmt^2$. Combining and canceling $2t^2 > 0$ gives $(n - 3(q+2)s) m_{\mathrm{free}}(m_{\mathrm{free}} - 1) \le 3(q-1)nm$.
 \end{proof}
 
 \begin{theorem}[$5$-Line Zero-Exception $K_{a,b}$ Upper Bound — Tier~A, \textup{\texttt{TheoryOf811Ext.}}]\label{thm:kab_upper}
@@ -492,14 +513,14 @@ As we show in Corollary~\ref{cor:k6b_theta}, Theorem~\ref{thm:kab_upper} combine
 
 \subsection{Linear-Branching Mixed-Cherry Cascade for Unicyclic Unions \texorpdfstring{$rU_0$}{rU0}}
 
-Let $U_0$ be any connected unicyclic graph with $v(U_0) = e(U_0) = k \ge 3$ (in particular, $K_3$ or $C_k$). Let $T_1, \dots, T_s$ ($s \le r - 1$) be a maximum vertex-disjoint collection of rainbow copies of $U_0$ in a balanced $m$-coloring $c$ of $K_{mt+1}$, with unused color set $C_0$ ($m_0 := m - ks$) and occupied vertex set $W = \bigcup_{i=1}^s V(T_i)$ ($|W| = ks$).
+Let $U_0$ be any connected unicyclic graph with $v(U_0) = e(U_0) = k \ge 3$ (in particular, $K_3$ or $C_k$). Let $T_1, \dots, T_s$ ($s \le r - 1$) be a maximum vertex-disjoint collection of rainbow copies of $U_0$ in a balanced $m$-coloring $c$ of $K_{mt+1}$, with unused color set $C_0$ ($m_{\mathrm{free}} := m - ks$) and occupied vertex set $W = \bigcup_{i=1}^s V(T_i)$ ($|W| = ks$).
 
 In a naive $L$-round augmenting cascade, counting pure $C_{\ell-1}$-cherries forces repair trees with branching factor $k - 1$, yielding collision thresholds $K_\ell = O_k((k-1)^{L-\ell})$ and slack $m_0(rU_0) \le kr + C_k r^{2/3}$. Our key structural improvement selects two cycle edges $e^*, e_1 \in E(U_0)$ (so both $U_0 - e^*$ and $U_0 - e_1$ are spanning trees) and counts \emph{mixed trees}: copies of $U_0 - e^*$ in $V \setminus W$ whose single distinguished edge $e_1$ takes a color in $C_{\ell-1} \setminus C_0$, while the remaining $k - 2$ edges take colors in $C_0$.
 
 \begin{theorem}[Mixed-Cherry Cascade for $rK_3$ and $rU_0$ — Tier~A* + Tier~B Exact]\label{thm:cascade}
 For $rK_3$ ($k=3$, Pick-$A_2$-first, $K_\ell = 12(L-\ell)+15$), the recurrence (\texttt{hstep}) unrolls to (\texttt{mixed\_cherry\_cascade\_unroll})
 \[
-  S_L \ge (2^L - 1)(m_0 - 1) - \bigl((12L - 9)2^L + 9\bigr)\frac{s}{m_0},
+  S_L \ge (2^L - 1)(m_{\mathrm{free}} - 1) - \bigl((12L - 9)2^L + 9\bigr)\frac{s}{m_{\mathrm{free}}},
 \]
 yielding the contradiction (\texttt{mixed\_cherry\_\allowbreak cascade\_contra}, \texttt{mixed\_cherry\_\allowbreak cascade\_\allowbreak sqrt\_log\_\allowbreak sufficient})
 \[
@@ -532,17 +553,17 @@ Therefore $C_L$ must be rainbow-$U_0$-free.
 
 \medskip
 \noindent\textbf{Step 2 (Double-Counting Recurrence \texttt{hstep}).}
-Fix $U_0 = K_3$ ($k = 3$; the general-$k$ derivation replaces $2$ by $k - 1$). Inside $V \setminus W$, counting pairs of edges $(e_1, e_2)$ incident to a vertex $x \notin W$ with $e_1 \in C_{\ell-1}$ and $e_2 \in C_0$ (of distinct colors) yields $(2S_{\ell-1} + m_0 - 1) m_0 t^2$ ordered mixed cherries in $V \setminus W$ (up to an $O(|W|/n)$ factor vanishing as $t \to \infty$). Every such mixed cherry $(x, y, z)$ closes via an edge $yz$ whose color $c(yz)$ must lie in $C(W) \setminus C_{\ell-1}$ (since $C_L$ is rainbow-$K_3$-free). For the remaining colors $c \in C(W) \setminus C_\ell$ (at most $3s$ edges), each contributes at most $K_\ell t$ mixed triangles to $F_{\ell-1}(c)$, so their total contribution is at most $K_\ell s t$ (under Pick-$A_2$-first pairing, saving a factor of $3$ over the naive $3K_\ell s t$). Dividing by $t^2$ and noting that each freed copy $T_i \in B_\ell$ contributes at most $m_0 t^2$ triangles to the sum yields the exact asymptotic recurrence
+Fix $U_0 = K_3$ ($k = 3$; the general-$k$ derivation replaces $2$ by $k - 1$). Inside $V \setminus W$, counting pairs of edges $(e_1, e_2)$ incident to a vertex $x \notin W$ with $e_1 \in C_{\ell-1}$ and $e_2 \in C_0$ (of distinct colors) yields $(2S_{\ell-1} + m_{\mathrm{free}} - 1) m_{\mathrm{free}} t^2$ ordered mixed cherries in $V \setminus W$ (up to an $O(|W|/n)$ factor vanishing as $t \to \infty$). Every such mixed cherry $(x, y, z)$ closes via an edge $yz$ whose color $c(yz)$ must lie in $C(W) \setminus C_{\ell-1}$ (since $C_L$ is rainbow-$K_3$-free). For the remaining colors $c \in C(W) \setminus C_\ell$ (at most $3s$ edges), each contributes at most $K_\ell t$ mixed triangles to $F_{\ell-1}(c)$, so their total contribution is at most $K_\ell s t$ (under Pick-$A_2$-first pairing, saving a factor of $3$ over the naive $3K_\ell s t$). Dividing by $t^2$ and noting that each freed copy $T_i \in B_\ell$ contributes at most $m_{\mathrm{free}} t^2$ triangles to the sum yields the exact asymptotic recurrence
 \[
-  m_0 S_\ell \ge m_0\bigl(2 S_{\ell-1} + m_0 - 1\bigr) - K_\ell s, \qquad K_\ell = 12(L - \ell) + 15.
+  m_{\mathrm{free}} S_\ell \ge m_{\mathrm{free}}\bigl(2 S_{\ell-1} + m_{\mathrm{free}} - 1\bigr) - K_\ell s, \qquad K_\ell = 12(L - \ell) + 15.
 \]
-(For general $k$, $m_0 S_\ell \ge m_0\bigl((k-1)S_{\ell-1} + m_0 - (k-2)\bigr) - K_\ell s$.)
+(For general $k$, $m_{\mathrm{free}} S_\ell \ge m_{\mathrm{free}}\bigl((k-1)S_{\ell-1} + m_{\mathrm{free}} - (k-2)\bigr) - K_\ell s$.)
 
 \medskip
 \noindent\textbf{Step 3 (Exact Unrolling and $O_k(\sqrt{r\ln r})$ Optimization).}
 Multiplying the recurrence by $2^{L - \ell}$ and summing over $\ell = 1, \dots, L$ (with $S_0 = 0$) gives
 \[
-  S_L \ge \sum_{j=0}^{L-1} 2^j (m_0 - 1) - \frac{s}{m_0} \sum_{j=0}^{L-1} 2^j (12j + 15).
+  S_L \ge \sum_{j=0}^{L-1} 2^j (m_{\mathrm{free}} - 1) - \frac{s}{m_{\mathrm{free}}} \sum_{j=0}^{L-1} 2^j (12j + 15).
 \]
 Using $\sum_{j=0}^{L-1} 2^j = 2^L - 1$ and $\sum_{j=0}^{L-1} j 2^j = (L - 2)2^L + 2$, we compute
 \[
@@ -550,9 +571,9 @@ Using $\sum_{j=0}^{L-1} 2^j = 2^L - 1$ and $\sum_{j=0}^{L-1} j 2^j = (L - 2)2^L 
 \]
 recovering \texttt{mixed\_cherry\_cascade\_unroll} exactly. Since $S_L = |B_L| \le s$, we obtain a contradiction whenever
 \[
-  \bigl((12L - 9)2^L + 9 + m_0\bigr) s < (2^L - 1) m_0 (m_0 - 1).
+  \bigl((12L - 9)2^L + 9 + m_{\mathrm{free}}\bigr) s < (2^L - 1) m_{\mathrm{free}} (m_{\mathrm{free}} - 1).
 \]
-For $L \ge 2$, the lemma \texttt{mixed\_cherry\_cascade\_sqrt\_log\_sufficient} shows this holds automatically whenever $4s < 2^L(m_0 - 1)$ and $24Ls < m_0(m_0 - 1)$. Choosing $L = \lceil \log_2 r \rceil$ and $m_0 \ge C\sqrt{r\ln r}$ (with $C > \sqrt{24/\ln 2}$ for $k=3$; analogously $L = \lceil \log_{k-1} r \rceil$ for general $k$) satisfies both inequalities for all sufficiently large $r$, contradicting $s \le r - 1$.
+For $L \ge 2$, the lemma \texttt{mixed\_cherry\_cascade\_sqrt\_log\_sufficient} shows this holds automatically whenever $4s < 2^L(m_{\mathrm{free}} - 1)$ and $24Ls < m_{\mathrm{free}}(m_{\mathrm{free}} - 1)$. Choosing $L = \lceil \log_2 r \rceil$ and $m_{\mathrm{free}} \ge C\sqrt{r\ln r}$ (with $C > \sqrt{24/\ln 2}$ for $k=3$; analogously $L = \lceil \log_{k-1} r \rceil$ for general $k$) satisfies both inequalities for all sufficiently large $r$, contradicting $s \le r - 1$.
 \end{proof}
 
 \begin{table}[ht]
@@ -562,7 +583,7 @@ For $L \ge 2$, the lemma \texttt{mixed\_cherry\_cascade\_sqrt\_log\_sufficient} 
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}r r r r r r r@{}}
 \toprule
-$r$ ($rK_3$) & $L^*$ & $m_0$ & $m = 3r + \text{slack}$ & $m_0/\sqrt{r\ln r}$ & Finite $t_0$ & Savings vs.\ $9r^{2/3}$ \\
+$r$ ($rK_3$) & $L^*$ & $m_{\mathrm{free}}$ & $m = 3r + \text{slack}$ & $m_{\mathrm{free}}/\sqrt{r\ln r}$ & Finite $t_0$ & Savings vs.\ $9r^{2/3}$ \\
 \midrule
 $50$ & 2 & 44 & $3r+41$ & 3.146 & 114 & $2.98\times$ \\
 $100$ & 3 & 65 & $3r+62$ & 3.029 & 207 & $3.13\times$ \\
@@ -848,7 +869,7 @@ Hence $F(b) < 1$ for all $b \ge 67$, and Lemma~\ref{lem:kab_quot} concludes the 
 \toprule
 $d$ & Smallest Disproof & $v$ & $m$ & Construction & Tier & Lean~4 Theorem \\
 \midrule
-$1$ & *(all forests positive)* & --- & all & Greedy peeling ($t \ge v-1$) & A & \texttt{hasBalancedRainbowProperty\_of\_isForest} \\
+$1$ & \emph{(all forests positive)} & --- & all & Greedy peeling ($t \ge v-1$) & A & \texttt{hasBalancedRainbowProperty\_of\_isForest} \\
 $2$ & $K_{2,6}$ (planar, tw $2$) & $8$ & $12$ & $\F_5^2$ determinant fibers & A & \texttt{not\_hasBalancedRainbowProperty\_K2\_6} \\
 $3$ & $K_{3,5}$ & $8$ & $15$ & $\F_2^4$ XOR cosets & A & \texttt{not\_hasBalancedRainbowProperty\_K3\_5} \\
 $4$ & $K_{4,10}$ & $14$ & $40$ & $\F_3^4$ subspace cosets & A & \texttt{not\_hasBalancedRainbowProperty\_K4\_10} \\
@@ -928,7 +949,7 @@ Consider the canonical balanced $(2^d - 1)$-coloring \texttt{f2XorColoring} of $
 \item \textbf{(All-$d$ Double Extension, \textup{\texttt{TheoryOf811Extensions.lean}})}
   For \emph{every} $d \ge 3$ (even and odd!) and every $m$-edge graph $G$ ($m = 2^d - 1$) containing an edge-disjoint union $C$ of Eulerian $2$-percolating subgraphs with \emph{either} $e(C) = 2^d - 2$ \emph{or} $e(C) = 2^d - 3$, $G$ fails the balanced rainbow property (\texttt{not\_hasBalanced\allowbreak RainbowProperty\_\allowbreak of\_f2\_\allowbreak eulerian2perc}).
 \item \textbf{(Infinite Even-$d$ $+3$-Slack Family, \textup{\texttt{TheoryOf811Ext.}})}
-  For every $j \ge 2$ ($d = 2j \ge 4$), the graph $K_5 \sqcup \frac{2^{2j}-13}{3} K_3 \sqcup 2K_2$ (core $e(C) = 2^{2j} - 3$, $m = 2^{2j} - 1$) fails the balanced rainbow property (\texttt{not\_hasBalanced\allowbreak RainbowProperty\_\allowbreak K5\_disj\_\allowbreak rK3\_plus\_2K2}). Minimum case $j=2$: $K_5 \sqcup K_3$ has $e(C) = 13$ and $m_0 \ge 16$ (Tier~B also verifies $(K_7 - C_7) + e$ at $d = 4$, $e(C)=14, m_0 \ge 16$).
+  For every $j \ge 2$ ($d = 2j \ge 4$), the graph $K_5 \sqcup \frac{2^{2j}-13}{3} K_3 \sqcup 2K_2$ (core $e(C) = 2^{2j} - 3$, $m = 2^{2j} - 1$) fails the balanced rainbow property (\texttt{not\_hasBalanced\allowbreak RainbowProperty\_\allowbreak K5\_disj\_\allowbreak rK3\_plus\_2K2}). Minimum case $j=2$: $K_5 \sqcup K_3$ has $e(C) = 13$ and $m_0 \ge 16$ (Tier~B also verifies $G = (K_7 - C_7) + e$ at $d = 4$ with core $C = K_7 - C_7$, $e(C) = 14$, giving $m_0(K_7 - C_7) \ge 16$).
 \end{enumerate}
 \end{theorem}
 
@@ -1024,7 +1045,7 @@ $K_{100,100}$ & 10{,}000 & 27{,}554 & 9 & 27{,}555 & $1.0152 \times a^3/(8\ln a)
 \section*{Reproducibility and Machine Verification}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
-\item \textbf{Tier~A (Pure-Kernel Lean~4.33.1):} Inside \texttt{lean/}, \texttt{lake build --wfail} compiles all $540$ \texttt{.lean} files ($538$ under \path{lean/Erdos811/}, $102{,}595$ lines; $6$ new \texttt{v2.0} modules totaling $26{,}690$ lines) with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $0$ custom axioms. Running \texttt{lake env lean AxiomAudit.lean} confirms all $201$ audited theorems ($114$ from Paper~I + $87$ from Paper~II) depend solely on \texttt{[propext, Classical.choice, Quot.sound]}.
+\item \textbf{Tier~A (Pure-Kernel Lean~4.33.1):} Inside \texttt{lean/}, \texttt{lake build --wfail} compiles all $540$ \texttt{.lean} files ($538$ under \path{lean/Erdos811/}, $102{,}592$ lines; $6$ new \texttt{v2.0} modules totaling $26{,}687$ lines) with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $0$ custom axioms. Running \texttt{lake env lean AxiomAudit.lean} confirms all $201$ audited theorems ($114$ from Paper~I + $87$ from Paper~II) depend solely on \texttt{[propext, Classical.choice, Quot.sound]}.
 \item \textbf{Tier~B (\texttt{research/v2\_0/}):} \texttt{python} \path{research/v2_0/run_all_verifiers.py} runs the $4$ pure-stdlib zero-float verifiers ($4/4$ PASS); adding \texttt{--include-symbolic} executes all $7$ exact \texttt{int}/\texttt{Fraction}/\texttt{SymPy} verifiers ($7/7$ PASS, logs under \path{research/v2_0/logs/}).
 \end{itemize}
 
