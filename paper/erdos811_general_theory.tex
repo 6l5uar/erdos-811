@@ -34,7 +34,7 @@
 \title{\textbf{A General Structural Theory of Erd\H{o}s Problem~\#811:\\
 Linear Slack Bounds, Quotient-Lexicographic Amplification,\\
 Degeneracy Phase Transitions, and Universal Disproofs}}
-\author{\texttt{6l5uar}\thanks{Code, exact verifiers, and Lean~4.33.1 formalization: \url{https://github.com/6l5uar/erdos-811} (branch \texttt{v2.0-dev}).}\\[2pt]
+\author{\texttt{6l5uar}\thanks{Code, exact verifiers, and Lean~4.33.1 formalization: \url{https://github.com/6l5uar/erdos-811} (development branch \texttt{v2.0-dev}; claim-by-claim audit ledger in \texttt{paper/VERIFY\_BY\_AI.md}).}\\[2pt]
 \small Companion Paper~II to \emph{Sharp Thresholds, Exact Finite-Graph Certificates,}\\
 \small \emph{and Structural Obstructions for Erd\H{o}s Problem~\#811}}
 \date{December 2026}
@@ -46,14 +46,14 @@ Degeneracy Phase Transitions, and Universal Disproofs}}
 Let $G$ be a finite simple graph with $m = e(G)$ edges. A \emph{balanced $m$-coloring} of $K_{mt+1}$ assigns each edge a color in $[m]$ so that every color induces a $t$-regular spanning subgraph. Erd\H{o}s and Tuza (1993; Erd\H{o}s Problem~\#811) asked which graphs $G$ satisfy the \emph{balanced rainbow property}: for all sufficiently large $t \ge t_0(G)$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow copy of $G$.
 Whereas our companion paper (\texttt{erdos811.tex}, \texttt{v1.5}) classifies small-edge graphs ($e(G) \le 6$ up to the Eulerian triple and $169/177$ graphs at $e(G)=7$) using exact Flag Algebra, SDP, and spectral certificates, the present monograph develops a \emph{self-contained, search-free general structural theory} governing arbitrary finite graphs across both positive (slack-color) and negative (universal obstruction) regimes.
 
-Every theorem carries an explicit verification tier: \textbf{Tier~A} (pure-kernel Lean~4.33.1 across six \texttt{v2.0} library modules---$26{,}687$ lines and $87$ newly audited theorems, bringing the full \texttt{Erdos811} library to $540$ files, $102{,}592$ lines, and $201$ audited theorems depending solely on \texttt{[propext, Classical.choice, Quot.sound]} with $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $0$ warnings) and \textbf{Tier~B} (exact zero-float \texttt{int}/\texttt{Fraction} and \texttt{SymPy} verifiers in \path{research/v2_0/}, $7/7$ passing).
+Every theorem carries an explicit verification tier: \textbf{Tier~A} (end-to-end pure-kernel Lean~4.33.1 across six \texttt{v2.0} library modules---$26{,}709$ lines and $87$ newly audited theorems, bringing the full \texttt{Erdos811} library to $540$ files, $102{,}614$ lines, and $201$ audited theorems depending solely on \texttt{[propext, Classical.choice, Quot.sound]} with $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $0$ warnings), \textbf{Tier~A*} (Lean-verified algebraic/recurrence/collision core plus prose proof or external citation), \textbf{Tier~B} (finite exact zero-float \texttt{int}/\texttt{Fraction}/\texttt{SymPy} audits in \path{research/v2_0/}, $7/7$ passing), and \textbf{Tier~B*} (analytic prose derivation plus external upper bound~\cite{AJMP03}, backed by finite exact Tier~B base-case and benchmark audits).
 
 On the \textbf{positive side}, we give complete proofs of:
 (i)~the monochromatic-cherry pruning framework yielding a zero-exception union bound ($m \ge \binom{e}{2}$, all $t \ge 1$), multiplicative vertex peeling, a $\Delta$-free linear degeneracy bound $m = O(d^2 e)$, and a zero-exception Cauchy--Schwarz proof of rainbow $K_4$ for all $m \ge 12$;
 (ii)~a $6$-line \emph{Reverse-Markov Long-Ear Theorem} proving end-to-end \texttt{HasRainbow} for every $2$-core with a length-$\ge 3$ ear decomposition (all $2$-regular graphs, cacti, ladders, Domino, $C_{\ge 4}$-books, and $(\ge 3)$-subdivisions) whenever $m \ge 2e-2$ and $t \ge \max(1, 2e-4)$;
 (iii)~a hypothesis-free Tutte--Berge engine built on Mathlib's \texttt{SimpleGraph.tutte} covering zero-exception $K_{2,r}$ ($m \ge 3r-1$) and books $B_r$ ($m \ge 3r$, independently proved by \texttt{QingCaiA}), a $5$-line Sparse-$C_0$ theorem for $rK_{2,q}$ ($m = 2qr + O(\sqrt{r})$, zero swaps), and a $5$-line zero-exception upper bound for all $K_{a,b}$ ($m \ge a^2(b-1)+\binom{a}{2}+1$);
-(iv)~a linear-branching \emph{Mixed-Cherry Cascade} pushing unicyclic unions $rU_0$ ($rK_3, rC_k$) from $r^{2/3}$ down to $m = kr + O_k(\sqrt{r\log r})$ (Tier~A recurrence/unrolling + self-contained proof + Tier~B exact table); and
-(v)~a self-contained finite-\texttt{Finset} asymmetric Lov\'asz Local Lemma ($m = O(\Delta e)$, Tier~A end-to-end), Cluster-Expansion LLL arithmetic ($m > \frac{256}{27}M_B \le 9.48\Delta e$; $4.74k^3$ for $K_k$, Tier~A collision/arithmetic + \cite{BFPS11}), and an exact equivalence bridge to DeepMind's \texttt{FormalConjectures} specification of Problem~\#811.
+(iv)~a linear-branching \emph{Mixed-Cherry Cascade} pushing unicyclic unions $rU_0$ ($rK_3, rC_k$) from $r^{2/3}$ down to $m = kr + O_k(\sqrt{r\log r})$ (Tier~A* Lean base-$4/3$ recurrence/unrolling + self-contained proof + Tier~B exact table); and
+(v)~a self-contained finite-\texttt{Finset} asymmetric Lov\'asz Local Lemma ($m = O(\Delta e)$, Tier~A end-to-end), Cluster-Expansion LLL arithmetic ($m > \frac{256}{27}M_B \le 9.4815\Delta e$; $4.74k^3$ for $K_k$, Tier~A* collision/arithmetic + \cite{BFPS11}), and an exact equivalence bridge to DeepMind's \texttt{FormalConjectures} specification of Problem~\#811.
 
 On the \textbf{negative side}, we give complete proofs of:
 (vi)~an odd-order dihedral $D_N$ free-action lemma with Bonferroni pair/triple collision bounds disproving \textbf{$K_{6,6,6}$} ($N=649$, resolving Open Problem~\#3 of Paper~I) and sharpening the single-step cyclic clique threshold from $K_{11}$ to \textbf{$K_{10}$} ($N=271$);
@@ -61,7 +61,7 @@ On the \textbf{negative side}, we give complete proofs of:
 (viii)~a complete \textbf{degeneracy phase transition across $d \in \{2,3,4,5\}$} (all Tier~A, \path{DegeneracyTransition.lean}): $\F_p^2$ determinant-fiber disproof of $K_{2,(p^2-1)/4}$ culminating in the planar, series-parallel, treewidth-$2$ counterexample \textbf{$K_{2,6}$} ($m=12$); $\F_2^{2j}$ coset-packing disproof of \textbf{$K_{3,5}$} ($m=15$); $\F_3^{2j}$ subspace-packing disproof of \textbf{$K_{4,10}$} ($m=40$); a polygon $1$-factorization random $r$-partition engine disproving \textbf{$K_{5,b}$ for all odd $b \ge 67$}; and a sharpening of balanced bicliques from $a \ge 12$ to \textbf{all $a \ge 11$} ($K_{11,11}$ at $r=3, N=364$);
 (ix)~a sharp Dirac $2$-bootstrap percolation theorem ($\delta(H) > v/2$) disproving every Dirac graph with $v \ge 34$, together with a complete \emph{Dirac boundary quotient classification} ($\delta(H) \ge v/2$) disproving every non-prism with $v \ge 38$, every prism $K_a \square K_2$ with $a \ge 53$, and hence \textbf{every graph with $\delta(H) \ge v/2$ and $v \ge 106$} without exception (all Tier~A);
 (x)~a universal $\F_2^d$ Eulerian $2$-percolating projective-hole theorem for \emph{all} $d \ge 3$ (even and odd) and both $e(C) \in \{2^d-2, 2^d-3\}$, yielding the infinite even-$d$ family $K_5 \sqcup \frac{2^{2j}-13}{3}K_3 \sqcup 2K_2$ (Tier~A); and
-(xi)~in Tier~B, zero-gap balanced matching laws $m_0(K_k) = \Theta(k^3/\ln k)$ and $m_0(K_{a,a}) = \Theta(a^3/\ln a)$, a log-degree disproof ($e(H) \ge 2v\ln v, v \ge 418$), spectral-codegree $2$-percolation for Paley graphs $P_q$ ($q \ge 37$), and the cocktail-party graph $K_{2^7}$ ($m=84$).
+(xi)~in Tier~B*/B, zero-gap balanced matching laws $m_0(K_k) = \Theta(k^3/\ln k)$ and $m_0(K_{a,a}) = \Theta(a^3/\ln a)$, a log-degree disproof for $2$-percolating graphs ($e(H) \ge 2v\ln v, v \ge 418$), spectral-codegree $2$-percolation ($q \ge 13$) and disproof ($q \ge 37$) for Paley graphs $P_q$, and the cocktail-party graph $K_{2^7}$ ($m=84$).
 \end{abstract}
 
 \tableofcontents
@@ -82,7 +82,7 @@ A finite graph $G$ with $m = e(G) \ge 1$ edges has the \emph{balanced rainbow pr
 so that by the Greedy Forest-Extension Lemma (Paper~I~\cite{P1}), every graph $G$ with $2$-core $C$ and $e(G) \ge m_0(C)$ satisfies the balanced rainbow property. We write $m_0^{\mathrm{fail}}(C)$ for the largest $m$ at which a counterexample avoiding rainbow $C$ exists at arbitrarily large orders (so $m_0(C) > m_0^{\mathrm{fail}}(C)$).
 \end{definition}
 
-Note that in Definition~\ref{def:slack}, the monotonicity requirement $\forall m' \ge m$ is nontrivial: our $\F_2^d$ projective-hole theorem (Theorem~\ref{thm:f2d}) demonstrates infinite families of graphs exhibiting genuine non-monotone ``holes'' where balanced rainbow forcing fails at $m = 2^d - 1$ even after succeeding at smaller edge counts.
+Note that in Definition~\ref{def:slack}, the monotonicity requirement $\forall m' \ge m$ is nontrivial: combining the $m = 6$ positive proof for $2K_3$~\cite{Dav26} with our $\F_2^3$ projective-hole theorem (Theorem~\ref{thm:f2d}) confirms a genuine non-monotone ``hole'' at $2K_3$ ($m = 6 \to 7$), and Theorem~\ref{thm:f2d} supplies infinite families of projective-hole obstructions at $m = 2^d - 1$ for every $d \ge 3$.
 
 \subsection{Master Overview of Main Theorems}
 
@@ -105,7 +105,7 @@ Thm.~\ref{thm:rk2q} & Sparse-$C_0$ $rK_{2,q}$ ($m = 2qr + O(\sqrt{r})$, $0$ swap
 Thm.~\ref{thm:kab_upper} & Zero-exc.\ $K_{a,b}$ upper bound ($m \ge a^2(b-1)+\binom{a}{2}+1$) & A & \path{TheoryOf811Extensions.lean} \\
 Thm.~\ref{thm:cascade} & Mixed-Cherry Cascade for $rU_0$: $m = kr + O_k(\sqrt{r\log r})$ & A*/B & \path{SlackTheorems.lean}, \path{verify_4_breakthroughs_exact.py} \\
 Thm.~\ref{thm:lll}(i,iii) & Finite-\texttt{Finset} LLL ($O(\Delta e)$) \& DeepMind FC bridge & A & \path{SlackEndToEnd.lean} \\
-Thm.~\ref{thm:lll}(ii) & CE-LLL collision \& arith.\ ($m > \frac{256}{27}M_B \le 9.48\Delta e$) & A*/B & \path{SlackTheorems.lean} + \cite{BFPS11} \\
+Thm.~\ref{thm:lll}(ii) & CE-LLL collision \& arith.\ ($m > \frac{256}{27}M_B \le 9.4815\Delta e$) & A*/B & \path{SlackTheorems.lean} + \cite{BFPS11} \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{Part II — Universal Negative Theory, Degeneracy Phase Transition \& Matching Laws}} \\
 Thm.~\ref{thm:k666} & Disproof of $K_{6,6,6}$ ($N=649$) \& $K_{10}$ ($N=271$) sharpening & A & \path{CollisionNegative.lean} \\
@@ -115,11 +115,11 @@ Thm.~\ref{thm:deg_234} & $d=2,3,4$: $K_{2,6}$ (planar, $m=12$), $K_{3,5}$ ($m=15
 Thm.~\ref{thm:deg_5_k11} & $d=5$: $K_{5,b}$ (all odd $b \ge 67$) \& sharpened $K_{a,a}$ (\textbf{$a \ge 11$}) & A & \path{DegeneracyTransition.lean} \\
 Thm.~\ref{thm:dirac} & Sharp Dirac ($\delta > v/2$) $2$-perc.\ \& universal $v \ge 34$ disproof & A & \path{TheoryOf811.lean} \\
 Thm.~\ref{thm:dirac_bdry} & Dirac boundary ($\delta \ge v/2$): $Q(H)$, $v \ge 38$ / $a \ge 53$ / $v \ge 106$ & A & \path{TheoryOf811Extensions.lean} \\
-Thm.~\ref{thm:f2d} & $\F_2^d$ Eulerian $2$-perc.\ holes ($e(C) \in \{2^d-2, 2^d-3\}$), $K_5 \sqcup r'K_3$ & A & \path{TheoryOf811Extensions.lean} \\
-Thm.~\ref{thm:tierb_laws} & $m_0(K_k) = \Theta(k^3/\ln k)$, $m_0(K_{a,a}) = \Theta(a^3/\ln a)$, LogDeg, Paley, $K_{2^7}$ & B & \path{verify_theory_of_811*.py} \\
+Thm.~\ref{thm:f2d} & $\F_2^d$ Eulerian $2$-perc.\ holes ($e(C) \in \{2^d-2, 2^d-3\}$), $K_5 \sqcup r'K_3$ & A & \path{TheoryOf811.lean}, \path{TheoryOf811Extensions.lean} \\
+Thm.~\ref{thm:tierb_laws} & $m_0(K_k) = \Theta(k^3/\ln k)$, $m_0(K_{a,a}) = \Theta(a^3/\ln a)$, LogDeg, Paley, $K_{2^7}$ & B*/B & \path{verify_theory_of_811*.py} + \cite{AJMP03} \\
 \bottomrule
 \end{tabular}
-\caption{Overview of the general structural theory in \texttt{v2.0-dev}. \textbf{A} denotes end-to-end pure-kernel Lean~4.33.1 verification audited in \texttt{lean/AxiomAudit.lean} ($201$ theorems); \textbf{A*} denotes that the Lean module verifies the algebraic/recurrence/collision core while the combinatorial graph-counting step or external citation (\cite{BFPS11}) is proved in prose; \textbf{B} denotes zero-float \texttt{int}/\texttt{Fraction} (or \texttt{SymPy}) verification in \texttt{research/v2\_0/}.}
+\caption{Overview of the general structural theory in \texttt{v2.0-dev}. \textbf{A}: end-to-end pure-kernel Lean~4.33.1 verification audited in \texttt{lean/AxiomAudit.lean} ($201$ theorems); \textbf{A*}: Lean verifies the algebraic/recurrence/collision core while the combinatorial assembly or external citation (\cite{BFPS11}) is proved in prose; \textbf{B}: finite exact zero-float \texttt{int}/\texttt{Fraction} (or \texttt{SymPy}) audit in \texttt{research/v2\_0/}; \textbf{B*}: analytic prose derivation (plus external upper bound~\cite{AJMP03} for parts~(i)--(ii)) backed by finite exact Tier~B base-case and benchmark audits.}
 \label{tab:overview}
 \end{table}
 
@@ -130,13 +130,13 @@ Prior to finalizing this monograph, we conducted a literature and repository sur
 \begin{itemize}[leftmargin=1.8em,itemsep=2pt]
 \item \textbf{Classical Foundations:} Erd\H{o}s and Tuza~\cite{ErTu93} introduced the balanced rainbow property and established the elementary cases (forests, $K_3$, bounds for $C_4$). Alon, Jiang, Miller, and Pritikin~\cite{AJMP03} studied $t$-good edge-colorings (every color has maximum degree $\le t$) and proved $c_1 t k^3/\ln k \le g(t, K_k) \le c_2 t k^3/\ln k$. Crucially, their \emph{upper bound} implies $m_0(K_k) = O(k^3/\ln k)$ for balanced colorings (since a balanced $m$-coloring of $K_{mt+1}$ is $t$-good), whereas their \emph{lower bound} constructs unrestricted $t$-good colorings rather than balanced $m$-colorings. Our balanced cyclic lower bound (Theorem~\ref{thm:tierb_laws}(i)) supplies the matching balanced lower bound, confirming $m_0(K_k) = \Theta(k^3/\ln k)$ with explicit constant $1/16 - o(1)$ and zero parity/divisibility gaps. For probabilistic embeddings, we build on the Cluster-Expansion Lov\'asz Local Lemma of Bissacot, Fern\'andez, Procacci, and Scoppola~\cite{BFPS11} (cf.\ B\"ottcher, Kohayakawa, and Procacci~\cite{BKP12} for bounded-degree rainbow copies via the lopsided LLL).
 
-\item \textbf{Negative Foundations (Cliques):} Clemen and Wagner~\cite{ClWa23} disproved $K_4$ ($m=6$) via $K_{13}^k$. Axenovich and Clemen~\cite{AxCl24} (\texttt{arXiv:2209.13867}) introduced iterated lexicographic products and weak-$2$-Sidon cyclic constructions for odd $\ell \ge 3$ yielding balanced $\ell$-colorings avoiding $K_q$ for $q \le \lfloor \sqrt{\ell} + 7/2 \rfloor$ (settling $q \ge 10$, $q \equiv 2,3 \pmod 4$, and Question~2 with $\ell+1$ colors for $q \equiv 0,1 \pmod 4$), and Kitamura~\cite{Kit26} formalized all cliques $K_q$ ($q \ge 4$) in pure-kernel Lean~4.27.0. Our companion Paper~I~\cite{P1} extended the negative side to non-cliques ($K_{a,a,a}$ for $a \ge 7$, $2$-percolating graphs with $m \ge (1+o(1))v\ln v$, and cyclic $K_{11}$ at $r=3$). See also Jiang, Zhang, Yu, Tao, et~al.~\cite[Appendix~B]{JTW26}.
+\item \textbf{Negative Foundations (Cliques):} Clemen and Wagner~\cite{ClWa23} disproved $K_4$ ($m=6$) via $K_{13}^k$. Axenovich and Clemen~\cite{AxCl24} (\texttt{arXiv:2209.13867}) introduced iterated lexicographic products and weak-$2$-Sidon cyclic constructions for odd $\ell \ge 3$ yielding balanced $\ell$-colorings avoiding $K_q$ for $q \ge \lfloor \sqrt{\ell} + 7/2 \rfloor$ (settling $q \ge 10$, $q \equiv 2,3 \pmod 4$, and Question~2 with $\ell+1$ colors for $q \equiv 0,1 \pmod 4$), and Kitamura~\cite{Kit26} formalized all cliques $K_q$ ($q \ge 4$) in pure-kernel Lean~4.27.0. Our companion Paper~I~\cite{P1} extended the negative side to non-cliques ($K_{a,a,a}$ for $a \ge 7$, $2$-percolating graphs with $m \ge (1+o(1))v\ln v$, and cyclic $K_{11}$ at $r=3$). See also Jiang, Zhang, Yu, Tao, et~al.~\cite[Appendix~B]{JTW26}.
 
 \item \textbf{Contemporaneous Late-2026 Subcase Results:} Several independent repositories posted results on specific subcases in Sept--Dec 2026: Wang~\cite{Wan26} ($C_6$ at $K_{13}$ and transitive $m=6$), Fraser~\cite{Fra26} and \texttt{OurGoldbachProofs}~\cite{OGP26} (asymptotic rainbow $C_6$ at $m=6$), Davis and OpenAI Codex~\cite{Dav26} (rainbow $2K_3$ at $m=6, t \ge 104$, bypassing Paper~I's Class~A No-Go Meta-Theorem via \texttt{coleski}~\cite{Col26}), Moreno Ruiz~\cite{Mor26} (quantitative rainbow $C_6$ density $r(d) \in [(9 - \frac{3\sqrt{10}}{2} - o(1))d^5, 162d^5)$), and \texttt{xsyg490423}~\cite{Xsy26} (leaf extensions around a prescribed rainbow $C_6$ in $m=12$).
 
 \item \textbf{Overlap with \texttt{QingCaiA} (Books and Bicliques $K_{2,r}$):} \texttt{QingCaiA}~\cite{Qin26a,Qin26b} (12--13 Dec 2026, Lean~4.19.0) independently proved that every balanced $m$-coloring contains a rainbow book $B_r$ for $m \ge 3r, t \ge 1$ and a rainbow $K_{2,s+1}$ for $m \ge 3s+1, t \ge 3$, together with exact ternary sharpness along $m = (3^{k+1}-1)/2 = 3s+1$ (and transitive $K_{2,3}$ cutoff $t > 4$ at $m=6$, citing Paper~I's unrestricted $K_{2,3}$ proof at $t \ge 1{,}048$). In Section~\ref{sec:tb}, we explicitly credit~\cite{Qin26a} for single $B_r$ and $K_{2,r}$; our contribution there is an independent hypothesis-free Mathlib \texttt{SimpleGraph.tutte} unification (adding zero-exception $K_{2,r}$ at $m \ge 3r-1, t \ge 1$) together with Sparse-$C_0$ disjoint unions $rK_{2,q}$ and the universal zero-exception $K_{a,b}$ upper bound.
 
-\item \textbf{Novelty Check (Zero Prior Overlap):} As of 22 December 2026, \emph{no prior or contemporaneous paper or repository} proves: (a)~any counterexample among bipartite graphs ($K_{2,6}$, $K_{3,5}$, $K_{4,10}$, $K_{5,b}$ for odd $b \ge 67$, $K_{6,b}$ for $b \ge 80$, $K_{a,a}$ for $a \ge 11$) or the matching law $m_0(K_{6,b}) = \Theta(b)$; (b)~universal Dirac ($\delta > v/2, v \ge 34$) or exception-free Dirac boundary ($\delta \ge v/2, v \ge 106$) disproofs or the prism quotient classification; (c)~$K_{6,6,6}$ ($N=649$) or single-step cyclic $K_{10}$ ($N=271$); (d)~$\F_2^d$ Eulerian $2$-percolating double projective holes ($e(C) \in \{2^d-2, 2^d-3\}$); (e)~the Reverse-Markov Long-Ear theorem ($m \ge 2e-2$, linear $t_0$); (f)~Sparse-$C_0$ $rK_{2,q}$ or the $O_k(\sqrt{r\log r})$ Mixed-Cherry Cascade for $rU_0$; or (g)~the zero-gap balanced lower bounds for $K_k$ and $K_{a,a}$, log-degree disproof, Paley $P_q$ ($q \ge 37$), or $K_{2^7}$.
+\item \textbf{Novelty Check (Zero Prior Overlap):} As of 22 December 2026, \emph{no prior or contemporaneous paper or repository} proves: (a)~any counterexample among complete bipartite graphs $K_{a,b}$ ($K_{2,6}$, $K_{3,5}$, $K_{4,10}$, $K_{5,b}$ for odd $b \ge 67$, $K_{6,b}$ for $b \ge 80$, $K_{a,a}$ for $a \ge 11$) or the matching law $m_0(K_{6,b}) = \Theta(b)$ (cf.\ Remark~\ref{rem:k2b_gap} for~\cite{Qin26a}'s slack-edge lower bounds on $K_{2,b}$ at $m = 3b - 5 > 2b$); (b)~universal Dirac ($\delta > v/2, v \ge 34$) or exception-free Dirac boundary ($\delta \ge v/2, v \ge 106$) disproofs or the prism quotient classification; (c)~$K_{6,6,6}$ ($N=649$) or single-step cyclic $K_{10}$ ($N=271$); (d)~$\F_2^d$ Eulerian $2$-percolating double projective holes ($e(C) \in \{2^d-2, 2^d-3\}$); (e)~the Reverse-Markov Long-Ear theorem ($m \ge 2e-2$, linear $t_0$); (f)~Sparse-$C_0$ $rK_{2,q}$ or the $O_k(\sqrt{r\log r})$ Mixed-Cherry Cascade for $rU_0$; or (g)~the zero-gap balanced lower bounds for $K_k$ and $K_{a,a}$, log-degree disproof, Paley $P_q$ ($q \ge 37$), or $K_{2^7}$.
 \end{itemize}
 
 \newpage
@@ -159,7 +159,7 @@ and
 \begin{equation}\label{eq:markov_balpha}
   \tau \sum_{u \in V} \deg_{B_\tau}(u) \le n(n - 1)(t - 1).
 \end{equation}
-In particular, for any $\eta \in (0, 1)$, at least $(1 - \eta)n$ vertices satisfy $\deg_{B_\tau}(u) \le \frac{(n-1)(t-1)}{\eta \tau}$.
+In particular, for any $\tau > 0$ and $\eta \in (0, 1)$, at least $(1 - \eta)n$ vertices satisfy $\deg_{B_\tau}(u) \le \frac{(n-1)(t-1)}{\eta \tau}$.
 \end{lemma}
 
 \begin{proof}
@@ -183,7 +183,7 @@ Let $c$ be a balanced $m$-coloring of $K_{mt+1}$ ($n = mt + 1$), and let $C$ be 
   \[
     p_i(m) := p_{i-1}(m)\!\left(1 - \frac{d_i e_{i-1}}{m}\right) - \frac{\binom{d_i}{2}}{m}.
   \]
-  If $p_v(m) > 0$, then $c$ contains a rainbow copy of $C$ for all sufficiently large $t$ (Table~\ref{tab:peeling}).
+  If $m \ge d_i e_{i-1}$ for all $i \in \{1, \dots, v\}$ and $p_v(m) > 0$, then $c$ contains a rainbow copy of $C$ for all sufficiently large $t$ (Table~\ref{tab:peeling}).
 \item \textbf{($\Delta$-Free Linear Degeneracy Bound, \texttt{hasRainbow\_degenerate\_linear\_no\_delta})}
   Writing $\Gamma_2 := \min(\Delta(d-1), v-2) \le e - 2$, every $d$-degenerate $2$-core $C$ satisfies the balanced rainbow property whenever
   \[
@@ -241,7 +241,7 @@ Summing over all $N_{i-1}$ rainbow embeddings of $C_{i-1}$ and using~\eqref{eq:s
 \[
   N_i \ge N_{i-1}\bigl(n - (i-1) - d_i e_{i-1} t\bigr) - \binom{d_i}{2} \cdot \bigl(n(n-1)(t-1)\bigr) \cdot (n - 2)^{\underline{i - 3}}.
 \]
-Dividing both sides by $n^{\underline{i}} = n^{\underline{i-1}} (n - i + 1)$ and noting that $\frac{d_i e_{i-1} t}{n - i + 1} = \frac{d_i e_{i-1}}{m} + O(1/t)$ and $\frac{(t-1)}{n - i + 1} \le \frac{1}{m}$ (for $t$ large relative to $v$) gives by induction
+Because $m \ge d_i e_{i-1}$ for all $i$, every intermediate factor $n - (i-1) - d_i e_{i-1} t$ is nonnegative for sufficiently large $t$ (matching \texttt{hfac} in \texttt{hasRainbow\_of\_vertex\_peeling}), preserving the inductive lower bound: dividing both sides by $n^{\underline{i}} = n^{\underline{i-1}}(n - i + 1)$ and noting that $\frac{d_i e_{i-1} t}{n - i + 1} = \frac{d_i e_{i-1}}{m} + O(1/t)$ and $\frac{(t-1)}{n - i + 1} \le \frac{1}{m}$ (for $t$ large relative to $v$) gives by induction
 \[
   \frac{N_i}{n^{\underline{i}}} \ge p_i(m) - \varepsilon_i(t)
 \]
@@ -262,7 +262,7 @@ Set $\tau := 16\Gamma_2 t$ and $U := \{u \in V : 4\Gamma_2 \deg_{B_\tau}(u) \le 
   \le n(n-1)(t-1)
   = mt(t-1)n,
 \]
-and canceling $mt(t-1) > 0$ gives $|V \setminus U| \le n/4$ (corresponding to $\eta = 1/4$ in Lemma~\ref{lem:same_markov}). We embed $v_1, \dots, v_v$ greedily into $U$ so that: (a)~the induced subgraph on $\{v_1, \dots, v_i\}$ is rainbow, and (b)~for every pair $a < b < i$ sharing a future neighbor $v_l$ ($l \ge i$), we have $\phi(b) \notin N_{B_\tau}(\phi(a))$. At step $i$, the number of forbidden vertices in $V$ is at most:
+and canceling $mt(t-1) > 0$ gives $|V \setminus U| \le n/4$ (corresponding to $\eta = 1/4$ in Lemma~\ref{lem:same_markov}). We embed $v_1, \dots, v_v$ greedily into $U$ so that: (a)~the induced subgraph on $\{v_1, \dots, v_i\}$ is rainbow, and (b)~for every pair $a < b \le i$ sharing a future neighbor $v_l$ ($l > i$), we have $\phi(b) \notin N_{B_\tau}(\phi(a))$. At step $i$, the number of forbidden vertices in $V$ is at most:
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
 \item $|V \setminus U| \le n/4$;
 \item $|\mathrm{UsedV}| = i - 1 \le v - 1$;
@@ -428,11 +428,11 @@ We first record the hypothesis-free Tutte--Berge decomposition and its weighted 
 \end{lemma}
 
 \begin{proof}
-\textbf{(i)} Set $d := m - 2k - 1$ if $m$ is odd and $d := m - 2k - 2$ if $m$ is even (so $m + d$ is even and $d \ge 0$). Construct $H'$ by adding $d$ universal dummy vertices $D$ adjacent to all of $V(H) \cup D$ (forming a clique). Any perfect matching of $H'$ can absorb at most $d$ vertices of $H$ into $D$, leaving a matching of $H$ covering at least $m - d \ge 2k + 1$ vertices—contradicting $\nu(H) \le k$. Hence Mathlib's \texttt{SimpleGraph.tutte} yields a Tutte violator $U' \subseteq V(H')$ with $|U'| < \mathrm{odd}(H' - U')$.
+\textbf{(i)} If $m \le 2k + 1$, take $S = \emptyset$: every component of $H$ satisfies $\sum_{C \in \mathcal{C}} \lfloor |C|/2 \rfloor \le \lfloor m/2 \rfloor \le k$. Otherwise $m \ge 2k + 2$; set $d := m - 2k - 2 \ge 0$ regardless of the parity of $m$, so that $m + d = 2(m - k - 1)$ is always even and $m - d = 2k + 2$. Construct $H'$ by adding $d$ universal dummy vertices $D$ adjacent to all of $V(H) \cup D$ (forming a clique). Any perfect matching of $H'$ can absorb at most $d$ vertices of $H$ into $D$, leaving a matching of $H$ covering at least $m - d = 2k + 2$ vertices—contradicting $\nu(H) \le k$. Hence Mathlib's \texttt{SimpleGraph.tutte} yields a Tutte violator $U' \subseteq V(H')$ with $|U'| < \mathrm{odd}(H' - U')$.
 
 If some dummy vertex $i \in D$ lay outside $U'$, then $H' - U'$ would be connected (every vertex is adjacent to $i$), so $\mathrm{odd}(H' - U') \le 1$; this forces $U' = \emptyset$ and $\mathrm{odd}(H') = 1$, impossible because $|V(H')| = m + d$ is even! Thus $D \subseteq U'$. Setting $S := U' \setminus D \subseteq V(H)$, we have $H' - U' = H - S$ and $|S| + d < \mathrm{odd}(H - S)$. Since $\sum_{C \in \mathcal{C}} |C| = m - |S| = 2\sum_{C \in \mathcal{C}} \lfloor |C|/2 \rfloor + \mathrm{odd}(H - S)$, rearranging gives
 \[
-  2\!\left(|S| + \sum_{C \in \mathcal{C}} \lfloor |C|/2 \rfloor\right) = m + |S| - \mathrm{odd}(H - S) < m - d \le 2k + 2.
+  2\!\left(|S| + \sum_{C \in \mathcal{C}} \lfloor |C|/2 \rfloor\right) = m + |S| - \mathrm{odd}(H - S) < m - d = 2k + 2.
 \]
 Since the left-hand side is even, $|S| + \sum_{C \in \mathcal{C}} \lfloor |C|/2 \rfloor \le k$.
 
@@ -457,7 +457,7 @@ For each ordered pair $(u, v)$ with $u \ne v$, define the bichromatic-cherry mul
 \]
 (factor of $2$ since each cherry $\{a, b\}$ counts as both $(a, b)$ and $(b, a)$) yields $2(m - 1)t \le 6(r - 1)t$, i.e.\ $m \le 3r - 2$, contradicting $m \ge 3r - 1$!
 
-\textbf{(ii)} For books $B_r$, let $H'_{u,v}$ delete color $c(uv)$ from $H_{u,v}$ (leaving $m - 1$ colors). Avoiding rainbow $B_r$ gives $\nu(H'_{u,v}) \le r - 1$, so $\sum_{a \ne b} w'_{u,v}(a, b) \le 6(r - 1)t$. Adding back the at most $2(t - 1)$ cherries incident to $c(uv)$ (namely $c(uz) = c(uv)$ or $c(vz) = c(uv)$, each counted twice in ordered pairs, so $\le 4(t - 1)$) gives $2(m - 1)t \le 6(r - 1)t + 4(t - 1)$, i.e.\ $(m - 3r + 1)t \le -2$, contradicting $m \ge 3r$ and $t \ge 1$!
+\textbf{(ii)} For books $B_r$, let $H'_{u,v}$ delete color $c(uv)$ from $H_{u,v}$ (leaving $m - 1$ colors). Avoiding rainbow $B_r$ gives $\nu(H'_{u,v}) \le r - 1$, so $\sum_{a \ne b} w'_{u,v}(a, b) \le 6(r - 1)t$. Adding back the at most $2(t - 1)$ cherries incident to $c(uv)$ (namely $c(uz) = c(uv)$ or $c(vz) = c(uv)$, each counted twice in ordered pairs, so $\le 4(t - 1)$) giving $2(m - 1)t \le 6(r - 1)t + 4(t - 1)$, i.e.\ $(m - 3r)t \le -2$, contradicting $m \ge 3r$ and $t \ge 1$!
 \end{proof}
 
 \begin{remark}[Credit to \texttt{QingCaiA}]\label{rem:qingcaia}
@@ -518,62 +518,70 @@ Let $U_0$ be any connected unicyclic graph with $v(U_0) = e(U_0) = k \ge 3$ (in 
 In a naive $L$-round augmenting cascade, counting pure $C_{\ell-1}$-cherries forces repair trees with branching factor $k - 1$, yielding collision thresholds $K_\ell = O_k((k-1)^{L-\ell})$ and slack $m_0(rU_0) \le kr + C_k r^{2/3}$. Our key structural improvement selects two cycle edges $e^*, e_1 \in E(U_0)$ (so both $U_0 - e^*$ and $U_0 - e_1$ are spanning trees) and counts \emph{mixed trees}: copies of $U_0 - e^*$ in $V \setminus W$ whose single distinguished edge $e_1$ takes a color in $C_{\ell-1} \setminus C_0$, while the remaining $k - 2$ edges take colors in $C_0$.
 
 \begin{theorem}[Mixed-Cherry Cascade for $rK_3$ and $rU_0$ — Tier~A* + Tier~B Exact]\label{thm:cascade}
-For $rK_3$ ($k=3$, Pick-$A_2$-first, $K_\ell = 12(L-\ell)+15$), the recurrence (\texttt{hstep}) unrolls to (\texttt{mixed\_cherry\_cascade\_unroll})
+For $rK_3$ ($k=3$), let $K_\ell := 12(L - \ell) + 15$ and suppose $n = mt + 1$ with $t \ge 27(L + 1)$ and $n \ge 9 m_{\mathrm{free}}(2s + m_{\mathrm{free}})$. Accounting for all $3S_\ell - 2S_{\ell-1}$ closing colors in $B_\ell$ lying in $C(W) \setminus C_{\ell-1}$ gives the exact finite-order base-$4/3$ recurrence
 \[
-  S_L \ge (2^L - 1)(m_{\mathrm{free}} - 1) - \bigl((12L - 9)2^L + 9\bigr)\frac{s}{m_{\mathrm{free}}},
+  3 m_{\mathrm{free}} S_\ell \ge m_{\mathrm{free}}\bigl(4 S_{\ell-1} + m_{\mathrm{free}} - 3\bigr) - 3\bigl(12(L - \ell) + 16\bigr) s
+  \qquad (1 \le \ell \le L),
+\]
+which unrolls (\texttt{mixed\_cherry\_cascade\_unroll}) to
+\[
+  3^L m_{\mathrm{free}} S_L \ge (4^L - 3^L)\, m_{\mathrm{free}}(m_{\mathrm{free}} - 3) - 3\bigl((12L - 32)4^L + 32 \cdot 3^L\bigr) s,
 \]
 yielding the contradiction (\texttt{mixed\_cherry\_\allowbreak cascade\_contra}, \texttt{mixed\_cherry\_\allowbreak cascade\_\allowbreak sqrt\_log\_\allowbreak sufficient})
 \[
-  m_0(rU_0) \le k r + C_k \sqrt{r \ln r}.
+  m_0(rU_0) \le k r + C_k \sqrt{r \ln r}
 \]
-(Tier~A \path{SlackTheorems.lean} verifies the exact closed-form unrolling, contradiction, and $\sqrt{r \ln r}$ sufficiency; the graph-counting derivation of \texttt{hstep} is proved in full below, and exact \texttt{Fraction} thresholds appear in Table~\ref{tab:cascade}, \path{verify_4_breakthroughs_exact.py}.)
+(for general unicyclic $U_0$ with $v(U_0) = e(U_0) = k \ge 3$, the same construction yields exponential base $\alpha_k = 2(k-1)/k \ge 4/3 > 1$). (Tier~A \path{SlackTheorems.lean} verifies the exact closed-form unrolling, contradiction, and $\sqrt{r \ln r}$ sufficiency for $k = 3$; the graph-counting derivation of \texttt{hstep} is proved in full below, and exact zero-float \texttt{Fraction} thresholds appear in Table~\ref{tab:cascade}, \path{verify_4_breakthroughs_exact.py}.)
 \end{theorem}
 
 \begin{proof}
-Fix a depth $L \ge 1$. For each round $\ell = 0, 1, \dots, L$, we inductively define nested color sets $C_0 \subseteq C_1 \subseteq \cdots \subseteq C_L$ and occupied-copy subsets $\emptyset = B_0 \subseteq B_1 \subseteq \cdots \subseteq B_L \subseteq \{T_1, \dots, T_s\}$ with $S_\ell := |B_\ell|$ as follows:
+Fix a depth $L \ge 1$ and suppose $m_{\mathrm{free}} \ge 4$. We define nested color sets $C_0 \subseteq C_1 \subseteq \cdots \subseteq C_L$ and occupied-copy subsets $\emptyset = B_0 \subseteq B_1 \subseteq \cdots \subseteq B_L \subseteq \{T_1, \dots, T_s\}$ with $S_\ell := |B_\ell|$ inductively as follows:
 
 \begin{quote}\small
-\emph{Round $\ell$ (for $\ell = 1, \dots, L$):} For each color $c \in C(W) \setminus C_{\ell-1}$ belonging to some $T_i$, let $F_{\ell-1}(c)$ be the number of rainbow copies of $U_0$ inside $V \setminus W$ whose edge $e^*$ has color $c$, whose edge $e_1$ has a color in $C_{\ell-1} \setminus C_0$ (or in $C_0$ if $\ell = 1$), and whose remaining $k - 2$ edges have colors in $C_0$. Place $T_i$ into $B_\ell$ if some $c \in C(T_i)$ satisfies $F_{\ell-1}(c) \ge K_\ell t$, where
-\[
-  K_\ell := \begin{cases}
-    12(L - \ell) + 15 & \text{if } U_0 = K_3\ (k=3,\text{ Pick-}A_2\text{-first}),\\
-    4k(k - 1)(L - \ell) + 5k(k - 1) & \text{for general unicyclic } U_0\ (e(U_0) = k).
-  \end{cases}
-\]
-Set $C_\ell := C_{\ell-1} \cup \bigcup_{T_i \in B_\ell} \mathrm{Free}(T_i)$, where releasing one color $c$ from $T_i$ frees the remaining $k - 1$ colors of $T_i$ (so $|C_\ell \setminus C_0| = (k - 1)S_\ell$).
+\emph{Round $\ell$ (for $\ell = 1, \dots, L$):} For each color $c \in C(W) \setminus C_{\ell-1}$, let $F_{\ell-1}(c)$ be the number of ordered rainbow triangles $(x, y, z)$ inside $V \setminus W$ with $c(xy) \in C_{\ell-1}$, $c(xz) \in C_0$, and $c(yz) = c$ (all three colors pairwise distinct). Place $T_i \in B_{\ell-1}$ automatically into $B_\ell$; place $T_i \notin B_{\ell-1}$ into $B_\ell$ if some $c_i \in C(T_i)$ satisfies $F_{\ell-1}(c_i) \ge K_\ell n t^2$, where $K_\ell := 12(L - \ell) + 15$, and designate one such $c_i$ as the \emph{releasing color} of $T_i$. (For general unicyclic $U_0$ with $v(U_0) = e(U_0) = k \ge 3$, count ordered rainbow copies of $U_0$ in $V \setminus W$ with $c(e^*) = c$, $c(e_1) \in C_{\ell-1}$, and the remaining $k - 2$ edges in $C_0$, and threshold at $F_{\ell-1}(c) \ge K_\ell n m_{\mathrm{free}}^{k-3} t^{k-1}$.) Set $C_\ell := C_0 \cup \bigcup_{T_i \in B_\ell} (C(T_i) \setminus \{c_i\})$, so $|C_\ell \setminus C_0| = 2 S_\ell$ (in general, $(k - 1)S_\ell$).
 \end{quote}
 
 \noindent\textbf{Step 1 (Linear-Branching Top-Down Repair Lemma).}
-Suppose for contradiction that some rainbow copy $T^*$ of $U_0$ in $V \setminus W$ uses only colors in $C_L$. We repair $T^*$ top-down into a valid $(s + 1)$-copy packing, contradicting maximality of $s$. At any active color $c' \in C_\ell \setminus C_0$ used by our current replacement set, $c'$ was released by some $T_i \in B_\ell$ via a color $c_i \in C(T_i)$ with $F_{\ell-1}(c_i) \ge K_\ell t$. To free $c'$, we replace $T_i$ by a rainbow copy $T_i'$ from $F_{\ell-1}(c_i)$ that is vertex-disjoint from all previously placed vertices and avoids all currently active colors outside $C_0$ as well as all $C_0$-colors used by previously chosen repair copies. Crucially, \emph{because every copy $T_i'$ uses at most one color outside $C_0$}, each repair step replaces one color $c' \in C_\ell \setminus C_0$ by \emph{at most one} new color $c'' \in C_{\ell-1} \setminus C_0$. Thus each of the $k$ edges of $T^*$ generates a \emph{single linear path of length $\le L$} rather than a $(k-1)$-ary tree.
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
-\item For $k = 3$ ($rK_3$, Pick-$A_2$-first), resolving the three chains top-down at round $\ell$ encounters at most $3(L - \ell) + 3$ previously placed vertices and active colors. Each forbidden vertex or color eliminates at most $O(t)$ candidate triangles from $F_{\ell-1}(c_i)$, so $K_\ell = 12(L - \ell) + 15$ guarantees a valid disjoint replacement $T_i'$ at every step.
-\item For general $k \ge 4$, the same linear-chain avoidance bound yields $K_\ell = 4k(k-1)(L - \ell) + 5k(k-1)$.
-\end{itemize}
-Therefore $C_L$ must be rainbow-$U_0$-free.
+Suppose for contradiction that some rainbow triangle $T^*$ inside $V \setminus W$ uses only colors in $C_L$. We process rounds $\ell = L, L - 1, \dots, 1$ in decreasing order, maintaining up to $3$ active chains (one per edge of $T^*$) whose current active color lies in $C_\ell \setminus C_0$. Whenever an active color $c' \in C_\ell \setminus C_0$ comes from a copy $T_i \in B_\ell \setminus B_{\ell-1}$ with releasing color $c_i$ (if $T_i$ was already replaced earlier, no new replacement is needed and the chain stops), we choose an ordered rainbow triangle $T_i' = (x, y, z)$ from $F_{\ell-1}(c_i)$ that avoids all previously placed vertices (in $T^*$ and earlier repair copies) and avoids all previously used colors (leaving $c_i$ excluded automatically by rainbowness). Crucially, since $c(xz) \in C_0$ and only $c(xy)$ can lie in $C_{\ell-1} \setminus C_0$, each replacement extends its chain by \emph{at most one} new active color in $C_{\ell-1} \setminus C_0$—a single linear chain of length $\le L$ rather than a $(k-1)$-ary tree!
+
+At the moment we choose a replacement in round $\ell$, at most $3(L - \ell)$ repair copies were placed in rounds $> \ell$ and at most $2$ in round $\ell$ itself, so at most $3(3(L - \ell) + 2) + 3 = 9(L - \ell) + 9$ vertices are forbidden. Each forbidden vertex $u \in V \setminus W$ appears in at most $3 m_{\mathrm{free}} t^2$ ordered triples $(x, y, z) \in F_{\ell-1}(c_i)$ (at most $m_{\mathrm{free}} t^2$ in each coordinate: fix the edge of color $c_i$ in $t$ ways and the $C_0$-edge in $m_{\mathrm{free}} t$ ways). For $t \ge 27(L + 1)$, since $m_{\mathrm{free}} \le m$ and $n = mt + 1 > 27(L + 1)m_{\mathrm{free}}$, the total number of vertex-blocked triples is at most
+\[
+  \bigl(9(L - \ell) + 9\bigr) \cdot 3 m_{\mathrm{free}} t^2 \le 27(L + 1) m_{\mathrm{free}} t^2 < n t^2.
+\]
+For forbidden colors, consecutive repair copies along a single chain share their active/releasing color! Hence a chain with $m_j$ already-placed repair copies uses either $m_j$ colors in $C_0$ and $m_j + 1$ colors outside $C_0$ (if still active), or $m_j + 1$ colors in $C_0$ and $m_j$ colors outside $C_0$ (if terminated, including $m_j = 0$ when the edge of $T^*$ already lies in $C_0$). Any forbidden color $c_f \in C_0$ can appear on either $c(xy)$ or $c(xz)$, blocking at most $2 n t^2$ triples (at most $nt$ ordered edges of color $c_i$ times $t$ choices for the third vertex per position), whereas any forbidden color $c_f \notin C_0$ can only appear on $c(xy)$ (since $c(xz) \in C_0$), blocking at most $n t^2$ triples. Thus each chain contributes at most $(3m_j + 2) n t^2$ blocked triples; with $m_j \le L - \ell$ from rounds $> \ell$ and at most $2$ extra copies already placed in round $\ell$ (each adding at most $3 n t^2$), the total number of color-blocked triples is at most
+\[
+  \bigl(3(3(L - \ell) + 2) + 6\bigr) n t^2 = \bigl(9(L - \ell) + 12\bigr) n t^2.
+\]
+Adding the vertex-blocked bound gives strictly fewer than $(9(L - \ell) + 13) n t^2 \le (12(L - \ell) + 15) n t^2 = K_\ell n t^2 \le F_{\ell-1}(c_i)$ blocked triples! Hence a valid disjoint replacement $T_i'$ exists at every step, yielding $s + 1$ vertex-disjoint rainbow triangles and contradicting maximality of $s$. (For general $k \ge 3$, each forbidden vertex blocks $O_k(m_{\mathrm{free}}^{k-2} t^{k-1})$ copies and each forbidden color blocks $O_k(n m_{\mathrm{free}}^{k-3} t^{k-1})$ copies, so the same linear-chain counting holds with $K_\ell = O_k(L - \ell + 1)$ and $t = \Omega_k(L + 1)$.) Therefore $C_L$ is rainbow-$U_0$-free.
 
 \medskip
-\noindent\textbf{Step 2 (Double-Counting Recurrence \texttt{hstep}).}
-Fix $U_0 = K_3$ ($k = 3$; the general-$k$ derivation replaces $2$ by $k - 1$). Inside $V \setminus W$, counting pairs of edges $(e_1, e_2)$ incident to a vertex $x \notin W$ with $e_1 \in C_{\ell-1}$ and $e_2 \in C_0$ (of distinct colors) yields $(2S_{\ell-1} + m_{\mathrm{free}} - 1) m_{\mathrm{free}} t^2$ ordered mixed cherries in $V \setminus W$ (up to an $O(|W|/n)$ factor vanishing as $t \to \infty$). Every such mixed cherry $(x, y, z)$ closes via an edge $yz$ whose color $c(yz)$ must lie in $C(W) \setminus C_{\ell-1}$ (since $C_L$ is rainbow-$K_3$-free). For the remaining colors $c \in C(W) \setminus C_\ell$ (at most $3s$ edges), each contributes at most $K_\ell t$ mixed triangles to $F_{\ell-1}(c)$, so their total contribution is at most $K_\ell s t$ (under Pick-$A_2$-first pairing, saving a factor of $3$ over the naive $3K_\ell s t$). Dividing by $t^2$ and noting that each freed copy $T_i \in B_\ell$ contributes at most $m_{\mathrm{free}} t^2$ triangles to the sum yields the exact asymptotic recurrence
+\noindent\textbf{Step 2 (Exact Double-Counting Recurrence \texttt{hstep}).}
+Fix $U_0 = K_3$ ($k = 3$) and round $\ell \in \{1, \dots, L\}$. Count ordered triples $(x, y, z)$ with $x, y, z \in V(K_n)$, $c(xy) \in C_{\ell-1}$, and $c(xz) \in C_0$: fixing $x$ ($n$ choices), $y \in N_{C_{\ell-1}}(x)$ ($(2S_{\ell-1} + m_{\mathrm{free}})t$ choices), and $z \in N_{C_0}(x)$ ($m_{\mathrm{free}} t$ choices) gives exactly $n m_{\mathrm{free}}(2S_{\ell-1} + m_{\mathrm{free}})t^2$ triples. Removing triples with $y = z$ ($n m_{\mathrm{free}} t$ triples) and those with $y \ne z$ and $c(xy) = c(xz) \in C_0$ ($n m_{\mathrm{free}} t(t-1)$ triples) removes exactly $n m_{\mathrm{free}} t^2$ triples, leaving $n m_{\mathrm{free}}(2S_{\ell-1} + m_{\mathrm{free}} - 1)t^2$ valid mixed cherries in $K_n$. For each $w \in W$ ($|W| = 3s$), at most $m_{\mathrm{free}}(2S_{\ell-1} + m_{\mathrm{free}})t^2$ triples satisfy $x = w$, at most the same number satisfy $y = w$, and likewise $z = w$, removing at most $9 s m_{\mathrm{free}}(2S_{\ell-1} + m_{\mathrm{free}})t^2$ triples meeting $W$.
+
+Since $C_{\ell-1} \subseteq C_L$ is rainbow-$K_3$-free, every remaining mixed cherry $(x, y, z)$ in $V \setminus W$ has closing color $c(yz) \in C(W) \setminus C_{\ell-1}$ and thus contributes to $\sum_{c \in C(W) \setminus C_{\ell-1}} F_{\ell-1}(c)$. Partition $C(W) \setminus C_{\ell-1}$ into colors belonging to copies in $B_\ell$ and colors outside $B_\ell$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item Each $T_i \in B_\ell \setminus B_{\ell-1}$ contributes at most $3$ colors and each $T_i \in B_{\ell-1}$ contributes at most $1$ releasing color in $C(W) \setminus C_{\ell-1}$, totaling at most $3(S_\ell - S_{\ell-1}) + S_{\ell-1} = 3S_\ell - 2S_{\ell-1}$ colors. Each fixed color $c$ has $F_{\ell-1}(c) \le (nt)(m_{\mathrm{free}} t) = n m_{\mathrm{free}} t^2$ (choose $(y, z)$ of color $c$ and $x \in N_{C_0}(z)$), contributing at most $(3S_\ell - 2S_{\ell-1}) n m_{\mathrm{free}} t^2$.
+\item The remaining colors in $C(W) \setminus C_{\ell-1}$ (at most $3s$ total) each satisfy $F_{\ell-1}(c) < K_\ell n t^2$, contributing at most $3 K_\ell s n t^2$.
+\end{itemize}
+Comparing lower and upper bounds and dividing by $n t^2 > 0$ yields
 \[
-  m_{\mathrm{free}} S_\ell \ge m_{\mathrm{free}}\bigl(2 S_{\ell-1} + m_{\mathrm{free}} - 1\bigr) - K_\ell s, \qquad K_\ell = 12(L - \ell) + 15.
+  3 m_{\mathrm{free}} S_\ell \ge 4 m_{\mathrm{free}} S_{\ell-1} + m_{\mathrm{free}}(m_{\mathrm{free}} - 1) - \frac{9s}{n} m_{\mathrm{free}}(2S_{\ell-1} + m_{\mathrm{free}}) - 3 K_\ell s.
 \]
-(For general $k$, $m_{\mathrm{free}} S_\ell \ge m_{\mathrm{free}}\bigl((k-1)S_{\ell-1} + m_{\mathrm{free}} - (k-2)\bigr) - K_\ell s$.)
+Since $S_{\ell-1} \le s$ and $n \ge 9 m_{\mathrm{free}}(2s + m_{\mathrm{free}})$, the boundary loss satisfies $\frac{9s}{n} m_{\mathrm{free}}(2S_{\ell-1} + m_{\mathrm{free}}) \le s \le 3s$; using $m_{\mathrm{free}}(m_{\mathrm{free}} - 1) \ge m_{\mathrm{free}}(m_{\mathrm{free}} - 3)$ and $3 K_\ell s + 3s = 3(12(L - \ell) + 16)s$ yields the exact recurrence of the theorem! (For general $k \ge 3$, $B_\ell$ contributes at most $kS_\ell - (k-1)S_{\ell-1}$ colors in $C(W) \setminus C_{\ell-1}$, yielding $k m_{\mathrm{free}} S_\ell \ge 2(k-1) m_{\mathrm{free}} S_{\ell-1} + m_{\mathrm{free}}(m_{\mathrm{free}} - O(k^2)) - k K_\ell s$ with exponential base $\alpha_k = 2(k-1)/k \ge 4/3 > 1$.)
 
 \medskip
 \noindent\textbf{Step 3 (Exact Unrolling and $O_k(\sqrt{r\ln r})$ Optimization).}
-Multiplying the recurrence by $2^{L - \ell}$ and summing over $\ell = 1, \dots, L$ (with $S_0 = 0$) gives
+Inductively multiplying the recurrence by $4/3$ (i.e.\ multiplying the $j$-th inductive bound by $4$ and the $(\ell = j+1)$ step by $3^j$) and summing from $\ell = 1$ to $L$ (with $S_0 = 0$) gives
 \[
-  S_L \ge \sum_{j=0}^{L-1} 2^j (m_{\mathrm{free}} - 1) - \frac{s}{m_{\mathrm{free}}} \sum_{j=0}^{L-1} 2^j (12j + 15).
+  3^L m_{\mathrm{free}} S_L
+  \ge (4^L - 3^L) m_{\mathrm{free}}(m_{\mathrm{free}} - 3)
+  - 3 s \sum_{j=0}^{L-1} 4^j 3^{L - 1 - j}(12j + 16).
 \]
-Using $\sum_{j=0}^{L-1} 2^j = 2^L - 1$ and $\sum_{j=0}^{L-1} j 2^j = (L - 2)2^L + 2$, we compute
+Evaluating the arithmetico-geometric sum yields $\sum_{j=0}^{L-1} 4^j 3^{L-1-j}(12j + 16) = (12L - 32)4^L + 32 \cdot 3^L$, recovering \texttt{mixed\_cherry\_cascade\_unroll} exactly. Since $S_L = |B_L| \le s$, we obtain a contradiction whenever
 \[
-  \sum_{j=0}^{L-1} 2^j(12j + 15) = 12\bigl((L - 2)2^L + 2\bigr) + 15(2^L - 1) = (12L - 9)2^L + 9,
+  \bigl(3((12L - 32)4^L + 32 \cdot 3^L) + 3^L m_{\mathrm{free}}\bigr) s < (4^L - 3^L) m_{\mathrm{free}}(m_{\mathrm{free}} - 3).
 \]
-recovering \texttt{mixed\_cherry\_cascade\_unroll} exactly. Since $S_L = |B_L| \le s$, we obtain a contradiction whenever
-\[
-  \bigl((12L - 9)2^L + 9 + m_{\mathrm{free}}\bigr) s < (2^L - 1) m_{\mathrm{free}} (m_{\mathrm{free}} - 1).
-\]
-For $L \ge 2$, the lemma \texttt{mixed\_cherry\_cascade\_sqrt\_log\_sufficient} shows this holds automatically whenever $4s < 2^L(m_{\mathrm{free}} - 1)$ and $24Ls < m_{\mathrm{free}}(m_{\mathrm{free}} - 1)$. Choosing $L = \lceil \log_2 r \rceil$ and $m_{\mathrm{free}} \ge C\sqrt{r\ln r}$ (with $C > \sqrt{24/\ln 2}$ for $k=3$; analogously $L = \lceil \log_{k-1} r \rceil$ for general $k$) satisfies both inequalities for all sufficiently large $r$, contradicting $s \le r - 1$.
+For $L \ge 3$, $m_{\mathrm{free}} \ge 4$, and $s \ge 1$, the lemma \texttt{mixed\_cherry\_cascade\_sqrt\_log\_sufficient} proves this holds automatically whenever $4 \cdot 3^L s < 4^L(m_{\mathrm{free}} - 3)$ and $72 L s < m_{\mathrm{free}}(m_{\mathrm{free}} - 3)$. Choosing $L = \lceil \log_{4/3} r \rceil + 2$ and $m_{\mathrm{free}} \ge C\sqrt{r\ln r}$ (with $C > \sqrt{72/\ln(4/3)}$ via the Lean lemma, or asymptotically $\sqrt{36/\ln(4/3)} \approx 11.19$; analogously $L = \lceil \log_{\alpha_k} r \rceil$ for general $k$) satisfies both inequalities for all sufficiently large $r$, contradicting $s \le r - 1$. Explicit finite $t_0 := \max\bigl(27(L^* + 1),\, \lceil 9 m_{\mathrm{free}}(2s + m_{\mathrm{free}})/m \rceil\bigr)$ values appear in Table~\ref{tab:cascade}.
 \end{proof}
 
 \begin{table}[ht]
@@ -585,15 +593,15 @@ For $L \ge 2$, the lemma \texttt{mixed\_cherry\_cascade\_sqrt\_log\_sufficient} 
 \toprule
 $r$ ($rK_3$) & $L^*$ & $m_{\mathrm{free}}$ & $m = 3r + \text{slack}$ & $m_{\mathrm{free}}/\sqrt{r\ln r}$ & Finite $t_0$ & Savings vs.\ $9r^{2/3}$ \\
 \midrule
-$50$ & 2 & 44 & $3r+41$ & 3.146 & 114 & $2.98\times$ \\
-$100$ & 3 & 65 & $3r+62$ & 3.029 & 207 & $3.13\times$ \\
-$1{,}000$ & 4 & 242 & $3r+239$ & 2.912 & 5{,}006 & $3.77\times$ \\
-$10^4$ & 6 & 885 & $3r+882$ & 2.916 & 6{,}746 & $4.74\times$ \\
-$10^6$ & 9 & 10{,}988 & $3r+10{,}985$ & 2.956 & 67{,}871 & $8.19\times$ \\
-$10^9$ & 15 & 429{,}070 & $3r+429{,}067$ & 2.981 & 1{,}751{,}650 & $20.98\times$ \\
+$50$ & 3 & 89 & $3r+86$ & 6.364 & 635 & $1.42\times$ \\
+$100$ & 4 & 134 & $3r+131$ & 6.244 & 929 & $1.48\times$ \\
+$1{,}000$ & 7 & 527 & $3r+524$ & 6.341 & 3{,}399 & $1.72\times$ \\
+$10^4$ & 10 & 2{,}016 & $3r+2{,}013$ & 6.643 & 12{,}477 & $2.08\times$ \\
+$10^6$ & 19 & 26{,}526 & $3r+26{,}523$ & 7.137 & 159{,}854 & $3.39\times$ \\
+$10^9$ & 32 & 1{,}079{,}135 & $3r+1{,}079{,}132$ & 7.496 & 6{,}475{,}975 & $8.34\times$ \\
 \bottomrule
 \end{tabular}
-\caption{Exact Mixed-Cherry Cascade thresholds for $rK_3$ (\texttt{verify\_4\_breakthroughs\_exact.log}); for $k=6$, savings reach $54.11\times$ at $r = 10^9$.}
+\caption{Exact repaired base-$4/3$ Mixed-Cherry Cascade thresholds for $rK_3$ (\texttt{verify\_4\_breakthroughs\_exact.log}); for $k=6$ ($\alpha_6 = 5/3$), savings reach $13.85\times$ at $r = 10^9$.}
 \label{tab:cascade}
 \end{table}
 
@@ -623,14 +631,21 @@ $10^9$ & 15 & 429{,}070 & $3r+429{,}067$ & 2.981 & 1{,}751{,}650 & $20.98\times$
 
 Sample $\phi : V(H) \to V(K_n)$ uniformly and independently (\texttt{finPr\_inter\_of\_disjoint\_supp} confirms exact product-space independence for events with disjoint vertex supports). Introduce vertex-collision events $A_{u,w} := \{\phi(u) = \phi(w)\}$ for $\{u, w\} \in \binom{V(H)}{2}$ ($\Pr[A_{u,w}] = 1/n$) and edge-color-collision events $B_{e_1, e_2} := \{\phi(e_1) \ne \text{loop},\ \phi(e_2) \ne \text{loop},\ c(\phi(e_1)) = c(\phi(e_2))\}$ for distinct $\{e_1, e_2\} \in \binom{E(H)}{2}$. For every such pair, fixing the endpoints outside two vertices $p, q$ with distinct anchors shows at most $m t^2 n^{k-2}$ colliding maps (\texttt{card\_fun\_color\_coll\_le}), so $\Pr[B_{e_1, e_2}] \le \frac{mt^2}{(mt+1)^2} < \frac{1}{m}$ for all $t \ge 1$ with \emph{zero error term}!
 
-Each $B_{e_1, e_2}$ depends on at most $4$ vertices, each incident to at most $\Delta$ edges (hence at most $\Delta(e-1)$ pairs in $E(H)$). With weights $x_A = 2/n$ and $x_B = 1/(d_B + 1)$ (where $d_B = (4\Delta - 2)e - 1$, noting each $A$ hits at most $2(k-1)$ other $A$'s and each $B$ hits at most $4\Delta(e-1)$ other $B$'s), the standard $(1 - \frac{1}{d+1})^d \ge 1/\mathrm{e}$ inequality (via Mathlib's \texttt{Real.exp} bounds) verifies both LLL conditions for $m \ge \mathrm{e}(4\Delta - 2)e$ and $t \ge \max(1, 16k)$.
+The case $e = 1$ is immediate (any injection is rainbow). For $e \ge 2$, every event has support size at most $4$ and therefore depends on at most $4(k - 1)$ type-$A$ events. For type-$B$ neighbors, let $D := (4\Delta - 2)(e - 1)$: any type-$A$ event hits at most $2\Delta \le 4\Delta - 2$ edges, and any type-$B$ event $B_{e_1, e_2}$ has at most $4\Delta$ vertex--edge incidences in its support with $e_1$ and $e_2$ each counted twice, so its support touches at most $4\Delta - 2$ edges (each pairing with at most $e - 1$ other edges, giving at most $D$ type-$B$ neighbors). Setting weights $x_A = 4/n$ and $x_B = 1/(D + 1)$ (as in \texttt{hasRainbow\_of\_lll}), the standard $(1 - \frac{1}{D+1})^D \ge 1/\mathrm{e}$ inequality (via Mathlib's \texttt{Real.exp} bounds) verifies both LLL conditions for $m \ge \mathrm{e}(4\Delta - 2)e$ and $t \ge \max(1, 16k)$.
 
 \medskip
-\noindent\textbf{(ii)} In the dependency graph on $\{A_{u,w}\} \cup \{B_{e_1, e_2}\}$, the neighborhood of any $B_{e_1, e_2}$ is covered by the $4$ vertex cliques $\{N(u) : u \in V(e_1) \cup V(e_2)\}$ (and similarly $2$ cliques cover $N(A_{u,w})$). Each vertex clique contains at most $v - 1$ events of type $A$ and at most $M_B = \max_u |N_B(u)| \le \Delta(e - 1)$ events of type $B$. By the Cluster-Expansion LLL of Bissacot--Fern\'andez--Procacci--Scoppola~\cite{BFPS11}, a good map exists whenever there exist $\mu_A, \mu_B > 0$ such that, setting $Z := 1 + (v - 1)\mu_A + M_B \mu_B$,
+\noindent\textbf{(ii)} In the dependency graph on $\{A_{u,w}\} \cup \{B_{e_1, e_2}\}$, the closed neighborhood $\Gamma^+(E) := \Gamma(E) \cup \{E\}$ of any event $E$ is covered by the vertex cliques $\{N(u) : u \in \mathrm{supp}(E)\}$ ($4$ cliques for $B_{e_1, e_2}$ and $2$ cliques for $A_{u,w}$), where $N(u)$ consists of all bad events whose vertex support contains $u$. Each vertex clique contains at most $k - 1$ events of type $A$ and at most $M_B = \max_u |N_B(u)| \le \Delta(e - 1)$ events of type $B$. Because every independent set $I \in \mathcal{I}(\Gamma^+(E))$ can contain at most one event from each clique $N(u)$, the cluster-expansion partition sum satisfies
+\[
+  \sum_{I \in \mathcal{I}(\Gamma^+(E))} \prod_{F \in I} \mu_F
+  \le \prod_{u \in \mathrm{supp}(E)} \Bigl(1 + \sum_{F \in N(u)} \mu_F\Bigr)
+  \le Z^{|\mathrm{supp}(E)|},
+  \qquad Z := 1 + (k - 1)\mu_A + M_B \mu_B.
+\]
+By Theorem~1.3 of Bissacot--Fern\'andez--Procacci--Scoppola~\cite{BFPS11}, a good map avoiding all bad events exists whenever there exist $\mu_A, \mu_B > 0$ such that
 \[
   \frac{1}{n} \le \frac{\mu_A}{Z^2} \qquad \text{and} \qquad \frac{mt^2}{n^2} \le \frac{\mu_B}{Z^4}.
 \]
-Setting $\mu_A = 2/n$ and $\mu_B = 1/(3M_B)$ gives $Z = \frac{4}{3} + \frac{2(v-1)}{n}$. For $m > \frac{256}{27} M_B$ (so $\frac{256}{27} M_B \le m - \frac{1}{27}$) and $t \ge 188(v - 1) + 1$, we have $Z^4 \le \frac{256}{81}\cdot \frac{27 m}{256 M_B} = \frac{m}{3 M_B}$ (accounting for the $\frac{2(v-1)}{n} \le \frac{2}{188m}$ perturbation), proving both inequalities in pure rational arithmetic (\texttt{cluster\_expansion\_lll\_arith}).
+Setting $\mu_A = 2/n$ and $\mu_B = 1/(3M_B)$ gives $Z = \frac{4}{3} + \frac{2(k-1)}{n}$. For $m > \frac{256}{27} M_B$ (so $\frac{256}{27} M_B \le m - \frac{1}{27}$) and $t \ge 188(k - 1) + 1$, we have $Z^4 \le \frac{256}{81}\cdot \frac{27 m}{256 M_B} = \frac{m}{3 M_B}$ (accounting for the $\frac{2(k-1)}{n} \le \frac{2}{188m}$ perturbation), proving both inequalities in pure rational arithmetic (\texttt{cluster\_expansion\_lll\_arith}).
 \end{proof}
 
 \newpage
@@ -663,13 +678,13 @@ Let $N = 2rm + 1$ be odd, let $H$ be a simple graph with $\Delta(H) \ge 2$ and $
 Thus $g$ is the identity, so $|\Stab_{D_N}(H')| = 1$.
 
 \medskip
-\noindent\textbf{(ii)} A uniformly random balanced cyclic $r$-partition $\pi : \{1, \dots, rm\} \to [m]$ assigns each unordered cyclic distance to one of $m$ blocks of size $r$. Any copy of $H$ in $\Z_N$ that is rainbow under $\pi$ must have pairwise distinct cyclic distances, and its $e$ edges land in $e$ distinct color blocks with exact probability $\binom{m}{e} r^e / \binom{rm}{e}$. Every labeled copy $H' \in \mathcal{I}_{\mathrm{dist}}^0(H, N)$ anchored at $0$ belongs to a group of $|\Aut(H)|$ labelings of the same unlabeled copy $K$, and the reflection $x \mapsto -x$ pairs distinct unlabeled copies anchored at $0$ into pairs $\{K, -K\}$ having the \emph{exact same} set of cyclic distances (distinct by~(i), since $x \mapsto -x$ is a nontrivial element of $D_N$!). Hence there are at most $\frac{|\mathcal{I}_{\mathrm{dist}}^0(H, N)|}{2|\Aut(H)|}$ distinct cyclic-distance sets among copies of $H$ in $\Z_N$. A union bound over these sets guarantees a rainbow-$H$-free balanced $r$-partition whenever the stated inequality holds.
+\noindent\textbf{(ii)} A uniformly random balanced cyclic $r$-partition $\pi : \{1, \dots, rm\} \to [m]$ assigns each unordered cyclic distance to one of $m$ blocks of size $r$. Any copy of $H$ in $\Z_N$ that is rainbow under $\pi$ must have pairwise distinct cyclic distances, and its $e$ edges land in $e$ distinct color blocks with exact probability $\binom{m}{e} r^e / \binom{rm}{e}$. By translation invariance on $\Z_N$, there are $N|\mathcal{I}_{\mathrm{dist}}^0(H, N)|$ labeled distinct-distance copies of $H$ in $\Z_N$, which partition into $\frac{N|\mathcal{I}_{\mathrm{dist}}^0(H, N)|}{|\Aut(H)|}$ unlabeled distinct-distance copies. By part~(i), the dihedral group $D_N$ of order $2N$ acts freely on these unlabeled copies (preserving cyclic-distance sets), partitioning them into exactly $\frac{|\mathcal{I}_{\mathrm{dist}}^0(H, N)|}{2|\Aut(H)|}$ $D_N$-orbits with identical cyclic-distance sets. A union bound over these orbits guarantees a rainbow-$H$-free balanced $r$-partition whenever the stated inequality holds.
 \end{proof}
 
 To bound $|\mathcal{I}_{\mathrm{dist}}^0(H, N)|$ tightly for dense tripartite and complete graphs, \path{CollisionNegative.lean} formalizes exact Bonferroni inclusion--exclusion (\texttt{finset\_bonferroni\_le}: $|U \setminus \bigcup_i B_i| \le |U| - \sum_i |B_i| + \sum_{i < j} |B_i \cap B_j|$) across sequential triangle blocks:
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
 \item \textbf{Block~0} (\texttt{card\_block0\_le}, $\gcd(6, N) = 1$): exact count $(N - 1)(N - 5)$ for the first triangle $(0, b_0, c_0)$ ($b_0 \ne 0$: $N-1$ choices; $c_0 \notin \{0, b_0, -b_0, 2b_0, b_0/2\}$: $N - 5$ choices, all $5$ distinct since $\gcd(6, N) = 1$).
-\item \textbf{Pair Bound $N_2(N, f_0, d)$} (\texttt{card\_valid\_pair\_le}): given $f_0$ existing vertices $F_0$ (with $0 \in F_0$) and $d$ previously forbidden distances, valid pairs $(y, z)$ completing a triangle or $K_{2,1}$ avoid $S_1 = c_1 + F_0$, $S_2 = y + F_0$, $S_3(y) = \{c_1 + b_j - y\}$, and $S_4(y) = \{2y - b_j\}$. Bonferroni gives
+\item \textbf{Pair Bound $N_2(N, f_0, d)$} (\texttt{card\_valid\_pair\_le}): given a symmetric set $F_0 \subset \Z_N$ of $f_0 = |F_0|$ forbidden signed differences (with $0 \in F_0$) and a set $B = \{b_1, \dots, b_d\} \subset \Z_N$ of $d$ previously placed neighbor vertices (containing an anchor $c_1 \in B$), we count pairs $(y, z)$ satisfying $y - b_j \notin F_0$ for all $b_j \in B$ (with pairwise distinct distances from $y$ to $B$) and avoiding $S_1 = c_1 + F_0$, $S_2(y) = y + F_0$, $S_3(y) = \{c_1 + b_j - y : b_j \in B\}$, and $S_4(y) = \{2y - b_j : b_j \in B\}$. Crucially, the hypothesis $y - b_j \notin F_0$ forces $S_1 \cap S_3(y) = \emptyset$ and $S_2(y) \cap S_4(y) = \emptyset$ identically (since $c_1 + u = c_1 + b_j - y \iff y - b_j = -u \in F_0$, and $y + u = 2y - b_j \iff y - b_j = u \in F_0$). Hence only four of the six pairwise intersections remain ($S_1 \cap S_2(y)$, $S_1 \cap S_4(y)$, $S_2(y) \cap S_3(y)$, and $S_3(y) \cap S_4(y)$), and Bonferroni yields
   \[
     N_2(N, f_0, d) = (N - f_0)(N - 2f_0 - 2d) + (f_0^2 - 3f_0 + 2) + 2d(f_0 - 1) + d^2.
   \]
@@ -747,9 +762,15 @@ Apply Lemma~\ref{lem:dn}(ii) simultaneously to $H = K_{a,b}$ ($|\Aut(H)| = a!b!$
   R_H(a,b) \le \frac{(2rm)^{a+b-1} r^m}{2\,|\Aut(H)|\,\binom{rm}{m}}, \qquad
   R_{H^*}(a,b) \le \frac{(2rm)^{a+b-2} m\,r^{m-1}}{2\,|\Aut(H^*)|\,\binom{rm}{m-1}}.
 \]
-\textbf{(i)} For $a \ge 13$, take $r = 4, m = a^2$. At $a = 13$ ($m = 169, N = 1353$), the power bound gives $R_H + R_{H^*} \le 0.002618 < 1$. Since $\frac{\binom{4(m+1)}{m+1}}{\binom{4m}{m}} = \frac{4(4m+3)(4m+2)(4m+1)}{(m+1)(3m+3)(3m+2)(3m+1)} \to \frac{256}{27} > 9.48$, direct quadratic check confirms $9\binom{4m}{m} \le \binom{4(m+1)}{m+1}$ for all $m \ge 20$. Because $m$ jumps by $2a + 1 \ge 27$ when $a \mapsto a + 1$, the binomial denominator multiplies by at least $9^{2a+1}$ while the numerator multiplies by at most $O(a^2 \cdot 4^{2a+1})$, so $R_H + R_{H^*}$ decreases monotonically for all $a \ge 13$. At $a = 12$ ($r=3, m=144, N=865$), applying the $1$-neighbor bound to $H$ ($0.11127$) and Pair $N_2$ to $H^*$ ($0.58572$) gives sum $0.696988 < 1$.
+\textbf{(i)} For $a \ge 13$, take $r = 4, m = a^2$. At $a = 13$ ($m = 169, N = 1353$), the power bound gives $R_H + R_{H^*} \le 0.002618 < 1$. Since $\frac{\binom{4(m+1)}{m+1}}{\binom{4m}{m}} = \frac{4(4m+3)(4m+2)(4m+1)}{(3m+3)(3m+2)(3m+1)} \to \frac{256}{27} > 9.48$, direct quadratic check confirms $9\binom{4m}{m} \le \binom{4(m+1)}{m+1}$ for all $m \ge 20$. Because $m$ jumps by $2a + 1 \ge 27$ when $a \mapsto a + 1$, the binomial denominator multiplies by at least $9^{2a+1}$ while the numerator multiplies by at most $O(a^2 \cdot 4^{2a+1})$, so $R_H + R_{H^*}$ decreases monotonically for all $a \ge 13$. At $a = 12$ ($r=3, m=144, N=865$), applying the $1$-neighbor bound to $H$ ($0.11127$) and Pair $N_2$ to $H^*$ ($0.58572$) gives sum $0.696988 < 1$.
 
-\textbf{(ii)} For $K_{6,b}$ ($b \ge 80$), take $r = 3, m = 6b, N = 36b + 1$. Using the $1$-neighbor bound on both $H$ and $H^*$ at $b = 80$ ($m = 480, N = 2881$) yields $R_H \le 0.014402 < \frac{1}{50}$ and $R_{H^*} \le 0.821937 < \frac{49}{50}$ (exact sum $0.830496 < 1$; Lean sum $0.836340 < 1$). Passing from $b$ to $b + 1$ increases $m$ by $6$; the exact step inequality $13\binom{3m}{m} \le 2\binom{3(m+1)}{m+1}$ ($m \ge 20$, noting $\frac{27}{4} = 6.75 > 6.5 = \frac{13}{2}$) ensures $\binom{3(m+6)}{m+6}/\binom{3m}{m} \ge (13/2)^6$, which strictly dominates the growth factor $\bigl(\frac{36(b+1)}{36b}\bigr)^6 \cdot \frac{3^6}{b+1}$ for all $b \ge 80$. Thus $R_H + R_{H^*} < 1$ holds for all $b \ge 80$ by induction, and Lemma~\ref{lem:kab_quot} concludes the proof.
+\textbf{(ii)} For $K_{6,b}$ ($b \ge 80$), take $r = 3, m = 6b, N = 36b + 1$. Using the $1$-neighbor bound on both $H$ and $H^*$ at $b = 80$ ($m = 480, N = 2881$) yields $R_H \le 0.014402 < \frac{1}{50}$ and $R_{H^*} \le 0.821937 < \frac{49}{50}$ (exact sum $0.830496 < 1$; Lean sum $0.836340 < 1$). Passing from $b$ to $b + 1$ increases $m$ by $6$; under the $1$-neighbor bound propagated by induction (where placing the $b - 1$ remaining vertices of the $B$-part contributes $\prod_{j=1}^{b-1}(36b - 12j) = 12^{b-1}(b-1)!\binom{3b-1}{b-1}$, and $(b-1)!$ cancels against $|\Aut(K_{6,b})| = 6!\,b!$), the binomial denominator multiplies by $\binom{3(m+6)}{m+6}/\binom{3m}{m} \ge (13/2)^6 \approx 75{,}419$ (via $13\binom{3m}{m} \le 2\binom{3(m+1)}{m+1}$ for $m \ge 20$, since $\frac{27}{4} > \frac{13}{2}$), which strictly dominates the true $1$-neighbor numerator growth factor
+\[
+  \left(\frac{b+1}{b}\right)^5 \cdot 12 \cdot \frac{\binom{3b+3}{b+1}}{\binom{3b}{b}} \cdot 3^6
+  \le \left(\frac{b+1}{b}\right)^5 \cdot 81 \cdot 3^6
+  < 63{,}000
+\]
+for all $b \ge 80$ (and analogously for $K_{6,b}/e$). Thus $R_H + R_{H^*} < 1$ holds for all $b \ge 80$ by induction, and Lemma~\ref{lem:kab_quot} concludes the proof.
 \end{proof}
 
 \begin{corollary}[Exact Linear Matching Law for $K_{6,b}$ — Tier~A]\label{cor:k6b_theta}
@@ -857,7 +878,7 @@ At $b = 67$, applying the exact rational step lower bound $\frac{\binom{3(k+1)}{
 \]
 Hence $F(b) < 1$ for all $b \ge 67$, and Lemma~\ref{lem:kab_quot} concludes the proof for all odd $b \ge 67$.
 
-\textbf{(iii)} At $K_{11,11}$ ($r=3, m=121, M=363, N=364$), the alternating $1$-neighbor bound (placing vertices alternately from the two sides so vertex $k$ avoids at most $2 e_{\mathrm{prev}}$ already-used factors; exact count $p_{\mathrm{alt}, H}$ and $p_{\mathrm{alt}, H^*}$ with $121$ and $120$ edges) compares $\mathrm{lhs}_{11} = 3^{121} p_{\mathrm{alt}, H} + 121 \cdot 243 \cdot 3^{120} p_{\mathrm{alt}, H^*}$ against $2 (11!)^2 \binom{363}{121}$. Bounding $\binom{363}{121}$ from below by eleven exact $10$-/$11$-term telescoping blocks starting at $\binom{30}{10} = 30{,}045{,}015$ yields ratio $0.852315 < 1$ (exact ratio $849{,}778 / 1{,}000{,}000 < 1$), avoiding deep kernel recursion and proving \texttt{not\_hasBalancedRainbowProperty\_K11\_11}. Combining with Theorem~\ref{thm:bipartite}(i) proves all $a \ge 11$.
+\textbf{(iii)} At $K_{11,11}$ ($r=3, m=121, M=363, N=364$), the alternating $1$-neighbor bound (placing vertices alternately from the two sides so vertex $k$ avoids at least $e_{\mathrm{prev}}$ already-used factors, leaving at most $M - e_{\mathrm{prev}}$ choices, since each $1$-factor has degree $1$ at every vertex; exact counts $p_{\mathrm{alt}, H}$ and $p_{\mathrm{alt}, H^*}$ with $121$ and $120$ edges) compares $\mathrm{lhs}_{11} = 3^{121} p_{\mathrm{alt}, H} + 121 \cdot 243 \cdot 3^{120} p_{\mathrm{alt}, H^*}$ against $2 (11!)^2 \binom{363}{121}$. Bounding $\binom{363}{121}$ from below by eleven exact $10$-/$11$-term telescoping blocks starting at $\binom{30}{10} = 30{,}045{,}015$ yields ratio $0.852315 < 1$ (exact ratio $849{,}778 / 1{,}000{,}000 < 1$), avoiding deep kernel recursion and proving \texttt{not\_hasBalancedRainbowProperty\_K11\_11}. Combining with Theorem~\ref{thm:bipartite}(i) proves all $a \ge 11$.
 \end{proof}
 
 \begin{table}[ht]
@@ -900,7 +921,7 @@ $11$ & $K_{11,11}$ ($a \ge 11$) & $22$ & $121$ & Polygon $1$-factorization ($r=3
 \end{itemize}
 Combining yields $s(\delta + 2 - s) \le v$. The quadratic $g(s) := s(\delta + 2 - s)$ is concave on $[2, v - \delta]$, so it attains its minimum at the endpoints. At $s = 2$, we have $g(2) = 2\delta \ge v + 1 > v$. At $s = v - \delta$, if $v = 2a$ is even ($\delta = a + 1$), then $v - \delta = a - 1 \ge 2$ only for $a \ge 3$, where $g(a - 1) = 4(a - 1) > 2a$; if $v = 2a + 1$ is odd ($\delta = a + 1$), then $v - \delta = a \ge 2$ only for $a \ge 2$, where $g(a) = 3a > 2a + 1$. Thus for all $v \ge 3$, $g(s) > v$ on $[2, v - \delta]$, contradiction!
 
-\textbf{(ii)} Since $\delta(H) > v/2$, $H$ is $2$-percolating by~(i) and has $e(H) \ge \lceil v(\lfloor v/2 \rfloor + 1)/2 \rceil =: e_{\min}(v)$. Using Lemma~\ref{lem:dn}(ii) with $r = 5$, $N = 10m + 1$, and $|\Aut(H)| \ge 1$, we bound the ratio by $P(v, m) := \frac{(10m)^{v-1} 5^m}{2\binom{5m}{m}}$. At $v = 34, e_{\min}(34) = 306, N = 3061$, $P(34, 306) \le 0.005053 < 1$ (exact desc.\ ratio $0.004249 < 1$). The step inequality $23\binom{5m}{m} \le 2\binom{5(m+1)}{m+1}$ (valid for all $m \ge 16$, since $\frac{5^5}{4^4} = \frac{3125}{256} \approx 12.207 > 11.5$) ensures $P(v, m+1)/P(v, m) \le \frac{10}{23}\bigl(1 + \frac{1}{m}\bigr)^{v-1} < 1$ for all $m \ge e_{\min}(v)$ (ratio $\le 0.457$ at $v = 34$), and stepping $v \mapsto v + 1$ increases $e_{\min}(v)$ by at least $v/2$, decreasing $P$ strictly for all $v \ge 34$.
+\textbf{(ii)} Since $\delta(H) > v/2$, $H$ is $2$-percolating by~(i) and has $e(H) \ge \lceil v(\lfloor v/2 \rfloor + 1)/2 \rceil =: e_{\min}(v)$. Using Lemma~\ref{lem:dn}(ii) with $r = 5$, $N = 10m + 1$, and $|\Aut(H)| \ge 1$, we bound the ratio by $P(v, m) := \frac{(10m)^{v-1} 5^m}{2\binom{5m}{m}}$. At $v = 34, e_{\min}(34) = 306, N = 3061$, $P(34, 306) \le 0.005053 < 1$ (exact desc.\ ratio $0.004249 < 1$). The step inequality $23\binom{5m}{m} \le 2\binom{5(m+1)}{m+1}$ (valid for all $m \ge 16$, since $\frac{5^5}{4^4} = \frac{3125}{256} \approx 12.207 > 11.5$) ensures $P(v, m+1)/P(v, m) \le \frac{10}{23}\bigl(1 + \frac{1}{m}\bigr)^{v-1} < 1$ for all $m \ge e_{\min}(v)$ (exact ratio $\le 0.457$ at $v = 34$; stated upper bound $\le 0.485$). Following \texttt{dirac\_arith\_all} in \path{TheoryOf811.lean}, we check both parity base cases—$v = 34, e_{\min}(34) = 306$ ($P \le 0.005053 < 1$) and $v = 35, e_{\min}(35) = 315$ ($P \le 0.013640 < 1$)—and induct via the two-step transition $v \mapsto v + 2$, where $e_{\min}(v + 2) - e_{\min}(v) \ge v + 1$ ensures strict decrease of $P(v, e_{\min}(v))$ along both parities for all $v \ge 34$.
 \end{proof}
 
 \begin{theorem}[Dirac Boundary Quotients \& $v \ge 106$ Disproof — Tier~A, \textup{\texttt{TheoryOf811Ext.}}]\label{thm:dirac_bdry}
@@ -928,7 +949,7 @@ Let $H$ be a simple graph on $v = 2a \ge 4$ vertices with $\delta(H) \ge a = v/2
 \]
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
 \item \textbf{Case $s = a$ (with $a \ge 3$):} Let $G^c = V(H) \setminus G$ ($|G^c| = a$). Every $y \in G^c$ has at most $1$ neighbor in $G$ and at most $a - 1$ in $G^c$, yet $\deg(y) \ge a$, forcing \emph{equality}: every $y \in G^c$ is adjacent to all of $G^c \setminus \{y\}$ (so $G^c \cong K_a$) and has \emph{exact} degree $1$ into $G$ (total cross-edges $= a$). Symmetrically, every $x \in G$ has $\le a - 1$ neighbors in $G$, hence $\ge 1$ neighbor in $G^c$; since the sum over $x \in G$ is $a$, every $x \in G$ has \emph{exact} degree $1$ into $G^c$ and is adjacent to all of $G \setminus \{x\}$ (so $G \cong K_a$). Thus the cross-edges form a perfect matching $M_a$, proving $H \cong K_a \square K_2$. Moreover, every fiber inside $G^c$ has size $1$: if two vertices $y_1, y_2 \in G^c$ shared a fiber, their fiber would be $2$-closed and contain all of $G^c \setminus \{y_1, y_2\}$ (since $G^c \cong K_a$), forcing the fiber to be $G^c$ itself and sending $a \ge 3$ matching edges to $G$ with the same outer color, contradicting rainbowness. Hence $\pi_1$ collapses $G$ to one vertex and maps $G^c$ injectively to $a$ distinct vertices, yielding a rainbow $K_{a+1}$ in $c_1$: alternative~(4).
-\item \textbf{Case (every non-singleton fiber has size $s = 2$):} Suppose $G_1 = \{u_0, v_0\}$ is a fiber of size $2$. If $u_0 v_0 \notin E(H)$, then $u_0$ and $v_0$ together have $\ge 2a$ edges into $V \setminus G_1$ (size $2a - 2$), forcing some $w \notin G_1$ to have $2$ neighbors in $G_1$, contradicting $2$-closure! Hence $u_0 v_0 \in E(H)$, and $u_0, v_0$ have \emph{no common neighbor} (by $2$-closure). If a second fiber $G_2 = \{u_1, v_1\}$ of size $2$ existed, then $u_1, v_1$ have $\ge 2(a-1)$ edges into $V \setminus G_2$ (size $2a - 2$) and at most $1$ edge into each $w \notin G_2$, so every vertex outside $G_2$—in particular $u_0$ and $v_0$—has exact degree $1$ into $G_2$, sending $2$ edges between $G_1$ and $G_2$ with the same outer color $c_1(\pi_1(G_1), \pi_1(G_2))$, contradiction! Thus $G_1$ is the unique non-singleton fiber, so $\pi_1$ yields a rainbow $H/e$ in $c_1$: alternative~(3)! Finally, every $H/e$ has $v' = 2a - 1$ vertices, and any $2$-closed set containing the contracted vertex or two outside vertices percolates all of $V(H/e)$ (since all vertices outside $e$ have degree $\ge a > (2a-1)/2$ in $H/e$, except neighbors of $u_0$ or $v_0$ whose degree dropped by $0$ because $u_0, v_0$ had no common neighbor!). Thus every $H/e$ is $2$-bootstrap percolating.
+\item \textbf{Case (every non-singleton fiber has size $s = 2$):} Suppose $G_1 = \{u_0, v_0\}$ is a fiber of size $2$. If $u_0 v_0 \notin E(H)$, then $u_0$ and $v_0$ together have $\ge 2a$ edges into $V \setminus G_1$ (size $2a - 2$), forcing some $w \notin G_1$ to have $2$ neighbors in $G_1$, contradicting $2$-closure! Hence $u_0 v_0 \in E(H)$, and $u_0, v_0$ have \emph{no common neighbor} (by $2$-closure). If a second fiber $G_2 = \{u_1, v_1\}$ of size $2$ existed, then $u_1, v_1$ have $\ge 2(a-1)$ edges into $V \setminus G_2$ (size $2a - 2$) and at most $1$ edge into each $w \notin G_2$, so every vertex outside $G_2$—in particular $u_0$ and $v_0$—has exact degree $1$ into $G_2$, sending $2$ edges between $G_1$ and $G_2$ with the same outer color $c_1(\pi_1(G_1), \pi_1(G_2))$, contradiction! Thus $G_1$ is the unique non-singleton fiber, so $\pi_1$ yields a rainbow $H/e$ in $c_1$: alternative~(3)! Finally, every $H/e$ has $v' = 2a - 1$ vertices; every vertex outside $e$ keeps degree $\ge a > (2a-1)/2$ (since $u_0, v_0$ have no common neighbor), and the contracted vertex $w^*$ has disjoint external neighborhoods from $u_0$ and $v_0$, giving $\deg_{H/e}(w^*) = (\deg_H(u_0) - 1) + (\deg_H(v_0) - 1) \ge 2(a - 1) \ge a > (2a-1)/2$ for all $a \ge 2$. Hence $\delta(H/e) > v'/2$, so $H/e$ is $2$-bootstrap percolating by Theorem~\ref{thm:dirac}(i).
 \end{itemize}
 
 \textbf{(ii)} For non-prism $H$ with $v \ge 38$ (odd $v$ is already covered by Theorem~\ref{thm:dirac}(ii) since $\delta \ge \lceil v/2 \rceil > v/2$), write $v = 2a \ge 38, m = e(H) \ge a^2 \ge 361$. By~(i), a balanced $m$-coloring avoiding $H$ and all $\le m$ graphs $H/e$ amplifies via lexicographic powers. At $v = 38, m = 361, r = 5, N = 3611$, Lemma~\ref{lem:dn}(ii) gives $H + mH^* = 3.118 \times 10^{-6} < 1$ (Lean bound $(m+1)H = 3.775 \times 10^{-5} < 1$). Monotonicity in $m$ and $v$ closes all $v \ge 38$.
@@ -964,8 +985,8 @@ Now suppose $(\F_2^d)^{\circ k}$ contained a rainbow copy of $G$ ($m = 2^d - 1$)
 Part~(iii) follows immediately from~(ii) because $K_5$ ($e=10$) and $K_3$ ($e=3$) are both Eulerian and $2$-percolating, and $2^{2j} \equiv 4 \equiv 1 \pmod 3$ ensures $\frac{2^{2j} - 13}{3} \in \N$ for all $j \ge 2$, giving $e(C) = 10 + (2^{2j} - 13) = 2^{2j} - 3$.
 \end{proof}
 
-\begin{theorem}[Zero-Gap Balanced Matching Laws and Further Disproofs — Tier~B]\label{thm:tierb_laws}
-Verified via exact zero-float \texttt{int}/\texttt{Fraction} arithmetic in \path{verify_theory_of_811_exact.py} and \path{verify_theory_of_811_v2_exact.py}:
+\begin{theorem}[Zero-Gap Balanced Matching Laws and Further Disproofs — Tier~B* / B]\label{thm:tierb_laws}
+Analytic prose proofs backed by exact zero-float \texttt{int}/\texttt{Fraction} audits in \path{verify_theory_of_811_exact.py} and \path{verify_theory_of_811_v2_exact.py} (parts~(i)--(iv) Tier~B*, part~(v) Tier~B):
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
 \item \textbf{(Zero-Gap Balanced $K_k$ Matching Law)}
   $m_0(K_k) \ge (\frac{1}{16} - o(1)) k^3 / \ln k$. Combined with Alon--Jiang--Miller--Pritikin's~\cite{AJMP03} $t$-good upper bound $O(k^3/\ln k)$, this gives \textbf{$m_0(K_k) = \Theta(k^3 / \ln k)$} (Table~\ref{tab:scaling}).
@@ -987,23 +1008,23 @@ Verified via exact zero-float \texttt{int}/\texttt{Fraction} arithmetic in \path
   \le \exp\!\left(-\frac{r - 1}{rm} \sum_{j=0}^{e-1} j\right)
   = \exp\!\left(-\frac{e(e - 1)}{2m}\left(1 - \frac{1}{r}\right)\right).
 \]
-Using $|\mathcal{I}_{\mathrm{dist}}^0(K_k, N)| \le (2rm)^{k-1}$ and $k! \ge (k/\mathrm{e})^k$, the cyclic ratio is $< 1$ whenever
+Using $|\mathcal{I}_{\mathrm{dist}}^0(K_k, N)| \le (2rm)^{k-1}$ and $k! \ge (k/\mathrm{e})^k$ (both exact for all finite $k, m, r$), choosing $r = \lceil \ln k \rceil$ yields cyclic ratio $< 1$ whenever
 \[
   (k - 1)\ln(2rm) - k(\ln k - 1) - \frac{e(e - 1)}{2m}\left(1 - \frac{1}{r}\right) < \ln 2.
 \]
-Notice that $(k-1)\ln(2rm) - k\ln k \approx k \ln\bigl(\frac{2rm}{k}\bigr) \approx 2k\ln k$ when $m = \Theta(k^3/\ln k)$ and $r = \Theta(\ln k)$! Meanwhile $\frac{e(e-1)}{2m}(1 - \frac{1}{r}) = \frac{k^4}{8m}(1 - o(1))$. Balancing $\frac{k^4}{8m} > 2k\ln k$ yields $m \le (\frac{1}{16} - o(1))\frac{k^3}{\ln k}$! Because $r$ is chosen freely for every single $m$ (both even and odd!), this rules out \emph{every} integer $m \le (\frac{1}{16} - o(1)) k^3/\ln k$ with zero parity or divisibility gaps. Since $K_k$ is $2$-percolating, iterated lexicographic powers yield $m_0(K_k) \ge (\frac{1}{16} - o(1)) k^3/\ln k$, matching~\cite{AJMP03}'s $t$-good upper bound $O(k^3/\ln k)$.
+For all sufficiently large $k$, balancing $\frac{k^4}{8m}(1 - o(1)) > (2 + o(1))k\ln k$ rules out \emph{every} integer $m \le (\frac{1}{16} - o(1)) k^3/\ln k$ with zero parity or divisibility gaps (Table~\ref{tab:scaling} audits exact finite benchmarks). Since $K_k$ is $2$-percolating, iterated lexicographic powers yield $m_0(K_k) \ge (\frac{1}{16} - o(1)) k^3/\ln k$, matching~\cite{AJMP03}'s $t$-good upper bound $O(k^3/\ln k)$.
 
-\textbf{(ii)} For $K_{a,a}$ ($v = 2a, e = a^2$), Lemma~\ref{lem:kab_quot} requires forbidding both $K_{a,a}$ ($|\Aut| = 2(a!)^2$) and $K_{a,a}/e$ ($|\Aut| = 2((a-1)!)^2$, $e - 1 = a^2 - 1$). Taking $m = c\,a^3 / \ln a$ and $r = \Theta(\ln a)$, we have $\frac{2rm}{a} = \Theta(a^2)$, so by Stirling's approximation
+\textbf{(ii)} For $K_{a,a}$ ($v = 2a, e = a^2$), Lemma~\ref{lem:kab_quot} requires forbidding both $K_{a,a}$ ($|\Aut| = 2(a!)^2$) and $K_{a,a}/e$ ($|\Aut| = 2((a-1)!)^2$, $e - 1 = a^2 - 1$). Taking $r = \lceil \ln a \rceil$ and $m = c\,a^3 / \ln a$, we have $\frac{2rm}{a} = \Theta(a^2)$, so by Stirling's approximation (exact finite benchmarks in Table~\ref{tab:scaling})
 \[
   \frac{(2rm)^{2a-1}}{(a!)^2} \approx \left(\frac{2\mathrm{e} r m}{a}\right)^{2a} = \exp\!\bigl((4 + o(1)) a \ln a\bigr)
 \]
 (and the $K_{a,a}/e$ term is at most an $O(m)$ factor larger, adding only $O(\ln a) = o(a\ln a)$ to the exponent). Meanwhile $\frac{e(e-1)}{2m}(1 - \frac{1}{r}) = \frac{a^4}{2m}(1 - o(1))$. Balancing $\frac{a^4}{2m} > 4a\ln a$ yields $m \le (\frac{1}{8} - o(1))\frac{a^3}{\ln a}$ with zero parity or divisibility gaps. Because $K_{a,a} \subseteq K_{2a}$,~\cite{AJMP03} supplies the matching upper bound $O(a^3/\ln a)$.
 
-\textbf{(iii)} For any $2$-percolating graph $H$ on $v \ge 418$ vertices with $m = e(H) \ge 2v\ln v$, taking $r = 8$ and $|\Aut(H)| \ge 1$ in Lemma~\ref{lem:dn}(ii) gives power ratio $\frac{(16m)^{v-1} 8^m}{2\binom{8m}{m}}$. At $v = 418, m = 5046$, exact \texttt{Fraction} evaluation gives $0.597074 < 1$, and monotonicity in $m$ and $v$ closes all larger pairs (verified at $v = 420, 500, 1000$).
+\textbf{(iii)} For any $2$-percolating graph $H$ on $v \ge 418$ vertices with $m = e(H) \ge \lceil 2v\ln v \rceil$, take $r = 8$ and $|\Aut(H)| \ge 1$ in Lemma~\ref{lem:dn}(ii) to get power ratio $Q(v, m) := \frac{(16m)^{v-1} 8^m}{2\binom{8m}{m}}$. Since $\frac{\binom{8(m+1)}{m+1}}{\binom{8m}{m}} \to \frac{8^8}{7^7} > 20.36$, we have $20\binom{8m}{m} \le \binom{8(m+1)}{m+1}$ for all $m \ge 100$ and $(1 + 1/m)^{v-1} < \mathrm{e}^{1/12} < 5/4$ (as $272 \cdot 4^{12} < 100 \cdot 5^{12}$), yielding $Q(v, m+1)/Q(v, m) \le \frac{8 \cdot (5/4)}{20} = \frac{1}{2}$ for all $v \ge 418, m \ge \lceil 2v\ln v \rceil$. By Robbins' non-asymptotic Stirling bound on $\binom{8m}{m}$, $Q(v, \lceil 2v\ln v \rceil) < 1$ holds for all $v \ge 445$, while \path{verify_theory_of_811_v2_exact.py} exhaustively audits all $28$ base integers $418 \le v \le 445$ in exact \texttt{Fraction} arithmetic ($Q(418, 5046) = 0.597074 < 1$).
 
-\textbf{(iv)} Let $S \subsetneq V(H)$ be $2$-closed with $s = |S| \ge 2$. Pick any two distinct vertices $u, w \in S$; every common neighbor of $u$ and $w$ belongs to $S$, so $s \ge |N(u) \cap N(w)| + 2 \ge c_{\min} + 2$. On the other hand, since $S$ is $2$-closed, every vertex in $V \setminus S$ has at most $1$ neighbor in $S$, so $e(S, V \setminus S) \le v - s$. By the Expander Mixing Lemma, $e(S, V \setminus S) \ge \frac{k - \lambda_2}{v} s (v - s)$. Dividing by $v - s > 0$ gives $s \le \frac{v}{k - \lambda_2}$, contradicting $(c_{\min} + 2)(k - \lambda_2) > v$!
+\textbf{(iv)} Let $S \subsetneq V(H)$ be $2$-closed with $s = |S| \ge 2$. Pick any two distinct vertices $u, w \in S$; every common neighbor of $u$ and $w$ belongs to $S$, so $s \ge |N(u) \cap N(w)| + 2 \ge c_{\min} + 2$. On the other hand, since $S$ is $2$-closed, every vertex in $V \setminus S$ has at most $1$ neighbor in $S$, so $e(S, V \setminus S) \le v - s$. By the Rayleigh quotient of the combinatorial Laplacian $L = kI - A$ applied to $\mathbf{1}_S - \frac{s}{v}\mathbf{1}$ (algebraic connectivity), $e(S, V \setminus S) \ge \frac{k - \lambda_2}{v} s (v - s)$. Dividing by $v - s > 0$ gives $s \le \frac{v}{k - \lambda_2}$, contradicting $(c_{\min} + 2)(k - \lambda_2) > v$!
 
-For a Paley graph $P_q$ ($q \equiv 1 \pmod 4$, $k = (q-1)/2$), we have $\lambda_2 = (\sqrt{q} - 1)/2$ (so $k - \lambda_2 = (q - \sqrt{q})/2$), adjacent codegree $(q-5)/4$, and non-adjacent codegree $(q-1)/4$, giving $c_{\min} = (q-5)/4$. Thus $(c_{\min} + 2)(k - \lambda_2) > v \iff (q + 3)(q - \sqrt{q}) > 8q \iff (q^2 - 5q)^2 > (q + 3)^2 q$, which holds for every $q \ge 13$ (and is checked exhaustively on $P_{13}$). Applying Lemma~\ref{lem:dn}(ii) with $r = 5$ and $m = q(q-1)/4$ yields ratio $0.10834 < 1$ even with $|\Aut| = 1$ (and $1.627 \times 10^{-4}$ using $|\Aut(P_q)| \ge q(q-1)/2$) at $q = 37$, and strictly smaller ratios for all $q \ge 37$.
+For a Paley graph $P_q$ ($q \equiv 1 \pmod 4$, $k = (q-1)/2$), we have $\lambda_2 = (\sqrt{q} - 1)/2$ (so $k - \lambda_2 = (q - \sqrt{q})/2$), adjacent codegree $(q-5)/4$, and non-adjacent codegree $(q-1)/4$, giving $c_{\min} = (q-5)/4$. Thus $(c_{\min} + 2)(k - \lambda_2) > v \iff (q + 3)(q - \sqrt{q}) > 8q \iff (q^2 - 5q)^2 > (q + 3)^2 q$, which holds for every $q \ge 13$ (and is checked exhaustively on $P_{13}$). Applying Lemma~\ref{lem:dn}(ii) with $r = 5$ and $m = q(q-1)/4$ yields ratio $0.10834 < 1$ even with $|\Aut| = 1$ (and $1.627 \times 10^{-4}$ using $|\Aut(P_q)| \ge q(q-1)/2$) at $q = 37$. Passing from $q$ to $q + 4$ increases $m = q(q-1)/4$ to $m' = (q+4)(q+3)/4$ (a jump of $2q + 3 \ge 77$), multiplying the numerator by $(10m')^4 (m'/m)^{q-1} \cdot 5^{2q+3} \le (3(q+4)^2)^4 \bigl((1 + \frac{4}{q})(1 + \frac{4}{q-1})\bigr)^{q-1} 5^{2q+3} < (3(q+4)^2)^4 \mathrm{e}^8 \cdot 5^{2q+3}$ while $23\binom{5m}{m} \le 2\binom{5(m+1)}{m+1}$ multiplies the denominator by at least $(23/2)^{2q+3}$; the resulting step ratio is at most $\frac{(3(q+4)^2)^4 \mathrm{e}^8}{(23/10)^{2q+3}} < 2.72 \times 10^{-10} < 1$ for all $q \ge 37$ (exact rational check in \path{verify_theory_of_811_v2_exact.py}).
 
 \textbf{(v)} The cocktail-party graph $K_{2^7} = K_{14} - 7K_2$ ($v = 14, m = 84, |\Aut| = 7! \cdot 2^7$) has $\delta = 12 > 7 = v/2$, so it is $2$-percolating by Theorem~\ref{thm:dirac}(i). Sequential $1$-neighbor exclusion at $r = 4, N = 673$ gives exact ratio $0.959079 < 1$, and Pair $N_2$ at $r = 3, N = 505$ gives $0.689095 < 1$.
 \end{proof}
@@ -1037,7 +1058,7 @@ $K_{100,100}$ & 10{,}000 & 27{,}554 & 9 & 27{,}555 & $1.0152 \times a^3/(8\ln a)
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
 \item \textbf{Small Tripartite and Bipartite Gaps:} Settle $K_{a,a,a}$ for $2 \le a \le 5$ (especially $K_{2,2,2}$, $m=12$), balanced bicliques $K_{a,a}$ for $3 \le a \le 10$ (the first open balanced biclique is $K_{3,3}$, $m=9$), the two smallest open complete bipartite graphs \textbf{$K_{2,4}$ ($m=8$)} and \textbf{$K_{2,5}$ ($m=10$)} (Remark~\ref{rem:k2b_gap}), even $b$ and small odd $b < 67$ for $K_{5,b}$ (Theorem~\ref{thm:deg_5_k11}(ii)), and general $b$ for $K_{4,b}$ beyond $\F_3^{2j}$ (Theorem~\ref{thm:deg_234}(iii)).
-\item \textbf{Closing the Logarithmic Gap for General Graphs:} For $K_k$ and $K_{a,a}$ we obtain $\Theta(k^3/\ln k)$ and $\Theta(a^3/\ln a)$. For general $d$-degenerate graphs, narrow the gap between Theorem~\ref{thm:slack_core}(iii) / Theorem~\ref{thm:lll}(ii) ($O(\Delta e)$) and the lower bound $\Omega(d_{\mathrm{avg}} e / \ln e)$—in particular, determine whether $m_0(G) = O(d(G) e(G) / \ln d(G))$ holds uniformly.
+\item \textbf{Closing the Logarithmic Gap for General Graphs:} For $K_k$ and $K_{a,a}$ we obtain $\Theta(k^3/\ln k)$ and $\Theta(a^3/\ln a)$. For general $d$-degenerate graphs, narrow the gap between Theorem~\ref{thm:slack_core}(iii) ($O(d^2 e)$) and Theorem~\ref{thm:lll}(ii) ($O(\Delta e)$) and the lower bound $\Omega(d_{\mathrm{avg}} e / \ln e)$—in particular, determine whether $m_0(G) = O(d(G) e(G) / \ln d(G))$ holds uniformly.
 \item \textbf{Sharpness of the Dirac Threshold:} Lower the exception-free Dirac-boundary threshold from $v \ge 106$ (Theorem~\ref{thm:dirac_bdry}(iv)) and the strict-Dirac threshold from $v \ge 34$ (Theorem~\ref{thm:dirac}(ii)), and lift the Tier~B scaling laws of Theorem~\ref{thm:tierb_laws}, the graph-counting step of Theorem~\ref{thm:cascade}, and the Cluster-Expansion LLL~\cite{BFPS11} into Tier~A Lean~4.33.1.
 \item \textbf{Exact Gap for $rU_0$ and $rK_{2,q}$:} Determine whether $m_0(rK_3) = 3r + O(1)$ (closing the $\sqrt{r\ln r}$ factor in Theorem~\ref{thm:cascade}) and whether $m_0(rK_{2,q}) = 2qr + O(q)$ (closing the $\sqrt{r}$ factor in Theorem~\ref{thm:rk2q}).
 \end{enumerate}
@@ -1045,8 +1066,8 @@ $K_{100,100}$ & 10{,}000 & 27{,}554 & 9 & 27{,}555 & $1.0152 \times a^3/(8\ln a)
 \section*{Reproducibility and Machine Verification}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
-\item \textbf{Tier~A (Pure-Kernel Lean~4.33.1):} Inside \texttt{lean/}, \texttt{lake build --wfail} compiles all $540$ \texttt{.lean} files ($538$ under \path{lean/Erdos811/}, $102{,}592$ lines; $6$ new \texttt{v2.0} modules totaling $26{,}687$ lines) with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $0$ custom axioms. Running \texttt{lake env lean AxiomAudit.lean} confirms all $201$ audited theorems ($114$ from Paper~I + $87$ from Paper~II) depend solely on \texttt{[propext, Classical.choice, Quot.sound]}.
-\item \textbf{Tier~B (\texttt{research/v2\_0/}):} \texttt{python} \path{research/v2_0/run_all_verifiers.py} runs the $4$ pure-stdlib zero-float verifiers ($4/4$ PASS); adding \texttt{--include-symbolic} executes all $7$ exact \texttt{int}/\texttt{Fraction}/\texttt{SymPy} verifiers ($7/7$ PASS, logs under \path{research/v2_0/logs/}).
+\item \textbf{Tier~A (Pure-Kernel Lean~4.33.1):} Inside \texttt{lean/}, \texttt{lake build --wfail} compiles all $540$ \texttt{.lean} files ($538$ under \path{lean/Erdos811/}, $102{,}614$ lines; $6$ new \texttt{v2.0} modules totaling $26{,}709$ lines) with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $0$ custom axioms. Running \texttt{lake env lean AxiomAudit.lean} confirms all $201$ audited theorems ($114$ from Paper~I + $87$ from Paper~II) depend solely on \texttt{[propext, Classical.choice, Quot.sound]}.
+\item \textbf{Tier~B / Tier~B* (\texttt{research/v2\_0/}):} Tested with Python~3.13.2 and \texttt{SymPy}~1.14.0. Running \texttt{python} \path{research/v2_0/run_all_verifiers.py} executes the $4$ pure-stdlib zero-float verifiers ($4/4$ PASS); adding \texttt{--include-symbolic} executes all $7$ exact \texttt{int}/\texttt{Fraction}/\texttt{SymPy} verifiers ($7/7$ PASS, logs under \path{research/v2_0/logs/}). Finite claims (Tier~B) are audited directly by these scripts; infinite/asymptotic claims (Tier~B*) combine analytic prose proofs (and~\cite{AJMP03} for upper bounds) with exact Tier~B base-case and benchmark audits.
 \end{itemize}
 
 \section*{Acknowledgments and AI-Assistance Disclosure}

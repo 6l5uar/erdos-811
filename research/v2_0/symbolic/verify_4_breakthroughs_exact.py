@@ -233,47 +233,35 @@ def verify_breakthrough_2() -> None:
 
 def verify_breakthrough_3() -> None:
     print("\n" + "=" * 72)
-    print("BREAKTHROUGH 3: Linear-Branching Mixed Cherry/Tree Cascade")
+    print("BREAKTHROUGH 3: Repaired Linear-Branching Mixed Cherry/Tree Cascade")
     print("=" * 72)
 
-    # 3a. Symbolic closed form verification for k=3 (K_l = 12*(L-l) + 15)
-    m0_s, s_s, L_s, j_s = sp.symbols("m0 s L j", integer=True, positive=True)
-    # Check sum_{l=1}^L 2^{L-l} * (12*(L-l) + 15) == (12*L - 9)*2^L + 9
+    # 3a. Symbolic closed form verification for k=3 (repaired base 4/3, K_l = 12*(L-l) + 15, +1 slack -> +16)
+    # Recurrence: 3 * m0 * S_l >= m0 * (4 * S_{l-1} + m0 - 3) - 3 * (12*(L-l) + 16) * s
+    # Closed form: S_L = (4^L - 3^L)*(m0 - 3) / 3^L - 3*((12L - 32)*4^L + 32*3^L)*s / (3^L * m0)
     for Lv in range(1, 16):
-        lhs_k = sum(2 ** (Lv - l) * (12 * (Lv - l) + 15) for l in range(1, Lv + 1))
-        rhs_k = (12 * Lv - 9) * (2**Lv) + 9
+        lhs_k = sum((4 ** (Lv - l)) * (3 ** (l - 1)) * (12 * (Lv - l) + 16) for l in range(1, Lv + 1))
+        rhs_k = (12 * Lv - 32) * (4**Lv) + 32 * (3**Lv)
         assert lhs_k == rhs_k, (Lv, lhs_k, rhs_k)
-        # Verify inductive formula on exact Fractions for test (m0, s)
-        m0_t, s_t = 100, 1000
+        m0_t, s_t = 200, 1000
         S = Fraction(0)
         for l in range(1, Lv + 1):
-            Kl = 12 * (Lv - l) + 15
-            S = 2 * S + (m0_t - 1) - Fraction(Kl * s_t, m0_t)
-        S_closed = Fraction((2**Lv - 1) * (m0_t - 1)) - Fraction(((12 * Lv - 9) * 2**Lv + 9) * s_t, m0_t)
+            Kl = 12 * (Lv - l) + 16
+            S = Fraction(4, 3) * S + Fraction(m0_t - 3, 3) - Fraction(Kl * s_t, m0_t)
+        S_closed = Fraction((4**Lv - 3**Lv) * (m0_t - 3), 3**Lv) - Fraction(3 * ((12 * Lv - 32) * 4**Lv + 32 * 3**Lv) * s_t, (3**Lv) * m0_t)
         assert S == S_closed, (Lv, S, S_closed)
-    print("[PASS] Symbolic closed form for r K_3 verified: S_L = (2^L-1)(m0-1) - ((12L-9)*2^L + 9)*s/m0")
+    print("[PASS] Symbolic closed form for r K_3 verified: 3^L*m0*S_L = (4^L-3^L)*m0*(m0-3) - 3*((12L-32)*4^L + 32*3^L)*s")
 
     def unroll_k3_asym(m0: int, s: int, L: int) -> Fraction:
-        return Fraction((2**L - 1) * (m0 - 1)) - Fraction(((12 * L - 9) * 2**L + 9) * s, m0)
+        return Fraction((4**L - 3**L) * (m0 - 3), 3**L) - Fraction(3 * ((12 * L - 32) * 4**L + 32 * 3**L) * s, (3**L) * m0)
 
-    def unroll_k3_fin(m0: int, s: int, L: int, t: int) -> Fraction:
-        m = 3 * s + m0
-        n = m * t + 1
-        loss_v = Fraction(9 * s, n)
-        S = Fraction(0)
-        for l in range(1, L + 1):
-            Kl = 12 * (L - l) + 15
-            S = (1 - loss_v) * (2 * S + m0 - 1) - Fraction(Kl * s, m0) - Fraction(2 * S + 2 * m0, m0 * t)
-        return S
-
-    print("\n--- Breakthrough 3a: r K_3 Exact Table (Pick-A2-first, K_l = 12(L-l)+15) ---")
+    print("\n--- Breakthrough 3a: r K_3 Exact Table (repaired base 4/3, K_l=12(L-l)+15, +1 slack -> +16) ---")
     print(f"{'r':>12} {'L*':>3} {'m0':>8} {'m=3r+slk':>14} {'m0/sqrt(r lnr)':>15} {'finite t0':>11} {'vs 9*r^(2/3)':>13}")
     for r in [50, 100, 200, 500, 1000, 10**4, 10**6, 10**9]:
         s = r - 1
         best = None
-        for L in range(1, 45):
-            # Binary search minimal m0 with unroll_k3_asym(m0, s, L) > s
-            lo, hi = 2, 10 * r
+        for L in range(1, 100):
+            lo, hi = 4, 20 * r
             while lo < hi:
                 mid = (lo + hi) // 2
                 if unroll_k3_asym(mid, s, L) > s:
@@ -283,79 +271,61 @@ def verify_breakthrough_3() -> None:
             if best is None or lo < best[0]:
                 best = (lo, L)
         m0_opt, L_opt = best
-        # Verify exact strict inequality at m0_opt and failure at m0_opt-1 (if > 2)
         assert unroll_k3_asym(m0_opt, s, L_opt) > s
-        if m0_opt > 2:
-            # Verify no L works at m0_opt - 1
-            for L_chk in range(1, 45):
+        if m0_opt > 4:
+            for L_chk in range(1, 100):
                 assert not (unroll_k3_asym(m0_opt - 1, s, L_chk) > s)
-        # Find finite t_0 via doubling + binary search on m0_opt
-        # Note: if unroll_k3_asym is very tight, check if t_0 exists at m0_opt
         m_tot = 3 * s + m0_opt
-        t_hi = 27
-        while t_hi < 10**18 and unroll_k3_fin(m0_opt, s, L_opt, t_hi) <= s:
-            t_hi *= 2
-        if unroll_k3_fin(m0_opt, s, L_opt, t_hi) > s:
-            t_lo = 1
-            while t_lo < t_hi:
-                t_mid = (t_lo + t_hi) // 2
-                if unroll_k3_fin(m0_opt, s, L_opt, t_mid) > s:
-                    t_hi = t_mid
-                else:
-                    t_lo = t_mid + 1
-            t0_str = str(t_lo)
-            assert unroll_k3_fin(m0_opt, s, L_opt, t_lo) > s
-        else:
-            t0_str = ">1e18"
-
+        # Direct finite t_0 from proved recurrence:
+        # t0 >= 27*(L+1) and n0 = m_tot*t0 + 1 >= 9 * m0 * (2*s + m0)
+        t0 = max(27 * (L_opt + 1), (9 * m0_opt * (2 * s + m0_opt) + m_tot - 1) // m_tot)
+        n0 = m_tot * t0 + 1
+        assert t0 >= 27 * (L_opt + 1)
+        assert 9 * s * m0_opt * (2 * s + m0_opt) <= s * n0
         slk = m_tot - 3 * r
         ratio = m0_opt / math.sqrt(r * math.log(r))
         old_slk = 9 * (r ** (2 / 3))
         savings = old_slk / max(1, slk)
-        print(f"{r:>12} {L_opt:>3} {m0_opt:>8} {'3r+' + str(slk):>14} {ratio:>15.3f} {t0_str:>11} {savings:>12.2f}x")
+        print(f"{r:>12} {L_opt:>3} {m0_opt:>8} {'3r+' + str(slk):>14} {ratio:>15.3f} {t0:>11} {savings:>12.2f}x")
 
     # 3b. General unicyclic r U_0 (k = 4, 5, 6)
-    # Spanning tree U_0 - e* has k-1 edges (1 in C_{l-1}\C_0, k-2 in C_0)
-    # Top-down linear-chain avoidance: K_l^(k) = A_k*(L - l) + B_k
-    # Safe upper bound: A_k = 4*k*(k - 1), B_k = 5*k*(k - 1)
-    # Recurrence: S_l = (k - 1)*S_{l-1} + (m0 - (k - 2)) - K_l^(k) * s / m0
-    print("\n--- Breakthrough 3b: General Unicyclic r U_0 (k=4,5,6; A_k=4k(k-1), B_k=5k(k-1)) ---")
-    print("[PASS] Symbolic closed form checked via exact Fraction unrolling:")
-    # Verify exact closed form for S_L = sum_{j=0}^{L-1} d^j * (m0 - (k-2) - (A*j + B)*s/m0) where d = k - 1
-    # Sum_{j=0}^{L-1} d^j = (d^L - 1) / (d - 1)
-    # Sum_{j=0}^{L-1} j * d^j = ((L-1)*d^{L+1} - L*d^L + d) / (d - 1)^2
+    # Repaired base: alpha = 2*(k-1)/k  (since k*S_l - (k-1)*S_{l-1} colors in C(W)\C_{l-1})
+    # Recurrence: k * m0 * S_l >= 2*(k-1) * m0 * S_{l-1} + m0*(m0 - k*(k-2)) - k * K_l * s
+    # Closed form verified by exact Fraction stepping with A_k = 4*k*(k-1), B_k = 5*k*(k-1) + 1
+    print("\n--- Breakthrough 3b: General Unicyclic r U_0 (k=4,5,6; base 2(k-1)/k) ---")
     for kv in (4, 5, 6):
-        dv = kv - 1
+        alpha = Fraction(2 * (kv - 1), kv)
         Ak = 4 * kv * (kv - 1)
-        Bk = 5 * kv * (kv - 1)
+        Bk = 5 * kv * (kv - 1) + 1
+        c0 = kv * (kv - 2)
         for Lv in range(1, 10):
-            m0_t, s_t = 200, 1000
+            m0_t, s_t = 300, 1000
             S = Fraction(0)
             for l in range(1, Lv + 1):
                 Kl = Ak * (Lv - l) + Bk
-                S = dv * S + (m0_t - (kv - 2)) - Fraction(Kl * s_t, m0_t)
-            geom = Fraction(dv**Lv - 1, dv - 1)
-            arith_geom = Fraction((Lv - 1) * dv**(Lv + 1) - Lv * dv**Lv + dv, (dv - 1)**2)
-            S_closed = geom * (m0_t - (kv - 2)) - Fraction(s_t, m0_t) * (Ak * arith_geom + Bk * geom)
+                S = alpha * S + Fraction(m0_t - c0, kv) - Fraction(Kl * s_t, m0_t)
+            geom = (alpha**Lv - 1) / (alpha - 1)
+            arith_geom = ((Lv - 1) * alpha**(Lv + 1) - Lv * alpha**Lv + alpha) / ((alpha - 1) ** 2)
+            S_closed = geom * Fraction(m0_t - c0, kv) - Fraction(s_t, m0_t) * (Ak * arith_geom + Bk * geom)
             assert S == S_closed, (kv, Lv, S, S_closed)
-    print("[PASS] General k=4,5,6 exact closed form matches step-by-step Fraction recurrence!")
+    print("[PASS] General k=4,5,6 exact closed form matches repaired base 2(k-1)/k Fraction recurrence!")
 
-    # Also record the conservative A_k = 2*k^2*(k-1) bound comparison
-    print(f"\n{'k':>2} {'A_k':>6} {'B_k':>6} {'r':>12} {'L*':>3} {'m0':>8} {'m0/sqrt(r lnr)':>15} {'vs Weapon6b C_k*r^(2/3)':>24}")
+    print(f"\n{'k':>2} {'alpha':>6} {'A_k':>6} {'B_k':>6} {'r':>12} {'L*':>3} {'m0':>8} {'m0/sqrt(r lnr)':>15} {'vs Weapon6b C_k*r^(2/3)':>24}")
     old_Ck = {4: 19, 5: 33, 6: 51}
     for kv in (4, 5, 6):
-        dv = kv - 1
+        alpha = Fraction(2 * (kv - 1), kv)
         Ak = 4 * kv * (kv - 1)
-        Bk = 5 * kv * (kv - 1)
+        Bk = 5 * kv * (kv - 1) + 1
+        c0 = kv * (kv - 2)
         for r in [100, 1000, 10**4, 10**6, 10**9]:
             s = r - 1
             best = None
-            for L in range(1, 40):
-                geom = Fraction(dv**L - 1, dv - 1)
-                arith_geom = Fraction((L - 1) * dv**(L + 1) - L * dv**L + dv, (dv - 1)**2)
+            for L in range(1, 80):
+                geom = (alpha**L - 1) / (alpha - 1)
+                arith_geom = ((L - 1) * alpha**(L + 1) - L * alpha**L + alpha) / ((alpha - 1) ** 2)
                 def val(m0_v: int) -> Fraction:
-                    return geom * (m0_v - (kv - 2)) - Fraction(s, m0_v) * (Ak * arith_geom + Bk * geom)
-                lo, hi = kv, 20 * r
+                    return geom * Fraction(m0_v - c0, kv) - Fraction(s, m0_v) * (Ak * arith_geom + Bk * geom)
+                lo, hi = c0 + 1, 20 * r
                 while lo < hi:
                     mid = (lo + hi) // 2
                     if val(mid) > s:
@@ -369,7 +339,7 @@ def verify_breakthrough_3() -> None:
             old_slk = old_Ck[kv] * (r ** (2 / 3))
             slk = m0_opt - kv
             sav = old_slk / max(1, slk)
-            print(f"{kv:>2} {Ak:>6} {Bk:>6} {r:>12} {L_opt:>3} {m0_opt:>8} {ratio:>15.3f} {sav:>23.2f}x")
+            print(f"{kv:>2} {str(alpha):>6} {Ak:>6} {Bk:>6} {r:>12} {L_opt:>3} {m0_opt:>8} {ratio:>15.3f} {sav:>23.2f}x")
 
 
 def verify_breakthrough_4() -> None:

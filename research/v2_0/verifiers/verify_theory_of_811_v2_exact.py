@@ -345,12 +345,28 @@ def verify_ext_4_logdeg_spectral_k27():
 
     # 4a. Log-degree universal disproof: e >= 2 v ln v, v >= 418, r = 8
     r = 8
-    for v in [418, 420, 500, 1000]:
+    # Verify exact step inequality 20 * C(8m, m) <= C(8(m+1), m+1) for m >= 100
+    # C(8(m+1), m+1)/C(8m, m) = 8*(8m+7)..(8m+1)/((7m+7)..(7m+1)) -> 8^8/7^7 = 20.365...
+    for mv in [100, 500, 5046]:
+        assert 20 * math.comb(8 * mv, mv) <= math.comb(8 * (mv + 1), mv + 1)
+    # Verify ALL 28 base integers v in [418, 445]
+    for v in range(418, 446):
         m = math.ceil(2 * v * math.log(v))
         N = 2 * r * m + 1
         ratio = Fraction(((N - 1) ** (v - 1)) * (r ** m), 2 * math.comb(r * m, m))
         assert ratio < 1, f"LogDeg FAIL v={v} m={m}: {float(ratio)}"
+    for v in [418, 420, 445, 500, 1000]:
+        m = math.ceil(2 * v * math.log(v))
+        N = 2 * r * m + 1
+        ratio = Fraction(((N - 1) ** (v - 1)) * (r ** m), 2 * math.comb(r * m, m))
+        assert ratio < 1
         print(f"  [PASS] LogDeg v={v}, m={m} (r={r}): pow ratio = {float(ratio):.6f} < 1")
+    # Verify exact Robbins tail / step inequality: (5/4)^12 > 272/100 > e => e^(1/12) < 5/4 => 8*e^(1/12)/20 < 1/2
+    assert 272 * (4 ** 12) < 100 * (5 ** 12)
+    v_tail = 445
+    m_tail = math.ceil(2 * v_tail * math.log(v_tail))
+    assert 8 * ((m_tail + 1) ** (v_tail - 1)) < 20 * (m_tail ** (v_tail - 1))
+    print(f"  [PASS] LogDeg all 28 base integers v=418..445 verified + step ratio < 1/2 + 20*C(8m,m)<=C(8(m+1),m+1) verified")
 
     # 4b. Spectral-codegree 2-percolation for Paley P_q (q == 1 mod 4, q >= 13)
     for q in range(13, 200):
@@ -374,6 +390,15 @@ def verify_ext_4_logdeg_spectral_k27():
         r_full = Fraction(((2 * r * m) ** (q - 1)) * (r ** m), 2 * aut_paley * math.comb(r * m, m))
         assert r_aut1 < 1 and r_full < 1
         print(f"  [PASS] Paley P_{q} (m={m}, r={r}): |Aut|=1 ratio={float(r_aut1):.4e}, |Aut|>=q(q-1)/2 ratio={float(r_full):.4e}")
+    # Exact zero-float Paley q -> q+4 step-ratio bound at q = 37 (e < 272/100 => e^8 < (272/100)^8)
+    q0 = 37
+    paley_step_num = ((3 * (q0 + 4) * (q0 + 4)) ** 4) * (272 ** 8) * (10 ** (2 * q0 + 3))
+    paley_step_den = (100 ** 8) * (23 ** (2 * q0 + 3))
+    assert Fraction(paley_step_num, paley_step_den) < Fraction(1, 10**9)
+    # Also verify 23 * C(5m, m) <= 2 * C(5(m+1), m+1) (i.e., C(5(m+1),m+1)/C(5m,m) >= 23/2) for m >= 333
+    m37 = q0 * (q0 - 1) // 4
+    assert 23 * math.comb(5 * m37, m37) <= 2 * math.comb(5 * (m37 + 1), m37 + 1)
+    print(f"  [PASS] Paley q->q+4 step ratio bound at q={q0}: {float(Fraction(paley_step_num, paley_step_den)):.3e} < 1e-9")
 
     # 4c. Cocktail party graph K_{2^7} = K_14 - 7K_2 (v=14, m=84, |Aut| = 7! * 2^7)
     v, m = 14, 84

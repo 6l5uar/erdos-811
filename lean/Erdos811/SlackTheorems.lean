@@ -4633,21 +4633,25 @@ theorem rK2q_sparse_C0_contra {n m t q s m0 : ℕ}
 
 /-! ### 13. Breakthrough 3: Linear-Branching Mixed Cherry Cascade (`r^{2/3} → √(r log r)`) -/
 
-/-- **Breakthrough 3 (Exact Closed-Form Unrolling for Linear-Branching Mixed Cherry Cascade)**:
-For any sequence `S` with `S 0 = 0` satisfying
-`m0 * S l ≥ m0 * (2 * S (l - 1) + m0 - 1) - (12 * (L - l) + 15) * s` for `1 ≤ l ≤ L`,
-we have `m0 * S L ≥ (2^L - 1) * m0 * (m0 - 1) - ((12 * L - 9) * 2^L + 9) * s`. -/
+/-- **Breakthrough 3 (Exact Closed-Form Unrolling for Repaired Linear-Branching Mixed Cherry Cascade)**:
+Accounting for all `3 * S l - 2 * S (l - 1)` closing colors in `B_l` (`C(W) \ C_{l-1}`), for any sequence `S`
+with `S 0 = 0` satisfying
+`3 * m0 * S l ≥ m0 * (4 * S (l - 1) + m0 - 3) - 3 * (12 * (L - l) + 16) * s` for `1 ≤ l ≤ L`,
+we have
+`3^L * m0 * S L ≥ (4^L - 3^L) * m0 * (m0 - 3) - 3 * ((12 * L - 32) * 4^L + 32 * 3^L) * s`. -/
 theorem mixed_cherry_cascade_unroll {m0 s L : ℕ} (S : ℕ → ℤ)
     (hS0 : S 0 = 0)
     (hstep : ∀ l : ℕ, 1 ≤ l → l ≤ L →
-      (m0 : ℤ) * (2 * S (l - 1) + (m0 : ℤ) - 1) - (12 * ((L - l : ℕ) : ℤ) + 15) * (s : ℤ) ≤
-      (m0 : ℤ) * S l) :
-    ((2 : ℤ) ^ L - 1) * (m0 : ℤ) * ((m0 : ℤ) - 1) -
-      ((12 * (L : ℤ) - 9) * (2 : ℤ) ^ L + 9) * (s : ℤ) ≤ (m0 : ℤ) * S L := by
+      (m0 : ℤ) * (4 * S (l - 1) + (m0 : ℤ) - 3) - 3 * (12 * ((L - l : ℕ) : ℤ) + 16) * (s : ℤ) ≤
+      3 * (m0 : ℤ) * S l) :
+    ((4 : ℤ) ^ L - (3 : ℤ) ^ L) * (m0 : ℤ) * ((m0 : ℤ) - 3) -
+      3 * ((12 * (L : ℤ) - 32) * (4 : ℤ) ^ L + 32 * (3 : ℤ) ^ L) * (s : ℤ) ≤
+      (3 : ℤ) ^ L * (m0 : ℤ) * S L := by
   have hind : ∀ j : ℕ, j ≤ L →
-      ((2 : ℤ) ^ j - 1) * (m0 : ℤ) * ((m0 : ℤ) - 1) -
-        ((12 * ((L - j : ℕ) : ℤ) + 15) * ((2 : ℤ) ^ j - 1) +
-          12 * (((j : ℤ) - 2) * (2 : ℤ) ^ j + 2)) * (s : ℤ) ≤ (m0 : ℤ) * S j := by
+      ((4 : ℤ) ^ j - (3 : ℤ) ^ j) * (m0 : ℤ) * ((m0 : ℤ) - 3) -
+        3 * ((12 * ((L - j : ℕ) : ℤ) + 16) * ((4 : ℤ) ^ j - (3 : ℤ) ^ j) +
+          12 * (((j : ℤ) - 4) * (4 : ℤ) ^ j + 4 * (3 : ℤ) ^ j)) * (s : ℤ) ≤
+        (3 : ℤ) ^ j * (m0 : ℤ) * S j := by
     intro j
     induction j with
     | zero =>
@@ -4659,23 +4663,31 @@ theorem mixed_cherry_cascade_unroll {m0 s L : ℕ} (S : ℕ → ℤ)
       simp only [Nat.add_sub_cancel] at hs
       have hLj : ((L - j : ℕ) : ℤ) = ((L - (j + 1) : ℕ) : ℤ) + 1 := by
         exact_mod_cast (show L - j = L - (j + 1) + 1 by omega)
-      have hpow : (2 : ℤ) ^ (j + 1) = 2 * (2 : ℤ) ^ j := by ring
+      have hpow4 : (4 : ℤ) ^ (j + 1) = 4 * (4 : ℤ) ^ j := by ring
+      have hpow3 : (3 : ℤ) ^ (j + 1) = 3 * (3 : ℤ) ^ j := by ring
+      have h3nn : (0 : ℤ) ≤ (3 : ℤ) ^ j := by positivity
+      have hprev4 := mul_le_mul_of_nonneg_left hprev (by norm_num : (0 : ℤ) ≤ 4)
+      have hs3 := mul_le_mul_of_nonneg_left hs h3nn
       have hident :
-          2 * (((2 : ℤ) ^ j - 1) * (m0 : ℤ) * ((m0 : ℤ) - 1) -
-            ((12 * ((L - j : ℕ) : ℤ) + 15) * ((2 : ℤ) ^ j - 1) +
-              12 * (((j : ℤ) - 2) * (2 : ℤ) ^ j + 2)) * (s : ℤ)) +
-          (m0 : ℤ) * ((m0 : ℤ) - 1) - (12 * ((L - (j + 1) : ℕ) : ℤ) + 15) * (s : ℤ) =
-          ((2 : ℤ) ^ (j + 1) - 1) * (m0 : ℤ) * ((m0 : ℤ) - 1) -
-            ((12 * ((L - (j + 1) : ℕ) : ℤ) + 15) * ((2 : ℤ) ^ (j + 1) - 1) +
-              12 * ((((j + 1 : ℕ) : ℤ) - 2) * (2 : ℤ) ^ (j + 1) + 2)) * (s : ℤ) := by
-        push_cast; rw [hLj, hpow]; ring
-      have h2 : (m0 : ℤ) * (2 * S j + (m0 : ℤ) - 1) =
-          2 * ((m0 : ℤ) * S j) + (m0 : ℤ) * ((m0 : ℤ) - 1) := by ring
+          4 * (((4 : ℤ) ^ j - (3 : ℤ) ^ j) * (m0 : ℤ) * ((m0 : ℤ) - 3) -
+            3 * ((12 * ((L - j : ℕ) : ℤ) + 16) * ((4 : ℤ) ^ j - (3 : ℤ) ^ j) +
+              12 * (((j : ℤ) - 4) * (4 : ℤ) ^ j + 4 * (3 : ℤ) ^ j)) * (s : ℤ)) +
+          (3 : ℤ) ^ j * ((m0 : ℤ) * ((m0 : ℤ) - 3) - 3 * (12 * ((L - (j + 1) : ℕ) : ℤ) + 16) * (s : ℤ)) =
+          ((4 : ℤ) ^ (j + 1) - (3 : ℤ) ^ (j + 1)) * (m0 : ℤ) * ((m0 : ℤ) - 3) -
+            3 * ((12 * ((L - (j + 1) : ℕ) : ℤ) + 16) * ((4 : ℤ) ^ (j + 1) - (3 : ℤ) ^ (j + 1)) +
+              12 * ((((j + 1 : ℕ) : ℤ) - 4) * (4 : ℤ) ^ (j + 1) + 4 * (3 : ℤ) ^ (j + 1))) * (s : ℤ) := by
+        push_cast; rw [hLj, hpow4, hpow3]; ring
+      have hrhs : 4 * ((3 : ℤ) ^ j * (m0 : ℤ) * S j) +
+          (3 : ℤ) ^ j * ((m0 : ℤ) * ((m0 : ℤ) - 3) - 3 * (12 * ((L - (j + 1) : ℕ) : ℤ) + 16) * (s : ℤ)) =
+          (3 : ℤ) ^ j * ((m0 : ℤ) * (4 * S j + (m0 : ℤ) - 3) - 3 * (12 * ((L - (j + 1) : ℕ) : ℤ) + 16) * (s : ℤ)) := by
+        ring
+      have hrhs2 : (3 : ℤ) ^ j * (3 * (m0 : ℤ) * S (j + 1)) = (3 : ℤ) ^ (j + 1) * (m0 : ℤ) * S (j + 1) := by
+        rw [hpow3]; ring
       linarith
   have hfin := hind L (le_refl L)
   simp only [Nat.sub_self, CharP.cast_eq_zero, mul_zero, zero_add] at hfin
-  have hsimp : (15 * ((2 : ℤ) ^ L - 1) + 12 * (((L : ℤ) - 2) * (2 : ℤ) ^ L + 2)) =
-      (12 * (L : ℤ) - 9) * (2 : ℤ) ^ L + 9 := by ring
+  have hsimp : (16 * ((4 : ℤ) ^ L - (3 : ℤ) ^ L) + 12 * (((L : ℤ) - 4) * (4 : ℤ) ^ L + 4 * (3 : ℤ) ^ L)) =
+      (12 * (L : ℤ) - 32) * (4 : ℤ) ^ L + 32 * (3 : ℤ) ^ L := by ring
   rw [hsimp] at hfin
   exact hfin
 
@@ -4683,78 +4695,88 @@ theorem mixed_cherry_cascade_unroll {m0 s L : ℕ} (S : ℕ → ℤ)
 theorem mixed_cherry_cascade_contra {m0 s L : ℕ} (S : ℕ → ℤ)
     (hS0 : S 0 = 0)
     (hstep : ∀ l : ℕ, 1 ≤ l → l ≤ L →
-      (m0 : ℤ) * (2 * S (l - 1) + (m0 : ℤ) - 1) - (12 * ((L - l : ℕ) : ℤ) + 15) * (s : ℤ) ≤
-      (m0 : ℤ) * S l)
+      (m0 : ℤ) * (4 * S (l - 1) + (m0 : ℤ) - 3) - 3 * (12 * ((L - l : ℕ) : ℤ) + 16) * (s : ℤ) ≤
+      3 * (m0 : ℤ) * S l)
     (hSL : S L ≤ (s : ℤ))
-    (hcond : ((12 * (L : ℤ) - 9) * (2 : ℤ) ^ L + 9 + (m0 : ℤ)) * (s : ℤ) <
-      ((2 : ℤ) ^ L - 1) * (m0 : ℤ) * ((m0 : ℤ) - 1)) :
+    (hcond : (3 * ((12 * (L : ℤ) - 32) * (4 : ℤ) ^ L + 32 * (3 : ℤ) ^ L) + (3 : ℤ) ^ L * (m0 : ℤ)) * (s : ℤ) <
+      ((4 : ℤ) ^ L - (3 : ℤ) ^ L) * (m0 : ℤ) * ((m0 : ℤ) - 3)) :
     False := by
   have hun := mixed_cherry_cascade_unroll S hS0 hstep
-  have hSLm : (m0 : ℤ) * S L ≤ (m0 : ℤ) * (s : ℤ) :=
-    mul_le_mul_of_nonneg_left hSL (Int.natCast_nonneg m0)
+  have hcoeff_nn : (0 : ℤ) ≤ (3 : ℤ) ^ L * (m0 : ℤ) := by positivity
+  have hSLm : (3 : ℤ) ^ L * (m0 : ℤ) * S L ≤ (3 : ℤ) ^ L * (m0 : ℤ) * (s : ℤ) :=
+    mul_le_mul_of_nonneg_left hSL hcoeff_nn
   linarith
 
 /-- **Breakthrough 3 `O(√(r log r))` Sufficient Condition**:
-If `L ≥ 2`, `4 * s < 2^L * (m0 - 1)`, and `24 * L * s < m0 * (m0 - 1)`, then the exact
-closed-form condition of `mixed_cherry_cascade_contra` holds automatically. -/
+If `m0 ≥ 4`, `s ≥ 1`, `L ≥ 3`, `4 * 3^L * s < 4^L * (m0 - 3)`, and `72 * L * s < m0 * (m0 - 3)`,
+then the exact closed-form condition of `mixed_cherry_cascade_contra` holds automatically. -/
 lemma mixed_cherry_cascade_sqrt_log_sufficient {m0 s L : ℕ}
-    (hm0 : 2 ≤ m0) (hs : 1 ≤ s) (hL : 2 ≤ L)
-    (hpow_big : 4 * s < 2 ^ L * (m0 - 1))
-    (hquad : 24 * L * s < m0 * (m0 - 1)) :
-    ((12 * (L : ℤ) - 9) * (2 : ℤ) ^ L + 9 + (m0 : ℤ)) * (s : ℤ) <
-      ((2 : ℤ) ^ L - 1) * (m0 : ℤ) * ((m0 : ℤ) - 1) := by
-  have hL_pow : ∀ k : ℕ, 2 ≤ k → 12 * k ≤ 9 * (2 ^ k - 1) := by
+    (hm0 : 4 ≤ m0) (hs : 1 ≤ s) (hL : 3 ≤ L)
+    (hpow_big : 4 * 3 ^ L * s < 4 ^ L * (m0 - 3))
+    (hquad : 72 * L * s < m0 * (m0 - 3)) :
+    (3 * ((12 * (L : ℤ) - 32) * (4 : ℤ) ^ L + 32 * (3 : ℤ) ^ L) + (3 : ℤ) ^ L * (m0 : ℤ)) * (s : ℤ) <
+      ((4 : ℤ) ^ L - (3 : ℤ) ^ L) * (m0 : ℤ) * ((m0 : ℤ) - 3) := by
+  have h234 : ∀ k : ℕ, 3 ≤ k → 2 * 3 ^ k ≤ 4 ^ k := by
     intro k hk
     induction k with
     | zero => omega
     | succ k ih =>
-      by_cases hk1 : k = 1
-      · subst hk1; norm_num
-      · have hk2 : 2 ≤ k := by omega
-        have hprev := ih hk2
-        have hp4 : 4 ≤ 2 ^ k := by
-          calc 4 = 2 ^ 2 := by norm_num
-            _ ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) hk2
-        have hp_succ : 2 ^ (k + 1) = 2 * 2 ^ k := by ring
+      by_cases hk2 : k = 2
+      · subst hk2; norm_num
+      · have hprev := ih (by omega)
+        have h3 : 3 ^ (k + 1) = 3 * 3 ^ k := by ring
+        have h4 : 4 ^ (k + 1) = 4 * 4 ^ k := by ring
         omega
-  have h12_le : (12 * (L : ℤ) - 9) * (2 : ℤ) ^ L + 9 ≤ 12 * (L : ℤ) * ((2 : ℤ) ^ L - 1) := by
-    have hZ : 12 * (L : ℤ) ≤ 9 * ((2 : ℤ) ^ L - 1) := by
-      have hp1 : 1 ≤ 2 ^ L := Nat.one_le_pow L 2 (by norm_num)
-      have := hL_pow L hL
-      zify [hp1] at this; exact this
+  have hL_pow : ∀ k : ℕ, 3 ≤ k → 36 * k * 3 ^ k ≤ 96 * (4 ^ k - 3 ^ k) := by
+    intro k hk
+    induction k with
+    | zero => omega
+    | succ k ih =>
+      by_cases hk2 : k = 2
+      · subst hk2; norm_num
+      · have hk3 : 3 ≤ k := by omega
+        have hprev := ih hk3
+        have h23 := h234 k hk3
+        have hle_k : 3 ^ k ≤ 4 ^ k := by omega
+        have hle_k1 : 3 ^ (k + 1) ≤ 4 ^ (k + 1) := by
+          have := h234 (k + 1) (by omega); omega
+        have h3 : 3 ^ (k + 1) = 3 * 3 ^ k := by ring
+        have h4 : 4 ^ (k + 1) = 4 * 4 ^ k := by ring
+        zify [hle_k, hle_k1] at hprev ⊢
+        have h23Z : (2 : ℤ) * (3 : ℤ) ^ k ≤ (4 : ℤ) ^ k := by exact_mod_cast h23
+        nlinarith
+  have h3le4 : 3 ^ L ≤ 4 ^ L := by have := h234 L hL; omega
+  have h23Z : (2 : ℤ) * (3 : ℤ) ^ L ≤ (4 : ℤ) ^ L := by exact_mod_cast h234 L hL
+  have h36_le : 3 * ((12 * (L : ℤ) - 32) * (4 : ℤ) ^ L + 32 * (3 : ℤ) ^ L) ≤
+      36 * (L : ℤ) * ((4 : ℤ) ^ L - (3 : ℤ) ^ L) := by
+    have hZ := hL_pow L hL
+    zify [h3le4] at hZ
     linarith
-  have hp4Z : (4 : ℤ) ≤ (2 : ℤ) ^ L := by
-    have : 4 ≤ 2 ^ L := calc 4 = 2 ^ 2 := by norm_num
-      _ ≤ 2 ^ L := Nat.pow_le_pow_right (by norm_num) hL
-    exact_mod_cast this
-  have hpowZ : 4 * (s : ℤ) < (2 : ℤ) ^ L * ((m0 : ℤ) - 1) := by
-    have : ((4 * s : ℕ) : ℤ) < ((2 ^ L * (m0 - 1) : ℕ) : ℤ) := by exact_mod_cast hpow_big
-    push_cast [(show 1 ≤ m0 by omega)] at this; exact this
-  have hquadZ : 24 * (L : ℤ) * (s : ℤ) < (m0 : ℤ) * ((m0 : ℤ) - 1) := by
-    have : ((24 * L * s : ℕ) : ℤ) < ((m0 * (m0 - 1) : ℕ) : ℤ) := by exact_mod_cast hquad
-    push_cast [(show 1 ≤ m0 by omega)] at this; exact this
+  have hpowZ : 4 * (3 : ℤ) ^ L * (s : ℤ) < (4 : ℤ) ^ L * ((m0 : ℤ) - 3) := by
+    have : ((4 * 3 ^ L * s : ℕ) : ℤ) < ((4 ^ L * (m0 - 3) : ℕ) : ℤ) := by exact_mod_cast hpow_big
+    push_cast [(show 3 ≤ m0 by omega)] at this; exact this
+  have hquadZ : 72 * (L : ℤ) * (s : ℤ) < (m0 : ℤ) * ((m0 : ℤ) - 3) := by
+    have : ((72 * L * s : ℕ) : ℤ) < ((m0 * (m0 - 3) : ℕ) : ℤ) := by exact_mod_cast hquad
+    push_cast [(show 3 ≤ m0 by omega)] at this; exact this
   have hsZ : (0 : ℤ) ≤ s := by positivity
-  have hm0Z : (0 : ℤ) ≤ m0 := by positivity
-  have hterm1 : ((12 * (L : ℤ) - 9) * (2 : ℤ) ^ L + 9) * (s : ℤ) ≤
-      12 * (L : ℤ) * (s : ℤ) * ((2 : ℤ) ^ L - 1) := by
-    have := mul_le_mul_of_nonneg_right h12_le hsZ
+  have hm0p : (0 : ℤ) < m0 := by exact_mod_cast (by omega : 0 < m0)
+  have hm03p : (0 : ℤ) < (m0 : ℤ) - 3 := by
+    have : (4 : ℤ) ≤ m0 := by exact_mod_cast hm0
     linarith
-  have hterm1_lt : 2 * (12 * (L : ℤ) * (s : ℤ) * ((2 : ℤ) ^ L - 1)) <
-      ((2 : ℤ) ^ L - 1) * (m0 : ℤ) * ((m0 : ℤ) - 1) := by nlinarith
-  have hterm2_lt : 3 * ((m0 : ℤ) * (s : ℤ)) < ((2 : ℤ) ^ L - 1) * (m0 : ℤ) * ((m0 : ℤ) - 1) := by
-    have hm0p : (0 : ℤ) < m0 := by exact_mod_cast (by omega : 0 < m0)
-    have h1 : 3 * (2 : ℤ) ^ L ≤ 4 * ((2 : ℤ) ^ L - 1) := by linarith
-    have h2 : 3 * (s : ℤ) < ((2 : ℤ) ^ L - 1) * ((m0 : ℤ) - 1) := by nlinarith
+  have hdiff_pos : (0 : ℤ) < (4 : ℤ) ^ L - (3 : ℤ) ^ L := by
+    have h3p : (0 : ℤ) < (3 : ℤ) ^ L := by positivity
+    linarith
+  have hterm1 : 2 * (3 * ((12 * (L : ℤ) - 32) * (4 : ℤ) ^ L + 32 * (3 : ℤ) ^ L) * (s : ℤ)) <
+      ((4 : ℤ) ^ L - (3 : ℤ) ^ L) * (m0 : ℤ) * ((m0 : ℤ) - 3) := by
+    have hmul1 := mul_le_mul_of_nonneg_right h36_le hsZ
+    have hmul2 := mul_lt_mul_of_pos_left hquadZ hdiff_pos
+    linarith
+  have hterm2 : 2 * ((3 : ℤ) ^ L * (m0 : ℤ) * (s : ℤ)) <
+      ((4 : ℤ) ^ L - (3 : ℤ) ^ L) * (m0 : ℤ) * ((m0 : ℤ) - 3) := by
+    have h4le : (4 : ℤ) ^ L ≤ 2 * ((4 : ℤ) ^ L - (3 : ℤ) ^ L) := by linarith
+    have hstep1 : 4 * (3 : ℤ) ^ L * (s : ℤ) < 2 * ((4 : ℤ) ^ L - (3 : ℤ) ^ L) * ((m0 : ℤ) - 3) :=
+      lt_of_lt_of_le hpowZ (mul_le_mul_of_nonneg_right h4le (le_of_lt hm03p))
     nlinarith
-  have hR_pos : (0 : ℤ) < ((2 : ℤ) ^ L - 1) * (m0 : ℤ) * ((m0 : ℤ) - 1) := by
-    have : (0 : ℤ) < (2 : ℤ) ^ L - 1 := by linarith
-    have : (0 : ℤ) < (m0 : ℤ) := by exact_mod_cast (by omega : 0 < m0)
-    have : (0 : ℤ) < (m0 : ℤ) - 1 := by
-      have hm2 : (2 : ℤ) ≤ m0 := by exact_mod_cast hm0
-      linarith
-    positivity
-  have h6 : 6 * ((((12 * (L : ℤ) - 9) * (2 : ℤ) ^ L + 9) * (s : ℤ)) + ((m0 : ℤ) * (s : ℤ))) <
-      6 * (((2 : ℤ) ^ L - 1) * (m0 : ℤ) * ((m0 : ℤ) - 1)) := by linarith
   linarith
 
 /-! ### 14. Breakthrough 4: Independent Maps Collision Bound & Cluster-Expansion LLL -/

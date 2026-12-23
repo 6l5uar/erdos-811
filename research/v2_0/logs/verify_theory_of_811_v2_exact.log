@@ -44,13 +44,16 @@
 === [Ext 4] Log-Degree (v>=418), Spectral-Codegree Paley (q>=37), K_{2^7} ===
   [PASS] LogDeg v=418, m=5046 (r=8): pow ratio = 0.597074 < 1
   [PASS] LogDeg v=420, m=5074 (r=8): pow ratio = 0.170565 < 1
+  [PASS] LogDeg v=445, m=5428 (r=8): pow ratio = 0.000000 < 1
   [PASS] LogDeg v=500, m=6215 (r=8): pow ratio = 0.000000 < 1
   [PASS] LogDeg v=1000, m=13816 (r=8): pow ratio = 0.000000 < 1
+  [PASS] LogDeg all 28 base integers v=418..445 verified + step ratio < 1/2 + 20*C(8m,m)<=C(8(m+1),m+1) verified
   [PASS] Paley P_q spectral-codegree (q^2-5q)^2 > (q+3)^2*q verified (q>=13) & P_13 exhaustively 2-percolating
   [PASS] Paley P_37 (m=333, r=5): |Aut|=1 ratio=1.0834e-01, |Aut|>=q(q-1)/2 ratio=1.6268e-04
   [PASS] Paley P_41 (m=410, r=5): |Aut|=1 ratio=8.6104e-14, |Aut|>=q(q-1)/2 ratio=1.0500e-16
   [PASS] Paley P_49 (m=588, r=5): |Aut|=1 ratio=2.7047e-46, |Aut|>=q(q-1)/2 ratio=2.2999e-49
   [PASS] Paley P_53 (m=689, r=5): |Aut|=1 ratio=9.3794e-67, |Aut|>=q(q-1)/2 ratio=6.8065e-70
+  [PASS] Paley q->q+4 step ratio bound at q=37: 2.718e-10 < 1e-9
   [PASS] K_{2^7} (v=14, m=84, r=4, N=673): 1-nbr ratio = 0.959079 < 1
   [PASS] K_{2^7} (v=14, m=84, r=3, N=505): Pair N2 ratio = 0.689095 < 1
 
