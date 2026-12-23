@@ -141,7 +141,7 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.hasRainbow_K23_m6
 #print axioms Erdos811.hasRainbow_K23_m6_n
 
--- v2.0 General Structural Theory: SlackTheorems (23)
+-- v2.0 General Structural Theory: SlackTheorems (24)
 #print axioms Erdos811.Slack.sum_same_eq
 #print axioms Erdos811.Slack.sum_card_badNbrs_mul_le
 #print axioms Erdos811.Slack.hasRainbow_K4_ge12
@@ -159,6 +159,7 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.Slack.sum_rainbow_cherries_in_set_eq
 #print axioms Erdos811.Slack.exists_good_closing_vertex_of_reverse_markov
 #print axioms Erdos811.Slack.hasRainbow_2regular_linear_t0
+#print axioms Erdos811.Slack.hasRainbow_of_longEarDecomp
 #print axioms Erdos811.Slack.rK2q_sparse_C0_contra
 #print axioms Erdos811.Slack.mixed_cherry_cascade_unroll
 #print axioms Erdos811.Slack.mixed_cherry_cascade_contra
@@ -225,3 +226,16 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.TheoryOf811Ext.not_hasBalancedRainbowProperty_dirac_boundary_nonprism_ge_38
 #print axioms Erdos811.TheoryOf811Ext.not_hasBalancedRainbowProperty_prism_ge_53
 #print axioms Erdos811.TheoryOf811Ext.not_hasBalancedRainbowProperty_dirac_boundary_ge_106
+
+-- v2.0 General Structural Theory: DegeneracyTransition (11)
+#print axioms Erdos811.DegeneracyTransition.exists_fp2_no_K2b
+#print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_K2_fp2
+#print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_K2_6
+#print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_K3_f2d
+#print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_K3_5
+#print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_K4_f3d
+#print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_K4_10
+#print axioms Erdos811.DegeneracyTransition.exists_rainbow_free_oneFac_two_of_bound
+#print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_K5b_odd
+#print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_K11_11
+#print axioms Erdos811.DegeneracyTransition.not_hasBalancedRainbowProperty_Kaa_ge_11

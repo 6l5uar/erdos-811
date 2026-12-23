@@ -3,9 +3,9 @@
 A complete, self-contained mathematical, computational, and machine-checked investigation of **Erdős Problem #811** (Erdős–Tuza, 1993): characterizing which finite graphs $G$ with $m = e(G)$ edges satisfy the **balanced rainbow property** (every balanced $m$-coloring of $K_{mt+1}$ with $t \ge t_0(G)$ contains a rainbow copy of $G$).
 
 > **Verification Status (`v2.0-dev` — Tier A vs. Tier B):**
-> - **Tier A — Pure-Kernel Lean 4.33.1 (`lean/`):** **539 `.lean` files** (**537** files under `lean/Erdos811/`—22 core/general-theory modules including the 5 new `v2.0` modules `SlackTheorems`, `SlackEndToEnd`, `CollisionNegative`, `TheoryOf811`, and `TheoryOf811Extensions`, plus sharded `C7m10*` [251], `K5MinusP4*` [103], and `K23m6*` [161]—plus `lean/Erdos811.lean` and `lean/AxiomAudit.lean`; **97,774 lines**), `lake build --wfail` (`3,689` jobs), 0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom `axiom`. All **189** audited theorems in `AxiomAudit.lean` (**114** from Paper I + **75** from Paper II) depend solely on `[propext, Classical.choice, Quot.sound]`, including **all 65/68 settled $e(G)=6$ graphs**, **all seven complete infinite 2-core families** $\{\emptyset, K_3, C_4, K_4^-, C_5, \mathrm{House}, K_{2,3}\}$, $C_7(10)$, `K5MinusP4Mono`, uniform cycles, and the full **`v2.0` General Structural Theory** (Reverse-Markov Long-Ear, hypothesis-free Tutte–Berge $K_{2,r}/B_r/rK_{2,q}$, $K_{a,b}$ upper bound, LLL + `FormalConjectures` bridge, $K_{6,6,6}$ and $K_{10}$ disproofs, first bipartite disproofs $K_{a,a}$ [$a \ge 12$] and $K_{6,b}$ [$b \ge 80$], universal Dirac $v \ge 34$ and exception-free boundary $v \ge 106$ disproofs, and $\mathbb{F}_2^d$ double projective holes).
+> - **Tier A — Pure-Kernel Lean 4.33.1 (`lean/`):** **540 `.lean` files** (**538** files under `lean/Erdos811/`—23 core/general-theory modules including the 6 new `v2.0` modules `SlackTheorems`, `SlackEndToEnd`, `CollisionNegative`, `TheoryOf811`, `TheoryOf811Extensions`, and `DegeneracyTransition`, plus sharded `C7m10*` [251], `K5MinusP4*` [103], and `K23m6*` [161]—plus `lean/Erdos811.lean` and `lean/AxiomAudit.lean`; **102,595 lines**), `lake build --wfail`, 0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom `axiom`. All **201** audited theorems in `AxiomAudit.lean` (**114** from Paper I + **87** from Paper II) depend solely on `[propext, Classical.choice, Quot.sound]`, including **all 65/68 settled $e(G)=6$ graphs**, **all seven complete infinite 2-core families** $\{\emptyset, K_3, C_4, K_4^-, C_5, \mathrm{House}, K_{2,3}\}$, $C_7(10)$, `K5MinusP4Mono`, uniform cycles, and the full **`v2.0` General Structural Theory** (Reverse-Markov Long-Ear end-to-end `HasRainbow`, hypothesis-free Tutte–Berge $K_{2,r}/B_r/rK_{2,q}$, $K_{a,b}$ upper bound, LLL + `FormalConjectures` bridge, $K_{6,6,6}$ and $K_{10}$ disproofs, first bipartite disproofs $K_{a,a}$ [$a \ge 11$] and $K_{6,b}$ [$b \ge 80$], **full degeneracy phase transition across $d \in \{2,3,4,5\}$** [$K_{2,6}, K_{3,5}, K_{4,10}, K_{5,b}$ odd $b \ge 67$], universal Dirac $v \ge 34$ and exception-free boundary $v \ge 106$ disproofs, and $\mathbb{F}_2^d$ double projective holes).
 > - **Tier B — Zero-Float Exact `int`/`fractions.Fraction` & `SymPy` Python Verifiers:**
->   - `research/v2_0/run_all_verifiers.py`: **3/3 pure-stdlib PASS** (**6/6 PASS** with `--include-symbolic`), verifying the `v2.0` general theory, scaling laws ($m_0(K_k) = \Theta(k^3/\ln k)$, $m_0(K_{a,a}) = \Theta(a^3/\ln a)$), log-degree ($v \ge 418$), Paley $P_q$ ($q \ge 37$), and $K_{2^7}$ ($m=84$).
+>   - `research/v2_0/run_all_verifiers.py`: **4/4 pure-stdlib PASS** (**7/7 PASS** with `--include-symbolic`), verifying the `v2.0` general theory, degeneracy phase transition (`verify_degeneracy_transition_exact.py`), scaling laws ($m_0(K_k) = \Theta(k^3/\ln k)$, $m_0(K_{a,a}) = \Theta(a^3/\ln a)$), log-degree ($v \ge 418$), Paley $P_q$ ($q \ge 37$), and $K_{2^7}$ ($m=84$).
 >   - `research/v1_5/run_all_verifiers.py`: **15/15 PASS** (14 standalone zero-float verifiers under `research/v1_5/verifiers/` + `builders/phase7_c6_m8_m9_breakthrough.py`), independently auditing all 11 rational/integer certificates in `research/v1_5/certs/`.
 >   - `research/` base suite: all 18 JSON certificates (14 core + 4 Class A reduction) pass independent zero-NumPy `int`/`Fraction` verification (`audit_all_certs.py`, `audit_classA_reduction_certs.py`), alongside `verify_k13_complement_free.py`, `verify_constructions_and_census.py`, `verify_review_breakthroughs.py`, and `verify_2k3_bowtie_breakthroughs.py`.
 > - **Companion Manuscripts (`paper/`):**
@@ -73,7 +73,8 @@ Via the **Greedy Forest-Extension Lemma** (`greedy_forest_extension`), every fin
   - **Mixed-Cherry Cascade & LLL:** Linear-branching cascade for unicyclic $rU_0$ ($m = kr + O_k(\sqrt{r\ln r})$, breaking $r^{2/3}$), self-contained finite-`Finset` asymmetric LLL ($m \ge e(4\Delta - 2)e$), Cluster-Expansion LLL arithmetic ($m > \frac{256}{27}M_B \le 9.48\Delta e$; $4.74k^3$ for $K_k$), and exact equivalence bridge to DeepMind's `FormalConjectures` `811.lean`.
 - **Universal Negative Theory & Matching Laws (Tier A `CollisionNegative.lean`, `TheoryOf811.lean`, `TheoryOf811Extensions.lean` + Tier B `research/v2_0/`):**
   - **$K_{6,6,6}$ Disproof & $K_{10}$ Sharpening (Tier A):** Odd-$D_N$ free action + Bonferroni pair/triple bounds disprove $K_{6,6,6}$ ($N=649, r=3$, solving Paper I Open Problem #3) and sharpen single-step cyclic cliques from $K_{11}$ to $K_{10}$ ($N=271$).
-  - **First Bipartite Disproofs & Linear Matching Law (Tier A):** Quotient-lexicographic amplification ($Q(K_{a,b}) = \{K_{a,b}, K_{a,b}/e\}$) disproves all **$K_{a,a}$ ($a \ge 12$)** and all bounded-degeneracy **$K_{6,b}$ ($b \ge 80$)**, yielding **$m_0(K_{6,b}) = \Theta(b)$**.
+  - **First Bipartite Disproofs & Linear Matching Law (Tier A):** Quotient-lexicographic amplification ($Q(K_{a,b}) = \{K_{a,b}, K_{a,b}/e\}$) disproves all **$K_{a,a}$ ($a \ge 11$)** (sharpened from $a \ge 12$ via $K_{11,11}$ polygon 1-factorization) and all bounded-degeneracy **$K_{6,b}$ ($b \ge 80$)**, yielding **$m_0(K_{6,b}) = \Theta(b)$**.
+  - **Degeneracy Phase Transition ($d \in \{2,3,4,5\}$, Tier A `DegeneracyTransition.lean`):** $\mathbb{F}_p^2$ determinant-fiber disproof of $K_{2,(p^2-1)/4}$ culminating in planar, series-parallel, treewidth-2 **$K_{2,6}$ ($m=12$)**; $\mathbb{F}_2^{2j}$ coset-packing disproof of **$K_{3,5}$ ($m=15$)**; $\mathbb{F}_3^{2j}$ subspace-packing disproof of **$K_{4,10}$ ($m=40$)**; Polygon 1-factorization disproof of **$K_{5,b}$ (all odd $b \ge 67$)**; and two-sided $d=2$ bracket $m_0(K_{2,b}) \in [3b-4, 3b-1]$ (open: $K_{2,4}, K_{2,5}$).
   - **Universal Dirac & Boundary Disproofs (Tier A):** Sharp Dirac 2-percolation ($\delta > v/2$) disproves every Dirac graph with $v \ge 34$; complete quotient classification at $\delta \ge v/2$ disproves every non-prism with $v \ge 38$, every prism $K_a \square K_2$ with $a \ge 53$, and hence **every graph with $\delta \ge v/2$ and $v \ge 106$** without exception.
   - **$\mathbb{F}_2^d$ Double Projective Holes (Tier A):** For every $d \ge 3$ (even & odd) and $e(C) \in \{2^d-2, 2^d-3\}$, every $m=(2^d-1)$-edge graph containing an Eulerian 2-percolating-decomposable core $C$ fails (including $K_5 \sqcup \frac{2^{2j}-13}{3}K_3 \sqcup 2K_2$ for all $j \ge 2$).
   - **Tier B Scaling Laws (`research/v2_0/`):** Zero-gap balanced matching laws $m_0(K_k) = \Theta(k^3/\ln k)$ (matching AJMP 2003 upper bound) and $m_0(K_{a,a}) = \Theta(a^3/\ln a)$, log-degree disproof ($e(H) \ge 2v\ln v, v \ge 418$), Paley $P_q$ ($q \ge 37$), and $K_{2^7}$ ($m=84$).
@@ -106,8 +107,8 @@ erdos-811/
 │   ├── lakefile.toml             # Lean 4.33.1 project config (Mathlib v4.33.1)
 │   ├── lean-toolchain            # leanprover/lean4:v4.33.1
 │   ├── Erdos811.lean             # Master theorem exports (441 lines)
-│   ├── AxiomAudit.lean           # #print axioms audit on 189 exported theorems (227 lines)
-│   └── Erdos811/                 # 537 pure-kernel files (97,774 total lines across 539 .lean files)
+│   ├── AxiomAudit.lean           # #print axioms audit on 201 exported theorems (241 lines)
+│   └── Erdos811/                 # 538 pure-kernel files (102,595 total lines across 540 .lean files)
 │       ├── Core.lean             # BalancedColoring, PeelsFrom, greedy forest, Theorem A
 │       ├── Elementary.lean       # Uniform C4, K4^-, C5 (m>=8), House (m>=9), K23 non-amp
 │       ├── K23Uniform.lean       # Zero-exception proof of K23 for ALL m>=7, t>=1
@@ -129,7 +130,8 @@ erdos-811/
 │       ├── SlackEndToEnd.lean    # v2.0: Tutte-Berge K_{2,r}/B_r/rK_{2,q}, Finset LLL, FormalConjectures
 │       ├── CollisionNegative.lean # v2.0: odd D_N, Bonferroni N2/N3, K_{6,6,6} (N=649), K_{10} (N=271)
 │       ├── TheoryOf811.lean      # v2.0: Sharp Dirac, F_2^{2j+1}, K_{a,b} quotients, Dirac>=34, K_{a,a}>=12
-│       └── TheoryOf811Extensions.lean # v2.0: F_2^d double, K_{a,b} UB, K_{6,b}>=80, Dirac bdry>=106
+│       ├── TheoryOf811Extensions.lean # v2.0: F_2^d double, K_{a,b} UB, K_{6,b}>=80, Dirac bdry>=106
+│       └── DegeneracyTransition.lean  # v2.0: d=2..5 phase transition (K_{2,6}, K_{3,5}, K_{4,10}, K_{5,b}, K_{11,11})
 └── research/
     ├── ROUND2_REPORT.md          # Detailed v1.0.0 mathematical & computational report
     ├── audit_all_certs.py        # Zero-NumPy pure-Python exact Fraction auditor (14 base certs)
@@ -139,9 +141,9 @@ erdos-811/
     ├── verify_review_breakthroughs.py
     ├── verify_2k3_bowtie_breakthroughs.py
     ├── v1_5/                     # v1.5 breakthroughs, 11 JSON certs, 15/15 zero-float checks
-    └── v2_0/                     # v2.0 general-theory suite (3 stdlib + 3 SymPy verifiers, 6/6 PASS)
+    └── v2_0/                     # v2.0 general-theory suite (4 stdlib + 3 SymPy verifiers, 7/7 PASS)
         ├── README.md
-        ├── run_all_verifiers.py  # Master runner (3/3 stdlib; 6/6 with --include-symbolic)
+        ├── run_all_verifiers.py  # Master runner (4/4 stdlib; 7/7 with --include-symbolic)
         ├── verifiers/            # 3 pure-stdlib zero-float int/Fraction auditors
         ├── symbolic/             # 3 exact SymPy/Fraction verifiers
         └── logs/                 # Audited verifier logs
@@ -158,10 +160,10 @@ lake build --wfail
 lake env lean AxiomAudit.lean
 ```
 
-### 2. Tier B — Exact Pure-Python Zero-Float Verification (`v2.0` 6/6 + `v1.5` 15/15 + Base Suite)
+### 2. Tier B — Exact Pure-Python Zero-Float Verification (`v2.0` 7/7 + `v1.5` 15/15 + Base Suite)
 ```powershell
-python research/v2_0/run_all_verifiers.py                    # 3/3 pure-stdlib PASS
-python research/v2_0/run_all_verifiers.py --include-symbolic # 6/6 with SymPy PASS
+python research/v2_0/run_all_verifiers.py                    # 4/4 pure-stdlib PASS
+python research/v2_0/run_all_verifiers.py --include-symbolic # 7/7 with SymPy PASS
 python research/v1_5/run_all_verifiers.py
 python research/audit_all_certs.py
 python research/audit_classA_reduction_certs.py

@@ -1,19 +1,20 @@
 """
 Master Verification Runner for Erdős #811 (v2.0-dev — General Structural Theory).
 
-Runs the 3 pure-stdlib (zero third-party dependencies, exact int/Fraction)
+Runs the 4 pure-stdlib (zero third-party dependencies, exact int/Fraction)
 verifiers in research/v2_0/verifiers/, and optionally the 3 exact SymPy/Fraction
 symbolic verifiers in research/v2_0/symbolic/:
 
   Pure-stdlib verifiers (always run):
-    1. verifiers/verify_k666_collision_exact.py     (D_N free action, N_2/N_3, K_{6,6,6}, K_{10})
-    2. verifiers/verify_theory_of_811_exact.py      (Theory of 811 v1: K_{a,a}, Dirac v>=34, F_2^{2j+1})
-    3. verifiers/verify_theory_of_811_v2_exact.py   (Theory of 811 v2: F_2^d, K_{6,b}, Dirac v>=106, Paley, K_{2^7})
+    1. verifiers/verify_k666_collision_exact.py        (D_N free action, N_2/N_3, K_{6,6,6}, K_{10})
+    2. verifiers/verify_theory_of_811_exact.py         (Theory of 811 v1: K_{a,a}, Dirac v>=34, F_2^{2j+1})
+    3. verifiers/verify_theory_of_811_v2_exact.py      (Theory of 811 v2: F_2^d, K_{6,b}, Dirac v>=106, Paley, K_{2^7})
+    4. verifiers/verify_degeneracy_transition_exact.py (d=2..5 phase transition: K_{2,6}, K_{3,5}, K_{4,10}, K_{5,b}, K_{11,11})
 
   Exact SymPy/Fraction verifiers (with --include-symbolic):
-    4. symbolic/verify_b_alpha_theorems.py          (B_alpha Thms 1-3, K_4 m>=12/13; --lp-scan optional)
-    5. symbolic/verify_6_weapons_exact.py           (Vertex-peeling, Tutte-Berge K_{2,r}/B_r, Long-Ear, Cascade)
-    6. symbolic/verify_4_breakthroughs_exact.py     (Reverse-Markov Long-Ear, Sparse-C_0 rK_{2,q}, Mixed-Cherry, CE-LLL)
+    5. symbolic/verify_b_alpha_theorems.py             (B_alpha Thms 1-3, K_4 m>=12/13; --lp-scan optional)
+    6. symbolic/verify_6_weapons_exact.py              (Vertex-peeling, Tutte-Berge K_{2,r}/B_r, Long-Ear, Cascade)
+    7. symbolic/verify_4_breakthroughs_exact.py        (Reverse-Markov Long-Ear, Sparse-C_0 rK_{2,q}, Mixed-Cherry, CE-LLL)
 
 Usage:
   python research/v2_0/run_all_verifiers.py
@@ -32,6 +33,7 @@ STDLIB_CHECKS = [
     ("K_{6,6,6} & K_{10} collision exact verifier", os.path.join(V20_DIR, "verifiers", "verify_k666_collision_exact.py"), "verify_k666_collision_exact.log"),
     ("Theory of 811 v1 exact verifier",             os.path.join(V20_DIR, "verifiers", "verify_theory_of_811_exact.py"), "verify_theory_of_811_exact.log"),
     ("Theory of 811 v2 exact verifier",             os.path.join(V20_DIR, "verifiers", "verify_theory_of_811_v2_exact.py"), "verify_theory_of_811_v2_exact.log"),
+    ("Degeneracy phase transition exact verifier",  os.path.join(V20_DIR, "verifiers", "verify_degeneracy_transition_exact.py"), "verify_degeneracy_transition_exact.log"),
 ]
 
 SYMBOLIC_CHECKS = [

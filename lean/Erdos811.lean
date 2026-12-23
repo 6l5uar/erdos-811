@@ -23,6 +23,7 @@ import Erdos811.SlackEndToEnd
 import Erdos811.CollisionNegative
 import Erdos811.TheoryOf811
 import Erdos811.TheoryOf811Extensions
+import Erdos811.DegeneracyTransition
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -61,12 +62,13 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `no_lex_amplification_K23`, `ag23_no_C4`, `f2_3_no_C5`, `f2_3_no_House`, `ag25_no_K23`, `w12_*`, `w6_*`
    - `f2_3_lexPow_no_2K3`, `f2_3_lexPow_no_Bowtie`, and 7 negative core+edge theorems ($2K_3$/$\mathrm{Bowtie}$/$K_1+P_4$)
 
-4. **General Structural Theory (`v2.0`, 5 pure-kernel modules, 75 additional audited theorems)**:
-   - `Erdos811.SlackTheorems` (`Erdos811.Slack`): `B_α` pruning, $K_4$ ($m \ge 12$), union bound, vertex peeling, Reverse-Markov Long-Ear ($m \ge 2e - 2, t \ge \max(1, 2e-4)$), Sparse-$C_0$ $r K_{2,q}$, mixed-cherry cascade, CE-LLL arithmetic
+4. **General Structural Theory (`v2.0`, 6 pure-kernel modules, 87 additional audited theorems)**:
+   - `Erdos811.SlackTheorems` (`Erdos811.Slack`): `B_α` pruning, $K_4$ ($m \ge 12$), union bound, vertex peeling, Reverse-Markov Long-Ear (`hasRainbow_2regular_linear_t0`, `hasRainbow_of_longEarDecomp` for $m \ge 2e - 2, t \ge \max(1, 2e-4)$), Sparse-$C_0$ $r K_{2,q}$, mixed-cherry cascade, CE-LLL arithmetic
    - `Erdos811.SlackEndToEnd` (`Erdos811.EndToEnd`): hypothesis-free Tutte–Berge (`SimpleGraph.tutte` + Berge universal vertices) for $K_{2,r}$, $B_r$, $r K_{2,q}$; finite-`Finset` asymmetric LLL (`hasRainbow_of_lll`, `hasRainbow_clique_lll`); Google DeepMind `FormalConjectures` `811.lean` equivalence bridge
    - `Erdos811.CollisionNegative`: odd-$D_N$ free action, Bonferroni pair/triple collision bounds, disproof of $K_{6,6,6}$ ($N=649$), and $K_{10}$ ($N=271$) sharpening
    - `Erdos811.TheoryOf811`: Sharp Dirac 2-percolation ($\delta > v/2$), $\mathbb{F}_2^{2j+1}$ triangle-decomp projective holes, $K_{a,b}$ quotient amplification, universal Dirac $v \ge 34$ disproof, and $K_{a,a}$ ($a \ge 12$) disproof
    - `Erdos811.TheoryOf811Extensions` (`Erdos811.TheoryOf811Ext`): $\mathbb{F}_2^d$ Eulerian 2-percolating $e(C) \in \{2^d-2, 2^d-3\}$ projective holes & $K_5 \sqcup r' K_3$ family, 5-line zero-exception $K_{a,b}$ upper bound, $K_{6,b}$ ($b \ge 80$) disproof, and Dirac boundary $\delta \ge v/2$ quotient classification + $v \ge 38$ (non-prism) / $v \ge 106$ (exception-free, prisms $a \ge 53$) disproof
+   - `Erdos811.DegeneracyTransition`: Degeneracy phase transition across $d \in \{2, 3, 4, 5\}$ — $\mathbb{F}_p^2$ $K_{2,(p^2-1)/4}$ ($K_{2,6}$ planar, treewidth 2, $m=12$), $\mathbb{F}_2^{2j}$ $K_{3,5}$ ($m=15$), $\mathbb{F}_3^{2j}$ $K_{4,10}$ ($m=40$), Polygon 1-factorization $K_{5,b}$ (all odd $b \ge 67$), and sharpened $K_{a,a}$ for all $a \ge 11$ ($K_{11,11}$ at $r=3, N=364$)
 -/
 
 namespace Erdos811

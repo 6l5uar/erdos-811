@@ -793,24 +793,54 @@ private lemma stepC_arith_int {E M T S : ℤ}
   have h3 : E * (2 * (E - 2) * T + S + (E - 1)) < E * (M * T + 1) := by nlinarith
   exact lt_of_mul_lt_mul_left h3 (by linarith)
 
+/-- Directed edge list of the path `a - b₁ - b₂ - ... - bᵣ`. -/
+def pathEdges {n : ℕ} : Fin n → List (Fin n) → List (Fin n × Fin n)
+  | _, [] => []
+  | a, b :: rest => (a, b) :: pathEdges b rest
+
+/-- Directed edge list of the cycle `v₀ - v₁ - ... - v_{k-1} - v₀`. -/
+def cycleEdges {n : ℕ} : List (Fin n) → List (Fin n × Fin n)
+  | [] => []
+  | a :: rest => pathEdges a (rest ++ [a])
+
+lemma pathEdges_length {n : ℕ} (a : Fin n) (xs : List (Fin n)) :
+    (pathEdges a xs).length = xs.length := by
+  induction xs generalizing a with
+  | nil => rfl
+  | cons b rest ih => simp [pathEdges, ih b]
+
+lemma pathEdges_append {n : ℕ} (a : Fin n) (xs ys : List (Fin n)) :
+    pathEdges a (xs ++ ys) = pathEdges a xs ++ pathEdges ((a :: xs).getLast (by simp)) ys := by
+  induction xs generalizing a with
+  | nil => simp [pathEdges]
+  | cons b rest ih =>
+    simp only [List.cons_append, pathEdges, ih b, List.getLast_cons (List.cons_ne_nil b rest)]
+
+lemma cycleEdges_build {n : ℕ} (sj pen z : Fin n) (pts : List (Fin n)) :
+    cycleEdges (sj :: (pts ++ [pen, z])) =
+      pathEdges sj pts ++ [((sj :: pts).getLast (by simp), pen), (pen, z), (z, sj)] := by
+  change pathEdges sj (pts ++ [pen, z] ++ [sj]) =
+    pathEdges sj pts ++ [((sj :: pts).getLast (by simp), pen), (pen, z), (z, sj)]
+  rw [List.append_assoc, pathEdges_append]
+  simp [pathEdges]
+
 private lemma embed_rainbow_path {n m t e : ℕ} (c : BalancedColoring n m t)
     (he3 : 3 ≤ e) (hm : 2 * e - 2 ≤ m) (ht : e * (e - 2) + 1 ≤ t) :
     ∀ (steps : ℕ) (cur : Fin n) (forbid : Finset (Fin n)) (usedC : Finset (Fin m)),
       cur ∈ forbid →
       forbid.card + steps ≤ e - 2 →
       usedC.card + steps ≤ e - 3 →
-      ∃ (last : Fin n) (pts : List (Fin n)) (es : List (Fin n × Fin n)),
-        pts.Nodup ∧ pts.length = steps ∧ es.length = steps ∧
-        last ∈ cur :: pts ∧
+      ∃ (pts : List (Fin n)),
+        pts.Nodup ∧ pts.length = steps ∧
         (∀ x ∈ pts, x ∉ forbid) ∧
-        (∀ p ∈ es, p.1 ∈ cur :: pts ∧ p.2 ∈ cur :: pts ∧ p.1 ≠ p.2) ∧
-        (∀ p ∈ es, c.color p.1 p.2 ∉ usedC) ∧
-        (es.map (fun p => c.color p.1 p.2)).Nodup := by
+        (∀ p ∈ pathEdges cur pts, p.1 ≠ p.2) ∧
+        (∀ p ∈ pathEdges cur pts, c.color p.1 p.2 ∉ usedC) ∧
+        ((pathEdges cur pts).map (fun p => c.color p.1 p.2)).Nodup := by
   intro steps
   induction steps with
   | zero =>
     intro cur _ _ _ _ _
-    exact ⟨cur, [], [], by simp, rfl, rfl, by simp, by simp, by simp, by simp, by simp⟩
+    exact ⟨[], by simp, rfl, by simp, by simp [pathEdges], by simp [pathEdges], by simp [pathEdges]⟩
   | succ s ih =>
     intro cur forbid usedC _ hf hc
     have hcol_avail : ∃ col : Fin m, col ∉ usedC := by
@@ -833,24 +863,26 @@ private lemma embed_rainbow_path {n m t e : ℕ} (c : BalancedColoring n m t)
     rcases ih nxt (insert nxt forbid) (insert col usedC) (by simp)
       (by rw [Finset.card_insert_of_notMem hnxt_nf]; omega)
       (by rw [Finset.card_insert_of_notMem hcol_not]; omega) with
-      ⟨last, pts, es, hnd, hpl, hel, hlast, hpts, hes, hec, hec_nd⟩
-    refine ⟨last, nxt :: pts, (cur, nxt) :: es,
+      ⟨pts, hnd, hpl, hpts, hes, hec, hec_nd⟩
+    refine ⟨nxt :: pts,
       List.nodup_cons.mpr ⟨fun hmem => hpts nxt hmem (by simp), hnd⟩,
-      by simp [hpl], by simp [hel], by simp [hlast], ?_, ?_, ?_, ?_⟩
+      by simp [hpl], ?_, ?_, ?_, ?_⟩
     · intro x hx
       rcases List.mem_cons.mp hx with rfl | hx'
       · exact hnxt_nf
       · exact fun h => hpts x hx' (by simp [h])
     · intro p hp
-      rcases List.mem_cons.mp hp with rfl | hp'
-      · exact ⟨by simp, by simp, hnxt_ne.symm⟩
-      · rcases hes p hp' with ⟨h1, h2, h3⟩
-        exact ⟨by simp [h1], by simp [h2], h3⟩
+      simp only [pathEdges, List.mem_cons] at hp
+      rcases hp with rfl | hp'
+      · exact hnxt_ne.symm
+      · exact hes p hp'
     · intro p hp
-      rcases List.mem_cons.mp hp with rfl | hp'
+      simp only [pathEdges, List.mem_cons] at hp
+      rcases hp with rfl | hp'
       · rwa [hnxt_col]
       · exact fun hm' => hec p hp' (by simp [hm'])
-    · refine List.nodup_cons.mpr ⟨?_, hec_nd⟩
+    · simp only [pathEdges, List.map_cons, List.nodup_cons]
+      refine ⟨?_, hec_nd⟩
       intro hm'
       rcases List.mem_map.mp hm' with ⟨p, hp', hpc⟩
       exact hec p hp' (by rw [← hnxt_col, hpc]; simp)
@@ -995,10 +1027,10 @@ theorem hasRainbow_2regular_ge_2e_sub_2 {n m t : ℕ} (c : BalancedColoring n m 
     (hn : n = m * t + 1) (ks : List ℕ)
     (hne : ks ≠ []) (hlen : ∀ l ∈ ks, 3 ≤ l)
     (hm : 2 * ks.sum - 2 ≤ m) (ht : ks.sum * (ks.sum - 2) + 1 ≤ t) :
-    ∃ (vs : List (Fin n)) (es : List (Fin n × Fin n)),
-      vs.Nodup ∧ vs.length = ks.sum ∧ es.length = ks.sum ∧
-      (∀ p ∈ es, p.1 ∈ vs ∧ p.2 ∈ vs ∧ p.1 ≠ p.2) ∧
-      (es.map (fun p => c.color p.1 p.2)).Nodup := by
+    ∃ cycs : List (List (Fin n)),
+      cycs.map List.length = ks ∧
+      cycs.flatten.Nodup ∧
+      ((cycs.flatMap cycleEdges).map (fun p => c.color p.1 p.2)).Nodup := by
   classical
   set e := ks.sum with he_def
   have he3 : 3 ≤ e := by
@@ -1016,17 +1048,17 @@ theorem hasRainbow_2regular_ge_2e_sub_2 {n m t : ℕ} (c : BalancedColoring n m 
       Disjoint res placed →
       placed.card + rem.sum = e →
       usedC.card + rem.sum = e →
-      ∃ (vs : List (Fin n)) (es : List (Fin n × Fin n)),
-        vs.Nodup ∧ vs.length = rem.sum ∧ es.length = rem.sum ∧
-        (∀ x ∈ vs, x ∉ placed) ∧
-        (∀ p ∈ es, p.1 ∈ vs ∧ p.2 ∈ vs ∧ p.1 ≠ p.2) ∧
-        (∀ p ∈ es, c.color p.1 p.2 ∉ usedC) ∧
-        (es.map (fun p => c.color p.1 p.2)).Nodup := by
+      ∃ cycs : List (List (Fin n)),
+        cycs.map List.length = rem ∧
+        cycs.flatten.Nodup ∧
+        (∀ x ∈ cycs.flatten, x ∉ placed) ∧
+        (∀ p ∈ cycs.flatMap cycleEdges, c.color p.1 p.2 ∉ usedC) ∧
+        ((cycs.flatMap cycleEdges).map (fun p => c.color p.1 p.2)).Nodup := by
     intro rem
     induction rem with
     | nil =>
       intro _ _ _ _ _ _ _ _ _
-      exact ⟨[], [], by simp, rfl, rfl, by simp, by simp, by simp, by simp⟩
+      exact ⟨[], rfl, by simp, by simp, by simp, by simp⟩
     | cons kj rest ih =>
       intro res placed usedC hrem hres_sub hres_card hdisj hp_sum hc_sum
       have hkj3 : 3 ≤ kj := hrem kj (by simp)
@@ -1050,7 +1082,10 @@ theorem hasRainbow_2regular_ge_2e_sub_2 {n m t : ℕ} (c : BalancedColoring n m 
         rw [hforb0_card, hres_card]; simp only [List.length_cons] at *; omega
       have hc0_le : usedC.card + (kj - 3) ≤ e - 3 := by omega
       rcases hstep_path (kj - 3) sj forb0 usedC hsj_in_forb0 hforb0_le hc0_le with
-        ⟨last, ptsA, esA, hndA, hlenA, helA, hlastA, hptsA, hesA, hecA, hndcA⟩
+        ⟨ptsA, hndA, hlenA, hptsA, _, hecA, hndcA⟩
+      set esA := pathEdges sj ptsA
+      set last := (sj :: ptsA).getLast (by simp)
+      have helA : esA.length = kj - 3 := by rw [pathEdges_length, hlenA]
       set forb1 := forb0 ∪ ptsA.toFinset
       set usedC1 := usedC ∪ (esA.map (fun p => c.color p.1 p.2)).toFinset
       have hforb1_card : forb1.card ≤ e - 2 := by
@@ -1093,7 +1128,7 @@ theorem hasRainbow_2regular_ge_2e_sub_2 {n m t : ℕ} (c : BalancedColoring n m 
           (BalancedColoring.mem_colorNeighbors.mp hpn).2,
           fun h => hpen_not (Finset.mem_union_left _ h),
           fun h => hpen_not (Finset.mem_union_right _ h)⟩
-      rcases hB_avail with ⟨colB, pen, hcolB_not, hpen_ne_last, hcolB_eq, hpen_nf1, hpen_nb⟩
+      rcases hB_avail with ⟨colB, pen, hcolB_not, _, hcolB_eq, hpen_nf1, hpen_nb⟩
       have hpen_ne_sj : pen ≠ sj := fun h => hpen_nf1 (Finset.mem_union_left _ (h ▸ hsj_in_forb0))
       set forb2 := insert pen forb1
       set usedC2 := insert colB usedC1
@@ -1136,49 +1171,67 @@ theorem hasRainbow_2regular_ge_2e_sub_2 {n m t : ℕ} (c : BalancedColoring n m 
           (Finset.mem_biUnion.mpr ⟨c.color pen z, hc, BalancedColoring.mem_colorNeighbors.mpr ⟨hz_ne_pen, rfl⟩⟩)))
       have hc1_ne_c2 : c.color sj z ≠ c.color pen z := fun heq =>
         hz_not (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hz_ne_sj, hz_ne_pen, heq⟩))
-      set cycV := sj :: pen :: z :: ptsA
-      set cycE := (last, pen) :: (pen, z) :: (sj, z) :: esA
+      set cycV := sj :: (ptsA ++ [pen, z])
+      set cycE := cycleEdges cycV
+      have hcycE_eq : cycE = esA ++ [(last, pen), (pen, z), (z, sj)] :=
+        cycleEdges_build sj pen z ptsA
       set placed' := placed ∪ cycV.toFinset
       set usedC' := usedC ∪ (cycE.map (fun p => c.color p.1 p.2)).toFinset
       have hcycV_nd : cycV.Nodup := by
-        refine List.nodup_cons.mpr ⟨?_, List.nodup_cons.mpr ⟨?_, List.nodup_cons.mpr ⟨?_, hndA⟩⟩⟩
-        · simp only [List.mem_cons]; push Not
-          exact ⟨hpen_ne_sj.symm, hz_ne_sj.symm, fun hm => hptsA sj hm hsj_in_forb0⟩
-        · simp only [List.mem_cons]; push Not
-          exact ⟨hz_ne_pen.symm, fun hm => hpen_nf1 (Finset.mem_union_right _ (List.mem_toFinset.mpr hm))⟩
-        · exact fun hm => hz_nf2 (Finset.mem_insert_of_mem (Finset.mem_union_right _ (List.mem_toFinset.mpr hm)))
+        refine List.nodup_cons.mpr ⟨?_, List.nodup_append.mpr ⟨hndA, ?_, ?_⟩⟩
+        · intro hm
+          rcases List.mem_append.mp hm with h1 | h2
+          · exact hptsA sj h1 hsj_in_forb0
+          · simp only [List.mem_cons, List.mem_nil_iff, or_false] at h2
+            rcases h2 with rfl | rfl
+            · exact hpen_ne_sj rfl
+            · exact hz_ne_sj rfl
+        · simp [hz_ne_pen.symm]
+        · intro x hx y hy hxy; subst hxy
+          simp only [List.mem_cons, List.mem_nil_iff, or_false] at hy
+          rcases hy with rfl | rfl
+          · exact hpen_nf1 (Finset.mem_union_right _ (List.mem_toFinset.mpr hx))
+          · exact hz_nf2 (Finset.mem_insert_of_mem (Finset.mem_union_right _ (List.mem_toFinset.mpr hx)))
       have hcycE_nd : (cycE.map (fun p => c.color p.1 p.2)).Nodup := by
-        simp only [cycE, List.map_cons, hcolB_eq, List.nodup_cons]
-        refine ⟨?_, ?_, ?_, hndcA⟩
-        · intro hm
-          rcases List.mem_cons.mp hm with heq | hm1
-          · exact hc2_not (heq ▸ Finset.mem_insert_self colB usedC1)
-          · rcases List.mem_cons.mp hm1 with heq | hm2
-            · exact hc1_not (heq ▸ Finset.mem_insert_self colB usedC1)
-            · exact hcolB_not (Finset.mem_union_right _ (List.mem_toFinset.mpr hm2))
-        · intro hm
-          rcases List.mem_cons.mp hm with heq | hm1
-          · exact hc1_ne_c2 heq.symm
-          · exact hc2_not (Finset.mem_insert_of_mem (Finset.mem_union_right _ (List.mem_toFinset.mpr hm1)))
-        · exact fun hm => hc1_not (Finset.mem_insert_of_mem (Finset.mem_union_right _ (List.mem_toFinset.mpr hm)))
-      have hcycV_len : cycV.length = kj := by change ptsA.length + 3 = kj; omega
-      have hcycE_len : cycE.length = kj := by change esA.length + 3 = kj; omega
+        rw [hcycE_eq, List.map_append, List.nodup_append]
+        refine ⟨hndcA, ?_, ?_⟩
+        · simp only [List.map_cons, List.map_nil, hcolB_eq, c.symm z sj, List.nodup_cons, List.mem_cons,
+            List.not_mem_nil, or_false, List.nodup_nil, and_true]
+          refine ⟨?_, by simp [hc1_ne_c2.symm]⟩
+          push Not
+          exact ⟨fun h => hc2_not (h ▸ Finset.mem_insert_self colB usedC1),
+                 fun h => hc1_not (h ▸ Finset.mem_insert_self colB usedC1)⟩
+        · intro col1 hc1 col2 hc2 heq; subst heq
+          simp only [List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] at hc2
+          rcases hc2 with he1 | he2 | he3
+          · rw [hcolB_eq] at he1; exact hcolB_not (Finset.mem_union_right _ (List.mem_toFinset.mpr (he1 ▸ hc1)))
+          · exact hc2_not (Finset.mem_insert_of_mem (Finset.mem_union_right _ (List.mem_toFinset.mpr (he2 ▸ hc1))))
+          · rw [c.symm z sj] at he3
+            exact hc1_not (Finset.mem_insert_of_mem (Finset.mem_union_right _ (List.mem_toFinset.mpr (he3 ▸ hc1))))
+      have hcycV_len : cycV.length = kj := by
+        change (sj :: (ptsA ++ [pen, z])).length = kj
+        simp only [List.length_cons, List.length_append, List.length_nil, hlenA]; omega
+      have hcycE_len : cycE.length = kj := by
+        rw [hcycE_eq, List.length_append, helA]; simp only [List.length_cons, List.length_nil]; omega
       have hcycV_disj : ∀ x ∈ cycV, x ∉ placed := by
         intro x hx hp
-        simp only [cycV, List.mem_cons] at hx
-        rcases hx with rfl | rfl | rfl | hx'
+        simp only [cycV, List.mem_cons, List.mem_append, List.mem_nil_iff, or_false] at hx
+        rcases hx with rfl | hx' | rfl | rfl
         · exact Finset.disjoint_left.mp hdisj hsj hp
+        · exact hptsA x hx' (Finset.mem_union_left _ hp)
         · exact hpen_nf1 (Finset.mem_union_left _ (Finset.mem_union_left _ hp))
         · exact hz_nf2 (Finset.mem_insert_of_mem (Finset.mem_union_left _ (Finset.mem_union_left _ hp)))
-        · exact hptsA x hx' (Finset.mem_union_left _ hp)
       have hcycE_disj : ∀ p ∈ cycE, c.color p.1 p.2 ∉ usedC := by
         intro p hp hu
-        simp only [cycE, List.mem_cons] at hp
-        rcases hp with rfl | rfl | rfl | hp'
-        · exact hcolB_not (Finset.mem_union_left _ (hcolB_eq ▸ hu))
-        · exact hc2_not (Finset.mem_insert_of_mem (Finset.mem_union_left _ hu))
-        · exact hc1_not (Finset.mem_insert_of_mem (Finset.mem_union_left _ hu))
+        rw [hcycE_eq, List.mem_append] at hp
+        rcases hp with hp' | hp'
         · exact hecA p hp' hu
+        · simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp'
+          rcases hp' with rfl | rfl | rfl
+          · exact hcolB_not (Finset.mem_union_left _ (hcolB_eq ▸ hu))
+          · exact hc2_not (Finset.mem_insert_of_mem (Finset.mem_union_left _ hu))
+          · rw [c.symm z sj] at hu
+            exact hc1_not (Finset.mem_insert_of_mem (Finset.mem_union_left _ hu))
       have hres'_disj : Disjoint res' placed' := by
         rw [Finset.disjoint_left]; intro x hx hp
         have hxs : x ≠ sj := (Finset.mem_erase.mp hx).1
@@ -1186,12 +1239,12 @@ theorem hasRainbow_2regular_ge_2e_sub_2 {n m t : ℕ} (c : BalancedColoring n m 
         rcases Finset.mem_union.mp hp with hp1 | hp2
         · exact Finset.disjoint_left.mp hdisj hxr hp1
         · have hxmem := List.mem_toFinset.mp hp2
-          simp only [cycV, List.mem_cons] at hxmem
-          rcases hxmem with rfl | rfl | rfl | hx'
+          simp only [cycV, List.mem_cons, List.mem_append, List.mem_nil_iff, or_false] at hxmem
+          rcases hxmem with rfl | hx' | rfl | rfl
           · exact hxs rfl
+          · exact hptsA x hx' (Finset.mem_union_right _ hxr)
           · exact hpen_nf1 (Finset.mem_union_left _ (Finset.mem_union_right _ hxr))
           · exact hz_nf2 (Finset.mem_insert_of_mem (Finset.mem_union_left _ (Finset.mem_union_right _ hxr)))
-          · exact hptsA x hx' (Finset.mem_union_right _ hxr)
       have hp'_sum : placed'.card + rest.sum = e := by
         have hdp : Disjoint placed cycV.toFinset := by
           rw [Finset.disjoint_left]; intro x hx1 hx2; exact hcycV_disj x (List.mem_toFinset.mp hx2) hx1
@@ -1206,37 +1259,25 @@ theorem hasRainbow_2regular_ge_2e_sub_2 {n m t : ℕ} (c : BalancedColoring n m 
         (subset_trans (Finset.erase_subset _ _) hres_sub)
         (by rw [Finset.card_erase_of_mem hsj, hres_card]; simp)
         hres'_disj hp'_sum hc'_sum with
-        ⟨vsR, esR, hndVR, hlenVR, hlenER, hVR_np, hER_in, hER_nc, hndCR⟩
-      refine ⟨cycV ++ vsR, cycE ++ esR, ?_, by simp [hcycV_len, hlenVR, hsum_eq],
-        by simp [hcycE_len, hlenER, hsum_eq], ?_, ?_, ?_, ?_⟩
-      · exact List.nodup_append.mpr ⟨hcycV_nd, hndVR, fun x hx1 y hx2 hxy => by
+        ⟨cycsR, hlenR, hndVR, hVR_np, hER_nc, hndCR⟩
+      refine ⟨cycV :: cycsR, by simp [hcycV_len, hlenR], ?_, ?_, ?_, ?_⟩
+      · simp only [List.flatten_cons]
+        exact List.nodup_append.mpr ⟨hcycV_nd, hndVR, fun x hx1 y hx2 hxy => by
           subst hxy; exact hVR_np x hx2 (Finset.mem_union_right _ (List.mem_toFinset.mpr hx1))⟩
-      · intro x hx; rcases List.mem_append.mp hx with h1 | h2
+      · intro x hx; simp only [List.flatten_cons, List.mem_append] at hx
+        rcases hx with h1 | h2
         · exact hcycV_disj x h1
         · exact fun hp => hVR_np x h2 (Finset.mem_union_left _ hp)
-      · intro p hp; rcases List.mem_append.mp hp with h1 | h2
-        · simp only [cycE, List.mem_cons] at h1
-          rcases h1 with rfl | rfl | rfl | hp'
-          · refine ⟨?_, by simp [cycV], hpen_ne_last.symm⟩
-            rcases List.mem_cons.mp hlastA with rfl | hl' <;> simp [cycV, *]
-          · exact ⟨by simp [cycV], by simp [cycV], hz_ne_pen.symm⟩
-          · exact ⟨by simp [cycV], by simp [cycV], hz_ne_sj.symm⟩
-          · rcases hesA p hp' with ⟨ha1, ha2, ha3⟩
-            have hmemV : ∀ x, x ∈ sj :: ptsA → x ∈ cycV := fun x hx => by
-              rcases List.mem_cons.mp hx with rfl | hx' <;> simp [cycV, *]
-            exact ⟨List.mem_append_left _ (hmemV _ ha1), List.mem_append_left _ (hmemV _ ha2), ha3⟩
-        · rcases hER_in p h2 with ⟨ha1, ha2, ha3⟩
-          exact ⟨List.mem_append_right _ ha1, List.mem_append_right _ ha2, ha3⟩
-      · intro p hp; rcases List.mem_append.mp hp with h1 | h2
+      · intro p hp; simp only [List.flatMap_cons, List.mem_append] at hp
+        rcases hp with h1 | h2
         · exact hcycE_disj p h1
         · exact fun hu => hER_nc p h2 (Finset.mem_union_left _ hu)
-      · rw [List.map_append]
+      · simp only [List.flatMap_cons, List.map_append]
         exact List.nodup_append.mpr ⟨hcycE_nd, hndCR, fun _ h1 _ h2 heq => by
           subst heq; rcases List.mem_map.mp h2 with ⟨p, hp, rfl⟩
           exact hER_nc p hp (Finset.mem_union_right _ (List.mem_toFinset.mpr h1))⟩
-  rcases hbuild ks S ∅ ∅ hlen (Subset.refl S) hScard (by simp) (by simp [he_def]) (by simp [he_def]) with
-    ⟨vs, es, h1, h2, h3, _, h4, _, h5⟩
-  exact ⟨vs, es, h1, h2, h3, h4, h5⟩
+  exact (hbuild ks S ∅ ∅ hlen (Subset.refl S) hScard (by simp) (by simp [he_def]) (by simp [he_def])).imp
+    fun cycs ⟨h1, h2, _, _, h5⟩ => ⟨h1, h2, h5⟩
 
 /-! ### 4. Theorem 2: Bounded-Degeneracy Linear Slack Color Theorem (`η = 1/2`) -/
 
@@ -3345,25 +3386,25 @@ theorem exists_good_closing_vertex_of_reverse_markov {n m t e : ℕ}
   exact ⟨v, x, hv_nV, hx_nV, hx_G.2.1, hcolB_eq ▸ hcolB_U, hx_G.2.2.1, hx_G.2.2.2.1,
     hcolB_eq ▸ hx_na.symm, hcolB_eq ▸ hx_nv.symm, hx_G.2.2.2.2⟩
 
-/-- Greedy rainbow path extension requiring ONLY `t ≥ 1` (helper for `hasRainbow_2regular_linear_t0`). -/
+/-- Greedy rainbow path extension requiring ONLY `t ≥ 1` (helper for `hasRainbow_2regular_linear_t0`
+and `hasRainbow_of_longEarDecomp`). -/
 private lemma embed_rainbow_path_ge1 {n m t e : ℕ} (c : BalancedColoring n m t)
     (he3 : 3 ≤ e) (hm : 2 * e - 2 ≤ m) (ht1 : 1 ≤ t) :
     ∀ (steps : ℕ) (start : Fin n) (forb : Finset (Fin n)) (usedC : Finset (Fin m)),
       start ∈ forb →
       forb.card + steps ≤ e - 2 →
       usedC.card + steps ≤ e - 3 →
-      ∃ (last : Fin n) (newV : List (Fin n)) (newE : List (Fin n × Fin n)),
-        newV.Nodup ∧ newV.length = steps ∧ newE.length = steps ∧
-        (last = start ∨ last ∈ newV) ∧
+      ∃ (newV : List (Fin n)),
+        newV.Nodup ∧ newV.length = steps ∧
         (∀ x ∈ newV, x ∉ forb) ∧
-        (∀ p ∈ newE, p.1 ∈ insert start newV.toFinset ∧ p.2 ∈ newV ∧ p.1 ≠ p.2) ∧
-        (∀ p ∈ newE, c.color p.1 p.2 ∉ usedC) ∧
-        (newE.map (fun p => c.color p.1 p.2)).Nodup := by
+        (∀ p ∈ pathEdges start newV, p.1 ≠ p.2) ∧
+        (∀ p ∈ pathEdges start newV, c.color p.1 p.2 ∉ usedC) ∧
+        ((pathEdges start newV).map (fun p => c.color p.1 p.2)).Nodup := by
   intro steps
   induction steps with
   | zero =>
     intro start _ _ _ _ _
-    exact ⟨start, [], [], by simp, rfl, rfl, Or.inl rfl, by simp, by simp, by simp, by simp⟩
+    exact ⟨[], by simp, rfl, by simp, by simp [pathEdges], by simp [pathEdges], by simp [pathEdges]⟩
   | succ s ih =>
     intro start forb usedC hstart hforb hused
     set availC := Finset.univ \ usedC
@@ -3398,30 +3439,25 @@ private lemma embed_rainbow_path_ge1 {n m t e : ℕ} (c : BalancedColoring n m t
       have := Finset.card_insert_of_notMem hcol_nu; omega
     rcases ih nxt (insert nxt forb) (insert col usedC)
         (Finset.mem_insert_self nxt forb) hforb' hused' with
-      ⟨last, newV, newE, hndV, hlenV, hlenE, hlast, hnewV, hnewE, hnewEC, hndC⟩
-    refine ⟨last, nxt :: newV, (start, nxt) :: newE, ?_, by simp [hlenV], by simp [hlenE],
-      ?_, ?_, ?_, ?_, ?_⟩
-    · refine List.nodup_cons.mpr ⟨fun hm => hnewV nxt hm (Finset.mem_insert_self nxt forb), hndV⟩
-    · rcases hlast with rfl | hm
-      · exact Or.inr (List.mem_cons_self ..)
-      · exact Or.inr (List.mem_cons_of_mem _ hm)
+      ⟨newV, hndV, hlenV, hnewV, hnewE, hnewEC, hndC⟩
+    refine ⟨nxt :: newV,
+      List.nodup_cons.mpr ⟨fun hm => hnewV nxt hm (Finset.mem_insert_self nxt forb), hndV⟩,
+      by simp [hlenV], ?_, ?_, ?_, ?_⟩
     · intro x hx; rcases List.mem_cons.mp hx with rfl | hm
       · exact hnxt_nf
       · exact fun hf => hnewV x hm (Finset.mem_insert_of_mem hf)
-    · intro p hp; rcases List.mem_cons.mp hp with rfl | hm
-      · exact ⟨Finset.mem_insert_self _ _, List.mem_cons_self .., hnxt_ne.symm⟩
-      · rcases hnewE p hm with ⟨hp1, hp2, hne⟩
-        refine ⟨?_, List.mem_cons_of_mem _ hp2, hne⟩
-        simp only [Finset.mem_insert, List.mem_toFinset, List.mem_cons] at hp1 ⊢
-        rcases hp1 with rfl | h1
-        · exact Or.inr (Or.inl rfl)
-        · exact Or.inr (Or.inr h1)
-    · intro p hp; rcases List.mem_cons.mp hp with rfl | hm
+    · intro p hp; simp only [pathEdges, List.mem_cons] at hp
+      rcases hp with rfl | hm
+      · exact hnxt_ne.symm
+      · exact hnewE p hm
+    · intro p hp; simp only [pathEdges, List.mem_cons] at hp
+      rcases hp with rfl | hm
       · exact hcol_eq ▸ hcol_nu
       · exact fun hc => hnewEC p hm (Finset.mem_insert_of_mem hc)
-    · refine List.nodup_cons.mpr ⟨fun hm => ?_, hndC⟩
+    · simp only [pathEdges, List.map_cons, List.nodup_cons]
+      refine ⟨fun hm => ?_, hndC⟩
       rcases List.mem_map.mp hm with ⟨p, hp, hpeq⟩
-      exact hnewEC p hp (by dsimp at hpeq; rw [hpeq, hcol_eq]; exact Finset.mem_insert_self col usedC)
+      exact hnewEC p hp (by rw [hpeq, hcol_eq]; exact Finset.mem_insert_self col usedC)
 
 /-- **Breakthrough 1 (All 2-Regular 2-Cores with LINEAR Threshold `t ≥ max 1 (2e - 4)`)**:
 Replaces the quadratic threshold `t ≥ e*(e - 2) + 1` of `hasRainbow_2regular_ge_2e_sub_2`
@@ -3430,10 +3466,10 @@ theorem hasRainbow_2regular_linear_t0 {n m t : ℕ} (c : BalancedColoring n m t)
     (hn : n = m * t + 1) (ks : List ℕ)
     (hne : ks ≠ []) (hlen : ∀ l ∈ ks, 3 ≤ l)
     (hm : 2 * ks.sum - 2 ≤ m) (ht : max 1 (2 * ks.sum - 4) ≤ t) :
-    ∃ (vs : List (Fin n)) (es : List (Fin n × Fin n)),
-      vs.Nodup ∧ vs.length = ks.sum ∧ es.length = ks.sum ∧
-      (∀ p ∈ es, p.1 ∈ vs ∧ p.2 ∈ vs ∧ p.1 ≠ p.2) ∧
-      (es.map (fun p => c.color p.1 p.2)).Nodup := by
+    ∃ cycs : List (List (Fin n)),
+      cycs.map List.length = ks ∧
+      cycs.flatten.Nodup ∧
+      ((cycs.flatMap cycleEdges).map (fun p => c.color p.1 p.2)).Nodup := by
   classical
   set e := ks.sum with he_def
   have he3 : 3 ≤ e := by
@@ -3449,17 +3485,17 @@ theorem hasRainbow_2regular_linear_t0 {n m t : ℕ} (c : BalancedColoring n m t)
       (∀ l ∈ rem, 3 ≤ l) →
       placed.card + rem.sum = e →
       usedC.card + rem.sum = e →
-      ∃ (vs : List (Fin n)) (es : List (Fin n × Fin n)),
-        vs.Nodup ∧ vs.length = rem.sum ∧ es.length = rem.sum ∧
-        (∀ x ∈ vs, x ∉ placed) ∧
-        (∀ p ∈ es, p.1 ∈ vs ∧ p.2 ∈ vs ∧ p.1 ≠ p.2) ∧
-        (∀ p ∈ es, c.color p.1 p.2 ∉ usedC) ∧
-        (es.map (fun p => c.color p.1 p.2)).Nodup := by
+      ∃ cycs : List (List (Fin n)),
+        cycs.map List.length = rem ∧
+        cycs.flatten.Nodup ∧
+        (∀ x ∈ cycs.flatten, x ∉ placed) ∧
+        (∀ p ∈ cycs.flatMap cycleEdges, c.color p.1 p.2 ∉ usedC) ∧
+        ((cycs.flatMap cycleEdges).map (fun p => c.color p.1 p.2)).Nodup := by
     intro rem
     induction rem with
     | nil =>
       intro _ _ _ _ _
-      exact ⟨[], [], by simp, rfl, rfl, by simp, by simp, by simp, by simp⟩
+      exact ⟨[], rfl, by simp, by simp, by simp, by simp⟩
     | cons kj rest ih =>
       intro placed usedC hrem hp_sum hc_sum
       have hkj3 : 3 ≤ kj := hrem kj (by simp)
@@ -3481,7 +3517,10 @@ theorem hasRainbow_2regular_linear_t0 {n m t : ℕ} (c : BalancedColoring n m t)
       have hforb0_le : forb0.card + (kj - 3) ≤ e - 2 := by omega
       have hc0_le : usedC.card + (kj - 3) ≤ e - 3 := by omega
       rcases hstep_path (kj - 3) sj forb0 usedC (Finset.mem_insert_self sj placed) hforb0_le hc0_le with
-        ⟨last, ptsA, esA, hndA, hlenA, helA, hlastA, hptsA, hesA, hecA, hndcA⟩
+        ⟨ptsA, hndA, hlenA, hptsA, _, hecA, hndcA⟩
+      set esA := pathEdges sj ptsA
+      set last := (sj :: ptsA).getLast (by simp)
+      have helA : esA.length = kj - 3 := by rw [pathEdges_length, hlenA]
       set forb1 := forb0 ∪ ptsA.toFinset
       set usedC1 := usedC ∪ (esA.map (fun p => c.color p.1 p.2)).toFinset
       have hforb1_card : forb1.card ≤ e - 2 := by
@@ -3504,52 +3543,64 @@ theorem hasRainbow_2regular_linear_t0 {n m t : ℕ} (c : BalancedColoring n m t)
         ⟨pen, z, hpen_nf1, hz_nf1, hz_ne_pen, hc1_U, hc2_U, hc3_U, hc12, hc13, hc23⟩
       have hpen_ne_sj : pen ≠ sj := fun h => hpen_nf1 (Finset.mem_union_left _ (h ▸ Finset.mem_insert_self sj placed))
       have hz_ne_sj : z ≠ sj := fun h => hz_nf1 (Finset.mem_union_left _ (h ▸ Finset.mem_insert_self sj placed))
-      have hpen_ne_last : pen ≠ last := by
-        rcases hlastA with rfl | hml
-        · exact hpen_ne_sj
-        · exact fun h => hpen_nf1 (Finset.mem_union_right _ (List.mem_toFinset.mpr (h ▸ hml)))
-      set cycV := sj :: pen :: z :: ptsA
-      set cycE := (last, pen) :: (pen, z) :: (sj, z) :: esA
+      set cycV := sj :: (ptsA ++ [pen, z])
+      set cycE := cycleEdges cycV
+      have hcycE_eq : cycE = esA ++ [(last, pen), (pen, z), (z, sj)] :=
+        cycleEdges_build sj pen z ptsA
       set placed' := placed ∪ cycV.toFinset
       set usedC' := usedC ∪ (cycE.map (fun p => c.color p.1 p.2)).toFinset
       have hcycV_nd : cycV.Nodup := by
-        refine List.nodup_cons.mpr ⟨?_, List.nodup_cons.mpr ⟨?_, List.nodup_cons.mpr ⟨?_, hndA⟩⟩⟩
-        · simp only [List.mem_cons]; push Not
-          exact ⟨hpen_ne_sj.symm, hz_ne_sj.symm, fun hm => hptsA sj hm (Finset.mem_insert_self sj placed)⟩
-        · simp only [List.mem_cons]; push Not
-          exact ⟨hz_ne_pen.symm, fun hm => hpen_nf1 (Finset.mem_union_right _ (List.mem_toFinset.mpr hm))⟩
-        · exact fun hm => hz_nf1 (Finset.mem_union_right _ (List.mem_toFinset.mpr hm))
+        refine List.nodup_cons.mpr ⟨?_, List.nodup_append.mpr ⟨hndA, ?_, ?_⟩⟩
+        · intro hm
+          rcases List.mem_append.mp hm with h1 | h2
+          · exact hptsA sj h1 (Finset.mem_insert_self sj placed)
+          · simp only [List.mem_cons, List.mem_nil_iff, or_false] at h2
+            rcases h2 with rfl | rfl
+            · exact hpen_ne_sj rfl
+            · exact hz_ne_sj rfl
+        · simp [hz_ne_pen.symm]
+        · intro x hx y hy hxy; subst hxy
+          simp only [List.mem_cons, List.mem_nil_iff, or_false] at hy
+          rcases hy with rfl | rfl
+          · exact hpen_nf1 (Finset.mem_union_right _ (List.mem_toFinset.mpr hx))
+          · exact hz_nf1 (Finset.mem_union_right _ (List.mem_toFinset.mpr hx))
       have hc1_nu1 : c.color last pen ∉ usedC1 := (Finset.mem_sdiff.mp hc1_U).2
       have hc2_nu1 : c.color sj z ∉ usedC1 := (Finset.mem_sdiff.mp hc2_U).2
       have hc3_nu1 : c.color pen z ∉ usedC1 := (Finset.mem_sdiff.mp hc3_U).2
       have hcycE_nd : (cycE.map (fun p => c.color p.1 p.2)).Nodup := by
-        simp only [cycE, List.map_cons, List.nodup_cons, List.mem_cons]
-        refine ⟨?_, ?_, ?_, hndcA⟩
-        · push Not
-          exact ⟨hc13, hc12, fun hm => hc1_nu1 (Finset.mem_union_right _ (List.mem_toFinset.mpr hm))⟩
-        · push Not
-          exact ⟨hc23.symm, fun hm => hc3_nu1 (Finset.mem_union_right _ (List.mem_toFinset.mpr hm))⟩
-        · exact fun hm => hc2_nu1 (Finset.mem_union_right _ (List.mem_toFinset.mpr hm))
+        rw [hcycE_eq, List.map_append, List.nodup_append]
+        refine ⟨hndcA, ?_, ?_⟩
+        · simp only [List.map_cons, List.map_nil, c.symm z sj, List.nodup_cons, List.mem_cons,
+            List.not_mem_nil, or_false, List.nodup_nil, and_true]
+          exact ⟨by push Not; exact ⟨hc13, hc12⟩, by simp [hc23.symm]⟩
+        · intro col1 hc1 col2 hc2 heq; subst heq
+          simp only [List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] at hc2
+          rcases hc2 with he1 | he2 | he3
+          · exact hc1_nu1 (Finset.mem_union_right _ (List.mem_toFinset.mpr (he1 ▸ hc1)))
+          · exact hc3_nu1 (Finset.mem_union_right _ (List.mem_toFinset.mpr (he2 ▸ hc1)))
+          · rw [c.symm z sj] at he3
+            exact hc2_nu1 (Finset.mem_union_right _ (List.mem_toFinset.mpr (he3 ▸ hc1)))
       have hcycV_disj : ∀ x ∈ cycV, x ∉ placed := by
-        intro x hx; simp only [cycV, List.mem_cons] at hx
-        rcases hx with rfl | rfl | rfl | hm
+        intro x hx; simp only [cycV, List.mem_cons, List.mem_append, List.mem_nil_iff, or_false] at hx
+        rcases hx with rfl | hm | rfl | rfl
         · exact hsj_np
+        · exact fun h => hptsA x hm (Finset.mem_insert_of_mem h)
         · exact fun h => hpen_nf1 (Finset.mem_union_left _ (Finset.mem_insert_of_mem h))
         · exact fun h => hz_nf1 (Finset.mem_union_left _ (Finset.mem_insert_of_mem h))
-        · exact fun h => hptsA x hm (Finset.mem_insert_of_mem h)
       have hcycE_nc : ∀ p ∈ cycE, c.color p.1 p.2 ∉ usedC := by
-        intro p hp; simp only [cycE, List.mem_cons] at hp
-        rcases hp with rfl | rfl | rfl | hm
-        · exact fun h => hc1_nu1 (Finset.mem_union_left _ h)
-        · exact fun h => hc3_nu1 (Finset.mem_union_left _ h)
-        · exact fun h => hc2_nu1 (Finset.mem_union_left _ h)
+        intro p hp; rw [hcycE_eq, List.mem_append] at hp
+        rcases hp with hm | hp'
         · exact hecA p hm
+        · simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp'
+          rcases hp' with rfl | rfl | rfl
+          · exact fun h => hc1_nu1 (Finset.mem_union_left _ h)
+          · exact fun h => hc3_nu1 (Finset.mem_union_left _ h)
+          · exact fun h => hc2_nu1 (Finset.mem_union_left _ (c.symm z sj ▸ h))
       have hcycV_len : cycV.length = kj := by
-        change (sj :: pen :: z :: ptsA).length = kj
-        simp only [List.length_cons, hlenA]; exact Nat.sub_add_cancel hkj3
+        change (sj :: (ptsA ++ [pen, z])).length = kj
+        simp only [List.length_cons, List.length_append, List.length_nil, hlenA]; omega
       have hcycE_len : cycE.length = kj := by
-        change ((last, pen) :: (pen, z) :: (sj, z) :: esA).length = kj
-        simp only [List.length_cons, helA]; exact Nat.sub_add_cancel hkj3
+        rw [hcycE_eq, List.length_append, helA]; simp only [List.length_cons, List.length_nil]; omega
       have hp_sum' : placed'.card + rest.sum = e := by
         have hd : Disjoint placed cycV.toFinset := by
           rw [Finset.disjoint_left]; intro x hx1 hx2
@@ -3568,43 +3619,588 @@ theorem hasRainbow_2regular_linear_t0 {n m t : ℕ} (c : BalancedColoring n m t)
           List.length_map, hcycE_len, add_assoc, ← hsum_eq]
         exact hc_sum
       rcases ih placed' usedC' hrest3 hp_sum' hc_sum' with
-        ⟨vsR, esR, hndVR, hlenVR, hlenER, hdisjVR, heR, hecR, hndcR⟩
-      refine ⟨cycV ++ vsR, cycE ++ esR, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · rw [List.nodup_append]
+        ⟨cycsR, hlenR, hndVR, hdisjVR, hecR, hndcR⟩
+      refine ⟨cycV :: cycsR, by simp [hcycV_len, hlenR], ?_, ?_, ?_, ?_⟩
+      · simp only [List.flatten_cons, List.nodup_append]
         exact ⟨hcycV_nd, hndVR, fun x hx1 y hx2 hxy =>
           hdisjVR y hx2 (Finset.mem_union_right _ (List.mem_toFinset.mpr (hxy ▸ hx1)))⟩
-      · rw [List.length_append, hcycV_len, hlenVR, hsum_eq]
-      · rw [List.length_append, hcycE_len, hlenER, hsum_eq]
-      · intro x hx; rcases List.mem_append.mp hx with h1 | h2
+      · intro x hx; simp only [List.flatten_cons, List.mem_append] at hx
+        rcases hx with h1 | h2
         · exact hcycV_disj x h1
         · exact fun hp => hdisjVR x h2 (Finset.mem_union_left _ hp)
-      · intro p hp; rcases List.mem_append.mp hp with h1 | h2
-        · simp only [cycE, List.mem_cons] at h1
-          rcases h1 with rfl | rfl | rfl | hm
-          · refine ⟨List.mem_append_left _ ?_, List.mem_append_left _ (by simp [cycV]), hpen_ne_last.symm⟩
-            rcases hlastA with rfl | hml
-            · simp [cycV]
-            · simp [cycV, hml]
-          · exact ⟨List.mem_append_left _ (by simp [cycV]), List.mem_append_left _ (by simp [cycV]), hz_ne_pen.symm⟩
-          · exact ⟨List.mem_append_left _ (by simp [cycV]), List.mem_append_left _ (by simp [cycV]), hz_ne_sj.symm⟩
-          · rcases hesA p hm with ⟨hp1, hp2, hpne⟩
-            refine ⟨List.mem_append_left _ ?_, List.mem_append_left _ (by simp [cycV, hp2]), hpne⟩
-            simp only [Finset.mem_insert, List.mem_toFinset] at hp1
-            rcases hp1 with rfl | h1'
-            · simp [cycV]
-            · simp [cycV, h1']
-        · rcases heR p h2 with ⟨hp1, hp2, hpne⟩
-          exact ⟨List.mem_append_right _ hp1, List.mem_append_right _ hp2, hpne⟩
-      · intro p hp; rcases List.mem_append.mp hp with h1 | h2
+      · intro p hp; simp only [List.flatMap_cons, List.mem_append] at hp
+        rcases hp with h1 | h2
         · exact hcycE_nc p h1
         · exact fun hc => hecR p h2 (Finset.mem_union_left _ hc)
-      · rw [List.map_append, List.nodup_append]
+      · simp only [List.flatMap_cons, List.map_append, List.nodup_append]
         refine ⟨hcycE_nd, hndcR, fun col1 hc1 col2 hc2 heq => ?_⟩
         rcases List.mem_map.mp hc2 with ⟨p, hp, hpeq⟩
         exact hecR p hp (Finset.mem_union_right _ (List.mem_toFinset.mpr (hpeq.trans heq.symm ▸ hc1)))
-  rcases hbuild ks ∅ ∅ hlen (by simp [he_def]) (by simp [he_def]) with
-    ⟨vs, es, hndV, hlenV, hlenE, _, hes, _, hndC⟩
-  exact ⟨vs, es, hndV, hlenV, hlenE, hes, hndC⟩
+  exact (hbuild ks ∅ ∅ hlen (by simp [he_def]) (by simp [he_def])).imp
+    fun cycs ⟨h1, h2, _, _, h5⟩ => ⟨h1, h2, h5⟩
+
+/-- Inductive length-`≥ 3` ear decomposition of a finite simple graph `H` (covers all
+2-regular graphs, cacti, ladders `P_ℓ □ K_2`, Domino, `C_{≥4}`-books, and `(≥3)`-subdivisions).
+Every step adds either a disjoint cycle of length `≥ 3` (`addCycle`) or an open/closed ear of
+length `≥ 3` between already-placed vertices `a, b ∈ V` (`addEar`, allowing `a = b`). -/
+inductive LongEarDecomp {k : ℕ} (H : SimpleGraph (Fin k)) :
+    Finset (Fin k) → Finset (Sym2 (Fin k)) → Prop where
+  | empty : LongEarDecomp H ∅ ∅
+  | addCycle {V : Finset (Fin k)} {E : Finset (Sym2 (Fin k))}
+      (hprev : LongEarDecomp H V E)
+      (a : Fin k) (mid : List (Fin k))
+      (ha : a ∉ V) (hmid_nd : mid.Nodup) (hmid_len : 2 ≤ mid.length)
+      (hmid_disj : ∀ x ∈ mid, x ∉ insert a V)
+      (hE_disj : ∀ p ∈ cycleEdges (a :: mid), s(p.1, p.2) ∉ E)
+      (hE_sub : ∀ p ∈ cycleEdges (a :: mid), H.Adj p.1 p.2) :
+      LongEarDecomp H (insert a V ∪ mid.toFinset)
+        (E ∪ ((cycleEdges (a :: mid)).map (fun p => s(p.1, p.2))).toFinset)
+  | addEar {V : Finset (Fin k)} {E : Finset (Sym2 (Fin k))}
+      (hprev : LongEarDecomp H V E)
+      (a b : Fin k) (mid : List (Fin k))
+      (ha : a ∈ V) (hb : b ∈ V) (hmid_nd : mid.Nodup) (hmid_len : 2 ≤ mid.length)
+      (hmid_disj : ∀ x ∈ mid, x ∉ V)
+      (hE_disj : ∀ p ∈ pathEdges b (mid ++ [a]), s(p.1, p.2) ∉ E)
+      (hE_sub : ∀ p ∈ pathEdges b (mid ++ [a]), H.Adj p.1 p.2) :
+      LongEarDecomp H (V ∪ mid.toFinset)
+        (E ∪ ((pathEdges b (mid ++ [a])).map (fun p => s(p.1, p.2))).toFinset)
+
+lemma pathEdges_mem_pair {n : ℕ} (a : Fin n) (xs : List (Fin n)) :
+    ∀ p ∈ pathEdges a xs, p.1 ∈ a :: xs ∧ p.2 ∈ xs := by
+  induction xs generalizing a with
+  | nil => simp [pathEdges]
+  | cons b rest ih =>
+    intro p hp
+    rcases List.mem_cons.mp hp with rfl | hp'
+    · exact ⟨by simp, by simp⟩
+    · rcases ih b p hp' with ⟨h1, h2⟩
+      exact ⟨List.mem_cons_of_mem a h1, List.mem_cons_of_mem b h2⟩
+
+private lemma pathEdges_sym2_nodup_fresh {k : ℕ} (b : Fin k) (xs : List (Fin k))
+    (hnd : xs.Nodup) (hb : b ∉ xs) :
+    ((pathEdges b xs).map (fun p => s(p.1, p.2))).Nodup := by
+  induction xs generalizing b with
+  | nil => simp [pathEdges]
+  | cons u rest ih =>
+    have hnd_r := (List.nodup_cons.mp hnd).2
+    have hu_nr := (List.nodup_cons.mp hnd).1
+    have hbu : b ≠ u := fun h => hb (h ▸ List.mem_cons_self ..)
+    have hbr : b ∉ rest := fun h => hb (List.mem_cons_of_mem u h)
+    simp only [pathEdges, List.map_cons, List.nodup_cons]
+    refine ⟨?_, ih u hnd_r hu_nr⟩
+    intro hmem
+    rcases List.mem_map.mp hmem with ⟨p, hp, hpeq⟩
+    rcases pathEdges_mem_pair u rest p hp with ⟨hp1, hp2⟩
+    rcases Sym2.eq_iff.mp hpeq with ⟨h1, _⟩ | ⟨_, h2⟩
+    · exact hb (by rcases List.mem_cons.mp (h1 ▸ hp1) with rfl | hr
+                   · exact List.mem_cons_self ..
+                   · exact List.mem_cons_of_mem u hr)
+    · exact hbr (h2 ▸ hp2)
+
+private lemma pathEdges_ear_sym2_nodup {k : ℕ} (a b : Fin k) (mid : List (Fin k))
+    (hnd : mid.Nodup) (hlen : 2 ≤ mid.length) (hnot : ∀ x ∈ mid, x ≠ a ∧ x ≠ b) :
+    ((pathEdges b (mid ++ [a])).map (fun p => s(p.1, p.2))).Nodup := by
+  have hmid_ne : mid ≠ [] := by intro h; rw [h] at hlen; simp at hlen
+  have hb_nm : b ∉ mid := fun hm => (hnot b hm).2 rfl
+  have ha_nm : a ∉ mid := fun hm => (hnot a hm).1 rfl
+  rw [pathEdges_append, pathEdges, pathEdges, List.map_append, List.nodup_append]
+  refine ⟨pathEdges_sym2_nodup_fresh b mid hnd hb_nm, by simp, ?_⟩
+  intro e1 he1 e2 he2 heq
+  simp only [List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] at he2
+  subst he2; subst heq
+  rcases List.mem_map.mp he1 with ⟨p, hp, hpeq⟩
+  set last := (b :: mid).getLast (by simp)
+  have hlast_eq : last = mid.getLast hmid_ne := by
+    simp [last, List.getLast_cons hmid_ne]
+  have hlast_in_mid : last ∈ mid := hlast_eq ▸ List.getLast_mem hmid_ne
+  rcases pathEdges_mem_pair b mid p hp with ⟨hp1, hp2⟩
+  rcases Sym2.eq_iff.mp hpeq with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · exact ha_nm (h2 ▸ hp2)
+  · -- p.1 = a and p.2 = last; so p.1 ∈ b :: mid forces a = b
+    have hab : a = b := by
+      rcases List.mem_cons.mp (h1 ▸ hp1) with rfl | hm
+      · rfl
+      · exact (ha_nm hm).elim
+    -- Now p = (b, last) ∈ pathEdges b mid; since mid.Nodup, first edge is (b, mid.head)
+    cases mid with
+    | nil => exact (hmid_ne rfl).elim
+    | cons u rest =>
+      have hrest_ne : rest ≠ [] := by
+        intro h; rw [h] at hlen; simp at hlen
+      have hu_nr := (List.nodup_cons.mp hnd).1
+      have hlast_rest : last ∈ rest := by
+        rw [hlast_eq, List.getLast_cons hrest_ne]; exact List.getLast_mem hrest_ne
+      simp only [pathEdges, List.mem_cons] at hp
+      rcases hp with rfl | hp'
+      · dsimp at h2; exact hu_nr (h2 ▸ hlast_rest)
+      · rcases pathEdges_mem_pair u rest p hp' with ⟨hq1, _⟩
+        have hb_ur : b ∈ u :: rest := (hab ▸ h1) ▸ hq1
+        exact hb_nm hb_ur
+
+private lemma LongEarDecomp_card_le {k : ℕ} {H : SimpleGraph (Fin k)}
+    {V : Finset (Fin k)} {E : Finset (Sym2 (Fin k))}
+    (hd : LongEarDecomp H V E) : V.card ≤ E.card := by
+  induction hd with
+  | empty => simp
+  | @addCycle V0 E0 _ a mid ha hnd hlen hdisj hEd _ ih =>
+    have hV : (insert a V0 ∪ mid.toFinset).card = V0.card + 1 + mid.length := by
+      have hd_m : Disjoint (insert a V0) mid.toFinset := by
+        rw [Finset.disjoint_left]; intro x h1 h2; exact hdisj x (List.mem_toFinset.mp h2) h1
+      rw [Finset.card_union_of_disjoint hd_m, Finset.card_insert_of_notMem ha, List.toFinset_card_of_nodup hnd]
+    have hE_nd : ((cycleEdges (a :: mid)).map (fun p => s(p.1, p.2))).Nodup :=
+      pathEdges_ear_sym2_nodup a a mid hnd hlen fun x hx =>
+        ⟨fun h => hdisj x hx (h ▸ Finset.mem_insert_self a V0),
+         fun h => hdisj x hx (h ▸ Finset.mem_insert_self a V0)⟩
+    have hE_disj : Disjoint E0 ((cycleEdges (a :: mid)).map (fun p => s(p.1, p.2))).toFinset := by
+      rw [Finset.disjoint_left]; intro e he1 he2
+      rcases List.mem_map.mp (List.mem_toFinset.mp he2) with ⟨p, hp, rfl⟩
+      exact hEd p hp he1
+    have hE_card : (E0 ∪ ((cycleEdges (a :: mid)).map (fun p => s(p.1, p.2))).toFinset).card =
+        E0.card + (mid.length + 1) := by
+      rw [Finset.card_union_of_disjoint hE_disj, List.toFinset_card_of_nodup hE_nd, List.length_map]
+      simp [cycleEdges, pathEdges_length]
+    omega
+  | @addEar V0 E0 _ a b mid ha hb hnd hlen hdisj hEd _ ih =>
+    have hV : (V0 ∪ mid.toFinset).card = V0.card + mid.length := by
+      have hd_m : Disjoint V0 mid.toFinset := by
+        rw [Finset.disjoint_left]; intro x h1 h2; exact hdisj x (List.mem_toFinset.mp h2) h1
+      rw [Finset.card_union_of_disjoint hd_m, List.toFinset_card_of_nodup hnd]
+    have hE_nd : ((pathEdges b (mid ++ [a])).map (fun p => s(p.1, p.2))).Nodup :=
+      pathEdges_ear_sym2_nodup a b mid hnd hlen fun x hx =>
+        ⟨fun h => hdisj x hx (h ▸ ha), fun h => hdisj x hx (h ▸ hb)⟩
+    have hE_disj : Disjoint E0 ((pathEdges b (mid ++ [a])).map (fun p => s(p.1, p.2))).toFinset := by
+      rw [Finset.disjoint_left]; intro e he1 he2
+      rcases List.mem_map.mp (List.mem_toFinset.mp he2) with ⟨p, hp, rfl⟩
+      exact hEd p hp he1
+    have hE_card : (E0 ∪ ((pathEdges b (mid ++ [a])).map (fun p => s(p.1, p.2))).toFinset).card =
+        E0.card + (mid.length + 1) := by
+      rw [Finset.card_union_of_disjoint hE_disj, List.toFinset_card_of_nodup hE_nd, List.length_map,
+        pathEdges_length, List.length_append]
+      simp
+    omega
+
+private lemma LongEarDecomp_subset {k : ℕ} {H : SimpleGraph (Fin k)} [DecidableRel H.Adj]
+    {V : Finset (Fin k)} {E : Finset (Sym2 (Fin k))}
+    (hd : LongEarDecomp H V E) : E ⊆ H.edgeFinset := by
+  induction hd with
+  | empty => exact Finset.empty_subset _
+  | addCycle _ a mid _ _ _ _ _ hsub ih =>
+    refine Finset.union_subset ih fun e he => ?_
+    rcases List.mem_map.mp (List.mem_toFinset.mp he) with ⟨p, hp, rfl⟩
+    exact SimpleGraph.mem_edgeFinset.mpr (hsub p hp)
+  | addEar _ a b mid _ _ _ _ _ _ hsub ih =>
+    refine Finset.union_subset ih fun e he => ?_
+    rcases List.mem_map.mp (List.mem_toFinset.mp he) with ⟨p, hp, rfl⟩
+    exact SimpleGraph.mem_edgeFinset.mpr (hsub p hp)
+
+private lemma pathEdges_map_pair {k n : ℕ} (f : Fin k → Fin n) (a : Fin k) (xs : List (Fin k)) :
+    (pathEdges a xs).map (fun p => (f p.1, f p.2)) = pathEdges (f a) (xs.map f) := by
+  induction xs generalizing a with
+  | nil => rfl
+  | cons b rest ih => simp [pathEdges, ih b]
+
+/-- Shared step for both `addEar` and `addCycle`: embeds the internal vertices `mid` of a
+length-`≥ 3` ear from `b ∈ V` to `a ∈ V` (possibly `a = b`) avoiding `V.image f` and `usedC`. -/
+private lemma embed_rainbow_ear_step {n m t k e : ℕ}
+    (c : BalancedColoring n m t) (hn : n = m * t + 1)
+    (he3 : 3 ≤ e) (hm : 2 * e - 2 ≤ m) (ht : max 1 (2 * e - 4) ≤ t)
+    (V : Finset (Fin k)) (E : Finset (Sym2 (Fin k)))
+    (f : Fin k → Fin n)
+    (hinj : Set.InjOn f (V : Set (Fin k)))
+    (hrain : ∀ e₁ ∈ E, ∀ e₂ ∈ E,
+      Sym2.lift ⟨fun u v => c.color (f u) (f v), fun _ _ => c.symm _ _⟩ e₁ =
+      Sym2.lift ⟨fun u v => c.color (f u) (f v), fun _ _ => c.symm _ _⟩ e₂ → e₁ = e₂)
+    (a b : Fin k) (mid : List (Fin k))
+    (ha : a ∈ V) (hb : b ∈ V)
+    (hmid_nd : mid.Nodup) (hmid_len : 2 ≤ mid.length)
+    (hmid_disj : ∀ x ∈ mid, x ∉ V)
+    (hV_bound : V.card + (mid.length - 2) ≤ e - 2)
+    (hE_bound : E.card + (mid.length - 2) ≤ e - 3)
+    (hE_in_V : ∀ ed ∈ E, ∀ x ∈ ed, x ∈ V)
+    (_hE_disj : ∀ p ∈ pathEdges b (mid ++ [a]), s(p.1, p.2) ∉ E) :
+    ∃ f' : Fin k → Fin n,
+      Set.InjOn f' ((V ∪ mid.toFinset : Finset (Fin k)) : Set (Fin k)) ∧
+      (∀ e₁ ∈ E ∪ ((pathEdges b (mid ++ [a])).map (fun p => s(p.1, p.2))).toFinset,
+       ∀ e₂ ∈ E ∪ ((pathEdges b (mid ++ [a])).map (fun p => s(p.1, p.2))).toFinset,
+        Sym2.lift ⟨fun u v => c.color (f' u) (f' v), fun _ _ => c.symm _ _⟩ e₁ =
+        Sym2.lift ⟨fun u v => c.color (f' u) (f' v), fun _ _ => c.symm _ _⟩ e₂ → e₁ = e₂) := by
+  classical
+  have ht1 : 1 ≤ t := le_trans (le_max_left _ _) ht
+  set prefK := mid.take (mid.length - 2)
+  set tailK := mid.drop (mid.length - 2)
+  have hmid_split : mid = prefK ++ tailK := (List.take_append_drop _ _).symm
+  have hpref_len : prefK.length = mid.length - 2 := by simp [prefK]
+  have htail_len : tailK.length = 2 := by simp [tailK]; omega
+  have htail_cases : ∃ penK zK : Fin k, tailK = [penK, zK] := by
+    match tailK with
+    | [x, y] => exact ⟨x, y, rfl⟩
+    | [] => simp at htail_len
+    | [_] => simp at htail_len
+    | _ :: _ :: _ :: _ => simp at htail_len
+  rcases htail_cases with ⟨penK, zK, htail_eq⟩
+  have hmid_eq : mid = prefK ++ [penK, zK] := by rw [hmid_split, htail_eq]
+  have hmid_nd' : (prefK ++ [penK, zK]).Nodup := hmid_eq ▸ hmid_nd
+  have hpref_nd : prefK.Nodup := (List.nodup_append.mp hmid_nd').1
+  have hpen_ne_z : penK ≠ zK := by
+    have := (List.nodup_append.mp hmid_nd').2.1; simp at this; exact this
+  have hpen_np : penK ∉ prefK := fun h =>
+    (List.nodup_append.mp hmid_nd').2.2 penK h penK (by simp) rfl
+  have hz_np : zK ∉ prefK := fun h =>
+    (List.nodup_append.mp hmid_nd').2.2 zK h zK (by simp) rfl
+  let ec : Sym2 (Fin k) → Fin m := Sym2.lift ⟨fun u v => c.color (f u) (f v), fun _ _ => c.symm _ _⟩
+  set usedV := V.image f
+  set usedC := E.image ec
+  have husedV_le : usedV.card + (mid.length - 2) ≤ e - 2 :=
+    le_trans (Nat.add_le_add_right Finset.card_image_le _) hV_bound
+  have husedC_le : usedC.card + (mid.length - 2) ≤ e - 3 :=
+    le_trans (Nat.add_le_add_right Finset.card_image_le _) hE_bound
+  rcases embed_rainbow_path_ge1 c he3 hm ht1 (mid.length - 2) (f b) usedV usedC
+      (Finset.mem_image_of_mem f hb) husedV_le husedC_le with
+    ⟨ptsN, hptsN_nd, hptsN_len, hptsN_disj, _, hptsN_nc, hptsN_cnd⟩
+  set esN := pathEdges (f b) ptsN
+  set lastN := (f b :: ptsN).getLast (by simp)
+  set forb1 := usedV ∪ ptsN.toFinset
+  set usedC1 := usedC ∪ (esN.map (fun p => c.color p.1 p.2)).toFinset
+  have hforb1_le : forb1.card ≤ e - 2 := by
+    calc forb1.card ≤ usedV.card + ptsN.toFinset.card := Finset.card_union_le _ _
+      _ = usedV.card + (mid.length - 2) := by rw [List.toFinset_card_of_nodup hptsN_nd, hptsN_len]
+      _ ≤ e - 2 := husedV_le
+  have husedC1_le : usedC1.card ≤ e - 3 := by
+    calc usedC1.card ≤ usedC.card + (esN.map (fun p => c.color p.1 p.2)).toFinset.card := Finset.card_union_le _ _
+      _ ≤ usedC.card + (esN.map (fun p => c.color p.1 p.2)).length := Nat.add_le_add_left (List.toFinset_card_le _) _
+      _ = usedC.card + (mid.length - 2) := by rw [List.length_map, pathEdges_length, hptsN_len]
+      _ ≤ e - 3 := husedC_le
+  set U := Finset.univ \ usedC1
+  have hU_card : m - (e - 3) ≤ U.card := by
+    have h := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ usedC1)
+    rw [Finset.card_univ, Fintype.card_fin] at h
+    change U.card + usedC1.card = m at h
+    omega
+  rcases exists_good_closing_vertex_of_reverse_markov c hn he3 hm ht U hU_card forb1 hforb1_le (f a) lastN
+      (Finset.mem_union_left _ (Finset.mem_image_of_mem f ha)) with
+    ⟨penN, zN, hpen_nf1, hz_nf1, hz_ne_pen, hc1_U, hc2_U, hc3_U, hc12, hc13, hc23⟩
+  -- Define f' mapping prefK -> ptsN, penK -> penN, zK -> zN, and unchanged elsewhere
+  let f' : Fin k → Fin n := fun x =>
+    if hx : x ∈ prefK then ptsN.get ⟨prefK.idxOf x, by
+      rw [hptsN_len, ← hpref_len]; exact List.idxOf_lt_length_of_mem hx⟩
+    else if x = penK then penN
+    else if x = zK then zN
+    else f x
+  have hf'_V : ∀ x ∈ V, f' x = f x := fun x hx => by
+    have h1 : x ∉ prefK := fun hp => hmid_disj x (hmid_eq ▸ List.mem_append_left _ hp) hx
+    have h2 : x ≠ penK := fun he => hmid_disj penK (hmid_eq ▸ List.mem_append_right _ (by simp)) (he ▸ hx)
+    have h3 : x ≠ zK := fun he => hmid_disj zK (hmid_eq ▸ List.mem_append_right _ (by simp)) (he ▸ hx)
+    simp [f', h1, h2, h3]
+  have hf'_pen : f' penK = penN := by simp [f', hpen_np]
+  have hf'_z : f' zK = zN := by simp [f', hz_np, hpen_ne_z.symm]
+  have hf'_pref_map : prefK.map f' = ptsN := by
+    apply List.ext_get
+    · rw [List.length_map, hpref_len, hptsN_len]
+    · intro i h1 h2
+      have hi_p : i < prefK.length := by rw [← List.length_map f']; exact h1
+      have hmem : prefK.get ⟨i, hi_p⟩ ∈ prefK := List.get_mem _ _
+      simp only [List.get_eq_getElem, List.getElem_map, f']
+      rw [dif_pos (List.getElem_mem hi_p)]
+      have hidx : prefK.idxOf prefK[i] = i := List.Nodup.idxOf_getElem hpref_nd i hi_p
+      simp only [hidx]
+  have hf'_pref_mem : ∀ x ∈ prefK, f' x ∈ ptsN := fun x hx => by
+    rw [← hf'_pref_map]; exact List.mem_map_of_mem hx
+  have hf'_pref_inj : ∀ x ∈ prefK, ∀ y ∈ prefK, f' x = f' y → x = y := fun x hx y hy he => by
+    have hget : ∀ z (hz : z ∈ prefK), f' z = ptsN.get ⟨prefK.idxOf z, by rw [hptsN_len, ← hpref_len]; exact List.idxOf_lt_length_of_mem hz⟩ :=
+      fun z hz => by simp [f', hz]
+    rw [hget x hx, hget y hy] at he
+    have hidx : prefK.idxOf x = prefK.idxOf y :=
+      congrArg Fin.val ((List.nodup_iff_injective_get.mp hptsN_nd) he)
+    have hx_lt := List.idxOf_lt_length_of_mem hx
+    have hy_lt := List.idxOf_lt_length_of_mem hy
+    calc x = prefK[prefK.idxOf x]'hx_lt := (List.getElem_idxOf hx_lt).symm
+      _ = prefK[prefK.idxOf y]'hy_lt := by simp [hidx]
+      _ = y := List.getElem_idxOf hy_lt
+  have hmid_img : ∀ x ∈ mid, f' x ∉ usedV := fun x hx => by
+    rw [hmid_eq, List.mem_append] at hx
+    rcases hx with hp | ht
+    · exact hptsN_disj _ (hf'_pref_mem x hp)
+    · simp only [List.mem_cons, List.mem_nil_iff, or_false] at ht
+      rcases ht with rfl | rfl
+      · rw [hf'_pen]; exact fun h => hpen_nf1 (Finset.mem_union_left _ h)
+      · rw [hf'_z]; exact fun h => hz_nf1 (Finset.mem_union_left _ h)
+  have hmid_inj : ∀ x ∈ mid, ∀ y ∈ mid, f' x = f' y → x = y := fun x hx y hy he => by
+    rw [hmid_eq, List.mem_append] at hx hy
+    rcases hx with hxp | hxt <;> rcases hy with hyp | hyt
+    · exact hf'_pref_inj x hxp y hyp he
+    · simp only [List.mem_cons, List.mem_nil_iff, or_false] at hyt
+      rcases hyt with rfl | rfl
+      · exfalso; rw [hf'_pen] at he
+        exact hpen_nf1 (Finset.mem_union_right _ (List.mem_toFinset.mpr (he ▸ hf'_pref_mem x hxp)))
+      · exfalso; rw [hf'_z] at he
+        exact hz_nf1 (Finset.mem_union_right _ (List.mem_toFinset.mpr (he ▸ hf'_pref_mem x hxp)))
+    · simp only [List.mem_cons, List.mem_nil_iff, or_false] at hxt
+      rcases hxt with rfl | rfl
+      · exfalso; rw [hf'_pen] at he
+        exact hpen_nf1 (Finset.mem_union_right _ (List.mem_toFinset.mpr (he.symm ▸ hf'_pref_mem y hyp)))
+      · exfalso; rw [hf'_z] at he
+        exact hz_nf1 (Finset.mem_union_right _ (List.mem_toFinset.mpr (he.symm ▸ hf'_pref_mem y hyp)))
+    · simp only [List.mem_cons, List.mem_nil_iff, or_false] at hxt hyt
+      rcases hxt with rfl | rfl <;> rcases hyt with rfl | rfl
+      · rfl
+      · exfalso; rw [hf'_pen, hf'_z] at he; exact hz_ne_pen he.symm
+      · exfalso; rw [hf'_z, hf'_pen] at he; exact hz_ne_pen he
+      · rfl
+  have hinj' : Set.InjOn f' ((V ∪ mid.toFinset : Finset (Fin k)) : Set (Fin k)) := by
+    intro x hx y hy he
+    simp only [Finset.mem_coe, Finset.mem_union, List.mem_toFinset] at hx hy
+    rcases hx with hxV | hxm <;> rcases hy with hyV | hym
+    · rw [hf'_V x hxV, hf'_V y hyV] at he; exact hinj hxV hyV he
+    · exfalso; exact hmid_img y hym (he.symm ▸ hf'_V x hxV ▸ Finset.mem_image_of_mem f hxV)
+    · exfalso; exact hmid_img x hxm (he ▸ hf'_V y hyV ▸ Finset.mem_image_of_mem f hyV)
+    · exact hmid_inj x hxm y hym he
+  -- Color list of the new ear equals esN.map color ++ [color lastN penN, color penN zN, color zN (f a)]
+  set earK := pathEdges b (mid ++ [a])
+  have hear_map : earK.map (fun p => c.color (f' p.1) (f' p.2)) =
+      esN.map (fun p => c.color p.1 p.2) ++ [c.color lastN penN, c.color penN zN, c.color zN (f a)] := by
+    have h1 : earK.map (fun p => (f' p.1, f' p.2)) = pathEdges (f' b) ((mid ++ [a]).map f') :=
+      pathEdges_map_pair f' b (mid ++ [a])
+    have h2 : earK.map (fun p => c.color (f' p.1) (f' p.2)) =
+        (earK.map (fun p => (f' p.1, f' p.2))).map (fun p => c.color p.1 p.2) := by
+      simp [List.map_map]
+    rw [h2, h1, hf'_V b hb, hmid_eq, List.append_assoc, List.map_append, hf'_pref_map,
+      pathEdges_append]
+    simp only [List.map_cons, List.map_nil, List.cons_append, List.nil_append,
+      hf'_pen, hf'_z, hf'_V a ha, List.map_append, esN, lastN]
+    rfl
+  have hc1_nu1 : c.color lastN penN ∉ usedC1 := (Finset.mem_sdiff.mp hc1_U).2
+  have hc2_nu1 : c.color (f a) zN ∉ usedC1 := (Finset.mem_sdiff.mp hc2_U).2
+  have hc3_nu1 : c.color penN zN ∉ usedC1 := (Finset.mem_sdiff.mp hc3_U).2
+  have hear_cnd : (earK.map (fun p => c.color (f' p.1) (f' p.2))).Nodup := by
+    rw [hear_map, List.nodup_append]
+    refine ⟨hptsN_cnd, ?_, ?_⟩
+    · simp only [c.symm zN (f a), List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
+        List.nodup_nil, and_true]
+      exact ⟨by push Not; exact ⟨hc13, hc12⟩, by simp [hc23.symm]⟩
+    · intro col1 hc1 col2 hc2 heq; subst heq
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hc2
+      rcases hc2 with he1 | he2 | he3
+      · exact hc1_nu1 (Finset.mem_union_right _ (List.mem_toFinset.mpr (he1 ▸ hc1)))
+      · exact hc3_nu1 (Finset.mem_union_right _ (List.mem_toFinset.mpr (he2 ▸ hc1)))
+      · rw [c.symm zN (f a)] at he3
+        exact hc2_nu1 (Finset.mem_union_right _ (List.mem_toFinset.mpr (he3 ▸ hc1)))
+  have hear_nc : ∀ p ∈ earK, c.color (f' p.1) (f' p.2) ∉ usedC := by
+    intro p hp hu
+    have hmem : c.color (f' p.1) (f' p.2) ∈ earK.map (fun q => c.color (f' q.1) (f' q.2)) :=
+      List.mem_map_of_mem hp
+    rw [hear_map, List.mem_append] at hmem
+    rcases hmem with h1 | h2
+    · rcases List.mem_map.mp h1 with ⟨q, hq, hqeq⟩
+      exact hptsN_nc q hq (hqeq ▸ hu)
+    · simp only [List.mem_cons, List.not_mem_nil, or_false] at h2
+      rcases h2 with h2 | h2 | h2
+      · exact hc1_nu1 (Finset.mem_union_left _ (h2 ▸ hu))
+      · exact hc3_nu1 (Finset.mem_union_left _ (h2 ▸ hu))
+      · exact hc2_nu1 (Finset.mem_union_left _ (c.symm zN (f a) ▸ h2 ▸ hu))
+  have hear_sym2_nd : (earK.map (fun p => s(p.1, p.2))).Nodup :=
+    pathEdges_ear_sym2_nodup a b mid hmid_nd hmid_len fun x hx =>
+      ⟨fun h => hmid_disj x hx (h ▸ ha), fun h => hmid_disj x hx (h ▸ hb)⟩
+  let ec' : Sym2 (Fin k) → Fin m := Sym2.lift ⟨fun u v => c.color (f' u) (f' v), fun _ _ => c.symm _ _⟩
+  have hec'_E : ∀ ed ∈ E, ec' ed = ec ed := fun ed hed => by
+    induction ed using Sym2.ind with
+    | _ u v =>
+      change c.color (f' u) (f' v) = c.color (f u) (f v)
+      rw [hf'_V u (hE_in_V s(u, v) hed u (Sym2.mem_mk_left u v)),
+          hf'_V v (hE_in_V s(u, v) hed v (Sym2.mem_mk_right u v))]
+  refine ⟨f', hinj', ?_⟩
+  intro e1 he1 e2 he2 hcol
+  simp only [Finset.mem_union, List.mem_toFinset] at he1 he2
+  rcases he1 with h1 | h1 <;> rcases he2 with h2 | h2
+  · change ec' e1 = ec' e2 at hcol
+    rw [hec'_E e1 h1, hec'_E e2 h2] at hcol
+    exact hrain e1 h1 e2 h2 hcol
+  · exfalso
+    rcases List.mem_map.mp h2 with ⟨p, hp, rfl⟩
+    change ec' e1 = ec' s(p.1, p.2) at hcol
+    exact hear_nc p hp (by rw [show c.color (f' p.1) (f' p.2) = ec' s(p.1, p.2) from rfl, ← hcol, hec'_E e1 h1]; exact Finset.mem_image_of_mem ec h1)
+  · exfalso
+    rcases List.mem_map.mp h1 with ⟨p, hp, rfl⟩
+    change ec' s(p.1, p.2) = ec' e2 at hcol
+    exact hear_nc p hp (by rw [show c.color (f' p.1) (f' p.2) = ec' s(p.1, p.2) from rfl, hcol, hec'_E e2 h2]; exact Finset.mem_image_of_mem ec h2)
+  · rcases List.mem_map.mp h1 with ⟨p1, hp1, rfl⟩
+    rcases List.mem_map.mp h2 with ⟨p2, hp2, rfl⟩
+    have hidx_inj : ∀ i j (hi : i < earK.length) (hj : j < earK.length),
+        c.color (f' earK[i].1) (f' earK[i].2) = c.color (f' earK[j].1) (f' earK[j].2) → i = j :=
+      fun i j hi hj h => by
+        have := List.nodup_iff_injective_getElem.mp hear_cnd
+        exact congrArg Fin.val (this (a₁ := ⟨i, by simpa using hi⟩) (a₂ := ⟨j, by simpa using hj⟩) (by simpa using h))
+    rcases List.getElem_of_mem hp1 with ⟨i, hi, rfl⟩
+    rcases List.getElem_of_mem hp2 with ⟨j, hj, rfl⟩
+    have hij := hidx_inj i j hi hj hcol
+    subst hij; rfl
+
+private lemma LongEarDecomp_edges_in_V {k : ℕ} {H : SimpleGraph (Fin k)}
+    {V : Finset (Fin k)} {E : Finset (Sym2 (Fin k))}
+    (hd : LongEarDecomp H V E) : ∀ ed ∈ E, ∀ x ∈ ed, x ∈ V := by
+  induction hd with
+  | empty => intro _ h; exact (Finset.notMem_empty _ h).elim
+  | addCycle _ a mid _ _ _ _ _ _ ih =>
+    intro ed hed x hx
+    simp only [Finset.mem_union, List.mem_toFinset] at hed ⊢
+    rcases hed with h1 | h2
+    · exact Or.inl (Finset.mem_insert_of_mem (ih ed h1 x hx))
+    · rcases List.mem_map.mp h2 with ⟨p, hp, rfl⟩
+      rcases pathEdges_mem_pair a (mid ++ [a]) p hp with ⟨hp1, hp2⟩
+      have hx' : x = p.1 ∨ x = p.2 := Sym2.mem_iff.mp hx
+      rcases hx' with rfl | rfl
+      · simp only [List.mem_cons, List.mem_append, List.mem_nil_iff, or_false] at hp1
+        rcases hp1 with rfl | hm | rfl
+        · exact Or.inl (Finset.mem_insert_self _ _)
+        · exact Or.inr hm
+        · exact Or.inl (Finset.mem_insert_self _ _)
+      · simp only [List.mem_append, List.mem_cons, List.mem_nil_iff, or_false] at hp2
+        rcases hp2 with hm | rfl
+        · exact Or.inr hm
+        · exact Or.inl (Finset.mem_insert_self _ _)
+  | addEar _ a b mid ha hb _ _ _ _ _ ih =>
+    intro ed hed x hx
+    simp only [Finset.mem_union, List.mem_toFinset] at hed ⊢
+    rcases hed with h1 | h2
+    · exact Or.inl (ih ed h1 x hx)
+    · rcases List.mem_map.mp h2 with ⟨p, hp, rfl⟩
+      rcases pathEdges_mem_pair b (mid ++ [a]) p hp with ⟨hp1, hp2⟩
+      have hx' : x = p.1 ∨ x = p.2 := Sym2.mem_iff.mp hx
+      rcases hx' with rfl | rfl
+      · simp only [List.mem_cons, List.mem_append, List.mem_nil_iff, or_false] at hp1
+        rcases hp1 with rfl | hm | rfl
+        · exact Or.inl hb
+        · exact Or.inr hm
+        · exact Or.inl ha
+      · simp only [List.mem_append, List.mem_cons, List.mem_nil_iff, or_false] at hp2
+        rcases hp2 with hm | rfl
+        · exact Or.inr hm
+        · exact Or.inl ha
+
+/-- **Breakthrough 1 — General Reverse-Markov Long-Ear Theorem (Tier A, End-to-End `HasRainbow`)**:
+Every finite simple graph `H` on `Fin k` with `e = H.edgeFinset.card ≥ 3` admitting a
+length-`≥ 3` ear decomposition (`LongEarDecomp H Finset.univ H.edgeFinset` — covering all
+2-regular graphs, cacti, ladders `P_ℓ □ K_2`, Domino, `C_{≥4}`-books, and `(≥3)`-subdivisions)
+embeds rainbow into every balanced `m`-coloring of `K_{mt+1}` whenever
+`m ≥ 2 * e - 2` and `t ≥ max 1 (2 * e - 4)`. -/
+theorem hasRainbow_of_longEarDecomp {n m t k : ℕ}
+    (c : BalancedColoring n m t) (hn : n = m * t + 1)
+    (H : SimpleGraph (Fin k)) [DecidableRel H.Adj]
+    (he3 : 3 ≤ H.edgeFinset.card)
+    (hm : 2 * H.edgeFinset.card - 2 ≤ m)
+    (ht : max 1 (2 * H.edgeFinset.card - 4) ≤ t)
+    (hdecomp : LongEarDecomp H Finset.univ H.edgeFinset) :
+    HasRainbow c H := by
+  classical
+  set e := H.edgeFinset.card with he_def
+  have ht1 : 1 ≤ t := le_trans (le_max_left _ _) ht
+  have hn_pos : 0 < n := by rw [hn]; omega
+  have hrec : ∀ (V : Finset (Fin k)) (E : Finset (Sym2 (Fin k))),
+      LongEarDecomp H V E →
+      ∃ f : Fin k → Fin n,
+        Set.InjOn f (V : Set (Fin k)) ∧
+        (∀ e₁ ∈ E, ∀ e₂ ∈ E,
+          Sym2.lift ⟨fun u v => c.color (f u) (f v), fun _ _ => c.symm _ _⟩ e₁ =
+          Sym2.lift ⟨fun u v => c.color (f u) (f v), fun _ _ => c.symm _ _⟩ e₂ → e₁ = e₂) := by
+    intro V E hd
+    induction hd with
+    | empty =>
+      exact ⟨fun _ => ⟨0, hn_pos⟩, by simp, by simp⟩
+    | @addCycle V0 E0 hprev a mid ha hmid_nd hmid_len hmid_disj hE_disj _ ih =>
+      rcases ih with ⟨f, hinj, hrain⟩
+      have hcard_le : V0.card ≤ E0.card := LongEarDecomp_card_le hprev
+      have hE_in_V0 : ∀ ed ∈ E0, ∀ x ∈ ed, x ∈ V0 := LongEarDecomp_edges_in_V hprev
+      have hE_step_nd : ((cycleEdges (a :: mid)).map (fun p => s(p.1, p.2))).Nodup :=
+        pathEdges_ear_sym2_nodup a a mid hmid_nd hmid_len fun x hx =>
+          ⟨fun h => hmid_disj x hx (h ▸ Finset.mem_insert_self a V0),
+           fun h => hmid_disj x hx (h ▸ Finset.mem_insert_self a V0)⟩
+      have hdisj_E : Disjoint E0 ((cycleEdges (a :: mid)).map (fun p => s(p.1, p.2))).toFinset := by
+        rw [Finset.disjoint_left]; intro ed h1 h2
+        rcases List.mem_map.mp (List.mem_toFinset.mp h2) with ⟨p, hp, rfl⟩
+        exact hE_disj p hp h1
+      have hE_sum : E0.card + (mid.length + 1) ≤ e := by
+        have hsub : E0 ∪ ((cycleEdges (a :: mid)).map (fun p => s(p.1, p.2))).toFinset ⊆ H.edgeFinset :=
+          LongEarDecomp_subset (LongEarDecomp.addCycle hprev a mid ha hmid_nd hmid_len hmid_disj hE_disj (by assumption))
+        have hle := Finset.card_le_card hsub
+        rw [Finset.card_union_of_disjoint hdisj_E, List.toFinset_card_of_nodup hE_step_nd, List.length_map] at hle
+        simpa [cycleEdges, pathEdges_length] using hle
+      have hV0_lt_n : (V0.image f).card < n := by
+        have h1 : (V0.image f).card ≤ V0.card := Finset.card_image_le
+        have h2 : e ≤ m := by omega
+        have h3 : m ≤ m * t := Nat.le_mul_of_pos_right m ht1
+        omega
+      have hfresh_ne : (Finset.univ \ V0.image f).Nonempty := by
+        rw [← Finset.card_pos]
+        have := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ (V0.image f))
+        rw [Finset.card_univ, Fintype.card_fin] at this
+        omega
+      rcases hfresh_ne with ⟨fa, hfa⟩
+      have hfa_not : fa ∉ V0.image f := (Finset.mem_sdiff.mp hfa).2
+      let f0 : Fin k → Fin n := fun x => if x = a then fa else f x
+      have hinj0 : Set.InjOn f0 ((insert a V0 : Finset (Fin k)) : Set (Fin k)) := by
+        intro x hx y hy he
+        simp only [Finset.mem_coe, Finset.mem_insert] at hx hy
+        rcases hx with rfl | hx <;> rcases hy with rfl | hy
+        · rfl
+        · exfalso
+          have hya : y ≠ x := fun h => ha (h ▸ hy)
+          have he' : fa = f y := by simpa [f0, hya] using he
+          exact hfa_not (he' ▸ Finset.mem_image_of_mem f hy)
+        · exfalso
+          have hxa : x ≠ y := fun h => ha (h ▸ hx)
+          have he' : f x = fa := by simpa [f0, hxa] using he
+          exact hfa_not (he'.symm ▸ Finset.mem_image_of_mem f hx)
+        · have hxa : x ≠ a := fun h => ha (h ▸ hx)
+          have hya : y ≠ a := fun h => ha (h ▸ hy)
+          simp only [f0, if_neg hxa, if_neg hya] at he
+          exact hinj hx hy he
+      have hrain0 : ∀ e₁ ∈ E0, ∀ e₂ ∈ E0,
+          Sym2.lift ⟨fun u v => c.color (f0 u) (f0 v), fun _ _ => c.symm _ _⟩ e₁ =
+          Sym2.lift ⟨fun u v => c.color (f0 u) (f0 v), fun _ _ => c.symm _ _⟩ e₂ → e₁ = e₂ := by
+        have heq_f0 : ∀ ed ∈ E0,
+            Sym2.lift ⟨fun u v => c.color (f0 u) (f0 v), fun _ _ => c.symm _ _⟩ ed =
+            Sym2.lift ⟨fun u v => c.color (f u) (f v), fun _ _ => c.symm _ _⟩ ed := fun ed hed => by
+          induction ed using Sym2.ind with
+          | _ u v =>
+            have hu : u ≠ a := fun h => ha (h ▸ hE_in_V0 s(u, v) hed u (Sym2.mem_mk_left u v))
+            have hv : v ≠ a := fun h => ha (h ▸ hE_in_V0 s(u, v) hed v (Sym2.mem_mk_right u v))
+            change c.color (f0 u) (f0 v) = c.color (f u) (f v)
+            simp [f0, hu, hv]
+        intro e1 h1 e2 h2 hcol
+        rw [heq_f0 e1 h1, heq_f0 e2 h2] at hcol
+        exact hrain e1 h1 e2 h2 hcol
+      have hV_bound : (insert a V0).card + (mid.length - 2) ≤ e - 2 := by
+        rw [Finset.card_insert_of_notMem ha]; omega
+      have hE_bound : E0.card + (mid.length - 2) ≤ e - 3 := by omega
+      exact embed_rainbow_ear_step c hn he3 hm ht (insert a V0) E0 f0 hinj0 hrain0 a a mid
+        (Finset.mem_insert_self a V0) (Finset.mem_insert_self a V0) hmid_nd hmid_len hmid_disj
+        hV_bound hE_bound (fun ed hed x hx => Finset.mem_insert_of_mem (hE_in_V0 ed hed x hx)) hE_disj
+    | @addEar V0 E0 hprev a b mid ha hb hmid_nd hmid_len hmid_disj hE_disj _ ih =>
+      rcases ih with ⟨f, hinj, hrain⟩
+      have hcard_le : V0.card ≤ E0.card := LongEarDecomp_card_le hprev
+      have hE_in_V0 : ∀ ed ∈ E0, ∀ x ∈ ed, x ∈ V0 := LongEarDecomp_edges_in_V hprev
+      have hE_step_nd : ((pathEdges b (mid ++ [a])).map (fun p => s(p.1, p.2))).Nodup :=
+        pathEdges_ear_sym2_nodup a b mid hmid_nd hmid_len fun x hx =>
+          ⟨fun h => hmid_disj x hx (h ▸ ha), fun h => hmid_disj x hx (h ▸ hb)⟩
+      have hdisj_E : Disjoint E0 ((pathEdges b (mid ++ [a])).map (fun p => s(p.1, p.2))).toFinset := by
+        rw [Finset.disjoint_left]; intro ed h1 h2
+        rcases List.mem_map.mp (List.mem_toFinset.mp h2) with ⟨p, hp, rfl⟩
+        exact hE_disj p hp h1
+      have hE_sum : E0.card + (mid.length + 1) ≤ e := by
+        have hsub : E0 ∪ ((pathEdges b (mid ++ [a])).map (fun p => s(p.1, p.2))).toFinset ⊆ H.edgeFinset :=
+          LongEarDecomp_subset (LongEarDecomp.addEar hprev a b mid ha hb hmid_nd hmid_len hmid_disj hE_disj (by assumption))
+        have hle := Finset.card_le_card hsub
+        rw [Finset.card_union_of_disjoint hdisj_E, List.toFinset_card_of_nodup hE_step_nd, List.length_map,
+          pathEdges_length, List.length_append] at hle
+        simpa using hle
+      have hV_bound : V0.card + (mid.length - 2) ≤ e - 2 := by omega
+      have hE_bound : E0.card + (mid.length - 2) ≤ e - 3 := by omega
+      exact embed_rainbow_ear_step c hn he3 hm ht V0 E0 f hinj hrain a b mid ha hb
+        hmid_nd hmid_len hmid_disj hV_bound hE_bound hE_in_V0 hE_disj
+  rcases hrec Finset.univ H.edgeFinset hdecomp with ⟨f, hinj, hrain⟩
+  refine ⟨⟨f, fun x y hxy => hinj (Finset.mem_coe.mpr (Finset.mem_univ x))
+    (Finset.mem_coe.mpr (Finset.mem_univ y)) hxy⟩, ?_⟩
+  intro u₁ v₁ u₂ v₂ h1 h2 hcol
+  exact hrain s(u₁, v₁) (SimpleGraph.mem_edgeFinset.mpr h1) s(u₂, v₂) (SimpleGraph.mem_edgeFinset.mpr h2) hcol
 
 /-! ### 12. Breakthrough 2: Sparse-`C_0` Tutte–Berge Engine for `r K_{2,q}` -/
 
