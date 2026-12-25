@@ -24,20 +24,24 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
      (Wave 5a: Furedi K_{a,b} positive bound audit & F_2^d K_{3, 2^{d-2}+1} m_0>=4b-4)
   10. verifiers/verify_polygon_cc_k5b_exact.py
      (Wave 6a: Polygon 1-factorization CC-Occupancy odd K_{5,b}, b=59..65, zero SNF)
+  11. verifiers/verify_wave6b_max_sidon_tripartite_exact.py
+     (Wave 6b: Maximal-Sidon 3-stratum + N_2eq odd K_{5,b} b>=47 & K_{7,b} b>=21;
+      mixed P2_poly / 5-set P3_poly tripartite K_{5,5,9}, K_{5,7,7}, K_{4,7,9})
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
-  11. diagnostics/probe_bowtie_m6_stability.py
-  12. diagnostics/probe_bipartite_frontier.py
-  13. diagnostics/probe_bowtie_clarabel_profile.py
-  14. diagnostics/probe_bowtie_m0_6v_dissect.py
-  15. diagnostics/probe_bowtie_k4_root_psd.py
-  16. diagnostics/probe_k24_k25_quotient.py
-  17. diagnostics/probe_bowtie_k4_507_wedderburn.py
-  18. diagnostics/probe_positive_kab_and_k4b.py
-  19. diagnostics/probe_affine_quotient_kab.py
-  20. diagnostics/probe_open1_biclique_tripartite.py
-  21. diagnostics/probe_bowtie_m0_18roots_graphon.py
-  22. diagnostics/probe_polygon_sis_oracle.py
+  12. diagnostics/probe_bowtie_m6_stability.py
+  13. diagnostics/probe_bipartite_frontier.py
+  14. diagnostics/probe_bowtie_clarabel_profile.py
+  15. diagnostics/probe_bowtie_m0_6v_dissect.py
+  16. diagnostics/probe_bowtie_k4_root_psd.py
+  17. diagnostics/probe_k24_k25_quotient.py
+  18. diagnostics/probe_bowtie_k4_507_wedderburn.py
+  19. diagnostics/probe_positive_kab_and_k4b.py
+  20. diagnostics/probe_affine_quotient_kab.py
+  21. diagnostics/probe_open1_biclique_tripartite.py
+  22. diagnostics/probe_bowtie_m0_18roots_graphon.py
+  23. diagnostics/probe_polygon_sis_oracle.py
+  24. diagnostics/probe_bowtie_root14_coupled_psd.py
 
 Usage:
   python research/v2_5/run_all_verifiers.py
@@ -102,6 +106,11 @@ STDLIB_CHECKS = [
         "Wave 6a: Polygon CC-Occupancy odd K_{5,b} (b=59..65)",
         os.path.join(V25_DIR, "verifiers", "verify_polygon_cc_k5b_exact.py"),
         "verify_polygon_cc_k5b_exact.log",
+    ),
+    (
+        "Wave 6b: Maximal-Sidon & 5-set Bonferroni tripartite",
+        os.path.join(V25_DIR, "verifiers", "verify_wave6b_max_sidon_tripartite_exact.py"),
+        "verify_wave6b_max_sidon_tripartite_exact.log",
     ),
 ]
 

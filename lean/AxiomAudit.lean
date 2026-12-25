@@ -351,3 +351,18 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.PolygonCC.not_hasBalancedRainbowProperty_K5_65
 #print axioms Erdos811.PolygonCC.not_hasBalancedRainbowProperty_K5b_odd_ge_59
 #print axioms Erdos811.PolygonCC.fc_not_hasBalancedRainbowProperty_K5b_odd_ge_59
+
+-- v2.5 Wave 6b: Maximal-Sidon, Sound Polygon Bonferroni & Tripartite Disproofs (PolygonWave6b, 13)
+#print axioms Erdos811.PolygonWave6b.card_diffSet_of_isSidon
+#print axioms Erdos811.PolygonWave6b.card_diffSet_ge_of_sidon_subset
+#print axioms Erdos811.PolygonWave6b.card_badSidonExt_le
+#print axioms Erdos811.PolygonWave6b.card_maxSidon_stratum_le
+#print axioms Erdos811.PolygonWave6b.list_bonferroni_le
+#print axioms Erdos811.PolygonWave6b.card_poly_pair_bonferroni_le
+#print axioms Erdos811.PolygonWave6b.card_poly_triple_bonferroni_le
+#print axioms Erdos811.PolygonWave6b.not_hasBalancedRainbowProperty_K5_5_9
+#print axioms Erdos811.PolygonWave6b.not_hasBalancedRainbowProperty_K5_7_7
+#print axioms Erdos811.PolygonWave6b.not_hasBalancedRainbowProperty_K4_7_9
+#print axioms Erdos811.PolygonWave6b.fc_not_hasBalancedRainbowProperty_K5_5_9
+#print axioms Erdos811.PolygonWave6b.fc_not_hasBalancedRainbowProperty_K5_7_7
+#print axioms Erdos811.PolygonWave6b.fc_not_hasBalancedRainbowProperty_K4_7_9

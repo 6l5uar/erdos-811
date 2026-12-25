@@ -3,4 +3,4 @@
   [PASS] Bowtie_W33_ge_3_20: 1057 orbits, 135 bal, 4 rain cuts, S=208170, t0=1, min_gap=11466, min(3*gap-e4pos)=34398
   [PASS] W33_and_M0_infeas:   258 orbits, 98 bal, 4 rain cuts, t0=377 (n_at_t0=2263), min_gap=3720, min(x0*gap-e4)=13440
 
-ALL WAVE 3b BOWTIE RAIN-ONLY LEAN CERTIFICATES PASSED! (31.38s)
+ALL WAVE 3b BOWTIE RAIN-ONLY LEAN CERTIFICATES PASSED! (27.47s)

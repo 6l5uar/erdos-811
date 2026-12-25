@@ -1,0 +1,35 @@
+=== [A] Exact Unit Audits (Zero Floats) ===
+  [PASS] exp_upper_frac(1) = 2.71828183, exp_upper_frac(10) = 22026.4658
+  [PASS] Polygon G_A clique cover & exact I(G_A, lam): 12/12
+  [PASS] Exact Fraction Schur-concavity (balanced_tuple max): 188/188
+  [PASS] Strengthened Maximal-Sidon 3-stratum & N_2eq exhaustive audits on (M,a) in {(15,4),(17,4),(21,4),(15,5)}.
+  [PASS] Polygon P2_poly (64/64) & sound 5-set P3_poly (16/16) brute-force audits.
+
+=== [B] Certified Odd Bicliques via Maximal-Sidon 3-Stratum + N_2eq (ZERO SNF, ZERO Citations) ===
+  --- Odd K_{5,b}, b = 47..65 (bridges to v2.5 K_{5,67+2k} -> ALL odd b >= 47!) ---
+  [PASS] K_{5,47} (m=235, r=3, M=705, N=706): H=0.007132, H*=0.672267, TOTAL=0.679400 < 1
+  [PASS] K_{5,49} (m=245, r=3, M=735, N=736): H=0.002235, H*=0.219676, TOTAL=0.221910 < 1
+  [PASS] K_{5,51} (m=255, r=3, M=765, N=766): H=0.000697, H*=0.071333, TOTAL=0.072030 < 1
+  [PASS] K_{5,53} (m=265, r=3, M=795, N=796): H=0.000216, H*=0.023027, TOTAL=0.023243 < 1
+  [PASS] K_{5,55} (m=275, r=3, M=825, N=826): H=0.000067, H*=0.007392, TOTAL=0.007459 < 1
+  [PASS] K_{5,57} (m=285, r=3, M=855, N=856): H=0.000021, H*=0.002360, TOTAL=0.002381 < 1
+  [PASS] K_{5,59} (m=295, r=3, M=885, N=886): H=0.000006, H*=0.000750, TOTAL=0.000756 < 1
+  [PASS] K_{5,61} (m=305, r=3, M=915, N=916): H=0.000002, H*=0.000237, TOTAL=0.000239 < 1
+  [PASS] K_{5,63} (m=315, r=3, M=945, N=946): H=0.000001, H*=0.000075, TOTAL=0.000075 < 1
+  [PASS] K_{5,65} (m=325, r=3, M=975, N=976): H=0.000000, H*=0.000023, TOTAL=0.000024 < 1
+
+  --- Odd K_{7,b}, b = 21..23 (bridges to v2.5 K_{7,23+2k} -> ALL odd b >= 21!) ---
+  [PASS] K_{7,21} (m=147, r=3, M=441, N=442): H=0.001275, H*=0.083454, TOTAL=0.084730 < 1
+  [PASS] K_{7,23} (m=161, r=3, M=483, N=484): H=0.000035, H*=0.002483, TOTAL=0.002518 < 1
+
+  --- Odd K_{9,15} cross-check ---
+  [PASS] K_{9,15} (m=135, r=3, M=405, N=406): H=0.000820, H*=0.053251, TOTAL=0.054070 < 1
+
+=== [C] Certified Complete Tripartite via Mixed P2_poly / 5-set P3_poly (Pure Integer!) ===
+  [PASS] K_{5,5,9} (m=115, r=3, M=345, N=346): TOTAL=0.006050 < 1  [5T+0P+4S]
+  [PASS] K_{5,7,7} (m=119, r=3, M=357, N=358): TOTAL=0.000569 < 1  [5T+2P+0S]
+  [PASS] K_{4,7,9} (m=127, r=3, M=381, N=382): TOTAL=0.000182 < 1  [4T+3P+2S]
+  [PASS] K_{4,7,7} (m=105, r=3, M=315, N=316): TOTAL=0.087670 < 1  [4T+3P+0S]
+  [PASS] K_{5,6,7} (m=107, r=3, M=321, N=322): TOTAL=0.069638 < 1  [5T+1P+1S]
+
+ALL CHECKS PASSED (ZERO FLOATS, PURE STDLIB) in 10.2s.
