@@ -14,11 +14,13 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
      (Wave 3 Front 1: Bowtie m=6 quantitative W33>=14/25, W33&M=0, M=0&K4-free, K4-free=>M>=1/600)
   5. verifiers/verify_k5b_r3_sssz_exact.py
      (Wave 3 Front 2: K_{5,b} r=3 N=30b+1 + SSSZ exact proof for b>=18,000, b not===3 mod 7)
+  6. verifiers/verify_bowtie_wave3_rain_lean_exact.py
+     (Wave 3b Lean 4: Bowtie m=6 rain-only W33>=3/20 t0=1 & W33&M=0 infeas certs)
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
-  6. diagnostics/probe_bowtie_m6_stability.py
-  7. diagnostics/probe_bipartite_frontier.py
-  8. diagnostics/probe_bowtie_clarabel_profile.py
+  7. diagnostics/probe_bowtie_m6_stability.py
+  8. diagnostics/probe_bipartite_frontier.py
+  9. diagnostics/probe_bowtie_clarabel_profile.py
 
 Usage:
   python research/v2_5/run_all_verifiers.py
@@ -58,6 +60,11 @@ STDLIB_CHECKS = [
         "Wave 3 Front 2: K_{5,b} (r=3) + SSSZ exact audit",
         os.path.join(V25_DIR, "verifiers", "verify_k5b_r3_sssz_exact.py"),
         "verify_k5b_r3_sssz_exact.log",
+    ),
+    (
+        "Wave 3b Lean 4: Bowtie rain-only W33>=3/20 & M=0",
+        os.path.join(V25_DIR, "verifiers", "verify_bowtie_wave3_rain_lean_exact.py"),
+        "verify_bowtie_wave3_rain_lean_exact.log",
     ),
 ]
 

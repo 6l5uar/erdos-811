@@ -311,7 +311,7 @@ private lemma w33_steps_eq (s0 s1 s2 s3 s4 : Bool) (p : Pat5) :
   simp only [List.foldl_cons, List.foldl_nil]
   rfl
 
-private lemma patIsW33Fast_iff_prop {p : Pat5} (hp : p.Valid 6) :
+lemma patIsW33Fast_iff_prop {p : Pat5} (hp : p.Valid 6) :
     patIsW33Fast p = true ↔ PatIsW33Prop p := by
   have he_lt : ∀ x y : Fin 5, x ≠ y → p.edge x y < 6 := by
     intro x y hne; rcases hp with ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9⟩
@@ -500,17 +500,17 @@ instance : ∀ a b d φ, Decidable (rainMatch6 a b d φ) :=
   fun _ _ _ _ => inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 /-- Invariance of `v3S5Raw`/`v3D4Raw` under vertex permutation and color permutation. -/
-private lemma v3S5Raw_perm6 (vCut : Fin 6 → Fin 6 → Fin 6 → ℤ) (τ : Equiv.Perm (Fin 5)) (p : Pat5) :
+lemma v3S5Raw_perm6 (vCut : Fin 6 → Fin 6 → Fin 6 → ℤ) (τ : Equiv.Perm (Fin 5)) (p : Pat5) :
     v3S5Raw 6 rainMatch6 vCut (permPat5 τ p) = v3S5Raw 6 rainMatch6 vCut p := by
   unfold v3S5Raw; simp_rw [permPat5_mul]
   exact Equiv.sum_comp (Equiv.mulLeft τ) (fun π => v3S5One 6 rainMatch6 vCut (permPat5 π p))
 
-private lemma v3D4Raw_perm6 (vCut : Fin 6 → Fin 6 → Fin 6 → ℤ) (τ : Equiv.Perm (Fin 5)) (p : Pat5) :
+lemma v3D4Raw_perm6 (vCut : Fin 6 → Fin 6 → Fin 6 → ℤ) (τ : Equiv.Perm (Fin 5)) (p : Pat5) :
     v3D4Raw 6 rainMatch6 vCut (permPat5 τ p) = v3D4Raw 6 rainMatch6 vCut p := by
   unfold v3D4Raw; simp_rw [permPat5_mul]
   exact Equiv.sum_comp (Equiv.mulLeft τ) (fun π => v3D4One 6 rainMatch6 vCut (permPat5 π p))
 
-private lemma v3S5Raw_recolor6 (vCut : Fin 6 → Fin 6 → Fin 6 → ℤ) (σ : Equiv.Perm (Fin 6))
+lemma v3S5Raw_recolor6 (vCut : Fin 6 → Fin 6 → Fin 6 → ℤ) (σ : Equiv.Perm (Fin 6))
     {p : Pat5} (hp : p.Valid 6) :
     v3S5Raw 6 rainMatch6 vCut (p.map (permFun σ)) = v3S5Raw 6 rainMatch6 vCut p := by
   unfold v3S5Raw; refine Finset.sum_congr rfl fun π _ => ?_
@@ -531,7 +531,7 @@ private lemma v3S5Raw_recolor6 (vCut : Fin 6 → Fin 6 → Fin 6 → ℤ) (σ : 
     Equiv.Perm.inv_def, Equiv.symm_apply_apply]
   rfl
 
-private lemma v3D4Raw_recolor6 (vCut : Fin 6 → Fin 6 → Fin 6 → ℤ) (σ : Equiv.Perm (Fin 6))
+lemma v3D4Raw_recolor6 (vCut : Fin 6 → Fin 6 → Fin 6 → ℤ) (σ : Equiv.Perm (Fin 6))
     {p : Pat5} (hp : p.Valid 6) :
     v3D4Raw 6 rainMatch6 vCut (p.map (permFun σ)) = v3D4Raw 6 rainMatch6 vCut p := by
   unfold v3D4Raw; refine Finset.sum_congr rfl fun π _ => ?_
@@ -1152,7 +1152,7 @@ private def bowtie_m6_ok (p : Pat5) : Bool :=
       else
         decide ((3 * (6 * 38 : ℤ)) ≤ 3 * gap6 - e4pos)
 
-private def pat5TreeToList : Pat5Tree → List Pat5
+def pat5TreeToList : Pat5Tree → List Pat5
   | .leaf => []
   | .node p l r => p :: (pat5TreeToList l ++ pat5TreeToList r)
 
@@ -1173,7 +1173,7 @@ private lemma list_all_drop_end {α : Type*} {f : α → Bool} (n : ℕ) (l : Li
     (hle : l.length ≤ n) : (l.drop n).all f = true := by
   rw [List.drop_eq_nil_of_le hle]; rfl
 
-private lemma pat5Tree_all_of_chunks32 (t : Pat5Tree) (f : Pat5 → Bool)
+lemma pat5Tree_all_of_chunks32 (t : Pat5Tree) (f : Pat5 → Bool)
     (h0 : (((pat5TreeToList t).drop 0).take 32).all f = true)
     (h1 : (((pat5TreeToList t).drop 32).take 32).all f = true)
     (h2 : (((pat5TreeToList t).drop 64).take 32).all f = true)
@@ -1757,7 +1757,7 @@ private lemma sum_perm5_eq (g : Fin 5 → Fin 5 → Fin 5 → Fin 5 → Fin 5 �
   rw [hs120_eq]
   simp only [List.map_append, List.sum_append, hblk_sum, add_assoc]
 
-private lemma rainEvalPack6_eq (w : ℤ × ℤ × ℤ × ℤ) (pack : Cut6 (ℤ × ℤ × ℤ × ℤ))
+lemma rainEvalPack6_eq (w : ℤ × ℤ × ℤ × ℤ) (pack : Cut6 (ℤ × ℤ × ℤ × ℤ))
     {p : Pat5} (hp : p.Valid 6) :
     let ws : Fin 4 → ℤ := fun k => match k with | 0 => w.1 | 1 => w.2.1 | 2 => w.2.2.1 | 3 => w.2.2.2
     (rainEvalPack6 w pack p).1 = ∑ k : Fin 4, ws k * v3S5Raw 6 rainMatch6 (vCut6Of4 pack k) p ∧

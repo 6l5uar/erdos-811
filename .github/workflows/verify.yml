@@ -240,7 +240,7 @@ jobs:
         run: >
           python .github/scripts/ci_build_lean.py
           --lean-dir lean
-          --targets SlackTheorems SlackEndToEnd CollisionNegative TheoryOf811 TheoryOf811Extensions DegeneracyTransition LinearDegeneracy PolygonExtensions BowtieStability
+          --targets SlackTheorems SlackEndToEnd CollisionNegative TheoryOf811 TheoryOf811Extensions DegeneracyTransition LinearDegeneracy PolygonExtensions BowtieStability BowtieWave3
           --workers 2
           --pack-tar /tmp/lean-v2.tar
       - uses: actions/upload-artifact@v4

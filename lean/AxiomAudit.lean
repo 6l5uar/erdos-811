@@ -279,3 +279,9 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.BowtieStability.bowtie_w33_stability_3_5000
 #print axioms Erdos811.BowtieStability.hasRainbow_Bowtie_of_no_W33
 #print axioms Erdos811.BowtieStability.fc_hasRainbow_Bowtie_of_no_W33
+
+-- v2.5 Wave 3b: Bowtie (m=6) rain-Only Lean Theorems (BowtieWave3, 4)
+#print axioms Erdos811.BowtieWave3.bowtie_w33_ge_3_20
+#print axioms Erdos811.BowtieWave3.fc_bowtie_w33_ge_3_20
+#print axioms Erdos811.BowtieWave3.hasRainbow_Bowtie_of_W33_M0
+#print axioms Erdos811.BowtieWave3.fc_hasRainbow_Bowtie_of_W33_M0

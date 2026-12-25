@@ -1,6 +1,6 @@
 # `research/v2_5/` — Post-`v2.0` Breakthroughs (`v2.5-dev`)
 
-Zero-float exact verification suite and Stage 2 frontier diagnostics accompanying the three pure-kernel Lean 4.33.1 modules [`lean/Erdos811/LinearDegeneracy.lean`](../../lean/Erdos811/LinearDegeneracy.lean), [`lean/Erdos811/PolygonExtensions.lean`](../../lean/Erdos811/PolygonExtensions.lean), and [`lean/Erdos811/BowtieStability.lean`](../../lean/Erdos811/BowtieStability.lean).
+Zero-float exact verification suite and Stage 2 frontier diagnostics accompanying the four pure-kernel Lean 4.33.1 modules [`lean/Erdos811/LinearDegeneracy.lean`](../../lean/Erdos811/LinearDegeneracy.lean), [`lean/Erdos811/PolygonExtensions.lean`](../../lean/Erdos811/PolygonExtensions.lean), [`lean/Erdos811/BowtieStability.lean`](../../lean/Erdos811/BowtieStability.lean), and [`lean/Erdos811/BowtieWave3.lean`](../../lean/Erdos811/BowtieWave3.lean).
 
 ## Quick Start
 
@@ -47,6 +47,11 @@ python research/v2_5/run_all_verifiers.py --include-diagnostics --write-logs
 - `verifiers/verify_k5b_r3_sssz_exact.py` — Pure-stdlib zero-float verifier for **Wave 3 Front 2** ($K_{5,b}$ at $r=3, N=30b+1$ + Sah–Sawhney–Stoner–Zhao 2019):
   - Exact rational SSSZ inequality at $\lambda = 619/10000$, $T_3 = 59049/1024$ (`d = 23..35`, sharp at `d = 23`), refined $|V_{\mathrm{bad}}| \le 516$, finite threshold $b_0 = 18{,}000$.
   - Exact `5-AP` closed form $M_b(\text{5-AP}) = 2^b\binom{11b}{b}$ ($b=1,2$), all `9` reflection-distinct 5-subsets of `{0..6}`, exhaustive $|D|+|S|\le 22$ classification on `Z_31, Z_41, Z_61, Z_49` (all 194,580 sets), `Z_77, Z_91`, and subgroup coset-pair polynomials for $p \in \{11, 13, 17\}$ (leaving only $p=7$, i.e. even $b \equiv 10 \pmod{14}$).
+- `builders/build_bowtie_wave3_rain_certs.py` — Single-threaded builder generating `certs/cert_bowtie_wave3_rain_lean.json` (two exact 4-cut `rain`-only integer certificates matching Lean `BowtieStability` scaling `6*balA20Fast - rainEvalPack6.1`).
+- `certs/cert_bowtie_wave3_rain_lean.json` — Exact 4-cut `rain`-only integer certificate bundle for **Wave 3b Lean 4** ([`lean/Erdos811/BowtieWave3.lean`](../../lean/Erdos811/BowtieWave3.lean), 4 audited theorems).
+- `verifiers/verify_bowtie_wave3_rain_lean_exact.py` — Pure-stdlib zero-float verifier for **Wave 3b**:
+  - `Bowtie_W33_ge_3_20`: all `1,057` Bowtie-free orbits, `135` balance terms, `4` positive `rain` cuts (`S=208170, t0=1, min_gap=11466, min(3*gap-e4pos)=34398`), proving $\rho(W_{\mathrm{cut}}(3,3)) \ge \frac{3}{20} = 0.15$ for all $t \ge 1$ (**250× stronger** than Wave 2's $\frac{3}{5000}$).
+  - `W33_and_M0_infeas`: all `258` $W_{\mathrm{cut}}(3,3) \wedge M = 0$ orbits, `98` balance terms, `4` positive `rain` cuts (`t0=377, n_at_t0=2263, min_gap=3720`), proving `hasRainbow_Bowtie_of_W33_M0` (with `FormalConjectures` bridges).
 - `diagnostics/probe_bowtie_clarabel_profile.py` — Wedderburn-reduced `CVXPY + CLARABEL` Flag5+PSD extremal profiler for $\mathrm{Bowtie}$ ($m=6$), establishing `M=0` Flag5+PSD feasibility (`K4 ≈ 0.1324, nonW33 ≈ 0.2333`) and extremal bounds (`M ∈ [0, 0.0682], R ∈ [0.5, 0.6365], nonW33 ≤ 0.4337`).
 - `diagnostics/bowtie_free_m0_sa.cpp` — 1-core C++20 `O(n^2)` inclusion-exclusion SA probe on `K_13` (`bow=272, M=3, K4=70`) and `K_25` (`bow=3,770, M=52, K4=938`).
 - `diagnostics/probe_bowtie_m6_stability.py` — $\mathrm{Bowtie}$ ($m=6$) Stage 2 diagnostic:
@@ -59,7 +64,7 @@ python research/v2_5/run_all_verifiers.py --include-diagnostics --write-logs
 
 ## Open Stage 2 Targets
 
-1. ~~Extract an exact rational `Flag5 + PSD` certificate for $\mathrm{Bowtie}$ ($m=6$) pure non-$W_{33}$ infeasibility~~ — **COMPLETED (Tier A & B)** in [`lean/Erdos811/BowtieStability.lean`](../../lean/Erdos811/BowtieStability.lean) + `certs/cert_bowtie_nonW33_rain_psd.json` (`rho >= 19/28819 > 3/5000` for all $t \ge 1$, zero exceptions), and **extended in Wave 3** (`verify_bowtie_wave3_exact.py`: unconditional `W33 >= 14/25`, `W33 ∧ M=0` infeas, `M=0 ∧ K4-free` infeas, `K4-free ⇒ M >= 1/600`). Remaining Bowtie target: Lean 4 formalization of the Wave 3 certs and Flag6/defect-explosion test for `M=0 ∧ K4>0`.
+1. ~~Extract an exact rational `Flag5 + PSD` certificate for $\mathrm{Bowtie}$ ($m=6$) pure non-$W_{33}$ infeasibility~~ — **COMPLETED (Tier A & B)** in [`lean/Erdos811/BowtieStability.lean`](../../lean/Erdos811/BowtieStability.lean) + `certs/cert_bowtie_nonW33_rain_psd.json` (`rho >= 19/28819 > 3/5000`, $t \ge 1$), **extended in Wave 3 Tier B** (`verify_bowtie_wave3_exact.py`: 4-block `W33 >= 14/25`, `W33 ∧ M=0` infeas, `M=0 ∧ K4-free` infeas, `K4-free ⇒ M >= 1/600`), and **strengthened in Wave 3b Tier A** ([`lean/Erdos811/BowtieWave3.lean`](../../lean/Erdos811/BowtieWave3.lean): zero-exception `W33 >= 3/20` at $t \ge 1$ and `W33 ∧ M=0` infeas at $t \ge 377$). Remaining Bowtie target: multi-block (`v1/mono/bi`) Lean 4 formalization of `14/25` / `M=0 ∧ K4-free` and Flag6/defect-explosion test for `M=0 ∧ K4>0`.
 2. Close the final `1/14` residue class ($b \equiv 10 \pmod{14}$) for $K_{5,b}$ (`b >= 18,000, b ≢ 3 mod 7` is now zero-float audited in `verify_k5b_r3_sssz_exact.py` via $r=3$ + SSSZ 2019; formalize composite-$N$ Freiman lemma).
 3. Resolve $K_{2,4}$ ($m=8$) and $K_{2,5}$ ($m=10$).
 4. Push $m_0(r K_3) - 3r$ below $\sqrt{r \ln r}$ via weighted Rödl nibble / randomized augmenting swaps.
