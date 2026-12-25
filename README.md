@@ -3,9 +3,9 @@
 A complete, self-contained mathematical, computational, and machine-checked investigation of **Erdős Problem #811** (Erdős–Tuza, 1993): characterizing which finite graphs $G$ with $m = e(G)$ edges satisfy the **balanced rainbow property** (every balanced $m$-coloring of $K_{mt+1}$ with $t \ge t_0(G)$ contains a rainbow copy of $G$).
 
 > **Verification Status (`v2.5-dev` — Tier A vs. Tier B):**
-> - **Tier A — Pure-Kernel Lean 4.33.1 (`lean/`):** **541 `.lean` files** (**539** files under `lean/Erdos811/`—24 core/general-theory modules including the 6 `v2.0` modules `SlackTheorems`, `SlackEndToEnd`, `CollisionNegative`, `TheoryOf811`, `TheoryOf811Extensions`, and `DegeneracyTransition`, plus the new `v2.5-dev` module `LinearDegeneracy` [2,630 lines], plus sharded `C7m10*` [251], `K5MinusP4*` [103], and `K23m6*` [161]—plus `lean/Erdos811.lean` and `lean/AxiomAudit.lean`; **105,268 lines**), `lake build --wfail`, 0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom `axiom`. All **219** audited theorems in `AxiomAudit.lean` (**114** from Paper I + **87** from Paper II + **18** from `v2.5-dev`) depend solely on `[propext, Classical.choice, Quot.sound]`, including **all 65/68 settled $e(G)=6$ graphs**, **all seven complete infinite 2-core families** $\{\emptyset, K_3, C_4, K_4^-, C_5, \mathrm{House}, K_{2,3}\}$, $C_7(10)$, `K5MinusP4Mono`, uniform cycles, the full **`v2.0` General Structural Theory**, and the **`v2.5-dev` Linear-Degeneracy $O(de)$ & End-to-End $r K_3$** breakthroughs (universal $\Delta$-free $3.733de$, planar $16.49e$, 4-deg $12.75e$, 3-deg $9e$, 2-deg $5.237e$, cliques $\lceil \frac{3}{2} k^3 \rceil$, end-to-end linear $r K_3$ at $m \ge 4r + 8$, and `FormalConjectures` `TopEdgeLabeling` bridges).
+> - **Tier A — Pure-Kernel Lean 4.33.1 (`lean/`):** **543 `.lean` files** (**541** files under `lean/Erdos811/`—26 core/general-theory modules including the 6 `v2.0` modules `SlackTheorems`, `SlackEndToEnd`, `CollisionNegative`, `TheoryOf811`, `TheoryOf811Extensions`, and `DegeneracyTransition`, plus the 3 `v2.5-dev` modules `LinearDegeneracy` [2,630 lines], `PolygonExtensions` [2,164 lines], and `BowtieStability` [2,151 lines], plus sharded `C7m10*` [251], `K5MinusP4*` [103], and `K23m6*` [161]—plus `lean/Erdos811.lean` and `lean/AxiomAudit.lean`; **109,607 lines**), `lake build --wfail`, 0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom `axiom`. All **235** audited theorems in `AxiomAudit.lean` (**114** from Paper I + **87** from Paper II + **34** from `v2.5-dev`) depend solely on `[propext, Classical.choice, Quot.sound]`, including **all 65/68 settled $e(G)=6$ graphs**, **all seven complete infinite 2-core families** $\{\emptyset, K_3, C_4, K_4^-, C_5, \mathrm{House}, K_{2,3}\}$, $C_7(10)$, `K5MinusP4Mono`, uniform cycles, the full **`v2.0` General Structural Theory**, and the **`v2.5-dev` Linear-Degeneracy $O(de)$, End-to-End $r K_3$, Polygon 1-Factorization Extensions, & Bowtie Quantitative $W_{\mathrm{cut}}(3,3)$ Stability** breakthroughs (universal $\Delta$-free $3.733de$, planar $16.49e$, 4-deg $12.75e$, 3-deg $9e$, 2-deg $5.237e$, cliques $\lceil \frac{3}{2} k^3 \rceil$, end-to-end linear $r K_3$ at $m \ge 4r + 8$, $K_{10}$ at $N=136$, $K_{4,7,7}/K_{5,6,7}$, odd $K_{7,b}/K_{9,b}/K_{11,b}$, zero-exception Bowtie `W_cut(3,3)` stability $\rho \ge 19/28819 > 3/5000$, and `FormalConjectures` `TopEdgeLabeling` bridges).
 > - **Tier B — Zero-Float Exact `int`/`fractions.Fraction` & `SymPy` Python Verifiers:**
->   - `research/v2_5/run_all_verifiers.py`: **1/1 pure-stdlib PASS** (`verify_c1_c2_exact.py`, verifying Track C1 $O(de)$ / cliques $\lceil \frac{3}{2} k^3 \rceil$ and Track C2 Weighted-3-Graph subset reduction / $r K_3$ cascade), plus optional Stage 2 diagnostics (`--include-diagnostics`).
+>   - `research/v2_5/run_all_verifiers.py`: **3/3 pure-stdlib PASS** (`verify_c1_c2_exact.py`, `verify_polygon_extensions_exact.py`, `verify_bowtie_nonW33_exact.py`), plus optional Stage 2 diagnostics (`--include-diagnostics`).
 >   - `research/v2_0/run_all_verifiers.py`: **4/4 pure-stdlib PASS** (**7/7 PASS** with `--include-symbolic`), verifying the `v2.0` general theory, degeneracy phase transition (`verify_degeneracy_transition_exact.py`), scaling laws ($m_0(K_k) = \Theta(k^3/\ln k)$, $m_0(K_{a,a}) = \Theta(a^3/\ln a)$), log-degree ($v \ge 418$), Paley $P_q$ ($q \ge 37$), and $K_{2^7}$ ($m=84$).
 >   - `research/v1_5/run_all_verifiers.py`: **15/15 PASS** (14 standalone zero-float verifiers under `research/v1_5/verifiers/` + `builders/phase7_c6_m8_m9_breakthrough.py`), independently auditing all 11 rational/integer certificates in `research/v1_5/certs/`.
 >   - `research/` base suite: all 18 JSON certificates (14 core + 4 Class A reduction) pass independent zero-NumPy `int`/`Fraction` verification (`audit_all_certs.py`, `audit_classA_reduction_certs.py`), alongside `verify_k13_complement_free.py`, `verify_constructions_and_census.py`, `verify_review_breakthroughs.py`, and `verify_2k3_bowtie_breakthroughs.py`.
@@ -80,7 +80,7 @@ Via the **Greedy Forest-Extension Lemma** (`greedy_forest_extension`), every fin
   - **$\mathbb{F}_2^d$ Double Projective Holes (Tier A):** For every $d \ge 3$ (even & odd) and $e(C) \in \{2^d-2, 2^d-3\}$, every $m=(2^d-1)$-edge graph containing an Eulerian 2-percolating-decomposable core $C$ fails (including $K_5 \sqcup \frac{2^{2j}-13}{3}K_3 \sqcup 2K_2$ for all $j \ge 2$).
   - **Tier B Scaling Laws (`research/v2_0/`):** Zero-gap balanced matching laws $m_0(K_k) = \Theta(k^3/\ln k)$ (matching AJMP 2003 upper bound) and $m_0(K_{a,a}) = \Theta(a^3/\ln a)$, log-degree disproof ($e(H) \ge 2v\ln v, v \ge 418$), Paley $P_q$ ($q \ge 37$), and $K_{2^7}$ ($m=84$).
 
-### 6. Post-`v2.0` Breakthroughs (`v2.5-dev` — `LinearDegeneracy.lean` & Stage 2 Frontier)
+### 6. Post-`v2.0` Breakthroughs (`v2.5-dev` — `LinearDegeneracy.lean`, `PolygonExtensions.lean`, `BowtieStability.lean`)
 - **Track C1 — Potential-Averaging Linear Degeneracy $O(de)$ (Tier A `LinearDegeneracy.lean`, 18 new audited theorems):**
   - Elementary pure-`ℕ` induction with fixed future-common-neighbor weight $w(a,b) = \#\{l > \max(a,b) : al, bl \in E(H)\}$ (zero probability, zero LLL) shrinks the $\Delta$-free degeneracy bound from $O(d^2 e)$ (`v2.0`: $16d^2 e$) by a factor of $4.3d\times$, and beats BFPS Cluster-Expansion LLL ($9.4815\Delta e$) by $2.54(\Delta/d)\times$:
     - General $d$-degenerate ($\Delta$-free): $1000m \ge 3733de$ (`hasRainbow_of_degeneracy_linear_O_de`).
@@ -91,8 +91,14 @@ Via the **Greedy Forest-Extension Lemma** (`greedy_forest_extension`), every fin
   - Exact subset identity (`sum_triCount_subset_ge`), pair bound (`sum_triCount_pair_le`), heavy-triple lifting (`hasRainbow_rK3_of_heavy_matching`), and **end-to-end Tier A linear `r K_3`** (`hasRainbow_rK3_linear`: $r \ge 1, m \ge 4r + 8, t \ge 9rm + 18r$, zero axioms / zero `sorry`).
   - Direct `FormalConjectures` `TopEdgeLabeling` bridges (`fc_hasRainbow_of_degeneracy_linear_O_de`, `fc_hasRainbow_planar_1649`, `fc_hasRainbow_clique_3_2_k3`, `fc_hasRainbow_rK3_linear`).
   - Tier B sharpened Weighted-3-Graph Cascade (`verify_c1_c2_exact.py`): saves **$1.30\times$–$1.39\times$** in $m_{\mathrm{free}}$ over `v2.0` Table 4 ($r=50 \to 68$ vs `89`; $r=100 \to 103$ vs `134`; $r=1000 \to 398$ vs `527`; $r=10^9 \to 778{,}258$ vs `1{,}079{,}135`).
+- **Wave 2 Front 1 — Polygon 1-Factorization Extensions (Tier A `PolygonExtensions.lean`, 12 new audited theorems + Tier B `verify_polygon_extensions_exact.py`):**
+  - Halves the single-step clique threshold from `v2.0` $N=271$ to **$K_{10}$ at $N=136$** (`0.40810196 < 1`, $m=45, r=3$).
+  - Disproves complete tripartite **$K_{4,7,7}$ ($N=316$, `0.21211143 < 1`)** and **$K_{5,6,7}$ ($N=322$, `0.17073805 < 1`)**, with general tripartite 2-bootstrap percolation (`isTwoPercolating_graphTripartite`).
+  - Disproves three infinite odd bipartite families at $r=3$: **$K_{7,b}$ ($b \ge 23$, `sum=0.09344745 < 1`)**, **$K_{9,b}$ ($b \ge 15$, `sum=0.11094112 < 1`)**, and **$K_{11,b}$ (all odd $b \ge 11$, `sum=0.00146221 < 1` at $b=13$ + `K11_11`)**, plus `FormalConjectures` `TopEdgeLabeling` bridges.
+- **Wave 2 Front 2 — Bowtie ($m=6$) Quantitative $W_{\mathrm{cut}}(3,3)$ Stability (Tier A `BowtieStability.lean`, 4 new audited theorems + Tier B `verify_bowtie_nonW33_exact.py`):**
+  - Exact pure-integer `Flag5 + PSD` certificate (`research/v2_5/certs/cert_bowtie_nonW33_rain_psd.json`, `135` balance terms, `4` positive `rain` cuts, `1,205` $K_5(6)$ orbits: `619` non-$W_{33}$ with `min_gap = 38`, `438` $W_{33}$ with `u_sup = 57600`) proving **zero-exception ($t \ge 1, n \ge 7$)** quantitative stability: every Bowtie-free balanced 6-coloring of $K_{6t+1}$ has $\rho(W_{\mathrm{cut}}(3,3)) \ge \frac{19}{28819} > \frac{3}{5000} = 0.0006$ (`bowtie_w33_stability_lb`, `bowtie_w33_stability_3_5000`), yielding `hasRainbow_Bowtie_of_no_W33` and `fc_hasRainbow_Bowtie_of_no_W33`.
 - **Stage 2 Frontier Diagnostics (`research/v2_5/diagnostics/`):**
-  - **$\mathrm{Bowtie}$ ($m=6$):** Exhaustive $\mathbb{Z}_{25}$ cyclic scan (`0/10,395`), $K_{25}$ 2-switch SA, and corrected true `(3,3)` balanced color split $W_{\mathrm{cut}}(3,3)$ ($M = 1/36, R = 5/9$; `438/1,057` compatible orbits). Pure non-$W_{33}$ (`619/1,057` orbits) is LP-feasible yet **PURE PSD INFEASIBLE in 1 iteration / 0.14s** (Chebyshev margin `0.03938`, 24 cuts) in the 5-vertex Flag5 SDP.
+  - **$\mathrm{Bowtie}$ ($m=6$):** Exhaustive $\mathbb{Z}_{25}$ cyclic scan (`0/10,395`), $K_{25}$ 2-switch SA, and corrected true `(3,3)` balanced color split $W_{\mathrm{cut}}(3,3)$ ($M = 1/36, R = 5/9$; `438/1,057` compatible orbits). Pure non-$W_{33}$ (`619/1,057` orbits) is now **provably excluded unconditionally for all $t \ge 1$** via the exact certificate in `BowtieStability.lean` (above); remaining target is odd-$n$ defect-edge explosion around $W_{\mathrm{cut}}(3,3)$.
   - **Bipartite Frontier ($K_{5,b}$ even $b$ & $K_{2,4}/K_{2,5}/K_{2,b}$):** Cyclic `r=2` AP-run base `0.93315 < 1` and 2-nbr ideal `0.91970 < 1` isolate the even-$b$ $K_{5,b}$ proof target; $\mathbb{F}_{p^2}^*/H_{p-1}$ coset scan uncovers near-misses avoiding $K_{2,4}$ ($\mathbb{F}_{49}/H_6$), $K_{2,6}$ ($\mathbb{F}_{121}/H_{10}$), and $K_{2,7}$ ($\mathbb{F}_{169}/H_{12}$) while containing $H/e$.
 
 ### Contemporaneous Developments (Sept–Dec 2026)
@@ -123,8 +129,8 @@ erdos-811/
 │   ├── lakefile.toml             # Lean 4.33.1 project config (Mathlib v4.33.1)
 │   ├── lean-toolchain            # leanprover/lean4:v4.33.1
 │   ├── Erdos811.lean             # Master theorem exports
-│   ├── AxiomAudit.lean           # #print axioms audit on 219 exported theorems
-│   └── Erdos811/                 # 539 pure-kernel files (105,268 total lines across 541 .lean files)
+│   ├── AxiomAudit.lean           # #print axioms audit on 235 exported theorems
+│   └── Erdos811/                 # 541 pure-kernel files (109,607 total lines across 543 .lean files)
 │       ├── Core.lean             # BalancedColoring, PeelsFrom, greedy forest, Theorem A
 │       ├── Elementary.lean       # Uniform C4, K4^-, C5 (m>=8), House (m>=9), K23 non-amp
 │       ├── K23Uniform.lean       # Zero-exception proof of K23 for ALL m>=7, t>=1
@@ -148,7 +154,9 @@ erdos-811/
 │       ├── TheoryOf811.lean      # v2.0: Sharp Dirac, F_2^{2j+1}, K_{a,b} quotients, Dirac>=34, K_{a,a}>=12
 │       ├── TheoryOf811Extensions.lean # v2.0: F_2^d double, K_{a,b} UB, K_{6,b}>=80, Dirac bdry>=106
 │       ├── DegeneracyTransition.lean  # v2.0: d=2..5 phase transition (K_{2,6}, K_{3,5}, K_{4,10}, K_{5,b}, K_{11,11})
-│       └── LinearDegeneracy.lean      # v2.5: O(d*e) Δ-free, planar 16.49e, K_k 3k^3/2, end-to-end rK3 (m>=4r+8)
+│       ├── LinearDegeneracy.lean      # v2.5: O(d*e) Δ-free, planar 16.49e, K_k 3k^3/2, end-to-end rK3 (m>=4r+8)
+│       ├── PolygonExtensions.lean     # v2.5: K_10 (N=136), K_{4,7,7}/K_{5,6,7}, odd K_{7,b}/K_{9,b}/K_{11,b}
+│       └── BowtieStability.lean       # v2.5: Bowtie (m=6) zero-exc W_cut(3,3) stability >= 19/28819 > 3/5000
 └── research/
     ├── ROUND2_REPORT.md          # Detailed v1.0.0 mathematical & computational report
     ├── audit_all_certs.py        # Zero-NumPy pure-Python exact Fraction auditor (14 base certs)
@@ -164,10 +172,12 @@ erdos-811/
     │   ├── verifiers/            # 4 pure-stdlib zero-float int/Fraction auditors
     │   ├── symbolic/             # 3 exact SymPy/Fraction verifiers
     │   └── logs/                 # Audited verifier logs
-    └── v2_5/                     # v2.5-dev Track C1/C2 suite & Stage 2 frontier diagnostics
+    └── v2_5/                     # v2.5-dev Track C1/C2, Wave 2 extensions/stability & Stage 2 diagnostics
         ├── README.md
-        ├── run_all_verifiers.py  # Master runner (1/1 stdlib; optional --include-diagnostics)
-        ├── verifiers/            # verify_c1_c2_exact.py (zero-float int/Fraction)
+        ├── run_all_verifiers.py  # Master runner (3/3 stdlib; optional --include-diagnostics)
+        ├── builders/             # build_bowtie_nonW33_cert.py
+        ├── certs/                # cert_bowtie_nonW33_rain_psd.json
+        ├── verifiers/            # verify_c1_c2_exact, verify_polygon_extensions_exact, verify_bowtie_nonW33_exact
         ├── diagnostics/          # Bowtie W_cut(3,3) Flag5+PSD & bipartite frontier probes
         └── logs/                 # Audited verifier logs
 ```
@@ -185,7 +195,7 @@ lake env lean AxiomAudit.lean
 
 ### 2. Tier B — Exact Pure-Python Zero-Float Verification (`v2.5` + `v2.0` 7/7 + `v1.5` 15/15 + Base Suite)
 ```powershell
-python research/v2_5/run_all_verifiers.py                    # 1/1 pure-stdlib PASS
+python research/v2_5/run_all_verifiers.py                    # 3/3 pure-stdlib PASS
 python research/v2_5/run_all_verifiers.py --include-diagnostics # + Stage 2 probes
 python research/v2_0/run_all_verifiers.py                    # 4/4 pure-stdlib PASS
 python research/v2_0/run_all_verifiers.py --include-symbolic # 7/7 with SymPy PASS

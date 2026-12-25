@@ -1,0 +1,8 @@
+=== Independent Pure-Stdlib Zero-Float Audit: Bowtie (m=6) non-W33 rain-PSD Cert ===
+  [PASS] Enumerated 1205 K5(6) orbits: Bowtie-free=1057, non-W33=619, W33=438
+  [PASS] Loaded 135 balance terms, 4 positive rain cuts (all len=216, max|v|=2)
+  [PASS] All 619 non-W33 orbits: min_gap = 38, n0 = 5 (t0 = 1), l_inf = 38
+  [PASS] All 438 W33 orbits:     u_sup = 57600 (at n >= 7, t >= 1)
+  [PASS] Quantitative stability: rho >= 19/28819  (>= 6/10000 = 3/5000)
+
+ALL BOWTIE (m=6) NON-W33 RAIN-PSD EXACT ZERO-FLOAT CHECKS PASSED!

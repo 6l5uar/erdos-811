@@ -25,6 +25,8 @@ import Erdos811.TheoryOf811
 import Erdos811.TheoryOf811Extensions
 import Erdos811.DegeneracyTransition
 import Erdos811.LinearDegeneracy
+import Erdos811.PolygonExtensions
+import Erdos811.BowtieStability
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -71,8 +73,10 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.TheoryOf811Extensions` (`Erdos811.TheoryOf811Ext`): $\mathbb{F}_2^d$ Eulerian 2-percolating $e(C) \in \{2^d-2, 2^d-3\}$ projective holes & $K_5 \sqcup r' K_3$ family, 5-line zero-exception $K_{a,b}$ upper bound, $K_{6,b}$ ($b \ge 80$) disproof, and Dirac boundary $\delta \ge v/2$ quotient classification + $v \ge 38$ (non-prism) / $v \ge 106$ (exception-free, prisms $a \ge 53$) disproof
    - `Erdos811.DegeneracyTransition`: Degeneracy phase transition across $d \in \{2, 3, 4, 5\}$ — $\mathbb{F}_p^2$ $K_{2,(p^2-1)/4}$ ($K_{2,6}$ planar, treewidth 2, $m=12$), $\mathbb{F}_2^{2j}$ $K_{3,5}$ ($m=15$), $\mathbb{F}_3^{2j}$ $K_{4,10}$ ($m=40$), Polygon 1-factorization $K_{5,b}$ (all odd $b \ge 67$), and sharpened $K_{a,a}$ for all $a \ge 11$ ($K_{11,11}$ at $r=3, N=364$)
 
-5. **Post-`v2.0` Breakthroughs (`v2.5-dev`, 1 pure-kernel module, 18 additional audited theorems)**:
+5. **Post-`v2.0` Breakthroughs (`v2.5-dev`, 3 pure-kernel modules, 34 additional audited theorems)**:
    - `Erdos811.LinearDegeneracy`: Potential-averaging `Δ`-free linear degeneracy $O(d e)$ (`1000 * m ≥ 3733 * d * e`), planar `d ≤ 5` (`100 * m ≥ 1649 * e`), `d ≤ 4` (`100 * m ≥ 1275 * e`), `d ≤ 3` (`m ≥ 9 * e`), `d ≤ 2` (`1000 * m ≥ 5237 * e`), cliques `K_k` (`2 * m ≥ 3 * k^3`), Weighted-3-Graph subset reduction, end-to-end linear `r K_3` (`m ≥ 4 * r + 8`, `t ≥ 9 * r * m + 18 * r`), and direct `FormalConjectures` `TopEdgeLabeling` bridges
+   - `Erdos811.PolygonExtensions`: General tripartite 2-bootstrap percolation (`isTwoPercolating_graphTripartite`), `K_{10}` base order halved (`N = 136`), tripartite disproofs (`K_{4,7,7}`, `K_{5,6,7}`), infinite odd bipartite families (`K_{7,b}` for odd `b ≥ 23`, `K_{9,b}` for odd `b ≥ 15`, `K_{11,b}` for odd `b ≥ 11`), and `FormalConjectures` bridges
+   - `Erdos811.BowtieStability`: Quantitative `W_cut(3,3)` stability for `Bowtie` (`m = 6`, all `t ≥ 1`, density `≥ 19/28819 > 3/5000`), zero-exception `hasRainbow_Bowtie_of_no_W33`, and `FormalConjectures` bridge
 -/
 
 namespace Erdos811

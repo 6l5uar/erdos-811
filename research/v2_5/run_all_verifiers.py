@@ -6,10 +6,14 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
   1. verifiers/verify_c1_c2_exact.py
      (Track C1: O(d*e), planar 16.49e, 4-deg 12.75e, 3-deg 9e, 2-deg 5.237e, K_k 3/2*k^3;
       Track C2: Weighted-3-Graph subset reduction, Tier A r*K_3 at m>=4r+8, sharpened cascade)
+  2. verifiers/verify_polygon_extensions_exact.py
+     (Wave 2 Front 1: K_10 at N=136, K_{4,7,7}, K_{5,6,7}, odd K_{7,b}/K_{9,b}/K_{11,b})
+  3. verifiers/verify_bowtie_nonW33_exact.py
+     (Wave 2 Front 2: Bowtie m=6 pure non-W_cut(3,3) Flag5+PSD stability cert, t0=1)
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat):
-  2. diagnostics/probe_bowtie_m6_stability.py
-  3. diagnostics/probe_bipartite_frontier.py
+  4. diagnostics/probe_bowtie_m6_stability.py
+  5. diagnostics/probe_bipartite_frontier.py
 
 Usage:
   python research/v2_5/run_all_verifiers.py
@@ -29,6 +33,16 @@ STDLIB_CHECKS = [
         "Track C1 & C2 exact verifier (O(d*e), rK3)",
         os.path.join(V25_DIR, "verifiers", "verify_c1_c2_exact.py"),
         "verify_c1_c2_exact.log",
+    ),
+    (
+        "Wave 2 Front 1: Polygon 1-factorization extensions",
+        os.path.join(V25_DIR, "verifiers", "verify_polygon_extensions_exact.py"),
+        "verify_polygon_extensions_exact.log",
+    ),
+    (
+        "Wave 2 Front 2: Bowtie (m=6) non-W33 stability cert",
+        os.path.join(V25_DIR, "verifiers", "verify_bowtie_nonW33_exact.py"),
+        "verify_bowtie_nonW33_exact.log",
     ),
 ]
 

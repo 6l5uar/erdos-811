@@ -259,3 +259,23 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.LinearDegeneracy.fc_hasRainbow_planar_1649
 #print axioms Erdos811.LinearDegeneracy.fc_hasRainbow_clique_3_2_k3
 #print axioms Erdos811.LinearDegeneracy.fc_hasRainbow_rK3_linear
+
+-- v2.5 Wave 2: Polygon 1-Factorization Extensions (PolygonExtensions, 12)
+#print axioms Erdos811.PolygonExtensions.isTwoPercolating_graphTripartite
+#print axioms Erdos811.PolygonExtensions.not_hasBalancedRainbowProperty_K10_N136
+#print axioms Erdos811.PolygonExtensions.not_hasBalancedRainbowProperty_K4_7_7
+#print axioms Erdos811.PolygonExtensions.not_hasBalancedRainbowProperty_K5_6_7
+#print axioms Erdos811.PolygonExtensions.not_hasBalancedRainbowProperty_K7b_odd
+#print axioms Erdos811.PolygonExtensions.not_hasBalancedRainbowProperty_K9b_odd
+#print axioms Erdos811.PolygonExtensions.not_hasBalancedRainbowProperty_K11b_odd
+#print axioms Erdos811.PolygonExtensions.fc_not_hasBalancedRainbowProperty_K4_7_7
+#print axioms Erdos811.PolygonExtensions.fc_not_hasBalancedRainbowProperty_K5_6_7
+#print axioms Erdos811.PolygonExtensions.fc_not_hasBalancedRainbowProperty_K7b_odd
+#print axioms Erdos811.PolygonExtensions.fc_not_hasBalancedRainbowProperty_K9b_odd
+#print axioms Erdos811.PolygonExtensions.fc_not_hasBalancedRainbowProperty_K11b_odd
+
+-- v2.5 Wave 2: Bowtie (m=6) Quantitative W_cut(3,3) Stability (BowtieStability, 4)
+#print axioms Erdos811.BowtieStability.bowtie_w33_stability_lb
+#print axioms Erdos811.BowtieStability.bowtie_w33_stability_3_5000
+#print axioms Erdos811.BowtieStability.hasRainbow_Bowtie_of_no_W33
+#print axioms Erdos811.BowtieStability.fc_hasRainbow_Bowtie_of_no_W33
