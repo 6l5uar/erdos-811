@@ -44,9 +44,17 @@ python research/v2_5/run_all_verifiers.py --include-diagnostics --write-logs
   - `Bowtie_M0_K4free_infeas`: Bowtie-free with $M = 0$ and $K_4$-free infeasible (`47` PSD cuts).
   - `Bowtie_K4free_M_ge_1_600`: Bowtie-free and $K_4$-free $\implies M \ge \frac{1}{600}$ (`80` PSD cuts).
 - `verifiers/verify_bowtie_wave3_exact.py` — Pure-stdlib zero-float verifier for **Wave 3 Front 1** (builds pure-Python `v1`/`mono`/`bi`/`rain` tables, checks all 4 theorems with exact `Fraction` Farkas inequalities).
-- `verifiers/verify_k5b_r3_sssz_exact.py` — Pure-stdlib zero-float verifier for **Wave 3 Front 2** ($K_{5,b}$ at $r=3, N=30b+1$ + Sah–Sawhney–Stoner–Zhao 2019):
-  - Exact rational SSSZ inequality at $\lambda = 619/10000$, $T_3 = 59049/1024$ (`d = 23..35`, sharp at `d = 23`), refined $|V_{\mathrm{bad}}| \le 516$, finite threshold $b_0 = 18{,}000$.
-  - Exact `5-AP` closed form $M_b(\text{5-AP}) = 2^b\binom{11b}{b}$ ($b=1,2$), all `9` reflection-distinct 5-subsets of `{0..6}`, exhaustive $|D|+|S|\le 22$ classification on `Z_31, Z_41, Z_61, Z_49` (all 194,580 sets), `Z_77, Z_91`, and subgroup coset-pair polynomials for $p \in \{11, 13, 17\}$ (leaving only $p=7$, i.e. even $b \equiv 10 \pmod{14}$).
+- `verifiers/verify_k5b_snf_classify_exact.py` — Pure-stdlib zero-float citation-free exact integer Smith Normal Form (SNF) classification of ALL 5-sets with $|D(A)| + |S(A)| \le 22$ in $\mathbb{Z}_N$ ($\gcd(N, 70) = 1$, no Freiman/Vosper citation):
+  - Branch A ($|D(A)| \le 10$): all `424` $S_5$-non-isomorphic $\le 5$-class edge partitions of $K_5$ (`1,241` orientations, exact `U @ M @ V = S` verification).
+  - Branch B ($|S(A)| \le 10$): cases `3+3+2`, `3+2+2+2`, `2+2+2+2+2`.
+  - Asserts `RANK_LE_2 = 0`, exact 4 torsion-free 1D families `{(0,1,2,3,4), (0,1,2,3,5), (0,1,2,4,5), (0,2,3,4,6)}`, 2 `H_3`-union `RANK3_TORS` keys (`d_red = (1,1,3,0)`), and `RANK4_TORS` prime factors `= [3, 11]`.
+- `verifiers/verify_k5b_all_integers_exact.py` — Pure-stdlib zero-float (0 float literals, 0 `float()` calls, pure-integer power iteration) master verifier replacing Wave 3's `verify_k5b_r3_sssz_exact.py` (13/14 + external SSSZ) with a **100% self-contained disproof for ALL integers $b \ge 73{,}465$** (both $K_{5,b}$ and $K_{5,b}/e$, $2|V_{\mathrm{bad}}| \le 640$, zero Stirling, zero external citations):
+  - Exact `Fraction` audit of 5-line Schur-concavity telescoping & Schur-Ostrowski identities (`775` checks, `216` Robin-Hood transfers) and exact $|C_b(x)| = 9, |V_{\mathrm{bad}}| \le 320$ on $\mathbb{Z}_{31}, \mathbb{Z}_{41}, \mathbb{Z}_{49}, \mathbb{Z}_{61}$.
+  - Transfer-matrix identities $\operatorname{Tr}(T(x)^p) = I(G_{p,A}^{\mathrm{pair}}, x)$ and $(T(x)^L \mathbf{1})_0 = I(P_L, x)$.
+  - High-degree Clique-Cover Occupancy ($s_1 = 9$, $(9, \mathrm{bal}_4(d-9))$, skipping $V_{\mathrm{bad}}$ so factor is $(1+\lambda)^{2|V_{\mathrm{bad}}|} \le (1+\lambda)^{640}$): $r=3, d=20..35 \implies b_0^{\mathrm{hi}} = 23{,}420$; $r=2, d=22..35 \implies b_0^{\mathrm{hi}} = 73{,}465$.
+  - Low-degree non-subgroup orbits (`5-AP` at $r=3$: $b_0 = 6{,}931$; 4 $\{0..6\}$ + 2 $H_3$-union orbits at $r=2$: $b_0 = 777$).
+  - Proper subgroups $p \mid N$ with independent per-orbit `b0_sub`: $r=3$ ($p \in \{11, 13\}$ + $p \ge 17$, $b_0^{\mathrm{sub}} = 9{,}340$); $r=2$ ($p \in \{9, 11, 13\}$ + $p \ge 17 / 15$, $b_0^{\mathrm{sub}} = 938$).
+  - Combined: $r=3$ covers all $b \not\equiv 3 \pmod 7$ ($b \ge 23{,}420$), $r=2$ covers all $b \not\equiv 1 \pmod 7$ ($b \ge 73{,}465$) $\implies$ **14/14 = 100% of all $b \ge 73{,}465$**.
 - `builders/build_bowtie_wave3_rain_certs.py` — Single-threaded builder generating `certs/cert_bowtie_wave3_rain_lean.json` (two exact 4-cut `rain`-only integer certificates matching Lean `BowtieStability` scaling `6*balA20Fast - rainEvalPack6.1`).
 - `certs/cert_bowtie_wave3_rain_lean.json` — Exact 4-cut `rain`-only integer certificate bundle for **Wave 3b Lean 4** ([`lean/Erdos811/BowtieWave3.lean`](../../lean/Erdos811/BowtieWave3.lean), 4 audited theorems).
 - `verifiers/verify_bowtie_wave3_rain_lean_exact.py` — Pure-stdlib zero-float verifier for **Wave 3b**:
@@ -58,6 +66,9 @@ python research/v2_5/run_all_verifiers.py --include-diagnostics --write-logs
   - Exhaustive $\mathbb{Z}_{25}$ cyclic scan (`0/10,395` hits) and $K_{25}$ 2-switch SA.
   - Corrected **true `(3,3)` balanced color split** $W_{\mathrm{cut}}(3,3)$ ($M = 1/36, R = 5/9$).
   - `Flag5 + PSD` diagnostic on pure non-$W_{33}$ (`438/1,057` orbits compatible; `619/1,057` non-$W_{33}$ orbits).
+- `diagnostics/probe_bowtie_m0_6v_dissect.py` — `Bowtie` ($m=6$) `M=0` 6-vertex extension diagnostic (all 655 `M=0` orbits extend to 6v, `ext6: 670..5,524`, `K4 ∈ [0.07746, 0.18185]`).
+- `diagnostics/probe_bowtie_k4_root_psd.py` — Fixed rainbow-$K_4$-rooted 507-flag (`25` $S_4$-orbits) 6-vertex color-balance LP + $25 \times 25$ PSD probe (remains feasible; closing `M=0` requires coupled Flag5/Flag6 or full $507 \times 507$ Wedderburn PSD).
+- `diagnostics/probe_k24_k25_quotient.py` — $K_{2,4}$ ($m=8$) / $K_{2,5}$ ($m=10$) quotient-amplification probe across cyclotomic ($q \le 300$), $\mathbb{F}_7^2, \mathbb{F}_9^2, \mathbb{F}_3^4, \mathbb{F}_{11}^2$, random Cayley, and small cyclic SA (`0` $(K_{2,b}, K_{2,b}/e)$-free hits; $AG(2,7)$ and $AG(2,9)$ miss $K_{2,b}/e$ by one matching).
 - `diagnostics/probe_bipartite_frontier.py` — Bipartite Stage 2 diagnostic:
   - $K_{5,b}$ even-$b$ cyclic `r=2,3` analysis (1-nbr `1.25`/`1.17055`, AP-run `0.93315 < 1`, 2-nbr ideal `0.91970 < 1`).
   - $K_{2,4}, K_{2,5}, K_{2,b}$ algebraic scan uncovering the $\mathbb{F}_{p^2}^*/H_{p-1}$ near-miss family ($\mathbb{F}_{49}/H_6$ avoids $K_{2,4}$, $\mathbb{F}_{121}/H_{10}$ avoids $K_{2,6}$, $\mathbb{F}_{169}/H_{12}$ avoids $K_{2,7}$, all containing $H/e$).
@@ -65,6 +76,6 @@ python research/v2_5/run_all_verifiers.py --include-diagnostics --write-logs
 ## Open Stage 2 Targets
 
 1. ~~Extract an exact rational `Flag5 + PSD` certificate for $\mathrm{Bowtie}$ ($m=6$) pure non-$W_{33}$ infeasibility~~ — **COMPLETED (Tier A & B)** in [`lean/Erdos811/BowtieStability.lean`](../../lean/Erdos811/BowtieStability.lean) + `certs/cert_bowtie_nonW33_rain_psd.json` (`rho >= 19/28819 > 3/5000`, $t \ge 1$), **extended in Wave 3 Tier B** (`verify_bowtie_wave3_exact.py`: 4-block `W33 >= 14/25`, `W33 ∧ M=0` infeas, `M=0 ∧ K4-free` infeas, `K4-free ⇒ M >= 1/600`), and **strengthened in Wave 3b Tier A** ([`lean/Erdos811/BowtieWave3.lean`](../../lean/Erdos811/BowtieWave3.lean): zero-exception `W33 >= 3/20` at $t \ge 1$ and `W33 ∧ M=0` infeas at $t \ge 377$). Remaining Bowtie target: multi-block (`v1/mono/bi`) Lean 4 formalization of `14/25` / `M=0 ∧ K4-free` and Flag6/defect-explosion test for `M=0 ∧ K4>0`.
-2. Close the final `1/14` residue class ($b \equiv 10 \pmod{14}$) for $K_{5,b}$ (`b >= 18,000, b ≢ 3 mod 7` is now zero-float audited in `verify_k5b_r3_sssz_exact.py` via $r=3$ + SSSZ 2019; formalize composite-$N$ Freiman lemma).
+2. ~~Close the final `1/14` residue class ($b \equiv 10 \pmod{14}$) for $K_{5,b}$~~ — **COMPLETED (Wave 4a Tier B, 100% self-contained)** in `verify_k5b_snf_classify_exact.py` + `verify_k5b_all_integers_exact.py`: ALL integers $b \ge 73{,}465$ (both $K_{5,b}$ and $K_{5,b}/e$, $2|V_{\mathrm{bad}}| \le 640$, zero external citations, zero Stirling). Remaining: finite range $b < 73{,}465$ even, and full Tier A formalization beyond the `K5bAllIntegers.lean` core.
 3. Resolve $K_{2,4}$ ($m=8$) and $K_{2,5}$ ($m=10$).
 4. Push $m_0(r K_3) - 3r$ below $\sqrt{r \ln r}$ via weighted Rödl nibble / randomized augmenting swaps.

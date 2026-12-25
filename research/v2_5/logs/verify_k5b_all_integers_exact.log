@@ -1,0 +1,63 @@
+=== 1. Exact Fraction Audit of 5-Line Schur-Concavity & |C_b(x)| == 9 ===
+  PASS: 775 telescoping/SO checks (min_tel=0.000000, min_SO=0.000000)
+  PASS: 216 discrete Robin-Hood transfer checks R(bal) >= R(unbal)
+  PASS: Z_31 A=(0, 1, 2, 3, 4): d=17, |V_bad|= 17<=320, non-bad=14, ALL |C_b(x)|==9
+  PASS: Z_31 A=(0, 1, 2, 3, 5): d=20, |V_bad|= 21<=320, non-bad=10, ALL |C_b(x)|==9
+  PASS: Z_41 A=(0, 1, 2, 3, 4): d=17, |V_bad|= 17<=320, non-bad=24, ALL |C_b(x)|==9
+  PASS: Z_41 A=(0, 1, 2, 4, 7): d=26, |V_bad|= 29<=320, non-bad=12, ALL |C_b(x)|==9
+  PASS: Z_41 A=(0, 1, 4, 11, 17): d=35, |V_bad|= 41<=320, non-bad= 0, ALL |C_b(x)|==9
+  PASS: Z_49 A=(0, 1, 2, 3, 4): d=17, |V_bad|= 17<=320, non-bad=32, ALL |C_b(x)|==9
+  PASS: Z_49 A=(0, 1, 2, 5, 11): d=32, |V_bad|= 43<=320, non-bad= 6, ALL |C_b(x)|==9
+  PASS: Z_49 A=(0, 1, 3, 8, 18): d=35, |V_bad|= 48<=320, non-bad= 1, ALL |C_b(x)|==9
+  PASS: Z_61 A=(0, 1, 2, 3, 4): d=17, |V_bad|= 17<=320, non-bad=44, ALL |C_b(x)|==9
+  PASS: Z_61 A=(0, 1, 2, 4, 10): d=29, |V_bad|= 39<=320, non-bad=22, ALL |C_b(x)|==9
+  PASS: Z_61 A=(0, 1, 3, 7, 15): d=35, |V_bad|= 56<=320, non-bad= 5, ALL |C_b(x)|==9
+
+=== 2. Exact Transfer-Matrix Identity Audit ===
+  PASS: A=(0, 1, 2, 3, 4) p=9 (2p=18v, ns=9): Tr(T(1/5)^9) == I(G_{p,A}^pair, 1/5) = 4.600000
+  PASS: A=(0, 1, 2, 3, 5) p=11 (2p=22v, ns=12): Tr(T(1/5)^11) == I(G_{p,A}^pair, 1/5) = 5.840000
+  PASS: H3+{1,1+q} p=9 (q=3, ns=7): Tr(T_H3(1/5)^3) == I(G_{9,A}^pair, 1/5) = 4.600000
+  PASS: Open path P_6 (5-AP, 2L=12v): (T(1/5)^6 1)_0 == I(P_6, 1/5) = 3.560000
+
+=== 3. High-Degree Zero-Float Clique-Cover Occupancy (s_1 = 9) ===
+  PASS: r=2 (d=22..35): worst <= 31.933111 < 32, lam=0.128 => b0_high = 73,465
+  PASS: r=3 (d=20..35): worst <= 57.390782 < 57.6650, lam=0.065 => b0_high = 23,420
+
+=== 4. Non-Subgroup Low-Degree Orbits (Zero-Float Collatz-Wielandt + Seam) ===
+  PASS: r=3 5-AP         (x=7/100 ): base=57.114117 < 57.6650 => b0 = 6,931
+  PASS: r=2 5-AP         (x=21/100): base=29.870291 < 32 => b0 = 777
+  PASS: r=2 skip-1       (x=3/10  ): base=26.126958 < 32 => b0 = 241
+  PASS: r=2 mid-gap      (x=19/50 ): base=24.436885 < 32 => b0 = 179
+  PASS: r=2 sym-gap      (x=3/10  ): base=25.548835 < 32 => b0 = 219
+  PASS: r=2 H3+{1,1+q}   (x=11/50 ): base<=29.527948 < 32 => b0 = 656
+  PASS: r=2 H3+{0,2}     (x=33/100): base<=25.105068 < 32 => b0 = 208
+
+=== 5. Proper Subgroups p | N (Per-Orbit Independent b_0_sub, ALL p >= 9) ===
+  --- r = 3 (gcd(p, 210) == 1 => p >= 11) ---
+    p=11 ( 6 orbits, x=7/100): WORST A=(0, 1, 2, 3, 4), step <= 0.986926 < 1, I0^2<=Ip ALL PASS
+    p=13 (10 orbits, x=7/100): WORST A=(0, 1, 2, 3, 4), step <= 0.992544 < 1, I0^2<=Ip ALL PASS
+    5-AP           (r=3, x=7/100 , step_div=1): m_cut=3434 (p_cut=3434), asy_step <= 0.990447, worst_all_p>=17 <= 0.990447 < 1  PASS
+      -> orbit 5-AP        : C0=11.9, b0_orb=7,394
+  PASS: r=3 SUBGROUP ALL p>=9 => EXACT independent b0_sub = 9,340
+  --- r = 2 (gcd(p, 70) == 1 => p >= 9) ---
+    p= 9 ( 4 orbits, x=1/5  ): WORST A=(0, 1, 2, 3, 4), step <= 0.851565 < 1, I0^2<=Ip ALL PASS
+    p=11 ( 6 orbits, x=1/5  ): WORST A=(0, 1, 2, 3, 4), step <= 0.935436 < 1, I0^2<=Ip ALL PASS
+    p=13 (10 orbits, x=1/5  ): WORST A=(0, 1, 2, 3, 4), step <= 0.943770 < 1, I0^2<=Ip ALL PASS
+    5-AP           (r=2, x=21/100, step_div=1): m_cut=320 (p_cut=320), asy_step <= 0.933447, worst_all_p>=17 <= 0.933887 < 1  PASS
+      -> orbit 5-AP        : C0=43.8, b0_orb=840
+    skip-1         (r=2, x=3/10  , step_div=1): m_cut=123 (p_cut=123), asy_step <= 0.816468, worst_all_p>=17 <= 0.816468 < 1  PASS
+      -> orbit skip-1      : C0=296.8, b0_orb=260
+    mid-gap        (r=2, x=19/50 , step_div=1): m_cut=89 (p_cut=89), asy_step <= 0.763653, worst_all_p>=17 <= 0.764823 < 1  PASS
+      -> orbit mid-gap     : C0=821.4, b0_orb=195
+    sym-gap        (r=2, x=3/10  , step_div=1): m_cut=126 (p_cut=126), asy_step <= 0.798402, worst_all_p>=17 <= 0.818017 < 1  PASS
+      -> orbit sym-gap     : C0=798.7, b0_orb=268
+    H3+{1,1+q}     (r=2, x=11/50 , step_div=3): m_cut=81 (p_cut=243), asy_step <= 0.922749, worst_all_p>=15 <= 0.922749 < 1  PASS
+      -> orbit H3+{1,1+q}  : C0=51.5, b0_orb=704
+    H3+{0,2}       (r=2, x=33/100, step_div=3): m_cut=36 (p_cut=108), asy_step <= 0.784534, worst_all_p>=15 <= 0.784534 < 1  PASS
+      -> orbit H3+{0,2}    : C0=3592.0, b0_orb=224
+  PASS: r=2 SUBGROUP ALL p>=9 => EXACT independent b0_sub = 938
+
+=== 6. FINAL ZERO-FLOAT MASTER THRESHOLDS (100% OF ALL b >= B_0, BOTH H AND H*) ===
+  r = 3 (ALL b != 3 mod 7, 6/7): max(hi=23,420, low=6,931, sub=9,340) = 23,420
+  r = 2 (ALL b != 1 mod 7, 6/7): max(hi=73,465, low=777, sub=938) = 73,465
+  UNIVERSAL B_0 (14/14 = 100% OF ALL INTEGERS b >= B_0): B_0 = 73,465  ALL PASS!!
