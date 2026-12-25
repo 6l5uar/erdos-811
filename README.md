@@ -5,7 +5,7 @@ A complete, self-contained mathematical, computational, and machine-checked inve
 > **Verification Status (`v2.5-dev` — Tier A vs. Tier B):**
 > - **Tier A — Pure-Kernel Lean 4.33.1 (`lean/`):** **543 `.lean` files** (**541** files under `lean/Erdos811/`—26 core/general-theory modules including the 6 `v2.0` modules `SlackTheorems`, `SlackEndToEnd`, `CollisionNegative`, `TheoryOf811`, `TheoryOf811Extensions`, and `DegeneracyTransition`, plus the 3 `v2.5-dev` modules `LinearDegeneracy` [2,630 lines], `PolygonExtensions` [2,164 lines], and `BowtieStability` [2,151 lines], plus sharded `C7m10*` [251], `K5MinusP4*` [103], and `K23m6*` [161]—plus `lean/Erdos811.lean` and `lean/AxiomAudit.lean`; **109,607 lines**), `lake build --wfail`, 0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom `axiom`. All **235** audited theorems in `AxiomAudit.lean` (**114** from Paper I + **87** from Paper II + **34** from `v2.5-dev`) depend solely on `[propext, Classical.choice, Quot.sound]`, including **all 65/68 settled $e(G)=6$ graphs**, **all seven complete infinite 2-core families** $\{\emptyset, K_3, C_4, K_4^-, C_5, \mathrm{House}, K_{2,3}\}$, $C_7(10)$, `K5MinusP4Mono`, uniform cycles, the full **`v2.0` General Structural Theory**, and the **`v2.5-dev` Linear-Degeneracy $O(de)$, End-to-End $r K_3$, Polygon 1-Factorization Extensions, & Bowtie Quantitative $W_{\mathrm{cut}}(3,3)$ Stability** breakthroughs (universal $\Delta$-free $3.733de$, planar $16.49e$, 4-deg $12.75e$, 3-deg $9e$, 2-deg $5.237e$, cliques $\lceil \frac{3}{2} k^3 \rceil$, end-to-end linear $r K_3$ at $m \ge 4r + 8$, $K_{10}$ at $N=136$, $K_{4,7,7}/K_{5,6,7}$, odd $K_{7,b}/K_{9,b}/K_{11,b}$, zero-exception Bowtie `W_cut(3,3)` stability $\rho \ge 19/28819 > 3/5000$, and `FormalConjectures` `TopEdgeLabeling` bridges).
 > - **Tier B — Zero-Float Exact `int`/`fractions.Fraction` & `SymPy` Python Verifiers:**
->   - `research/v2_5/run_all_verifiers.py`: **3/3 pure-stdlib PASS** (`verify_c1_c2_exact.py`, `verify_polygon_extensions_exact.py`, `verify_bowtie_nonW33_exact.py`), plus optional Stage 2 diagnostics (`--include-diagnostics`).
+>   - `research/v2_5/run_all_verifiers.py`: **5/5 pure-stdlib PASS** (`verify_c1_c2_exact.py`, `verify_polygon_extensions_exact.py`, `verify_bowtie_nonW33_exact.py`, `verify_bowtie_wave3_exact.py`, `verify_k5b_r3_sssz_exact.py`), plus optional Stage 2 diagnostics (`--include-diagnostics`).
 >   - `research/v2_0/run_all_verifiers.py`: **4/4 pure-stdlib PASS** (**7/7 PASS** with `--include-symbolic`), verifying the `v2.0` general theory, degeneracy phase transition (`verify_degeneracy_transition_exact.py`), scaling laws ($m_0(K_k) = \Theta(k^3/\ln k)$, $m_0(K_{a,a}) = \Theta(a^3/\ln a)$), log-degree ($v \ge 418$), Paley $P_q$ ($q \ge 37$), and $K_{2^7}$ ($m=84$).
 >   - `research/v1_5/run_all_verifiers.py`: **15/15 PASS** (14 standalone zero-float verifiers under `research/v1_5/verifiers/` + `builders/phase7_c6_m8_m9_breakthrough.py`), independently auditing all 11 rational/integer certificates in `research/v1_5/certs/`.
 >   - `research/` base suite: all 18 JSON certificates (14 core + 4 Class A reduction) pass independent zero-NumPy `int`/`Fraction` verification (`audit_all_certs.py`, `audit_classA_reduction_certs.py`), alongside `verify_k13_complement_free.py`, `verify_constructions_and_census.py`, `verify_review_breakthroughs.py`, and `verify_2k3_bowtie_breakthroughs.py`.
@@ -97,8 +97,12 @@ Via the **Greedy Forest-Extension Lemma** (`greedy_forest_extension`), every fin
   - Disproves three infinite odd bipartite families at $r=3$: **$K_{7,b}$ ($b \ge 23$, `sum=0.09344745 < 1`)**, **$K_{9,b}$ ($b \ge 15$, `sum=0.11094112 < 1`)**, and **$K_{11,b}$ (all odd $b \ge 11$, `sum=0.00146221 < 1` at $b=13$ + `K11_11`)**, plus `FormalConjectures` `TopEdgeLabeling` bridges.
 - **Wave 2 Front 2 — Bowtie ($m=6$) Quantitative $W_{\mathrm{cut}}(3,3)$ Stability (Tier A `BowtieStability.lean`, 4 new audited theorems + Tier B `verify_bowtie_nonW33_exact.py`):**
   - Exact pure-integer `Flag5 + PSD` certificate (`research/v2_5/certs/cert_bowtie_nonW33_rain_psd.json`, `135` balance terms, `4` positive `rain` cuts, `1,205` $K_5(6)$ orbits: `619` non-$W_{33}$ with `min_gap = 38`, `438` $W_{33}$ with `u_sup = 57600`) proving **zero-exception ($t \ge 1, n \ge 7$)** quantitative stability: every Bowtie-free balanced 6-coloring of $K_{6t+1}$ has $\rho(W_{\mathrm{cut}}(3,3)) \ge \frac{19}{28819} > \frac{3}{5000} = 0.0006$ (`bowtie_w33_stability_lb`, `bowtie_w33_stability_3_5000`), yielding `hasRainbow_Bowtie_of_no_W33` and `fc_hasRainbow_Bowtie_of_no_W33`.
+- **Wave 3 Front 1 — Bowtie ($m=6$) Multi-Block `Flag5 + PSD` Bundle (Tier B `verify_bowtie_wave3_exact.py`, `certs/cert_bowtie_w33_quantitative_and_m0.json`):**
+  - 4 exact `int`/`Fraction` certificates across all 4 blocks (`v1/mono/bi/rain`, canonical `gammas_sparse` keys): unconditional **$W_{\mathrm{cut}}(3,3) \ge \frac{14}{25} = 0.56$** (`64` cuts, **933×** stronger than Wave 2's $\frac{3}{5000}$), pure **$W_{\mathrm{cut}}(3,3) \wedge M = 0$ infeasible** (`13` cuts), **Bowtie-free $\wedge M = 0 \wedge K_4$-free infeasible** (`47` cuts), and **Bowtie-free $\wedge K_4$-free $\implies M \ge \frac{1}{600}$** (`80` cuts).
+- **Wave 3 Front 2 — $K_{5,b}$ ($r=3, N=30b+1$) + SSSZ 2019 (Tier B `verify_k5b_r3_sssz_exact.py`):**
+  - Exact rational SSSZ audit ($\lambda=619/10000, T_3=59049/1024, d=23\dots 35$ sharp at $d=23, b_0=18{,}000$), exact `5-AP` closed form, exhaustive $|D|+|S|\le 22$ classification (including all `194,580` sets in $\mathbb{Z}_{49}$), and subgroup polynomials ($p \in \{11,13,17\}$), covering all $b \ge 18{,}000, b \not\equiv 3 \pmod 7$ — combined with odd $b \ge 67$, resolves **13/14** of all $b$ (leaving only even $b \equiv 10 \pmod{14}$).
 - **Stage 2 Frontier Diagnostics (`research/v2_5/diagnostics/`):**
-  - **$\mathrm{Bowtie}$ ($m=6$):** Exhaustive $\mathbb{Z}_{25}$ cyclic scan (`0/10,395`), $K_{25}$ 2-switch SA, and corrected true `(3,3)` balanced color split $W_{\mathrm{cut}}(3,3)$ ($M = 1/36, R = 5/9$; `438/1,057` compatible orbits). Pure non-$W_{33}$ (`619/1,057` orbits) is now **provably excluded unconditionally for all $t \ge 1$** via the exact certificate in `BowtieStability.lean` (above); remaining target is odd-$n$ defect-edge explosion around $W_{\mathrm{cut}}(3,3)$.
+  - **$\mathrm{Bowtie}$ ($m=6$):** Exhaustive $\mathbb{Z}_{25}$ cyclic scan (`0/10,395`), $K_{25}$ 2-switch SA, and corrected true `(3,3)` balanced color split $W_{\mathrm{cut}}(3,3)$ ($M = 1/36, R = 5/9$; `438/1,057` compatible orbits). Pure non-$W_{33}$ (`619/1,057` orbits) is now **provably excluded unconditionally for all $t \ge 1$** via the exact certificate in `BowtieStability.lean` (above); `probe_bowtie_clarabel_profile.py` confirms `M=0` is Flag5+PSD feasible ($K_4 \approx 0.1324, \text{non-}W_{33} \approx 0.2333$), while `bowtie_free_m0_sa.cpp` reaches $K_{13}$ min `bow=272` (`M=3`) and $K_{25}$ min `bow=3,770` (`M=52`).
   - **Bipartite Frontier ($K_{5,b}$ even $b$ & $K_{2,4}/K_{2,5}/K_{2,b}$):** Cyclic `r=2` AP-run base `0.93315 < 1` and 2-nbr ideal `0.91970 < 1` isolate the even-$b$ $K_{5,b}$ proof target; $\mathbb{F}_{p^2}^*/H_{p-1}$ coset scan uncovers near-misses avoiding $K_{2,4}$ ($\mathbb{F}_{49}/H_6$), $K_{2,6}$ ($\mathbb{F}_{121}/H_{10}$), and $K_{2,7}$ ($\mathbb{F}_{169}/H_{12}$) while containing $H/e$.
 
 ### Contemporaneous Developments (Sept–Dec 2026)
@@ -172,13 +176,13 @@ erdos-811/
     │   ├── verifiers/            # 4 pure-stdlib zero-float int/Fraction auditors
     │   ├── symbolic/             # 3 exact SymPy/Fraction verifiers
     │   └── logs/                 # Audited verifier logs
-    └── v2_5/                     # v2.5-dev Track C1/C2, Wave 2 extensions/stability & Stage 2 diagnostics
+    └── v2_5/                     # v2.5-dev Track C1/C2, Wave 2 & 3 verifiers & Stage 2 diagnostics
         ├── README.md
-        ├── run_all_verifiers.py  # Master runner (3/3 stdlib; optional --include-diagnostics)
-        ├── builders/             # build_bowtie_nonW33_cert.py
-        ├── certs/                # cert_bowtie_nonW33_rain_psd.json
-        ├── verifiers/            # verify_c1_c2_exact, verify_polygon_extensions_exact, verify_bowtie_nonW33_exact
-        ├── diagnostics/          # Bowtie W_cut(3,3) Flag5+PSD & bipartite frontier probes
+        ├── run_all_verifiers.py  # Master runner (5/5 stdlib; optional --include-diagnostics)
+        ├── builders/             # build_bowtie_nonW33_cert.py, build_bowtie_wave3_certs.py
+        ├── certs/                # cert_bowtie_nonW33_rain_psd.json, cert_bowtie_w33_quantitative_and_m0.json
+        ├── verifiers/            # verify_c1_c2, polygon_extensions, bowtie_nonW33, bowtie_wave3, k5b_r3_sssz
+        ├── diagnostics/          # Bowtie W_cut(3,3) Flag5+PSD, CLARABEL profiler, C++20 SA & bipartite probes
         └── logs/                 # Audited verifier logs
 ```
 
@@ -195,7 +199,7 @@ lake env lean AxiomAudit.lean
 
 ### 2. Tier B — Exact Pure-Python Zero-Float Verification (`v2.5` + `v2.0` 7/7 + `v1.5` 15/15 + Base Suite)
 ```powershell
-python research/v2_5/run_all_verifiers.py                    # 3/3 pure-stdlib PASS
+python research/v2_5/run_all_verifiers.py                    # 5/5 pure-stdlib PASS
 python research/v2_5/run_all_verifiers.py --include-diagnostics # + Stage 2 probes
 python research/v2_0/run_all_verifiers.py                    # 4/4 pure-stdlib PASS
 python research/v2_0/run_all_verifiers.py --include-symbolic # 7/7 with SymPy PASS

@@ -1,0 +1,7 @@
+=== Pure-Stdlib Zero-Float Audit: K_{5,b} (r=3, N=30b+1) + SSSZ (2019) ===
+  [PASS] SSSZ exact d=23..35 at lam=619/10000 < T3=59049/1024; sharp at d=23; finite b0=18000 verified!
+  [PASS] 5-AP closed form M_b=2^b*C(11b,b) exact on Z_31, Z_61; base 285311670611/5000000000 < T3!
+  [PASS] All 9 reflection-distinct 5-subsets of {0..6} contain 5-AP in (D, S)!
+  [PASS] Classification |D|+|S|<=22: Z_31/41/61 (60 each), Z_49 (all 194,580 sets, sub7=15), Z_77/91 (BAD=0)!
+  [PASS] Subgroup polys: p=11,13,17 ALL orbits strictly < T3 (exact Fraction); p=7 strictly > T3!
+ALL K_{5,b} (b >= 18,000, b not === 3 mod 7) ZERO-FLOAT CHECKS PASSED! (1.10s)

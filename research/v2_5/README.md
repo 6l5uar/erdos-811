@@ -37,6 +37,18 @@ python research/v2_5/run_all_verifiers.py --include-diagnostics --write-logs
   - Enumerates all `1,205` $K_5(6)$ orbits (`1,057` Bowtie-free: `619` non-$W_{33}$, `438` $W_{33}$).
   - Audits all `135` balance terms and `4` positive `rain` cuts (`weights=[92, 55, 36, 110]`, all len `216`, `max|v|=2`).
   - Zero-exception ($t \ge 1, n \ge 7$): `min_gap = 38`, `n0 = 5 (t0 = 1)`, `l_inf = 38`, `u_sup = 57600`, proving $\rho \ge \frac{19}{28819} > \frac{3}{5000} = 0.0006$ (`bowtie_w33_stability_lb`, `bowtie_w33_stability_3_5000`, `hasRainbow_Bowtie_of_no_W33`, `fc_hasRainbow_Bowtie_of_no_W33`).
+- `builders/build_bowtie_wave3_certs.py` — Self-contained exporter/builder generating `certs/cert_bowtie_w33_quantitative_and_m0.json` (canonical rooted-4+color balance keys, 4 theorems).
+- `certs/cert_bowtie_w33_quantitative_and_m0.json` — Exact integer/rational `Flag5 + PSD` bundle (~0.2 MB) for **Wave 3 Front 1**:
+  - `Bowtie_W33_ge_14_25`: unconditional $W_{\mathrm{cut}}(3,3) \ge \frac{14}{25} = 0.56$ (`non-W33 <= 11/25`) across all `1,057` Bowtie-free orbits (`64` PSD cuts, `134` balance keys).
+  - `W33_and_M0_infeas`: pure $W_{\mathrm{cut}}(3,3)$ with $M = 0$ infeasible (`13` PSD cuts).
+  - `Bowtie_M0_K4free_infeas`: Bowtie-free with $M = 0$ and $K_4$-free infeasible (`47` PSD cuts).
+  - `Bowtie_K4free_M_ge_1_600`: Bowtie-free and $K_4$-free $\implies M \ge \frac{1}{600}$ (`80` PSD cuts).
+- `verifiers/verify_bowtie_wave3_exact.py` — Pure-stdlib zero-float verifier for **Wave 3 Front 1** (builds pure-Python `v1`/`mono`/`bi`/`rain` tables, checks all 4 theorems with exact `Fraction` Farkas inequalities).
+- `verifiers/verify_k5b_r3_sssz_exact.py` — Pure-stdlib zero-float verifier for **Wave 3 Front 2** ($K_{5,b}$ at $r=3, N=30b+1$ + Sah–Sawhney–Stoner–Zhao 2019):
+  - Exact rational SSSZ inequality at $\lambda = 619/10000$, $T_3 = 59049/1024$ (`d = 23..35`, sharp at `d = 23`), refined $|V_{\mathrm{bad}}| \le 516$, finite threshold $b_0 = 18{,}000$.
+  - Exact `5-AP` closed form $M_b(\text{5-AP}) = 2^b\binom{11b}{b}$ ($b=1,2$), all `9` reflection-distinct 5-subsets of `{0..6}`, exhaustive $|D|+|S|\le 22$ classification on `Z_31, Z_41, Z_61, Z_49` (all 194,580 sets), `Z_77, Z_91`, and subgroup coset-pair polynomials for $p \in \{11, 13, 17\}$ (leaving only $p=7$, i.e. even $b \equiv 10 \pmod{14}$).
+- `diagnostics/probe_bowtie_clarabel_profile.py` — Wedderburn-reduced `CVXPY + CLARABEL` Flag5+PSD extremal profiler for $\mathrm{Bowtie}$ ($m=6$), establishing `M=0` Flag5+PSD feasibility (`K4 ≈ 0.1324, nonW33 ≈ 0.2333`) and extremal bounds (`M ∈ [0, 0.0682], R ∈ [0.5, 0.6365], nonW33 ≤ 0.4337`).
+- `diagnostics/bowtie_free_m0_sa.cpp` — 1-core C++20 `O(n^2)` inclusion-exclusion SA probe on `K_13` (`bow=272, M=3, K4=70`) and `K_25` (`bow=3,770, M=52, K4=938`).
 - `diagnostics/probe_bowtie_m6_stability.py` — $\mathrm{Bowtie}$ ($m=6$) Stage 2 diagnostic:
   - Exhaustive $\mathbb{Z}_{25}$ cyclic scan (`0/10,395` hits) and $K_{25}$ 2-switch SA.
   - Corrected **true `(3,3)` balanced color split** $W_{\mathrm{cut}}(3,3)$ ($M = 1/36, R = 5/9$).
@@ -47,7 +59,7 @@ python research/v2_5/run_all_verifiers.py --include-diagnostics --write-logs
 
 ## Open Stage 2 Targets
 
-1. ~~Extract an exact rational `Flag5 + PSD` certificate for $\mathrm{Bowtie}$ ($m=6$) pure non-$W_{33}$ infeasibility~~ — **COMPLETED (Tier A & B)** in [`lean/Erdos811/BowtieStability.lean`](../../lean/Erdos811/BowtieStability.lean) + `certs/cert_bowtie_nonW33_rain_psd.json` (`rho >= 19/28819 > 3/5000` for all $t \ge 1$, zero exceptions). Remaining Bowtie target: test odd-$n$ defect-edge explosion around $W_{\mathrm{cut}}(3,3)$.
-2. Prove a general 2-neighbor / additive-energy bound on cyclic `r=2` (`N = 20b + 1`) to close $K_{5,b}$ for all **even** $b \ge b_0$.
+1. ~~Extract an exact rational `Flag5 + PSD` certificate for $\mathrm{Bowtie}$ ($m=6$) pure non-$W_{33}$ infeasibility~~ — **COMPLETED (Tier A & B)** in [`lean/Erdos811/BowtieStability.lean`](../../lean/Erdos811/BowtieStability.lean) + `certs/cert_bowtie_nonW33_rain_psd.json` (`rho >= 19/28819 > 3/5000` for all $t \ge 1$, zero exceptions), and **extended in Wave 3** (`verify_bowtie_wave3_exact.py`: unconditional `W33 >= 14/25`, `W33 ∧ M=0` infeas, `M=0 ∧ K4-free` infeas, `K4-free ⇒ M >= 1/600`). Remaining Bowtie target: Lean 4 formalization of the Wave 3 certs and Flag6/defect-explosion test for `M=0 ∧ K4>0`.
+2. Close the final `1/14` residue class ($b \equiv 10 \pmod{14}$) for $K_{5,b}$ (`b >= 18,000, b ≢ 3 mod 7` is now zero-float audited in `verify_k5b_r3_sssz_exact.py` via $r=3$ + SSSZ 2019; formalize composite-$N$ Freiman lemma).
 3. Resolve $K_{2,4}$ ($m=8$) and $K_{2,5}$ ($m=10$).
 4. Push $m_0(r K_3) - 3r$ below $\sqrt{r \ln r}$ via weighted Rödl nibble / randomized augmenting swaps.

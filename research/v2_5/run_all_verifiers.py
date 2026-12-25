@@ -10,10 +10,15 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
      (Wave 2 Front 1: K_10 at N=136, K_{4,7,7}, K_{5,6,7}, odd K_{7,b}/K_{9,b}/K_{11,b})
   3. verifiers/verify_bowtie_nonW33_exact.py
      (Wave 2 Front 2: Bowtie m=6 pure non-W_cut(3,3) Flag5+PSD stability cert, t0=1)
+  4. verifiers/verify_bowtie_wave3_exact.py
+     (Wave 3 Front 1: Bowtie m=6 quantitative W33>=14/25, W33&M=0, M=0&K4-free, K4-free=>M>=1/600)
+  5. verifiers/verify_k5b_r3_sssz_exact.py
+     (Wave 3 Front 2: K_{5,b} r=3 N=30b+1 + SSSZ exact proof for b>=18,000, b not===3 mod 7)
 
-Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat):
-  4. diagnostics/probe_bowtie_m6_stability.py
-  5. diagnostics/probe_bipartite_frontier.py
+Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
+  6. diagnostics/probe_bowtie_m6_stability.py
+  7. diagnostics/probe_bipartite_frontier.py
+  8. diagnostics/probe_bowtie_clarabel_profile.py
 
 Usage:
   python research/v2_5/run_all_verifiers.py
@@ -44,6 +49,16 @@ STDLIB_CHECKS = [
         os.path.join(V25_DIR, "verifiers", "verify_bowtie_nonW33_exact.py"),
         "verify_bowtie_nonW33_exact.log",
     ),
+    (
+        "Wave 3 Front 1: Bowtie (m=6) W33>=14/25 & M=0 certs",
+        os.path.join(V25_DIR, "verifiers", "verify_bowtie_wave3_exact.py"),
+        "verify_bowtie_wave3_exact.log",
+    ),
+    (
+        "Wave 3 Front 2: K_{5,b} (r=3) + SSSZ exact audit",
+        os.path.join(V25_DIR, "verifiers", "verify_k5b_r3_sssz_exact.py"),
+        "verify_k5b_r3_sssz_exact.log",
+    ),
 ]
 
 DIAGNOSTIC_CHECKS = [
@@ -56,6 +71,11 @@ DIAGNOSTIC_CHECKS = [
         "Bipartite frontier diagnostic (K_{5,b}, K_{2,b})",
         os.path.join(V25_DIR, "diagnostics", "probe_bipartite_frontier.py"),
         "probe_bipartite_frontier.log",
+    ),
+    (
+        "Bowtie (m=6) Wedderburn CLARABEL extremal profile",
+        os.path.join(V25_DIR, "diagnostics", "probe_bowtie_clarabel_profile.py"),
+        "probe_bowtie_clarabel_profile.log",
     ),
 ]
 
