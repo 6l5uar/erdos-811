@@ -1,0 +1,17 @@
+=== [A] Exact Arithmetic & Polygon Clique-Cover Unit Audits ===
+  [PASS] exp_upper_frac(1) = 2.71828183, exp_upper_frac(10) = 22026.4658
+  [PASS] Polygon G_A clique cover (V_bad=EMPTY) & exact I(G_A, lam) audits: 12/12
+  [PASS] Exact Fraction Schur-concavity (balanced_tuple maximizes f(t)): 188/188
+  [PASS] Representative Schur-concavity check for a=9, d=16 and a=10, d=18.
+
+=== [B] Certified Odd K_{5,b} Disproofs (b=59,61,63,65; BOTH H and H*, Zero SNF) ===
+  [PASS] K_{5,59} (m=295, r=3, M=885, N=886): H=0.003979, H*=0.462777, TOTAL=0.466755 < 1
+  [PASS] K_{5,61} (m=305, r=3, M=915, N=916): H=0.001316, H*=0.158103, TOTAL=0.159419 < 1
+  [PASS] K_{5,63} (m=315, r=3, M=945, N=946): H=0.000433, H*=0.053707, TOTAL=0.054140 < 1
+  [PASS] K_{5,65} (m=325, r=3, M=975, N=976): H=0.000142, H*=0.018150, TOTAL=0.018292 < 1
+
+=== [C] Boundary Cross-Checks: K_{7,23} & K_{9,15} (Polygon CC-Occupancy) ===
+  [PASS] K_{7,23} (m=161, r=3, M=483, N=484): H=0.001562, H*=0.096393, TOTAL=0.097955 < 1
+  [PASS] K_{9,15} (m=135, r=3, M=405, N=406): H=0.005752, H*=0.289310, TOTAL=0.295063 < 1
+
+ALL CHECKS PASSED (ZERO FLOATS, PURE STDLIB) in 6.8s.

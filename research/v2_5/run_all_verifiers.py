@@ -22,17 +22,22 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
      (Wave 5a: Unified F_q^D / H projection-fiber K_{2,b} theorem, 50 zero-slack b<=200)
   9. verifiers/verify_wave5_kab_bounds_exact.py
      (Wave 5a: Furedi K_{a,b} positive bound audit & F_2^d K_{3, 2^{d-2}+1} m_0>=4b-4)
+  10. verifiers/verify_polygon_cc_k5b_exact.py
+     (Wave 6a: Polygon 1-factorization CC-Occupancy odd K_{5,b}, b=59..65, zero SNF)
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
-  10. diagnostics/probe_bowtie_m6_stability.py
-  11. diagnostics/probe_bipartite_frontier.py
-  12. diagnostics/probe_bowtie_clarabel_profile.py
-  13. diagnostics/probe_bowtie_m0_6v_dissect.py
-  14. diagnostics/probe_bowtie_k4_root_psd.py
-  15. diagnostics/probe_k24_k25_quotient.py
-  16. diagnostics/probe_bowtie_k4_507_wedderburn.py
-  17. diagnostics/probe_positive_kab_and_k4b.py
-  18. diagnostics/probe_affine_quotient_kab.py
+  11. diagnostics/probe_bowtie_m6_stability.py
+  12. diagnostics/probe_bipartite_frontier.py
+  13. diagnostics/probe_bowtie_clarabel_profile.py
+  14. diagnostics/probe_bowtie_m0_6v_dissect.py
+  15. diagnostics/probe_bowtie_k4_root_psd.py
+  16. diagnostics/probe_k24_k25_quotient.py
+  17. diagnostics/probe_bowtie_k4_507_wedderburn.py
+  18. diagnostics/probe_positive_kab_and_k4b.py
+  19. diagnostics/probe_affine_quotient_kab.py
+  20. diagnostics/probe_open1_biclique_tripartite.py
+  21. diagnostics/probe_bowtie_m0_18roots_graphon.py
+  22. diagnostics/probe_polygon_sis_oracle.py
 
 Usage:
   python research/v2_5/run_all_verifiers.py
@@ -92,6 +97,11 @@ STDLIB_CHECKS = [
         "Wave 5a: Furedi K_{a,b} & F_2^d K_{3,b} bounds",
         os.path.join(V25_DIR, "verifiers", "verify_wave5_kab_bounds_exact.py"),
         "verify_wave5_kab_bounds_exact.log",
+    ),
+    (
+        "Wave 6a: Polygon CC-Occupancy odd K_{5,b} (b=59..65)",
+        os.path.join(V25_DIR, "verifiers", "verify_polygon_cc_k5b_exact.py"),
+        "verify_polygon_cc_k5b_exact.log",
     ),
 ]
 

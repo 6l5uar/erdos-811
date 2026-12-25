@@ -30,6 +30,7 @@ import Erdos811.BowtieStability
 import Erdos811.BowtieWave3
 import Erdos811.K5bAllIntegers
 import Erdos811.ProjectiveBipartite
+import Erdos811.PolygonCC
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -76,13 +77,14 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.TheoryOf811Extensions` (`Erdos811.TheoryOf811Ext`): $\mathbb{F}_2^d$ Eulerian 2-percolating $e(C) \in \{2^d-2, 2^d-3\}$ projective holes & $K_5 \sqcup r' K_3$ family, 5-line zero-exception $K_{a,b}$ upper bound, $K_{6,b}$ ($b \ge 80$) disproof, and Dirac boundary $\delta \ge v/2$ quotient classification + $v \ge 38$ (non-prism) / $v \ge 106$ (exception-free, prisms $a \ge 53$) disproof
    - `Erdos811.DegeneracyTransition`: Degeneracy phase transition across $d \in \{2, 3, 4, 5\}$ — $\mathbb{F}_p^2$ $K_{2,(p^2-1)/4}$ ($K_{2,6}$ planar, treewidth 2, $m=12$), $\mathbb{F}_2^{2j}$ $K_{3,5}$ ($m=15$), $\mathbb{F}_3^{2j}$ $K_{4,10}$ ($m=40$), Polygon 1-factorization $K_{5,b}$ (all odd $b \ge 67$), and sharpened $K_{a,a}$ for all $a \ge 11$ ($K_{11,11}$ at $r=3, N=364$)
 
-5. **Post-`v2.0` Breakthroughs (`v2.5-dev`, 6 pure-kernel modules, 86 additional audited theorems)**:
+5. **Post-`v2.0` Breakthroughs (`v2.5-dev`, 7 pure-kernel modules, 98 additional audited theorems)**:
    - `Erdos811.LinearDegeneracy`: Potential-averaging `Δ`-free linear degeneracy $O(d e)$ (`1000 * m ≥ 3733 * d * e`), planar `d ≤ 5` (`100 * m ≥ 1649 * e`), `d ≤ 4` (`100 * m ≥ 1275 * e`), `d ≤ 3` (`m ≥ 9 * e`), `d ≤ 2` (`1000 * m ≥ 5237 * e`), cliques `K_k` (`2 * m ≥ 3 * k^3`), Weighted-3-Graph subset reduction, end-to-end linear `r K_3` (`m ≥ 4 * r + 8`, `t ≥ 9 * r * m + 18 * r`), and direct `FormalConjectures` `TopEdgeLabeling` bridges
    - `Erdos811.PolygonExtensions`: General tripartite 2-bootstrap percolation (`isTwoPercolating_graphTripartite`), `K_{10}` base order halved (`N = 136`), tripartite disproofs (`K_{4,7,7}`, `K_{5,6,7}`), infinite odd bipartite families (`K_{7,b}` for odd `b ≥ 23`, `K_{9,b}` for odd `b ≥ 15`, `K_{11,b}` for odd `b ≥ 11`), and `FormalConjectures` bridges
    - `Erdos811.BowtieStability`: Quantitative `W_cut(3,3)` stability for `Bowtie` (`m = 6`, all `t ≥ 1`, density `≥ 19/28819 > 3/5000`), zero-exception `hasRainbow_Bowtie_of_no_W33`, and `FormalConjectures` bridge
    - `Erdos811.BowtieWave3`: `rain`-only Wave 3b Bowtie (`m = 6`) theorems — zero-exception `W_cut(3,3) ≥ 3/20` (`t ≥ 1`, 250× stronger than Wave 2), `hasRainbow_Bowtie_of_W33_M0` (`t ≥ 377, n ≥ 2,263`), and `FormalConjectures` bridges
    - `Erdos811.K5bAllIntegers`: Self-contained `K_{5,b}` all-integers core (27 audited theorems, zero external citations, zero Stirling) — exact binomial bounds, 5-line Schur-concavity & `s_1 = 9` Robin-Hood profile maximization, Boolean upset/downset & clique-cover occupancy integral bounds (`(1 + λ)^{2|V_bad|} ≤ (1 + λ)^{640}`), `G_A` clique-cover & `|V_bad| ≤ 320`, Collatz–Wielandt transfer-matrix bounds, pure-rational `exp` upper bound, and `decide +kernel` high-degree `r = 3` (`d ∈ [20, 35]`) & `r = 2` (`d ∈ [22, 35]`) conflict-graph steps
    - `Erdos811.ProjectiveBipartite`: Unified projective bipartite theorems (21 audited theorems) — coordinate-free `F_q^D / H` projection-fiber master `K_{2,b}` theorem (positive-density infinite family `K_{2, q+1}` at `m = 2q + 2` for all odd prime powers `q ≡ 1 (mod 4)`, spotlights `K_{2,10}/K_{2,14}/K_{2,18}/K_{2,20}/K_{2,21}`, linear slack lower bounds `m_0(K_{2,b}) ≥ (2q/(q-1))b - O(1)`), `F_2^d` `K_{3, 2^{d-2}+1}` (`m_0 ≥ 4b - 4`, all `d ≥ 4`), unconditional monochromatic-cherry averaging & Füredi `K_{a,b}` reduction (`m ≥ (a² - a + 1)(b - 1) + C(a,2) + 1`, all `t ≥ 1`), and `FormalConjectures` bridges
+   - `Erdos811.PolygonCC`: Polygon 1-factorization Clique-Cover Occupancy for odd `K_{5,b}` (`b ≥ 59`, 12 audited theorems, zero SNF, zero external citations) — general Schur-concavity maximizer (`occR_le_balProfile`), `V_bad = ∅` disjoint clique cover & independence polynomial bound (`polyConflictGraph_degree`, `polyConflictGraph_disjoint_clique_cover`, `polyConflictGraph_indepPoly_le`), elementary odd-`M` small difference-set classifications (`small_diffSet_card_4`, `small_diffSet_card_5`), exact `decide +kernel` certificates for `K_{5,59}, K_{5,61}, K_{5,63}, K_{5,65}`, infinite odd theorem `not_hasBalancedRainbowProperty_K5b_odd_ge_59`, and `FormalConjectures` bridge
 -/
 
 namespace Erdos811

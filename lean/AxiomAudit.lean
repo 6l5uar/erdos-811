@@ -337,3 +337,17 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.ProjectiveBipartite.exists_good_aset_color_hypergraph
 #print axioms Erdos811.ProjectiveBipartite.hasRainbow_Kab_of_fracMatching_bound
 #print axioms Erdos811.ProjectiveBipartite.hasRainbow_Kab_of_furedi_ratio
+
+-- v2.5 Wave 6a: Polygon CC-Occupancy odd K_{5,b} b>=59 (PolygonCC, 12)
+#print axioms Erdos811.PolygonCC.occR_le_balProfile
+#print axioms Erdos811.PolygonCC.polyConflictGraph_degree
+#print axioms Erdos811.PolygonCC.polyConflictGraph_disjoint_clique_cover
+#print axioms Erdos811.PolygonCC.polyConflictGraph_indepPoly_le
+#print axioms Erdos811.PolygonCC.small_diffSet_card_4
+#print axioms Erdos811.PolygonCC.small_diffSet_card_5
+#print axioms Erdos811.PolygonCC.not_hasBalancedRainbowProperty_K5_59
+#print axioms Erdos811.PolygonCC.not_hasBalancedRainbowProperty_K5_61
+#print axioms Erdos811.PolygonCC.not_hasBalancedRainbowProperty_K5_63
+#print axioms Erdos811.PolygonCC.not_hasBalancedRainbowProperty_K5_65
+#print axioms Erdos811.PolygonCC.not_hasBalancedRainbowProperty_K5b_odd_ge_59
+#print axioms Erdos811.PolygonCC.fc_not_hasBalancedRainbowProperty_K5b_odd_ge_59

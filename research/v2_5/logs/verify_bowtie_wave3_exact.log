@@ -1,9 +1,9 @@
 === Pure-Stdlib Zero-Float Audit: Wave 3 Bowtie (m=6) Flag5+PSD Bundle ===
-  [PASS] Enumerated 1205 K5(6) orbits -> 1057 Bowtie-free (W33=438, non-W33=619) (18.77s)
-  [PASS] Built pure-Python pair-orbit & S5 tables for v1/mono/bi/rain (0.70s)
-  [PASS] Bowtie_W33_ge_14_25       : 1057 orbits, 134 bal keys, 64 PSD cuts, min_slack > 0 EXACT (2.50s)
-  [PASS] W33_and_M0_infeas         :  258 orbits,  92 bal keys, 13 PSD cuts, min_slack > 0 EXACT (0.37s)
-  [PASS] Bowtie_M0_K4free_infeas   :  630 orbits,  98 bal keys, 47 PSD cuts, min_slack > 0 EXACT (1.29s)
-  [PASS] Bowtie_K4free_M_ge_1_600  : 1025 orbits, 134 bal keys, 80 PSD cuts, min_slack > 0 EXACT (2.76s)
+  [PASS] Enumerated 1205 K5(6) orbits -> 1057 Bowtie-free (W33=438, non-W33=619) (44.52s)
+  [PASS] Built pure-Python pair-orbit & S5 tables for v1/mono/bi/rain (1.18s)
+  [PASS] Bowtie_W33_ge_14_25       : 1057 orbits, 134 bal keys, 64 PSD cuts, min_slack > 0 EXACT (4.05s)
+  [PASS] W33_and_M0_infeas         :  258 orbits,  92 bal keys, 13 PSD cuts, min_slack > 0 EXACT (0.63s)
+  [PASS] Bowtie_M0_K4free_infeas   :  630 orbits,  98 bal keys, 47 PSD cuts, min_slack > 0 EXACT (2.13s)
+  [PASS] Bowtie_K4free_M_ge_1_600  : 1025 orbits, 134 bal keys, 80 PSD cuts, min_slack > 0 EXACT (4.22s)
 
-ALL 4 WAVE 3 BOWTIE (m=6) ZERO-FLOAT CERTIFICATES VERIFIED! (26.39s)
+ALL 4 WAVE 3 BOWTIE (m=6) ZERO-FLOAT CERTIFICATES VERIFIED! (56.73s)
