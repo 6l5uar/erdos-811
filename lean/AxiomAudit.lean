@@ -285,3 +285,32 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.BowtieWave3.fc_bowtie_w33_ge_3_20
 #print axioms Erdos811.BowtieWave3.hasRainbow_Bowtie_of_W33_M0
 #print axioms Erdos811.BowtieWave3.fc_hasRainbow_Bowtie_of_W33_M0
+
+-- v2.5 Wave 4b: Self-Contained K_{5,b} All-Integers Core (K5bAllIntegers, 27)
+#print axioms Erdos811.K5bAllIntegers.choose_mul_ge_div_add_one
+#print axioms Erdos811.K5bAllIntegers.choose_10b_5b_lower
+#print axioms Erdos811.K5bAllIntegers.choose_15b_5b_lower
+#print axioms Erdos811.K5bAllIntegers.telescoping_prod_sum_le
+#print axioms Erdos811.K5bAllIntegers.schur_ostrowski_identity
+#print axioms Erdos811.K5bAllIntegers.occR_mono_coord
+#print axioms Erdos811.K5bAllIntegers.occR_robin_hood_transfer
+#print axioms Erdos811.K5bAllIntegers.occR_le_s1NineProfile
+#print axioms Erdos811.K5bAllIntegers.occF_antitone
+#print axioms Erdos811.K5bAllIntegers.upset_cond_avg_bool
+#print axioms Erdos811.K5bAllIntegers.downset_cond_avg_bool
+#print axioms Erdos811.K5bAllIntegers.downset_cond_avg_clique_cover
+#print axioms Erdos811.K5bAllIntegers.clique_cover_occupancy_pointwise
+#print axioms Erdos811.K5bAllIntegers.clique_cover_occupancy_integral_bound
+#print axioms Erdos811.K5bAllIntegers.conflictGraph_clique_cover
+#print axioms Erdos811.K5bAllIntegers.card_vBad_le_320
+#print axioms Erdos811.K5bAllIntegers.conflictGraph_deg_good
+#print axioms Erdos811.K5bAllIntegers.cw_entry_pow_le
+#print axioms Erdos811.K5bAllIntegers.cw_trace_le
+#print axioms Erdos811.K5bAllIntegers.cw_row_sum_le
+#print axioms Erdos811.K5bAllIntegers.real_exp_le_expHalfUpperQ
+#print axioms Erdos811.K5bAllIntegers.k5b_high_deg_base_r3_check
+#print axioms Erdos811.K5bAllIntegers.k5b_high_deg_base_r2_check
+#print axioms Erdos811.K5bAllIntegers.exp_riemann_lt_of_checkOccBase
+#print axioms Erdos811.K5bAllIntegers.conflictGraph_indepPoly_le
+#print axioms Erdos811.K5bAllIntegers.conflictGraph_high_deg_step_r3
+#print axioms Erdos811.K5bAllIntegers.conflictGraph_high_deg_step_r2

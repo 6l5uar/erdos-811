@@ -1,6 +1,6 @@
 # `research/v2_5/` — Post-`v2.0` Breakthroughs (`v2.5-dev`)
 
-Zero-float exact verification suite and Stage 2 frontier diagnostics accompanying the four pure-kernel Lean 4.33.1 modules [`lean/Erdos811/LinearDegeneracy.lean`](../../lean/Erdos811/LinearDegeneracy.lean), [`lean/Erdos811/PolygonExtensions.lean`](../../lean/Erdos811/PolygonExtensions.lean), [`lean/Erdos811/BowtieStability.lean`](../../lean/Erdos811/BowtieStability.lean), and [`lean/Erdos811/BowtieWave3.lean`](../../lean/Erdos811/BowtieWave3.lean).
+Zero-float exact verification suite and Stage 2 frontier diagnostics accompanying the five pure-kernel Lean 4.33.1 modules [`lean/Erdos811/LinearDegeneracy.lean`](../../lean/Erdos811/LinearDegeneracy.lean), [`lean/Erdos811/PolygonExtensions.lean`](../../lean/Erdos811/PolygonExtensions.lean), [`lean/Erdos811/BowtieStability.lean`](../../lean/Erdos811/BowtieStability.lean), [`lean/Erdos811/BowtieWave3.lean`](../../lean/Erdos811/BowtieWave3.lean), and [`lean/Erdos811/K5bAllIntegers.lean`](../../lean/Erdos811/K5bAllIntegers.lean) (27 audited theorems for Wave 4b).
 
 ## Quick Start
 
