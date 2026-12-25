@@ -314,3 +314,26 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.K5bAllIntegers.conflictGraph_indepPoly_le
 #print axioms Erdos811.K5bAllIntegers.conflictGraph_high_deg_step_r3
 #print axioms Erdos811.K5bAllIntegers.conflictGraph_high_deg_step_r2
+
+-- v2.5 Wave 5b: Projective Bipartite & Fractional-Matching Reduction (ProjectiveBipartite, 21)
+#print axioms Erdos811.ProjectiveBipartite.exists_arbitrarily_large_no_Kab
+#print axioms Erdos811.ProjectiveBipartite.fc_exists_arbitrarily_large_no_Kab
+#print axioms Erdos811.ProjectiveBipartite.neg_one_mem_of_even_card
+#print axioms Erdos811.ProjectiveBipartite.exists_fqd_mod_H_no_K2b
+#print axioms Erdos811.ProjectiveBipartite.exists_subgroup_of_dvd_units
+#print axioms Erdos811.ProjectiveBipartite.not_hasBalancedRainbowProperty_K2_of_fqd_mod_H
+#print axioms Erdos811.ProjectiveBipartite.not_hasBalancedRainbowProperty_K2_q_add_1
+#print axioms Erdos811.ProjectiveBipartite.fc_not_hasBalancedRainbowProperty_K2_q_add_1
+#print axioms Erdos811.ProjectiveBipartite.not_hasBalancedRainbowProperty_K2_10
+#print axioms Erdos811.ProjectiveBipartite.not_hasBalancedRainbowProperty_K2_14
+#print axioms Erdos811.ProjectiveBipartite.not_hasBalancedRainbowProperty_K2_18
+#print axioms Erdos811.ProjectiveBipartite.not_hasBalancedRainbowProperty_K2_20
+#print axioms Erdos811.ProjectiveBipartite.not_hasBalancedRainbowProperty_K2_21
+#print axioms Erdos811.ProjectiveBipartite.fqd_mod_H_linear_slack_K2b
+#print axioms Erdos811.ProjectiveBipartite.f2d_no_K3_linear_slack
+#print axioms Erdos811.ProjectiveBipartite.f2d_linear_slack_K3b
+#print axioms Erdos811.ProjectiveBipartite.f2d_linear_slack_K3_9
+#print axioms Erdos811.ProjectiveBipartite.f2d_linear_slack_K3_17
+#print axioms Erdos811.ProjectiveBipartite.exists_good_aset_color_hypergraph
+#print axioms Erdos811.ProjectiveBipartite.hasRainbow_Kab_of_fracMatching_bound
+#print axioms Erdos811.ProjectiveBipartite.hasRainbow_Kab_of_furedi_ratio

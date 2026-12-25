@@ -18,14 +18,21 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
      (Wave 4 Front 1: 100% zero-float K_{5,b} all integers b>=73,465 master verifier)
   7. verifiers/verify_bowtie_wave3_rain_lean_exact.py
      (Wave 3b Lean 4: Bowtie m=6 rain-only W33>=3/20 t0=1 & W33&M=0 infeas certs)
+  8. verifiers/verify_fqd_mod_H_k2b_exact.py
+     (Wave 5a: Unified F_q^D / H projection-fiber K_{2,b} theorem, 50 zero-slack b<=200)
+  9. verifiers/verify_wave5_kab_bounds_exact.py
+     (Wave 5a: Furedi K_{a,b} positive bound audit & F_2^d K_{3, 2^{d-2}+1} m_0>=4b-4)
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
-  8. diagnostics/probe_bowtie_m6_stability.py
-  9. diagnostics/probe_bipartite_frontier.py
-  10. diagnostics/probe_bowtie_clarabel_profile.py
-  11. diagnostics/probe_bowtie_m0_6v_dissect.py
-  12. diagnostics/probe_bowtie_k4_root_psd.py
-  13. diagnostics/probe_k24_k25_quotient.py
+  10. diagnostics/probe_bowtie_m6_stability.py
+  11. diagnostics/probe_bipartite_frontier.py
+  12. diagnostics/probe_bowtie_clarabel_profile.py
+  13. diagnostics/probe_bowtie_m0_6v_dissect.py
+  14. diagnostics/probe_bowtie_k4_root_psd.py
+  15. diagnostics/probe_k24_k25_quotient.py
+  16. diagnostics/probe_bowtie_k4_507_wedderburn.py
+  17. diagnostics/probe_positive_kab_and_k4b.py
+  18. diagnostics/probe_affine_quotient_kab.py
 
 Usage:
   python research/v2_5/run_all_verifiers.py
@@ -75,6 +82,16 @@ STDLIB_CHECKS = [
         "Wave 3b Lean 4: Bowtie rain-only W33>=3/20 & M=0",
         os.path.join(V25_DIR, "verifiers", "verify_bowtie_wave3_rain_lean_exact.py"),
         "verify_bowtie_wave3_rain_lean_exact.log",
+    ),
+    (
+        "Wave 5a: Unified F_q^D / H projection-fiber K_{2,b}",
+        os.path.join(V25_DIR, "verifiers", "verify_fqd_mod_H_k2b_exact.py"),
+        "verify_fqd_mod_H_k2b_exact.log",
+    ),
+    (
+        "Wave 5a: Furedi K_{a,b} & F_2^d K_{3,b} bounds",
+        os.path.join(V25_DIR, "verifiers", "verify_wave5_kab_bounds_exact.py"),
+        "verify_wave5_kab_bounds_exact.log",
     ),
 ]
 

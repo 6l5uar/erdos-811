@@ -1,6 +1,6 @@
 === BRANCH A: Exact SNF Classification of |D(A)| <= 10 (strip primes (2, 5, 7)) ===
-  S_5-non-isomorphic <=5-class max-deg<=2 edge partitions of K_5: 424 (1506 ms)
-  Orientations tested: 1241 (101 ms)
+  S_5-non-isomorphic <=5-class max-deg<=2 edge partitions of K_5: 424 (569 ms)
+  Orientations tested: 1241 (44 ms)
   Classification summary: {'DEAD': 1205, 'RANK3_FREE': 13, 'RANK3_TORS': 6, 'RANK4_TORS': 17}
   RANK_LE_2 survivors: 0
   RANK3_FREE (1D integer families): 4
@@ -17,19 +17,19 @@
     d_red=(1, 1, 3, 3): count=3
 
 === BRANCH B: Exact SNF Classification of |S(A)| <= 10 (strip primes (2, 5, 7)) ===
-    Case 3+3+2 step 1/3: 1 live S_5-orbits (2 ms)
-    Case 3+3+2 step 2/3: 0 live S_5-orbits (4 ms)
-    Case 3+3+2 step 3/3: 0 live S_5-orbits (4 ms)
-    Case 3+2+2+2 step 1/4: 1 live S_5-orbits (2 ms)
-    Case 3+2+2+2 step 2/4: 4 live S_5-orbits (9 ms)
-    Case 3+2+2+2 step 3/4: 9 live S_5-orbits (37 ms)
-    Case 3+2+2+2 step 4/4: 5 live S_5-orbits (88 ms)
-    Case 2+2+2+2+2 step 1/5: 2 live S_5-orbits (6 ms)
-    Case 2+2+2+2+2 step 2/5: 10 live S_5-orbits (20 ms)
-    Case 2+2+2+2+2 step 3/5: 50 live S_5-orbits (96 ms)
-    Case 2+2+2+2+2 step 4/5: 41 live S_5-orbits (421 ms)
-    Case 2+2+2+2+2 step 5/5: 18 live S_5-orbits (619 ms)
-  Branch B complete in 715 ms
+    Case 3+3+2 step 1/3: 1 live S_5-orbits (1 ms)
+    Case 3+3+2 step 2/3: 0 live S_5-orbits (2 ms)
+    Case 3+3+2 step 3/3: 0 live S_5-orbits (2 ms)
+    Case 3+2+2+2 step 1/4: 1 live S_5-orbits (0 ms)
+    Case 3+2+2+2 step 2/4: 4 live S_5-orbits (3 ms)
+    Case 3+2+2+2 step 3/4: 9 live S_5-orbits (15 ms)
+    Case 3+2+2+2 step 4/4: 5 live S_5-orbits (35 ms)
+    Case 2+2+2+2+2 step 1/5: 2 live S_5-orbits (2 ms)
+    Case 2+2+2+2+2 step 2/5: 10 live S_5-orbits (8 ms)
+    Case 2+2+2+2+2 step 3/5: 50 live S_5-orbits (36 ms)
+    Case 2+2+2+2+2 step 4/5: 41 live S_5-orbits (160 ms)
+    Case 2+2+2+2+2 step 5/5: 18 live S_5-orbits (233 ms)
+  Branch B complete in 272 ms
   Classification summary: {'RANK4_TORS': 15, 'RANK3_FREE': 6, 'RANK3_TORS': 2}
   RANK_LE_2 survivors: 0
   RANK3_FREE (1D integer families): 2
