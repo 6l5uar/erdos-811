@@ -1,0 +1,56 @@
+WAVE 7 MASTER ZERO-FLOAT PURE-STDLIB VERIFIER (HARDENED)
+========================================================================
+=== [0] Exhaustive Brute-Force Unit Audits (Zero Floats, TRUE M Scaling) ===
+  [PASS] Polygon K_{2,2,1} M=15: I_fin/M=9056 <= Cantelli=17673.7 (TRUE I_fin=135840)
+  [PASS] Polygon K_{2,2,1} M=21: I_fin/M=62928 <= Cantelli=93289.5 (TRUE I_fin=1321488)
+  [PASS] Cyclic K_4 N=15: exact=600 <= Cantelli=1257.1
+  [PASS] Cyclic K_4 N=21: exact=3228 <= Cantelli=4467.3
+  [PASS] Cyclic K_4 N=23: exact=4620 <= Cantelli=6044.2
+
+=== [FRONT A] K_{a,b} Complete Matching Law: Theta(a^2 * b / ln a) ===
+  [PASS] All 87 triangle patterns verified: 0 bad; C_s={2: 4, 3: 8}, D_s={3: 24, 4: 38, 5: 12, 6: 1}
+  [PASS] Exact Tangent-Line Shearer at a=1000 (b>=a): m_up/b <= 871822.5 < Furedi 999001!
+  [PASS] Cyclic K_{12,100} (r=4, m=1431): H=0.5811, Hs=0.3000, TOTAL=0.8811 < 1
+  [PASS] Cyclic K_{20,20} (r=4, m=457): H=0.2433, Hs=0.1510, TOTAL=0.3943 < 1
+  [PASS] Cyclic K_{20,200} (r=6, m=6094): H=0.8310, Hs=0.1179, TOTAL=0.9489 < 1
+  [PASS] Cyclic K_{50,50} (r=6, m=4422): H=0.8303, Hs=0.0781, TOTAL=0.9084 < 1
+  [PASS] Step-induction K_{20,b} (m=23b, ALL b >= 200): base=0.000000 < 1, U(201)/U(200)=0.005348 < exact_step_ub=0.005921 < 1!
+
+=== [FRONT B] Airtight Weighted-3-Graph Cascade for r K_3 ===
+  [PASS] r=        50: m=       237, slack=    87, L= 5, M_L=154.7 > 147, t_0=50552101
+  [PASS] r=       100: m=       430, slack=   130, L= 6, M_L=301.3 > 297, t_0=332820001
+  [PASS] r=       200: m=       795, slack=   195, L= 6, M_L=605.8 > 597, t_0=2275290001
+  [PASS] r=       500: m=      1828, slack=   328, L= 8, M_L=1508.8 > 1497, t_0=30074256001
+  [PASS] r=      1000: m=      3485, slack=   485, L= 8, M_L=3014.5 > 2997, t_0=218614050001
+  [PASS] r=     10000: m=     31745, slack=  1745, L=11, M_L=30014.3 > 29997, t_0=181394104500001
+  [PASS] r=   1000000: m=   3021191, slack= 21191, L=17, M_L=3000575.4 > 2999997, t_0=164296711052658000001
+  [PASS] r=1000000000: m=3000815224, slack=815224, L=26, M_L=3000027874.0 > 2999999997, t_0=162088056154623063168000000001
+  [PASS] F_p^2 parabola {(x, x^2)} Sidon (C_4-free) barrier audited for p in {3,5,7,11,13}.
+
+=== [FRONT C1] Hardened Polygon Pure-DS (K_{a,b,c}, TRUE M + place-inf-last) ===
+  [PASS] Poly K_{5,5,7} (m= 95, r=3, M=285, N=286): fin=0.151900, inf=0.017391, RATIO=0.169291 < 1
+  [PASS] Poly K_{3,6,9} (m= 99, r=3, M=297, N=298): fin=0.238550, inf=0.027849, RATIO=0.266398 < 1
+  [PASS] Poly K_{4,5,9} (m=101, r=3, M=303, N=304): fin=0.098796, inf=0.011365, RATIO=0.110161 < 1
+  [PASS] Poly K_{5,5,8} (m=105, r=3, M=315, N=316): fin=0.006805, inf=0.000751, RATIO=0.007556 < 1
+  [PASS] Poly K_{3,7,9} (m=111, r=3, M=333, N=334): fin=0.003682, inf=0.000404, RATIO=0.004086 < 1
+  [PASS] Poly K_{4,7,7} (m=105, r=3, M=315, N=316): fin=0.006678, inf=0.000725, RATIO=0.007403 < 1
+  [PASS] Poly K_{5,6,7} (m=107, r=3, M=321, N=322): fin=0.005091, inf=0.000545, RATIO=0.005636 < 1
+  [PASS] Poly K_{5,5,9} (m=115, r=3, M=345, N=346): fin=0.000281, inf=0.000030, RATIO=0.000311 < 1
+  [PASS] Poly K_{5,7,7} (m=119, r=3, M=357, N=358): fin=0.000036, inf=0.000004, RATIO=0.000040 < 1
+  [PASS] Poly K_{4,7,9} (m=127, r=3, M=381, N=382): fin=0.000007, inf=0.000001, RATIO=0.000008 < 1
+
+=== [FRONT D] Hardened Dirac & Prism Thresholds (Incl. BadRest & TRUE M) ===
+  [PASS] Prism Cyclic a=52 (v=104, m=2704, r=6, N=32449): K=0.002991, Rest=0.000000, TOT=0.002991 < 1
+  [PASS] Prism Cyclic a=53 (v=106, m=2809, r=7, N=39327): K=0.000006, Rest=0.000000, TOT=0.000006 < 1
+  [PASS] Prism Poly   a=47 (v=94, m=2209, r=5, M=11045): K=0.006665, Rest=0.000000, TOT=0.006665 < 1
+  [PASS] Prism Poly   a=49 (v=98, m=2401, r=5, M=12005): K=0.000000, Rest=0.000000, TOT=0.000000 < 1
+  [PASS] Prism Poly   a=51 (v=102, m=2601, r=7, M=18207): K=0.000000, Rest=0.000000, TOT=0.000000 < 1
+  [PASS] Non-Prism v=36 (m=324, r=5, DS): H=0.00045, m^2*Hs=0.01279, TOT=0.01323 < 1
+  [PASS] Non-Prism v=36 (m=325, r=5, DS): H=0.00021, m^2*Hs=0.00591, TOT=0.00611 < 1
+  [PASS] Non-Prism v=36 (m=326, r=5, DS): H=0.00010, m^2*Hs=0.00278, TOT=0.00288 < 1
+  [PASS] Non-Prism v=36 (m=327, r=5, DS): H=0.00004, m^2*Hs=0.00126, TOT=0.00130 < 1
+  [PASS] Non-Prism v=36 (ALL m>=328, r=5, TRIV): base=0.542627 < 1, m-step=0.457731 < 1
+  [PASS] Strict Dirac v=34 (delta=18, m>=306, r=6): m-step=0.4483 < 1
+
+========================================================================
+ALL HARDENED WAVE 7 ZERO-FLOAT ASSERTIONS PASSED! (elapsed 2.83s)

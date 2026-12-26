@@ -1,0 +1,46 @@
+WAVE 8 MASTER ZERO-FLOAT PURE-STDLIB VERIFIER (HARDENED)
+========================================================================
+=== [AUDIT 1] Restricted-Domain |S_i ∩ V_0|, pair_out, & Pure Integer-Root DS ===
+  [PASS] Polygon K_{2,2,1} M=15: exact=9056 <= DS_restr=15586.7
+  [PASS] Polygon K_{2,2,1} M=21: exact=62928 <= DS_restr=80200.0
+  [PASS] Cyclic K_4 N=15: exact=600 <= DS_restr=1305.6
+  [PASS] Cyclic K_4 N=21: exact=3228 <= DS_restr=4648.0
+  [PASS] Cyclic K_4 N=23: exact=4620 <= DS_restr=6336.0
+
+=== [AUDIT 2] Formal Generic-Degree Stratification Brute-Force Audits ===
+  [PASS] M=15, a=5, s=4: all d_thresh exact <= UB!
+  [PASS] M=15, a=5, s=3: all d_thresh exact <= UB!
+  [PASS] M=17, a=5, s=4: all d_thresh exact <= UB!
+  [PASS] M=17, a=5, s=3: all d_thresh exact <= UB!
+
+=== [PART 1A] Hardened Polygon Pure-DS Odd-m Complete Tripartite (TRUE M + inf-last) ===
+  [PASS] Polygon DS K_{5,5,7} (m= 95, M=285, N=286): RATIO = 0.169291 < 1
+  [PASS] Polygon DS K_{3,6,9} (m= 99, M=297, N=298): RATIO = 0.266398 < 1
+  [PASS] Polygon DS K_{4,5,9} (m=101, M=303, N=304): RATIO = 0.110161 < 1
+  [PASS] Polygon DS K_{5,5,8} (m=105, M=315, N=316): RATIO = 0.007556 < 1
+  [PASS] Polygon DS K_{3,7,9} (m=111, M=333, N=334): RATIO = 0.004086 < 1
+  [PASS] Polygon DS K_{4,7,7} (m=105, M=315, N=316): RATIO = 0.007403 < 1
+  [PASS] Polygon DS K_{5,6,7} (m=107, M=321, N=322): RATIO = 0.005636 < 1
+
+=== [PART 1B] Cyclic Pure-DS Even-m Complete Tripartite (r=3, D_N cancels N) ===
+  [PASS] Cyclic  DS K_{4,7,8} (m=116, r=3, N=697): RATIO = 0.411588 < 1
+  [PASS] Cyclic  DS K_{5,6,8} (m=118, r=3, N=709): RATIO = 0.152659 < 1
+  [PASS] Cyclic  DS K_{6,6,6} (m=108, r=3, N=649): RATIO = 0.340460 < 1
+
+=== [PART 1C] Hardened Pure-DS Prisms (Incl. BadRest & TRUE M) ===
+  [PASS] Prism Cyc  DS a=52 (v=104, r=6, N=32449): K=0.002991, Rest=0.000000 < 1
+  [PASS] Prism Poly DS a=47 (v=94, r=5, M=11045): K=0.006665, Rest=0.000000 < 1
+  [PASS] Prism Poly DS a=49 (v=98, r=5, M=12005): K=0.000000, Rest=0.000000 < 1
+  [PASS] Prism Poly DS a=51 (v=102, r=7, M=18207): K=0.000000, Rest=0.000000 < 1
+
+=== [PART 2] Formal Generic-Degree Stratification Odd K_{5,b} (b = 43..57, ZERO SNF!) ===
+  [PASS] Odd K_{5,43} (m=215, M=645, N=646): H=0.010062, Hs=0.915562, TOTAL=0.925624 < 1
+  [PASS] Odd K_{5,45} (m=225, M=675, N=676): H=0.003013, Hs=0.282547, TOTAL=0.285560 < 1
+  [PASS] Odd K_{5,47} (m=235, M=705, N=706): H=0.000908, Hs=0.087701, TOTAL=0.088609 < 1
+  [PASS] Odd K_{5,49} (m=245, M=735, N=736): H=0.000277, Hs=0.027517, TOTAL=0.027794 < 1
+  [PASS] Odd K_{5,51} (m=255, M=765, N=766): H=0.000084, Hs=0.008576, TOTAL=0.008660 < 1
+  [PASS] Odd K_{5,53} (m=265, M=795, N=796): H=0.000026, Hs=0.002699, TOTAL=0.002724 < 1
+  [PASS] Odd K_{5,55} (m=275, M=825, N=826): H=0.000008, Hs=0.000852, TOTAL=0.000860 < 1
+  [PASS] Odd K_{5,57} (m=285, M=855, N=856): H=0.000002, Hs=0.000270, TOTAL=0.000272 < 1
+========================================================================
+ALL HARDENED WAVE 8 ZERO-FLOAT ASSERTIONS PASSED! (elapsed 5.67s)

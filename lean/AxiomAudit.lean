@@ -366,3 +366,54 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.PolygonWave6b.fc_not_hasBalancedRainbowProperty_K5_5_9
 #print axioms Erdos811.PolygonWave6b.fc_not_hasBalancedRainbowProperty_K5_7_7
 #print axioms Erdos811.PolygonWave6b.fc_not_hasBalancedRainbowProperty_K4_7_9
+
+-- v2.5 Wave 7/8: Restricted-Domain Dawson-Sankoff, Airtight Cascade & Polygon Tripartite (CantelliWave78, 18)
+#print axioms Erdos811.CantelliWave78.dawson_sankoff_nat
+#print axioms Erdos811.CantelliWave78.card_avoid_restricted_ds
+#print axioms Erdos811.CantelliWave78.sum_card_avoid_restricted_ds
+#print axioms Erdos811.CantelliWave78.airtight_cascade_unroll
+#print axioms Erdos811.CantelliWave78.airtight_cascade_contra
+#print axioms Erdos811.CantelliWave78.airtight_cascade_benchmarks
+#print axioms Erdos811.CantelliWave78.poly_tri_cert_sound
+#print axioms Erdos811.CantelliWave78.not_hasBalancedRainbowProperty_Kabc_of_polyTriCert
+#print axioms Erdos811.CantelliWave78.not_hasBalancedRainbowProperty_K5_5_7
+#print axioms Erdos811.CantelliWave78.not_hasBalancedRainbowProperty_K3_6_9
+#print axioms Erdos811.CantelliWave78.not_hasBalancedRainbowProperty_K4_5_9
+#print axioms Erdos811.CantelliWave78.not_hasBalancedRainbowProperty_K5_5_8
+#print axioms Erdos811.CantelliWave78.not_hasBalancedRainbowProperty_K3_7_9
+#print axioms Erdos811.CantelliWave78.fc_not_hasBalancedRainbowProperty_K5_5_7
+#print axioms Erdos811.CantelliWave78.fc_not_hasBalancedRainbowProperty_K3_6_9
+#print axioms Erdos811.CantelliWave78.fc_not_hasBalancedRainbowProperty_K4_5_9
+#print axioms Erdos811.CantelliWave78.fc_not_hasBalancedRainbowProperty_K5_5_8
+#print axioms Erdos811.CantelliWave78.fc_not_hasBalancedRainbowProperty_K3_7_9
+
+-- v2.5 Wave 7/8: Cyclic Restricted-Domain Pair-Out, Prisms & Dirac Boundary (CantelliCyclicWave78, 15)
+#print axioms Erdos811.CantelliCyclicWave78.cyc_tri_cert_sound
+#print axioms Erdos811.CantelliCyclicWave78.not_hasBalancedRainbowProperty_Kabc_of_cycTriCert
+#print axioms Erdos811.CantelliCyclicWave78.not_hasBalancedRainbowProperty_K5_6_8
+#print axioms Erdos811.CantelliCyclicWave78.fc_not_hasBalancedRainbowProperty_K5_6_8
+#print axioms Erdos811.CantelliCyclicWave78.not_hasBalancedRainbowProperty_K4_7_8
+#print axioms Erdos811.CantelliCyclicWave78.fc_not_hasBalancedRainbowProperty_K4_7_8
+#print axioms Erdos811.CantelliCyclicWave78.not_hasBalancedRainbowProperty_prism_52
+#print axioms Erdos811.CantelliCyclicWave78.not_hasBalancedRainbowProperty_prism_ge_52
+#print axioms Erdos811.CantelliCyclicWave78.not_hasBalancedRainbowProperty_prism_47
+#print axioms Erdos811.CantelliCyclicWave78.not_hasBalancedRainbowProperty_prism_49
+#print axioms Erdos811.CantelliCyclicWave78.not_hasBalancedRainbowProperty_prism_51
+#print axioms Erdos811.CantelliCyclicWave78.not_hasBalancedRainbowProperty_dirac_boundary_ge_104
+#print axioms Erdos811.CantelliCyclicWave78.fc_not_hasBalancedRainbowProperty_dirac_boundary_ge_104
+#print axioms Erdos811.CantelliCyclicWave78.not_hasBalancedRainbowProperty_dirac_boundary_nonprism_ge_35
+#print axioms Erdos811.CantelliCyclicWave78.fc_not_hasBalancedRainbowProperty_dirac_boundary_nonprism_ge_35
+
+-- v2.5 Wave 8: Zero-SNF Formal Generic-Degree Stratification odd K_{5,b} b>=43 (PolygonWave8, 12)
+#print axioms Erdos811.PolygonWave8.card_sidon_evalVec_zero_le_nz
+#print axioms Erdos811.PolygonWave8.card_maxSidon_low_diff_le
+#print axioms Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_43
+#print axioms Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_45
+#print axioms Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_47
+#print axioms Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_49
+#print axioms Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_51
+#print axioms Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_53
+#print axioms Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_55
+#print axioms Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_57
+#print axioms Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5b_odd_ge_43
+#print axioms Erdos811.PolygonWave8.fc_not_hasBalancedRainbowProperty_K5b_odd_ge_43

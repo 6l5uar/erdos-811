@@ -27,21 +27,29 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
   11. verifiers/verify_wave6b_max_sidon_tripartite_exact.py
      (Wave 6b: Maximal-Sidon 3-stratum + N_2eq odd K_{5,b} b>=47 & K_{7,b} b>=21;
       mixed P2_poly / 5-set P3_poly tripartite K_{5,5,9}, K_{5,7,7}, K_{4,7,9})
+  12. verifiers/verify_wave7_master_exact.py
+     (Wave 7 hardened: K_{a,b} Theta(a^2 b / ln a) law, Airtight Weighted-3-Graph rK3 cascade,
+      TRUE-M Polygon pure-DS tripartite, Cyclic/Polygon prisms & Non-Prism v=36)
+  13. verifiers/verify_wave8_master_exact.py
+     (Wave 8 hardened: Restricted-Domain Dawson-Sankoff tripartite/prisms,
+      Formal Generic-Degree Stratification odd K_{5,b} b=43..57 zero SNF)
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
-  12. diagnostics/probe_bowtie_m6_stability.py
-  13. diagnostics/probe_bipartite_frontier.py
-  14. diagnostics/probe_bowtie_clarabel_profile.py
-  15. diagnostics/probe_bowtie_m0_6v_dissect.py
-  16. diagnostics/probe_bowtie_k4_root_psd.py
-  17. diagnostics/probe_k24_k25_quotient.py
-  18. diagnostics/probe_bowtie_k4_507_wedderburn.py
-  19. diagnostics/probe_positive_kab_and_k4b.py
-  20. diagnostics/probe_affine_quotient_kab.py
-  21. diagnostics/probe_open1_biclique_tripartite.py
-  22. diagnostics/probe_bowtie_m0_18roots_graphon.py
-  23. diagnostics/probe_polygon_sis_oracle.py
-  24. diagnostics/probe_bowtie_root14_coupled_psd.py
+  14. diagnostics/probe_bowtie_m6_stability.py
+  15. diagnostics/probe_bipartite_frontier.py
+  16. diagnostics/probe_bowtie_clarabel_profile.py
+  17. diagnostics/probe_bowtie_m0_6v_dissect.py
+  18. diagnostics/probe_bowtie_k4_root_psd.py
+  19. diagnostics/probe_k24_k25_quotient.py
+  20. diagnostics/probe_bowtie_k4_507_wedderburn.py
+  21. diagnostics/probe_positive_kab_and_k4b.py
+  22. diagnostics/probe_affine_quotient_kab.py
+  23. diagnostics/probe_open1_biclique_tripartite.py
+  24. diagnostics/probe_bowtie_m0_18roots_graphon.py
+  25. diagnostics/probe_polygon_sis_oracle.py
+  26. diagnostics/probe_bowtie_root14_coupled_psd.py
+  27. diagnostics/probe_wave7_nonabelian_and_k222.py
+  28. diagnostics/k222_m12_sa.cpp
 
 Usage:
   python research/v2_5/run_all_verifiers.py
@@ -111,6 +119,16 @@ STDLIB_CHECKS = [
         "Wave 6b: Maximal-Sidon & 5-set Bonferroni tripartite",
         os.path.join(V25_DIR, "verifiers", "verify_wave6b_max_sidon_tripartite_exact.py"),
         "verify_wave6b_max_sidon_tripartite_exact.log",
+    ),
+    (
+        "Wave 7 hardened: K_{a,b} law, rK3 cascade, DS bounds",
+        os.path.join(V25_DIR, "verifiers", "verify_wave7_master_exact.py"),
+        "verify_wave7_master_exact.log",
+    ),
+    (
+        "Wave 8 hardened: DS tripartite/prisms & odd K_{5,43..57}",
+        os.path.join(V25_DIR, "verifiers", "verify_wave8_master_exact.py"),
+        "verify_wave8_master_exact.log",
     ),
 ]
 
