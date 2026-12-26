@@ -1,7 +1,7 @@
 === Pure-Stdlib Zero-Float Verifier: K_4 (m = 9, 10, 11) Lean5Val ===
 [1/2] Independently enumerated 1162 K_4-free K_5 orbits (max color index 6).
-  [PASS] K_4 m=11: orbits=1162/1162, cuts= 3, y_s3=202, x0_lean=   8, t0=  1, min_gv=436, min_gap=2904, finite_K23(33649 5-sets): bal_sum=0, psd_sum>=0 (13.61s)
-  [PASS] K_4 m=10: orbits=1162/1162, cuts=19, y_s3=202, x0_lean=   7, t0=  1, min_gv=644, min_gap=13082, finite_K21(20349 5-sets): bal_sum=0, psd_sum>=0 (15.54s)
-  [PASS] K_4 m= 9: orbits=1162/1162, cuts=25, y_s3=202, x0_lean=4380, t0=487, min_gv=35632, min_gap=101511, finite_K19(11628 5-sets): bal_sum=0, psd_sum>=0 (12.16s)
+  [PASS] K_4 m=11: orbits=1162/1162, cuts= 3, y_s3=202, x0_lean=   8, t0=  1, min_gv=436, min_gap=2904, finite_K23(33649 5-sets): bal_sum=0, psd_sum>=0 (11.01s)
+  [PASS] K_4 m=10: orbits=1162/1162, cuts=19, y_s3=202, x0_lean=   7, t0=  1, min_gv=644, min_gap=13082, finite_K21(20349 5-sets): bal_sum=0, psd_sum>=0 (12.07s)
+  [PASS] K_4 m= 9: orbits=1162/1162, cuts=25, y_s3=202, x0_lean=4380, t0=487, min_gv=35632, min_gap=101511, finite_K19(11628 5-sets): bal_sum=0, psd_sum>=0 (9.73s)
 
-ALL 3 K4Ge9 LEAN5VAL CERTIFICATES (m = 9, 10, 11) VERIFIED 100% ZERO-FLOAT EXACT! (41.79s)
+ALL 3 K4Ge9 LEAN5VAL CERTIFICATES (m = 9, 10, 11) VERIFIED 100% ZERO-FLOAT EXACT! (33.19s)

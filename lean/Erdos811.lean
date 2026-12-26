@@ -39,6 +39,7 @@ import Erdos811.AbelPotential
 import Erdos811.TreeQuotientUniversal
 import Erdos811.TreeQuotientLaw
 import Erdos811.K4Ge9
+import Erdos811.K5MinusP4Ge8
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -85,7 +86,7 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.TheoryOf811Extensions` (`Erdos811.TheoryOf811Ext`): $\mathbb{F}_2^d$ Eulerian 2-percolating $e(C) \in \{2^d-2, 2^d-3\}$ projective holes & $K_5 \sqcup r' K_3$ family, 5-line zero-exception $K_{a,b}$ upper bound, $K_{6,b}$ ($b \ge 80$) disproof, and Dirac boundary $\delta \ge v/2$ quotient classification + $v \ge 38$ (non-prism) / $v \ge 106$ (exception-free, prisms $a \ge 53$) disproof
    - `Erdos811.DegeneracyTransition`: Degeneracy phase transition across $d \in \{2, 3, 4, 5\}$ — $\mathbb{F}_p^2$ $K_{2,(p^2-1)/4}$ ($K_{2,6}$ planar, treewidth 2, $m=12$), $\mathbb{F}_2^{2j}$ $K_{3,5}$ ($m=15$), $\mathbb{F}_3^{2j}$ $K_{4,10}$ ($m=40$), Polygon 1-factorization $K_{5,b}$ (all odd $b \ge 67$), and sharpened $K_{a,a}$ for all $a \ge 11$ ($K_{11,11}$ at $r=3, N=364$)
 
-5. **Post-`v2.0` Breakthroughs (`v2.5-dev`, 19 pure-kernel modules, 192 additional audited theorems)**:
+5. **Post-`v2.0` Breakthroughs (`v2.5-dev`, 24 pure-kernel modules, 199 additional audited theorems)**:
    - `Erdos811.LinearDegeneracy`: Potential-averaging `Δ`-free linear degeneracy $O(d e)$ (`1000 * m ≥ 3733 * d * e`), planar `d ≤ 5` (`100 * m ≥ 1649 * e`), `d ≤ 4` (`100 * m ≥ 1275 * e`), `d ≤ 3` (`m ≥ 9 * e`), `d ≤ 2` (`1000 * m ≥ 5237 * e`), cliques `K_k` (`2 * m ≥ 3 * k^3`), Weighted-3-Graph subset reduction, end-to-end linear `r K_3` (`m ≥ 4 * r + 8`, `t ≥ 9 * r * m + 18 * r`), and direct `FormalConjectures` `TopEdgeLabeling` bridges
    - `Erdos811.PolygonExtensions`: General tripartite 2-bootstrap percolation (`isTwoPercolating_graphTripartite`), `K_{10}` base order halved (`N = 136`), tripartite disproofs (`K_{4,7,7}`, `K_{5,6,7}`), infinite odd bipartite families (`K_{7,b}` for odd `b ≥ 23`, `K_{9,b}` for odd `b ≥ 15`, `K_{11,b}` for odd `b ≥ 11`), and `FormalConjectures` bridges
    - `Erdos811.BowtieStability`: Quantitative `W_cut(3,3)` stability for `Bowtie` (`m = 6`, all `t ≥ 1`, density `≥ 19/28819 > 3/5000`), zero-exception `hasRainbow_Bowtie_of_no_W33`, and `FormalConjectures` bridge
@@ -101,6 +102,7 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.TreeQuotientUniversal`: Wave 9/10 universal Schröder `A000311` EGF majorant, combined tree-quotient prism disproofs, and self-contained Dirac boundary closure (7 audited theorems) — `schroderT_values_1_to_8`, `schroderT_egf_majorant`, `not_hasBalancedRainbowProperty_prism_ge_15` (`v ≥ 30`, down from `v ≥ 104`), `not_hasBalancedRainbowProperty_prism_15`, `not_hasBalancedRainbowProperty_dirac_boundary_ge_35` (all `δ(H) ≥ v/2, v ≥ 35`, zero exceptions!), and `FormalConjectures` bridges
    - `Erdos811.TreeQuotientLaw`: Wave 9/10 universal Tree-Quotient amplification without 2-percolation or minimum-degree hypotheses (9 audited theorems) — `exists_lexPow_noRainbow_of_treeQuotient_bound`, `not_hasBalancedRainbowProperty_of_treeQuotient_bound`, `e ≥ ⌈v²/4⌉` (`v ≥ 57, r = 6`), `ρ = 1/2` (`v ≥ 58, r = 7`), majority edges `e ≥ ⌊C(v,2)/2⌋` (`v ≥ 59, r = 8`), `card_failed_labeled_graphs_gt_half` (`> 50%` labeled graphs fail for all `v ≥ 59`), and `FormalConjectures` bridges
    - `Erdos811.K4Ge9` (`K4Ge9Core`, `K4m11`, `K4m10`, `K4m9`, `K4Ge9`, 6 audited theorems): Pure-kernel 5-value `rain5` certificates for `K_4` across all `m ≥ 9` — zero-exception `m = 11` (`t₀ = 1`, 3 cuts), zero-exception `m = 10` (`t₀ = 1`, 19 cuts), `m = 9` (`t₀ = 487`, 25 cuts), unified `hasRainbow_K4_ge9` (joining `Slack.hasRainbow_K4_ge12`), `hasBalancedRainbowProperty_of_core_K4_ge9` (e.g., `K_4 + pendant`, `K_4 ⊔ K_2`), and `FormalConjectures` bridge `fc_hasRainbow_K4_ge9`
+   - `Erdos811.K5MinusP4Ge8` (`K5MinusP4Ge8Core`, `K5MinusP4m10`, `K5MinusP4m9`, `K5MinusP4m8`, `K5MinusP4Ge8`, 7 audited theorems): Pure-kernel 5-value `rain5` certificates + 8-line elementary proof for `K_5 - (P_3 ⊔ K_2)` across ALL `m ≥ 8` — zero-exception `m ≥ 11` (`t₀ = 1`), zero-exception `m = 10` (`t₀ = 1`, 9 cuts), zero-exception `m = 9` (`t₀ = 1`, 8 cuts), `m = 8` (`t₀ = 22`, 17 cuts), unified `hasRainbow_K5MinusP4_ge8`, `hasBalancedRainbowProperty_of_core_K5MinusP4_ge8`, and `FormalConjectures` bridge `fc_hasRainbow_K5MinusP4_ge8`
 -/
 
 namespace Erdos811

@@ -41,6 +41,10 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
       >50% Zero-One law v>=59, TRUE 4*ln(v) universal LB c0=1/17, Dirac v=35..56)
   16. verifiers/verify_k4_m9_m10_m11_exact.py
      (Wave 11 Lean 4: K_4 for m = 11, 10 [t0=1 zero-exc] & m = 9 [t0=487] 5-val rain5 certs)
+  17. verifiers/verify_k5p4_ge8_exact.py
+     (Wave 12 Lean 4: K_5-(P_3⊔K_2) ALL m>=8 [m>=9 t0=1 zero-exc, m=8 t0=22] 5-val rain5 certs)
+  18. verifiers/verify_b3_m8_exact.py
+     (Wave 12 Tier B: Book B_3 m=8 [t0=406,319, n0=3,250,553] exact TB-PSD+Flag5 cert)
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
   14. diagnostics/probe_bowtie_m6_stability.py
@@ -152,6 +156,16 @@ STDLIB_CHECKS = [
         "Wave 11 Lean 4: K_4 m=9,10,11 5-val rain5 certs",
         os.path.join(V25_DIR, "verifiers", "verify_k4_m9_m10_m11_exact.py"),
         "verify_k4_m9_m10_m11_exact.log",
+    ),
+    (
+        "Wave 12 Lean 4: K5_minus_P4 ALL m>=8 rain5 certs",
+        os.path.join(V25_DIR, "verifiers", "verify_k5p4_ge8_exact.py"),
+        "verify_k5p4_ge8_exact.log",
+    ),
+    (
+        "Wave 12 Tier B: Book B_3 m=8 TB-PSD+Flag5 cert",
+        os.path.join(V25_DIR, "verifiers", "verify_b3_m8_exact.py"),
+        "verify_b3_m8_exact.log",
     ),
 ]
 

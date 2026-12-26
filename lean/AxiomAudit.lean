@@ -461,3 +461,12 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.K4Ge9.hasRainbow_K4_ge9
 #print axioms Erdos811.K4Ge9.hasBalancedRainbowProperty_of_core_K4_ge9
 #print axioms Erdos811.K4Ge9.fc_hasRainbow_K4_ge9
+
+-- v2.5 Wave 12: K_5 - (P_3 ⊔ K_2) for ALL m >= 8 (K5MinusP4Ge8, 7)
+#print axioms Erdos811.K5MinusP4Ge8.hasRainbow_K5MinusP4_m10
+#print axioms Erdos811.K5MinusP4Ge8.hasRainbow_K5MinusP4_m9
+#print axioms Erdos811.K5MinusP4Ge8.hasRainbow_K5MinusP4_m8
+#print axioms Erdos811.K5MinusP4Ge8.hasRainbow_K5MinusP4_ge11
+#print axioms Erdos811.K5MinusP4Ge8.hasRainbow_K5MinusP4_ge8
+#print axioms Erdos811.K5MinusP4Ge8.hasBalancedRainbowProperty_of_core_K5MinusP4_ge8
+#print axioms Erdos811.K5MinusP4Ge8.fc_hasRainbow_K5MinusP4_ge8

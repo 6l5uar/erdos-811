@@ -292,9 +292,61 @@ jobs:
           retention-days: 1
           compression-level: 1
 
+  lean-k5p4ge8:
+    name: Lean 4.33.1 K5MinusP4Ge8
+    needs: [lean-base, lean-k5p4, lean-v2, lean-k4ge9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k5p4-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v2-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k4ge9-build
+          path: /tmp
+      - name: Unpack base, k5p4, v2, and k4ge9 artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-k5p4.tar -C lean
+          tar -xf /tmp/lean-v2.tar -C lean
+          tar -xf /tmp/lean-k4ge9.tar -C lean
+      - name: Build K5MinusP4Ge8 (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets K5MinusP4Ge8
+          --workers 1
+          --pack-tar /tmp/lean-k5p4ge8.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-k5p4ge8-build
+          path: /tmp/lean-k5p4ge8.tar
+          retention-days: 1
+          compression-level: 1
+
   lean-final:
     name: Lean 4.33.1 Final Build & Axiom Audit
-    needs: [lean-base, lean-k5p4, lean-k23m6, lean-c7m10, lean-v2, lean-k4ge9]
+    needs: [lean-base, lean-k5p4, lean-k23m6, lean-c7m10, lean-v2, lean-k4ge9, lean-k5p4ge8]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -332,6 +384,10 @@ jobs:
         with:
           name: lean-k4ge9-build
           path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k5p4ge8-build
+          path: /tmp
       - name: Unpack all Lean build artifacts
         run: |
           tar -xf /tmp/lean-base.tar -C lean
@@ -340,6 +396,7 @@ jobs:
           tar -xf /tmp/lean-c7m10.tar -C lean
           tar -xf /tmp/lean-v2.tar -C lean
           tar -xf /tmp/lean-k4ge9.tar -C lean
+          tar -xf /tmp/lean-k5p4ge8.tar -C lean
       - name: Build full Erdos811 library
         working-directory: lean
         run: lake build --wfail
