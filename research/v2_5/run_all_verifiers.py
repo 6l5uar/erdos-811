@@ -33,6 +33,12 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
   13. verifiers/verify_wave8_master_exact.py
      (Wave 8 hardened: Restricted-Domain Dawson-Sankoff tripartite/prisms,
       Formal Generic-Degree Stratification odd K_{5,b} b=43..57 zero SNF)
+  14. verifiers/verify_wave9_grand_universal_laws_exact.py
+     (Wave 9 hardened: uniform-alpha linear degeneracy, Tree-Quotient OEIS A000311 EGF,
+      Prism K_a[]K_2 a>=15, Dirac boundary v>=35, multipartite Markov-K benchmarks)
+  15. verifiers/verify_wave10_crowning_universal_laws_exact.py
+     (Wave 10 hardened: Abel K=200 non-uniform potential, gap-free log-degree,
+      >50% Zero-One law v>=59, TRUE 4*ln(v) universal LB c0=1/17, Dirac v=35..56)
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
   14. diagnostics/probe_bowtie_m6_stability.py
@@ -129,6 +135,16 @@ STDLIB_CHECKS = [
         "Wave 8 hardened: DS tripartite/prisms & odd K_{5,43..57}",
         os.path.join(V25_DIR, "verifiers", "verify_wave8_master_exact.py"),
         "verify_wave8_master_exact.log",
+    ),
+    (
+        "Wave 9 hardened: Grand Universal Laws I-IV",
+        os.path.join(V25_DIR, "verifiers", "verify_wave9_grand_universal_laws_exact.py"),
+        "verify_wave9_grand_universal_laws_exact.log",
+    ),
+    (
+        "Wave 10 hardened: Abel K=200, Zero-One, Dirac v>=35",
+        os.path.join(V25_DIR, "verifiers", "verify_wave10_crowning_universal_laws_exact.py"),
+        "verify_wave10_crowning_universal_laws_exact.log",
     ),
 ]
 

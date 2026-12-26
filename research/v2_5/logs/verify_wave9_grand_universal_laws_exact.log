@@ -1,0 +1,96 @@
+WAVE 9 MASTER ZERO-FLOAT PURE-STDLIB VERIFIER (HARDENED)
+==============================================================================
+=== [GRAND LAW I] Universal Delta-Free Linear Degeneracy Law (ALL t >= 1) ===
+  [PASS] d=2 (alpha=1/3)             : m >= 5.25000*e <= 5.2500*e
+  [PASS] d=2 (alpha=309/1000)        : m >= 5.23607*e <= 5.2361*e
+  [PASS] d=3 (alpha=354/1000)        : m >= 9.01681*e <= 9.0169*e
+  [PASS] d=4 (alpha=377/1000)        : m >= 12.80703*e <= 12.8071*e
+  [PASS] Planar d=5 (alpha=388/1000) : m >= 16.59255*e <= 16.5926*e
+  [PASS] d=2 (alpha=1/2)             : m >= 6.00000*e <= 6.0000*e
+  [PASS] d=5 (alpha=1/2)             : m >= 18.00000*e <= 18.0000*e
+  [PASS] General d>=2 (a=366/1000) : m >= 3.732051*d*e <= 3.7321*d*e (t=1 covered!)
+  [PASS] General d>=2 (alpha=1/2)  : m >= (4d-2)*e verified for d=2..19 (and all d>=2 analytically)
+
+  Cliques K_k (recursive q_i, zero exceptions t >= 1):
+    K_ 4 (e=   6): m_t1=    13 (0.203 k^3) | UB=     16 | CE-LLL=   115
+    K_ 5 (e=  10): m_t1=    33 (0.264 k^3) | UB=     46 | CE-LLL=   286
+    K_ 6 (e=  15): m_t1=    65 (0.301 k^3) | UB=    106 | CE-LLL=   570
+    K_ 8 (e=  28): m_t1=   181 (0.354 k^3) | UB=    379 | CE-LLL=  1594
+    K_10 (e=  45): m_t1=   387 (0.387 k^3) | UB=    991 | CE-LLL=  3415
+    K_15 (e= 105): m_t1=  1451 (0.430 k^3) | UB=   5461 | CE-LLL= 12944
+    K_20 (e= 190): m_t1=  3609 (0.451 k^3) | UB=  17956 | CE-LLL= 32428
+    K_30 (e= 435): m_t1= 12720 (0.471 k^3) | UB=  94396 | CE-LLL=115486
+    K_50 (e=1225): m_t1= 60708 (0.486 k^3) | UB= 749701 | CE-LLL=557513
+
+  K_{a,b} asymptotic recovery (A then B ordering):
+    [PASS] K_{2,4}: pot_asy=14 == a^2(b-1)+C(a,2)+1=14 (pot_t1=17)
+    [PASS] K_{3,3}: pot_asy=22 == a^2(b-1)+C(a,2)+1=22 (pot_t1=23)
+    [PASS] K_{3,4}: pot_asy=31 == a^2(b-1)+C(a,2)+1=31 (pot_t1=33)
+    [PASS] K_{3,10}: pot_asy=85 == a^2(b-1)+C(a,2)+1=85 (pot_t1=93)
+    [PASS] K_{4,6}: pot_asy=87 == a^2(b-1)+C(a,2)+1=87 (pot_t1=89)
+    [PASS] K_{5,7}: pot_asy=161 == a^2(b-1)+C(a,2)+1=161 (pot_t1=161)
+
+  Concrete graphs:
+    W_5          (v= 6, e=10, d=3, D= 21, P= 6): m_asy= 30, m_t1= 30
+    W_6          (v= 7, e=12, d=3, D= 27, P= 7): m_asy= 38, m_t1= 38
+    K_{2,2,2}    (v= 6, e=12, d=4, D= 32, P= 9): m_asy= 45, m_t1= 45
+    K_{3,3}      (v= 6, e= 9, d=3, D= 18, P= 4): m_asy= 24, m_t1= 25
+    K_{3,4}      (v= 7, e=12, d=3, D= 27, P= 6): m_asy= 38, m_t1= 38
+    K_{2,3,4}    (v= 9, e=26, d=5, D=105, P=23): m_asy=146, m_t1=146
+    Petersen     (v=10, e=15, d=3, D= 36, P= 7): m_asy= 48, m_t1= 48
+    Icosahedron  (v=12, e=30, d=5, D=125, P=30): m_asy=174, m_t1=174
+
+  [AUDIT I] Exact sum-identity & greedy potential embedding on cyclic colorings:
+  [PASS] All 5 identity audits + 3 greedy potential embedding audits passed!
+
+=== [GRAND LAW II] Universal Tree-Quotient Amplification (ZERO 2-Percolation!) ===
+  [PASS] OEIS A000311 T(1..8) = [1, 1, 4, 26, 236, 2752, 39208, 660032]
+  [PASS] EGF majorant: r0=3/8, L=2/3 => T(v) <= 2/3*(8/3)^v*v! (slack=0.01059929)
+  [PASS] EGF majorant: r0=77/200, L=69/100 => T(v) <= 69/100*(200/77)^v*v! (slack=0.00128447)
+  [PASS] [AUDIT II] All 5 Trie/Blob-Tree bijection audits on C^{o2} (Z_9, Z_11, Z_13) passed!
+
+  Density disproofs (exact Fraction + universal m-step & v-step inductions):
+    [PASS] e >= ceil(v^2/4) (v>=57, r=6): Phi(57)=0.64520, cf(58)=0.11123, m-step<=0.80423<1, v-step<=0.000452<1
+    [PASS] rho = 1/2        (v>=58, r=7): Phi(58)=0.78340, cf(59)=0.04919, m-step<=0.79360<1, v-step<=0.000377<1
+    [PASS] rho = 1/4        (v>=135, r=5): log_Phi_hi=-7.64 < 0, v-step neg=29.45 > pos_cap=22.00
+    [PASS] rho = 1/10       (v>=380, r=8): log_Phi_hi=-59.99 < 0, v-step neg=35.52 > pos_cap=25.56
+
+  Universal log-degree disproofs (ZERO 2-percolation, ZERO min-degree):
+    [PASS] e >= 3*v*ln(v) at v=1223 (r=12, m=26084): log_Phi_hi=-0.561 < 0, m-step < 0
+    [PASS] e >= 4*v*ln(v) at v= 100 (r= 8, m= 1843): log_Phi_hi=-235.998 < 0, m-step < 0
+
+  Exact Tree-Quotient m_0(H) lower-bound benchmarks:
+    [PASS] K_50           (v= 50, e=1225): m_0(H) >= 1515 (r=9)
+    [PASS] K_{10,10,100}  (v=120, e=2100): m_0(H) >= 2138 (r=9)
+    [PASS] K_{20,20,20}   (v= 60, e=1200): m_0(H) >= 1332 (r=9)
+
+=== [GRAND LAW III] Prism K_a [] K_2 Annihilation & Hardened Dirac-Boundary Collapse ===
+  [PASS] [AUDIT III] Prism K_a [] K_2 (a=4,5,6): ONLY valid size-2 merge is e_M; K_{a+1} valid
+  [PASS] Prism K_a [] K_2 (a>=15, v>=30, falling-fact, r=4): T1=0.05822, T2=0.08329, T3=0.00000, TOT=0.141519 < 1, step=0.0000 < 1
+  [PASS] Prism K_a [] K_2 (a>=15, v>=30, 1-nbr       , r=3): T1=0.02786, T2=0.06756, T3=0.00000, TOT=0.095418 < 1, step=0.0001 < 1
+  [PASS] Universal Prism induction (a>=15, r=4): 55*81*16^3*p4^31=0.000047<1, neg=26.75>pos_cap=16.48
+
+  Hardened worst-case Restricted-Domain DS Dirac thresholds (r=5, NO j-1, TRUE m^2):
+    [PASS] Odd strict Dirac v=35 (delta=18, m>=315): rH=0.00083 < 1
+    [PASS] Odd strict Dirac v=37 (delta=19, m>=352): rH=0.00000 < 1
+    [PASS] Even Non-Prism v=36 (m=324): H=0.00229, Hs=0.09795, TOT=0.10024 < 1
+    [PASS] Even Non-Prism v=36 (m=325): H=0.00106, Hs=0.04539, TOT=0.04645 < 1
+    [PASS] Even Non-Prism v=36 (m=326): H=0.00049, Hs=0.02116, TOT=0.02165 < 1
+    [PASS] Even Non-Prism v=36 (m=327): H=0.00023, Hs=0.00973, TOT=0.00996 < 1
+    [PASS] Even Non-Prism v=36 (m>=328 trivial): TOT=0.04543 < 1, m-step < 0
+    [PASS] Even Non-Prism v=38 (delta=19, m>=361): TOT=0.00000 < 1
+    [PASS] Strict Dirac v=34 (delta=18, m>=306): RATIO=0.00031 < 1
+  [HEADLINE] Unconditional Dirac Boundary (delta(H) >= v/2, ALL graphs): v2.0 v>=106 --> **v>=35** (-71 vertices!)
+
+=== [GRAND LAW IV] Complete Multipartite K_{a_1,...,a_r} Matching-Law Infrastructure ===
+  [PASS] m >=   4*A^3 (alpha=3/4, K= 2): |G_i'| >= 0.3750*n, 6-tuple infl <= 359.594x
+  [PASS] m >=  20*A^3 (alpha=19/20, K=10): |G_i'| >= 0.8550*n, 6-tuple infl <= 2.560x
+  [PASS] m >= 100*A^3 (alpha=99/100, K=20): |G_i'| >= 0.9405*n, 6-tuple infl <= 1.445x
+  [PASS] K_(5, 5, 50): v= 60, e= 525 => m_0 >=  525 (r=None)
+  [PASS] K_(10, 10, 100): v=120, e=2100 => m_0 >= 2138 (r=9)
+  [PASS] K_(12, 12, 12): v= 36, e= 432 => m_0 >=  432 (r=None)
+  [PASS] K_(20, 20, 20): v= 60, e=1200 => m_0 >= 1332 (r=9)
+  [PASS] K_(5, 5, 5, 50): v= 65, e= 825 => m_0 >=  825 (r=None)
+
+==============================================================================
+ALL HARDENED WAVE 9 GRAND UNIVERSAL LAW ASSERTIONS PASSED! (elapsed 0.37s)

@@ -417,3 +417,39 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_57
 #print axioms Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5b_odd_ge_43
 #print axioms Erdos811.PolygonWave8.fc_not_hasBalancedRainbowProperty_K5b_odd_ge_43
+
+-- v2.5 Wave 9/10: Discrete Abel-Summation Non-Uniform Potential Laws (AbelPotential, 14)
+#print axioms Erdos811.AbelPotential.abel_dedup_weighted_le
+#print axioms Erdos811.AbelPotential.bin_sum_cancel_le
+#print axioms Erdos811.AbelPotential.hasRainbow_of_nonuniform_potential
+#print axioms Erdos811.AbelPotential.hasRainbow_degeneracy_4d_sub_2
+#print axioms Erdos811.AbelPotential.hasRainbow_degeneracy_37321
+#print axioms Erdos811.AbelPotential.hasRainbow_of_abelBinCert
+#print axioms Erdos811.AbelPotential.hasRainbow_abel_general_27275
+#print axioms Erdos811.AbelPotential.hasRainbow_abel_2deg_38052
+#print axioms Erdos811.AbelPotential.hasRainbow_abel_3deg_64650
+#print axioms Erdos811.AbelPotential.hasRainbow_abel_4deg_91852
+#print axioms Erdos811.AbelPotential.hasRainbow_abel_planar_119085
+#print axioms Erdos811.AbelPotential.fc_hasRainbow_abel_general_27275
+#print axioms Erdos811.AbelPotential.fc_hasRainbow_abel_2deg_38052
+#print axioms Erdos811.AbelPotential.fc_hasRainbow_abel_planar_119085
+
+-- v2.5 Wave 9/10: Schroder EGF Majorant, Prisms a>=15 & Dirac Boundary v>=35 (TreeQuotientUniversal, 7)
+#print axioms Erdos811.TreeQuotientUniversal.schroderT_values_1_to_8
+#print axioms Erdos811.TreeQuotientUniversal.schroderT_egf_majorant
+#print axioms Erdos811.TreeQuotientUniversal.not_hasBalancedRainbowProperty_prism_ge_15
+#print axioms Erdos811.TreeQuotientUniversal.not_hasBalancedRainbowProperty_prism_15
+#print axioms Erdos811.TreeQuotientUniversal.fc_not_hasBalancedRainbowProperty_prism_ge_15
+#print axioms Erdos811.TreeQuotientUniversal.not_hasBalancedRainbowProperty_dirac_boundary_ge_35
+#print axioms Erdos811.TreeQuotientUniversal.fc_not_hasBalancedRainbowProperty_dirac_boundary_ge_35
+
+-- v2.5 Wave 9/10: Universal Tree-Quotient Density & Majority-Failed Law (TreeQuotientLaw, 9)
+#print axioms Erdos811.TreeQuotientLaw.exists_lexPow_noRainbow_of_treeQuotient_bound
+#print axioms Erdos811.TreeQuotientLaw.not_hasBalancedRainbowProperty_of_treeQuotient_bound
+#print axioms Erdos811.TreeQuotientLaw.not_hasBalancedRainbowProperty_of_edges_ge_v_sq_div_4
+#print axioms Erdos811.TreeQuotientLaw.fc_not_hasBalancedRainbowProperty_of_edges_ge_v_sq_div_4
+#print axioms Erdos811.TreeQuotientLaw.not_hasBalancedRainbowProperty_of_density_half
+#print axioms Erdos811.TreeQuotientLaw.fc_not_hasBalancedRainbowProperty_of_density_half
+#print axioms Erdos811.TreeQuotientLaw.not_hasBalancedRainbowProperty_of_majority_edges_ge_59
+#print axioms Erdos811.TreeQuotientLaw.fc_not_hasBalancedRainbowProperty_of_majority_edges_ge_59
+#print axioms Erdos811.TreeQuotientLaw.card_failed_labeled_graphs_gt_half

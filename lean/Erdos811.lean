@@ -35,6 +35,9 @@ import Erdos811.PolygonWave6b
 import Erdos811.CantelliWave78
 import Erdos811.CantelliCyclicWave78
 import Erdos811.PolygonWave8
+import Erdos811.AbelPotential
+import Erdos811.TreeQuotientUniversal
+import Erdos811.TreeQuotientLaw
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -81,7 +84,7 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.TheoryOf811Extensions` (`Erdos811.TheoryOf811Ext`): $\mathbb{F}_2^d$ Eulerian 2-percolating $e(C) \in \{2^d-2, 2^d-3\}$ projective holes & $K_5 \sqcup r' K_3$ family, 5-line zero-exception $K_{a,b}$ upper bound, $K_{6,b}$ ($b \ge 80$) disproof, and Dirac boundary $\delta \ge v/2$ quotient classification + $v \ge 38$ (non-prism) / $v \ge 106$ (exception-free, prisms $a \ge 53$) disproof
    - `Erdos811.DegeneracyTransition`: Degeneracy phase transition across $d \in \{2, 3, 4, 5\}$ — $\mathbb{F}_p^2$ $K_{2,(p^2-1)/4}$ ($K_{2,6}$ planar, treewidth 2, $m=12$), $\mathbb{F}_2^{2j}$ $K_{3,5}$ ($m=15$), $\mathbb{F}_3^{2j}$ $K_{4,10}$ ($m=40$), Polygon 1-factorization $K_{5,b}$ (all odd $b \ge 67$), and sharpened $K_{a,a}$ for all $a \ge 11$ ($K_{11,11}$ at $r=3, N=364$)
 
-5. **Post-`v2.0` Breakthroughs (`v2.5-dev`, 11 pure-kernel modules, 156 additional audited theorems)**:
+5. **Post-`v2.0` Breakthroughs (`v2.5-dev`, 14 pure-kernel modules, 186 additional audited theorems)**:
    - `Erdos811.LinearDegeneracy`: Potential-averaging `Δ`-free linear degeneracy $O(d e)$ (`1000 * m ≥ 3733 * d * e`), planar `d ≤ 5` (`100 * m ≥ 1649 * e`), `d ≤ 4` (`100 * m ≥ 1275 * e`), `d ≤ 3` (`m ≥ 9 * e`), `d ≤ 2` (`1000 * m ≥ 5237 * e`), cliques `K_k` (`2 * m ≥ 3 * k^3`), Weighted-3-Graph subset reduction, end-to-end linear `r K_3` (`m ≥ 4 * r + 8`, `t ≥ 9 * r * m + 18 * r`), and direct `FormalConjectures` `TopEdgeLabeling` bridges
    - `Erdos811.PolygonExtensions`: General tripartite 2-bootstrap percolation (`isTwoPercolating_graphTripartite`), `K_{10}` base order halved (`N = 136`), tripartite disproofs (`K_{4,7,7}`, `K_{5,6,7}`), infinite odd bipartite families (`K_{7,b}` for odd `b ≥ 23`, `K_{9,b}` for odd `b ≥ 15`, `K_{11,b}` for odd `b ≥ 11`), and `FormalConjectures` bridges
    - `Erdos811.BowtieStability`: Quantitative `W_cut(3,3)` stability for `Bowtie` (`m = 6`, all `t ≥ 1`, density `≥ 19/28819 > 3/5000`), zero-exception `hasRainbow_Bowtie_of_no_W33`, and `FormalConjectures` bridge
@@ -93,6 +96,9 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.CantelliWave78`: Wave 7/8 restricted-domain integer-root Dawson–Sankoff theorem, airtight weighted-3-graph linear-branching cascade repairing `v2.0` Theorem 5.1, and Polygon 1-factorization tripartite disproofs (18 audited theorems) — `dawson_sankoff_nat`, `card_avoid_restricted_ds`, `sum_card_avoid_restricted_ds`, `airtight_cascade_unroll`, `airtight_cascade_contra`, `airtight_cascade_benchmarks`, `poly_tri_cert_sound`, `not_hasBalancedRainbowProperty_Kabc_of_polyTriCert`, `K_{5,5,7}`, `K_{3,6,9}`, `K_{4,5,9}`, `K_{5,5,8}`, `K_{3,7,9}`, and `FormalConjectures` bridges
    - `Erdos811.CantelliCyclicWave78`: Wave 7/8 cyclic restricted-domain pair-out engine, even-`m` tripartite disproofs, prism disproofs, and sharpened universal Dirac-boundary disproofs (15 audited theorems) — `cyc_tri_cert_sound`, `not_hasBalancedRainbowProperty_Kabc_of_cycTriCert`, `K_{5,6,8}` (`m=118, N=709`), `K_{4,7,8}`, prisms `K_{52} □ K_2` (`r=6`), all `a ≥ 52`, Polygon odd `a ∈ {47, 49, 51}`, universal Dirac boundary `v ≥ 104` (zero exceptions, down from `106`), non-prism `v ≥ 35` (down from `38`), and `FormalConjectures` bridges
    - `Erdos811.PolygonWave8`: Wave 8 zero-SNF formal generic-degree stratification for odd `K_{5,b}` (`b ≥ 43`, 12 audited theorems) — `card_sidon_evalVec_zero_le_nz`, `card_maxSidon_low_diff_le`, exact certificates `K_{5,43..57}`, infinite odd theorem `not_hasBalancedRainbowProperty_K5b_odd_ge_43` (strengthening `PolygonCC` `b ≥ 59` and `PolygonWave6b` `b ≥ 47`), and `FormalConjectures` bridge
+   - `Erdos811.AbelPotential`: Wave 9/10 discrete Abel-summation non-uniform potential laws (14 audited theorems, zero exceptions `t ≥ 1`, `K = 200` bin certificates) — `abel_dedup_weighted_le`, `bin_sum_cancel_le`, `hasRainbow_of_nonuniform_potential`, `hasRainbow_degeneracy_4d_sub_2`, `hasRainbow_degeneracy_37321`, `hasRainbow_of_abelBinCert`, general `2.7275 * d * e`, `d=2: 3.8052 * e`, `d=3: 6.4650 * e`, `d=4: 9.1852 * e`, planar `d ≤ 5: 11.9085 * e`, and `FormalConjectures` bridges
+   - `Erdos811.TreeQuotientUniversal`: Wave 9/10 universal Schröder `A000311` EGF majorant, combined tree-quotient prism disproofs, and self-contained Dirac boundary closure (7 audited theorems) — `schroderT_values_1_to_8`, `schroderT_egf_majorant`, `not_hasBalancedRainbowProperty_prism_ge_15` (`v ≥ 30`, down from `v ≥ 104`), `not_hasBalancedRainbowProperty_prism_15`, `not_hasBalancedRainbowProperty_dirac_boundary_ge_35` (all `δ(H) ≥ v/2, v ≥ 35`, zero exceptions!), and `FormalConjectures` bridges
+   - `Erdos811.TreeQuotientLaw`: Wave 9/10 universal Tree-Quotient amplification without 2-percolation or minimum-degree hypotheses (9 audited theorems) — `exists_lexPow_noRainbow_of_treeQuotient_bound`, `not_hasBalancedRainbowProperty_of_treeQuotient_bound`, `e ≥ ⌈v²/4⌉` (`v ≥ 57, r = 6`), `ρ = 1/2` (`v ≥ 58, r = 7`), majority edges `e ≥ ⌊C(v,2)/2⌋` (`v ≥ 59, r = 8`), `card_failed_labeled_graphs_gt_half` (`> 50%` labeled graphs fail for all `v ≥ 59`), and `FormalConjectures` bridges
 -/
 
 namespace Erdos811
