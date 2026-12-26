@@ -25,7 +25,8 @@ IMPORT_RE = re.compile(r"^import\s+Erdos811\.([A-Za-z0-9_]+)", re.MULTILINE)
 HEAVY_NAME_RE = re.compile(
     r"(QShard\d+_\d+|SOS3Snap|SOS3Data|SOS3Sound|CertK4Minus5|CertC5m|CertHouse"
     r"|OrbitsBridge|CertMatData|CertEvalData|QTreeData|DPLLHeavy|CoversData"
-    r"|Covers[0-7]|Stage2B|DPLLCore|^C7m10DPLL$|TwoK3Bowtie|CkUniform|FlagBridge)"
+    r"|Covers[0-7]|Stage2B|DPLLCore|^C7m10DPLL$|TwoK3Bowtie|CkUniform|FlagBridge"
+    r"|K4Ge9Core|K4m(9|10|11))"
 )
 
 HEAVY_SIZE_BYTES = 50 * 1024

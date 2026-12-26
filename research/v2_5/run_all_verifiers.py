@@ -39,6 +39,8 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
   15. verifiers/verify_wave10_crowning_universal_laws_exact.py
      (Wave 10 hardened: Abel K=200 non-uniform potential, gap-free log-degree,
       >50% Zero-One law v>=59, TRUE 4*ln(v) universal LB c0=1/17, Dirac v=35..56)
+  16. verifiers/verify_k4_m9_m10_m11_exact.py
+     (Wave 11 Lean 4: K_4 for m = 11, 10 [t0=1 zero-exc] & m = 9 [t0=487] 5-val rain5 certs)
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
   14. diagnostics/probe_bowtie_m6_stability.py
@@ -145,6 +147,11 @@ STDLIB_CHECKS = [
         "Wave 10 hardened: Abel K=200, Zero-One, Dirac v>=35",
         os.path.join(V25_DIR, "verifiers", "verify_wave10_crowning_universal_laws_exact.py"),
         "verify_wave10_crowning_universal_laws_exact.log",
+    ),
+    (
+        "Wave 11 Lean 4: K_4 m=9,10,11 5-val rain5 certs",
+        os.path.join(V25_DIR, "verifiers", "verify_k4_m9_m10_m11_exact.py"),
+        "verify_k4_m9_m10_m11_exact.log",
     ),
 ]
 

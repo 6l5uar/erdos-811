@@ -453,3 +453,11 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.TreeQuotientLaw.not_hasBalancedRainbowProperty_of_majority_edges_ge_59
 #print axioms Erdos811.TreeQuotientLaw.fc_not_hasBalancedRainbowProperty_of_majority_edges_ge_59
 #print axioms Erdos811.TreeQuotientLaw.card_failed_labeled_graphs_gt_half
+
+-- v2.5 Wave 11: K_4 for ALL m >= 9 (K4Ge9, 6)
+#print axioms Erdos811.K4Ge9.hasRainbow_K4_m11
+#print axioms Erdos811.K4Ge9.hasRainbow_K4_m10
+#print axioms Erdos811.K4Ge9.hasRainbow_K4_m9
+#print axioms Erdos811.K4Ge9.hasRainbow_K4_ge9
+#print axioms Erdos811.K4Ge9.hasBalancedRainbowProperty_of_core_K4_ge9
+#print axioms Erdos811.K4Ge9.fc_hasRainbow_K4_ge9
