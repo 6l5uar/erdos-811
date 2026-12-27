@@ -1,22 +1,22 @@
 # Release Notes Draft — `v2.5.0` (Erdős Problem #811)
 
-> **Status:** Draft prepared on branch `v2.5-dev` (HEAD `d857d5e` prior to these docs). **Do not tag or publish `v2.5.0` until GitHub Actions CI passes and release approval is confirmed.**
+> **Status:** Draft prepared on branch `v2.5-dev` (synced through Wave 14 `UniversalLawsTierA`). **Do not tag or publish `v2.5.0` until GitHub Actions CI passes and release approval is confirmed.**
 
-## Release `v2.5.0` — Linear Degeneracy, Universal Tree-Quotient Amplification, Projective Bipartite Families, Bowtie Stability, and 387 Pure-Kernel Lean 4.33.1 Theorems
+## Release `v2.5.0` — Linear Degeneracy, Universal Tree-Quotient & Zero-One Laws, $K_4$/$K_5-(P_3\sqcup K_2)$/$B_3$ Extensions, Projective Bipartite Families, Bowtie Stability, and 423 Pure-Kernel Lean 4.33.1 Theorems
 
-Major milestone building on `v2.0.0` (`201` audited theorems) with **14 new pure-kernel Lean 4.33.1 modules** (**186** newly audited theorems, **387 total**), **15/15 pure-stdlib zero-float exact Python verifiers** (`research/v2_5/`), and **40 direct `FormalConjectures` `TopEdgeLabeling` bridge theorems** (`39` `fc_*` + `not_fcHasRainbowProperty_K666`, plus `hasBalancedRainbowProperty_iff_fc`).
+Major milestone building on `v2.0.0` (`201` audited theorems) with **26 logical pure-kernel Lean 4.33.1 modules / 108 files** (**222** newly audited theorems, **423 total**), **18/18 pure-stdlib zero-float exact Python verifiers** (`research/v2_5/`), and **46 direct `FormalConjectures` `TopEdgeLabeling` bridge theorems** (`45` `fc_*` + `not_fcHasRainbowProperty_K666`, plus `hasBalancedRainbowProperty_iff_fc`).
 
 ---
 
 ### Headline Verification Metrics
 
 - **Tier A — Pure-Kernel Lean 4.33.1 (`lean/`):**
-  - **554 `.lean` files** (**552** under `lean/Erdos811/` + `lean/Erdos811.lean` + `lean/AxiomAudit.lean`), **137,969 lines** total.
-  - `lake build --wfail` (`3,705/3,705` jobs on `d857d5e`): **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms**.
-  - All **387 audited theorems** in `lean/AxiomAudit.lean` (**114** Paper I + **87** Paper II + **186** `v2.5`) depend solely on `[propext, Classical.choice, Quot.sound]`.
-  - Exact progression across `v2.5` waves: Wave 1 (`LinearDegeneracy`: planar `16.49e`, `3.733de`) → Waves 2–6b (`PolygonExtensions`, `BowtieStability`, `BowtieWave3`, `K5bAllIntegers`, `ProjectiveBipartite`, `PolygonCC`, `PolygonWave6b`) → Waves 7–8 (`357` theorems, Dirac boundary `v ≥ 104`, odd $K_{5,b}$ $b \ge 43$) → Waves 9–10 (**`387` theorems**, Abel planar `11.9085e` / general `2.7275de`, unconditional Dirac boundary `v ≥ 35`, prisms `a ≥ 15`, majority labeled graphs failing for all `v ≥ 59`).
+  - **648 `.lean` files** (**646** under `lean/Erdos811/` + `lean/Erdos811.lean` + `lean/AxiomAudit.lean`), **156,752 lines** total.
+  - `lake build --wfail` (`3,799/3,799` jobs): **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms**.
+  - All **423 audited theorems** in `lean/AxiomAudit.lean` (**114** Paper I + **87** Paper II + **222** `v2.5`) depend solely on `[propext, Classical.choice, Quot.sound]`.
+  - Exact progression across `v2.5` waves: Wave 1 (`LinearDegeneracy`: planar `16.49e`, `3.733de`) → Waves 2–6b (`PolygonExtensions`, `BowtieStability`, `BowtieWave3`, `K5bAllIntegers`, `ProjectiveBipartite`, `PolygonCC`, `PolygonWave6b`) → Waves 7–8 (`357` theorems, Dirac boundary `v ≥ 104`, odd $K_{5,b}$ $b \ge 43$) → Waves 9–10 (`387` theorems, Abel planar `11.9085e` / general `2.7275de`, unconditional Dirac boundary `v ≥ 35`, prisms `a ≥ 15`, majority labeled graphs failing for all `v ≥ 59`) → Waves 11–12b (`404` theorems: `K4Ge9`, `K5MinusP4Ge8`, and 83-file RGS-sharded `BookB3Ge8`) → Wave 14 (**`423` theorems**: `TreeQuotientLaw` slack theorems + `UniversalLawsTierA` promoting universal slack lower bound, `K_k`/`K_{a,a}` $\Omega(\cdot^3/\ln\cdot)$, gap-free `4v ln v`, `ρ=1/4` [`v≥135`], `ρ=1/10` [`v≥380`], and full labeled/FC/unlabeled Zero-One Law to Tier A!).
 - **Tier B — Pure-Stdlib Zero-Float Exact Verification (`int`/`fractions.Fraction`, `SymPy`):**
-  - `research/v2_5/run_all_verifiers.py`: **15/15 pure-stdlib PASS** (zero third-party dependencies, zero `float`/`math.log`/`math.exp` calls).
+  - `research/v2_5/run_all_verifiers.py`: **18/18 pure-stdlib PASS** (zero third-party dependencies, zero `float`/`math.log`/`math.exp` calls).
   - `research/v2_0/run_all_verifiers.py`: **4/4 pure-stdlib PASS** (**7/7 PASS** with `--include-symbolic`).
   - `research/v1_5/run_all_verifiers.py`: **15/15 PASS** (auditing all 11 rational/integer certificates in `research/v1_5/certs/`).
   - `research/` base suite: all **18 JSON certificates** (14 core + 4 Class A reduction) passing.

@@ -1104,6 +1104,435 @@ theorem not_hasBalancedRainbowProperty_of_treeQuotient_bound {r m v : ℕ}
   exact hno t₀ (h1 _ m H.edgeFinset.card _ hE.symm (by rw [hE]; exact hord_eq t₀)
     (lexPowC hn₀ (cyclicColoring hm π hπ) t₀) ht₀ (hdeg_ge t₀))
 
+
+/-- **General Slack-Color Universal Tree-Quotient Existence** (ZERO 2-percolation, ZERO min-degree!):
+If e = e(H) ≤ m and schroderT v * (r * m) * (2 * r * m + 1) ^ (v - 2) * (m.choose e * r ^ e) < (r * m).choose e,
+then there is a balanced cyclic 
+-partition π such that ALL lexicographic powers of
+cyclicColoring (by omega) π hπ are rainbow-H-free. -/
+theorem exists_lexPow_noRainbow_of_treeQuotient_bound_slack {r m v : ℕ}
+    (hr : 1 ≤ r) (hv : 2 ≤ v)
+    (H : SimpleGraph (Fin v)) [DecidableRel H.Adj]
+    (he : 1 ≤ H.edgeFinset.card) (hem : H.edgeFinset.card ≤ m)
+    (hbound : schroderT v * (r * m) * (2 * r * m + 1) ^ (v - 2) *
+      (m.choose H.edgeFinset.card * r ^ H.edgeFinset.card) < (r * m).choose H.edgeFinset.card) :
+    ∃ (π : Fin (r * m) → Fin m) (hπ : IsBalancedCyclicPartition r m π),
+      ∀ k : ℕ, ¬ HasRainbow (lexPowC (by omega : 0 < 2 * r * m + 1)
+        (cyclicColoring (le_trans he hem) π hπ) k) H := by
+  let e := H.edgeFinset.card
+  have hm : 1 ≤ m := le_trans he hem
+  classical
+  let N := 2 * r * m + 1
+  have hn₀ : 0 < N := by omega
+  have : NeZero N := ⟨by omega⟩
+  have hrm : 0 < r * m := Nat.mul_pos hr hm
+  let Parts := @Finset.filter _ (IsBalancedCyclicPartition r m) (Classical.decPred _) Finset.univ
+  have hPpos : 0 < Parts.card := card_balancedCyclicPartitions_pos hm hr
+  let T := trieFinsetHalf r m v
+  -- Good signatures: those with `|sigDistSet τ| = m` (so every edge has a distinct distance)
+  let Tgood := T.filter (fun τ => (sigDistSet hrm H τ).card = e)
+  let Bad := Parts.filter (fun π => ∃ hπ : IsBalancedCyclicPartition r m π,
+    ∃ k : ℕ, HasRainbow (lexPowC hn₀ (cyclicColoring hm π hπ) k) H)
+  -- Every bad `π` admits a `τ ∈ Tgood` on whose `m`-element distance set `π` is injective!
+  have hBad_sub : Bad ⊆ Tgood.biUnion (fun τ =>
+      Parts.filter (fun π => Set.InjOn π (sigDistSet hrm H τ : Set (Fin (r * m))))) := by
+    intro π hπm
+    rcases mem_filter.mp hπm with ⟨hπP, hπb, k, f, hrain⟩
+    -- Descend `k` to the first level where `proj₁` is non-constant on `univ`!
+    have hex_nonconst : ∃ (k' : ℕ) (f' : Fin v ↪ Fin (lexPowOrd N k')),
+        IsRainbowEmbedding (lexPowC hn₀ (cyclicColoring hm π hπb) k') H f' ∧
+        (k' = 0 ∨ ∃ u w : Fin v,
+          (f' u).val / lexPowOrd N (k' - 1) ≠ (f' w).val / lexPowOrd N (k' - 1)) := by
+      induction k with
+      | zero => exact ⟨0, f, hrain, Or.inl rfl⟩
+      | succ k ihk =>
+        let n₂ := lexPowOrd N k
+        have hn₂ : 0 < n₂ := lexPowOrd_pos hn₀ k
+        by_cases hconst : ∀ u w : Fin v, (f u).val / n₂ = (f w).val / n₂
+        · let p2 (u : Fin v) : Fin n₂ := ⟨(f u).val % n₂, Nat.mod_lt (f u).val hn₂⟩
+          have hp2_inj : Function.Injective p2 := fun u w heq => f.injective (Fin.ext (by
+            have hd := hconst u w
+            have hm' : (f u).val % n₂ = (f w).val % n₂ := congrArg Fin.val heq
+            have h1 := Nat.div_add_mod (f u).val n₂; have h2 := Nat.div_add_mod (f w).val n₂
+            rw [hd, hm'] at h1; omega))
+          refine ihk ⟨p2, hp2_inj⟩ fun u1 w1 u2 w2 h1 h2 hc => hrain h1 h2 ?_
+          change (if (⟨(f u1).val / n₂, _⟩ : Fin N) = ⟨(f w1).val / n₂, _⟩ then _ else _) =
+                 (if (⟨(f u2).val / n₂, _⟩ : Fin N) = ⟨(f w2).val / n₂, _⟩ then _ else _)
+          rw [if_pos (Fin.ext (hconst u1 w1)), if_pos (Fin.ext (hconst u2 w2))]; exact hc
+        · push Not at hconst
+          rcases hconst with ⟨u, w, hne⟩
+          exact ⟨k + 1, f, hrain, Or.inr ⟨u, w, by simpa [n₂] using hne⟩⟩
+    rcases hex_nonconst with ⟨k', f', hrain', hnc⟩
+    have hSne : (Finset.univ : Finset (Fin v)).Nonempty := Finset.card_pos.mp (by simp; omega)
+    -- Apply `trie_decompose_lexPow` to `univ` and extract the top-level split with `a ≠ 0`
+    have hex_half : ∃ τ ∈ T, ∀ u w : Fin v, u ≠ w →
+        τ.1 u w ≠ 0 ∧
+        (lexPowC hn₀ (cyclicColoring hm π hπb) k').color (f' u) (f' w) = π (distIdx r m hrm (τ.1 u w)) := by
+      let u₀ := (Finset.univ : Finset (Fin v)).min' hSne
+      -- Helper to flip a signature into `halfA r m` when its top shift `a` is nonzero
+      have hflip : ∀ (S₁ : Finset (Fin v)) (mode : Bool) (a : ZMod N) (τ₁ τ₂ : TrieSig v N),
+          S₁ ∈ validSplits (Finset.univ : Finset (Fin v)) →
+          a ≠ 0 →
+          mode ∈ (if (Finset.univ \ S₁).card ≤ 1 then ({true} : Finset Bool) else {false, true}) →
+          τ₁ ∈ trieFinset N S₁ →
+          τ₂ ∈ trieFinset N (Finset.univ \ S₁) →
+          ∃ τ ∈ T, (∀ u w : Fin v, absDist r m (τ.1 u w) 0 = absDist r m ((combineSig S₁ (Finset.univ \ S₁) mode a τ₁ τ₂).1 u w) 0) ∧
+                   (∀ u w : Fin v, τ.1 u w = 0 ↔ (combineSig S₁ (Finset.univ \ S₁) mode a τ₁ τ₂).1 u w = 0) := by
+        intro S₁ mode a τ₁ τ₂ hS₁ ha hmode hτ₁ hτ₂
+        by_cases hle : a.val ≤ r * m
+        · have hpos : 1 ≤ a.val := by
+            have := ZMod.val_ne_zero a |>.mpr ha; omega
+          refine ⟨combineSig S₁ (Finset.univ \ S₁) mode a τ₁ τ₂,
+            mem_biUnion.mpr ⟨S₁, hS₁, mem_biUnion.mpr ⟨a, mem_filter.mpr ⟨mem_univ _, hpos, hle⟩,
+              mem_biUnion.mpr ⟨τ₁, hτ₁, mem_biUnion.mpr ⟨τ₂, hτ₂, mem_image.mpr ⟨mode, hmode, rfl⟩⟩⟩⟩⟩,
+            fun _ _ => rfl, fun _ _ => Iff.rfl⟩
+        · have hna_mem : -a ∈ halfA r m := by
+            refine mem_filter.mpr ⟨mem_univ _, ?_⟩
+            have hlt : a.val < 2 * r * m + 1 := ZMod.val_lt a
+            have hnv : (-a).val = 2 * r * m + 1 - a.val := by
+              rw [ZMod.neg_val, if_neg ha]
+            rw [hnv]; have : 2 * r * m = 2 * (r * m) := by ring
+            omega
+          refine ⟨combineSig S₁ (Finset.univ \ S₁) mode (-a) (negSig τ₁) (negSig τ₂),
+            mem_biUnion.mpr ⟨S₁, hS₁, mem_biUnion.mpr ⟨-a, hna_mem,
+              mem_biUnion.mpr ⟨negSig τ₁, negSig_mem_trieFinset S₁ hτ₁,
+                mem_biUnion.mpr ⟨negSig τ₂, negSig_mem_trieFinset (Finset.univ \ S₁) hτ₂,
+                  mem_image.mpr ⟨mode, hmode, rfl⟩⟩⟩⟩⟩,
+            fun u w => by rw [← negSig_combineSig]; exact absDist_neg_zero _,
+            fun u w => by rw [← negSig_combineSig]; exact neg_eq_zero⟩
+      -- Now actually perform the single top-level split of `univ` for `(k', f')`!
+      cases k' with
+      | zero =>
+        let p (u : Fin v) : ZMod N := ((f' u).val : ZMod N)
+        have hp_inj : Function.Injective p := fun u w heq => f'.injective (Fin.ext (by
+          have hval := congrArg ZMod.val heq
+          dsimp only [p] at hval
+          have h1 : (((f' u).val : ℕ) : ZMod N).val = (f' u).val := ZMod.val_natCast_of_lt (f' u).isLt
+          have h2 : (((f' w).val : ℕ) : ZMod N).val = (f' w).val := ZMod.val_natCast_of_lt (f' w).isLt
+          rw [h1, h2] at hval; exact hval))
+        let S₁ : Finset (Fin v) := {u₀}
+        let S₂ : Finset (Fin v) := Finset.univ \ S₁
+        have hS₁_mem : S₁ ∈ validSplits (Finset.univ : Finset (Fin v)) := by
+          simp only [validSplits, hSne, ↓reduceDIte, mem_filter, mem_powerset]
+          exact ⟨Finset.subset_univ _, mem_singleton_self u₀, by simp [S₁]; omega⟩
+        have hS₂_ne : S₂.Nonempty := Finset.card_pos.mp (by
+          have := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ S₁)
+          change S₂.card + S₁.card = (Finset.univ : Finset (Fin v)).card at this
+          simp only [S₁, Finset.card_singleton, Finset.card_univ, Fintype.card_fin] at this; omega)
+        let w₀ := S₂.min' hS₂_ne
+        have hw₀_ne : w₀ ≠ u₀ := fun e => (mem_sdiff.mp (Finset.min'_mem S₂ hS₂_ne)).2 (mem_singleton.mpr e)
+        let a : ZMod N := p w₀ - p u₀
+        have ha_ne : a ≠ 0 := sub_ne_zero.mpr (hp_inj.ne hw₀_ne)
+        have hτ₁ : ((fun _ _ => 0, fun _ => 0) : TrieSig v N) ∈ trieFinset N S₁ := by
+          rw [trieFinset, dif_pos (by simp [S₁])]; exact mem_singleton_self _
+        rcases trie_decompose_lexPow hr hm π hπb 0 S₂ hS₂_ne f' (fun _ _ _ _ h => f'.injective h)
+          with ⟨τ₂, hτ₂, hτ₂_col, hτ₂_rho⟩
+        let mode : Bool := if S₂.card ≤ 1 then true else false
+        have hmode : mode ∈ (if S₂.card ≤ 1 then ({true} : Finset Bool) else {false, true}) := by
+          dsimp [mode]; split_ifs <;> simp
+        rcases hflip S₁ mode a (fun _ _ => 0, fun _ => 0) τ₂ hS₁_mem ha_ne hmode hτ₁ hτ₂ with ⟨τ, hτT, hτ_ad, hτ_z⟩
+        have hrho_eq : ∀ u : Fin v, (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).2 u = p u - p u₀ := by
+          intro u
+          by_cases hu1 : u ∈ S₁
+          · rw [mem_singleton.mp hu1]; simp [combineSig, S₁]
+          · have hu2 : u ∈ S₂ := mem_sdiff.mpr ⟨mem_univ u, hu1⟩
+            dsimp only [combineSig]; rw [if_neg hu1, if_pos hu2]
+            by_cases hle1 : S₂.card ≤ 1
+            · have heq : u = w₀ := Finset.card_le_one.mp hle1 u hu2 w₀ (Finset.min'_mem S₂ hS₂_ne)
+              simp only [mode, if_pos hle1, ↓reduceIte, a, heq]
+            · simp only [mode, if_neg hle1, Bool.false_eq_true, ↓reduceIte, a]
+              rcases Finset.one_lt_card.mp (by omega : 1 < S₂.card) with ⟨x1, hx1, x2, hx2, hx12⟩
+              rw [hτ₂_rho p (fun _ _ => by simp [p]) ⟨x1, hx1, x2, hx2, hp_inj.ne hx12⟩ u hu2]; ring
+        refine ⟨τ, hτT, fun u w hne => ?_⟩
+        have hdist_eq : distIdx r m hrm (τ.1 u w) =
+            distIdx r m hrm ((combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).1 u w) := by
+          have hae := hτ_ad u w
+          change absDist r m (τ.1 u w) 0 = absDist r m ((combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).1 u w) 0 at hae
+          simp only [distIdx, hae]
+        rw [hdist_eq]; refine ⟨mt (hτ_z u w).mp ?_, ?_⟩
+        · by_cases hu1 : u ∈ S₁ <;> by_cases hw1 : w ∈ S₁
+          · exact absurd ((mem_singleton.mp hu1).trans (mem_singleton.mp hw1).symm) hne
+          · have hδ : (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).1 u w = p u - p w := by
+              have hu' := hrho_eq u; have hw' := hrho_eq w
+              change (if u ∈ S₁ ∧ w ∈ S₁ then _ else if u ∈ S₂ ∧ w ∈ S₂ then _
+                else if u ∈ S₁ ∪ S₂ ∧ w ∈ S₁ ∪ S₂ then
+                  (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).2 u -
+                  (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).2 w else 0) = p u - p w
+              rw [if_neg (by tauto), if_neg (by intro ⟨h, _⟩; exact (mem_sdiff.mp h).2 hu1),
+                  if_pos ⟨mem_union_left _ hu1, mem_union_right _ (mem_sdiff.mpr ⟨mem_univ w, hw1⟩)⟩,
+                  hu', hw']; ring
+            rw [hδ]; exact sub_ne_zero.mpr (hp_inj.ne hne)
+          · have hδ : (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).1 u w = p u - p w := by
+              have hu' := hrho_eq u; have hw' := hrho_eq w
+              change (if u ∈ S₁ ∧ w ∈ S₁ then _ else if u ∈ S₂ ∧ w ∈ S₂ then _
+                else if u ∈ S₁ ∪ S₂ ∧ w ∈ S₁ ∪ S₂ then
+                  (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).2 u -
+                  (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).2 w else 0) = p u - p w
+              rw [if_neg (by tauto), if_neg (by intro ⟨_, h⟩; exact (mem_sdiff.mp h).2 hw1),
+                  if_pos ⟨mem_union_right _ (mem_sdiff.mpr ⟨mem_univ u, hu1⟩), mem_union_left _ hw1⟩,
+                  hu', hw']; ring
+            rw [hδ]; exact sub_ne_zero.mpr (hp_inj.ne hne)
+          · have hu2 : u ∈ S₂ := mem_sdiff.mpr ⟨mem_univ u, hu1⟩
+            have hw2 : w ∈ S₂ := mem_sdiff.mpr ⟨mem_univ w, hw1⟩
+            have hδ : (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).1 u w = τ₂.1 u w := by
+              dsimp only [combineSig]; rw [if_neg (by tauto), if_pos ⟨hu2, hw2⟩]
+            rw [hδ]; exact (hτ₂_col u hu2 w hw2 hne).1
+        · by_cases hu1 : u ∈ S₁ <;> by_cases hw1 : w ∈ S₁
+          · exact absurd ((mem_singleton.mp hu1).trans (mem_singleton.mp hw1).symm) hne
+          · have hδ : (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).1 u w = p u - p w := by
+              have hu' := hrho_eq u; have hw' := hrho_eq w
+              change (if u ∈ S₁ ∧ w ∈ S₁ then _ else if u ∈ S₂ ∧ w ∈ S₂ then _
+                else if u ∈ S₁ ∪ S₂ ∧ w ∈ S₁ ∪ S₂ then
+                  (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).2 u -
+                  (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).2 w else 0) = p u - p w
+              rw [if_neg (by tauto), if_neg (by intro ⟨h, _⟩; exact (mem_sdiff.mp h).2 hu1),
+                  if_pos ⟨mem_union_left _ hu1, mem_union_right _ (mem_sdiff.mpr ⟨mem_univ w, hw1⟩)⟩,
+                  hu', hw']; ring
+            rw [hδ]; exact cyclicColor_eq_distIdx hm hrm π hπb (f' u) (f' w) (f'.injective.ne hne)
+          · have hδ : (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).1 u w = p u - p w := by
+              have hu' := hrho_eq u; have hw' := hrho_eq w
+              change (if u ∈ S₁ ∧ w ∈ S₁ then _ else if u ∈ S₂ ∧ w ∈ S₂ then _
+                else if u ∈ S₁ ∪ S₂ ∧ w ∈ S₁ ∪ S₂ then
+                  (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).2 u -
+                  (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).2 w else 0) = p u - p w
+              rw [if_neg (by tauto), if_neg (by intro ⟨_, h⟩; exact (mem_sdiff.mp h).2 hw1),
+                  if_pos ⟨mem_union_right _ (mem_sdiff.mpr ⟨mem_univ u, hu1⟩), mem_union_left _ hw1⟩,
+                  hu', hw']; ring
+            rw [hδ]; exact cyclicColor_eq_distIdx hm hrm π hπb (f' u) (f' w) (f'.injective.ne hne)
+          · have hu2 : u ∈ S₂ := mem_sdiff.mpr ⟨mem_univ u, hu1⟩
+            have hw2 : w ∈ S₂ := mem_sdiff.mpr ⟨mem_univ w, hw1⟩
+            have hδ : (combineSig S₁ S₂ mode a (fun _ _ => 0, fun _ => 0) τ₂).1 u w = τ₂.1 u w := by
+              dsimp only [combineSig]; rw [if_neg (by tauto), if_pos ⟨hu2, hw2⟩]
+            rw [hδ]; exact (hτ₂_col u hu2 w hw2 hne).2
+      | succ k' =>
+        let n₂ := lexPowOrd N k'
+        have hn₂ : 0 < n₂ := lexPowOrd_pos hn₀ k'
+        let proj₁ (u : Fin v) : Fin N := ⟨(f' u).val / n₂, Nat.div_lt_of_lt_mul (mul_comm N n₂ ▸ (f' u).isLt)⟩
+        let proj₂ (u : Fin v) : Fin n₂ := ⟨(f' u).val % n₂, Nat.mod_lt (f' u).val hn₂⟩
+        let p (u : Fin v) : ZMod N := ((proj₁ u).val : ZMod N)
+        let q₀ := proj₁ u₀
+        let S₁ : Finset (Fin v) := Finset.univ.filter (fun u => proj₁ u = q₀)
+        let S₂ : Finset (Fin v) := Finset.univ \ S₁
+        have hnc1 : ∃ u w : Fin v, proj₁ u ≠ proj₁ w := by
+          rcases hnc with h0 | ⟨u, w, hne⟩
+          · exact absurd h0 (Nat.add_one_ne_zero _)
+          · exact ⟨u, w, fun e => hne (by simpa [proj₁, n₂] using congrArg Fin.val e)⟩
+        have hS₁_ne : S₁.Nonempty := ⟨u₀, mem_filter.mpr ⟨mem_univ _, rfl⟩⟩
+        have hS₂_ne : S₂.Nonempty := by
+          rcases hnc1 with ⟨u, w, hne⟩
+          by_cases huq : proj₁ u = q₀
+          · exact ⟨w, mem_sdiff.mpr ⟨mem_univ _, fun h => hne (huq.trans (mem_filter.mp h).2.symm)⟩⟩
+          · exact ⟨u, mem_sdiff.mpr ⟨mem_univ _, fun h => huq (mem_filter.mp h).2⟩⟩
+        have hsd := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ S₁)
+        have hpos1 : 0 < S₁.card := Finset.card_pos.mpr hS₁_ne
+        have hpos2 : 0 < S₂.card := Finset.card_pos.mpr hS₂_ne
+        have hS₁_mem : S₁ ∈ validSplits (Finset.univ : Finset (Fin v)) := by
+          simp only [validSplits, hSne, ↓reduceDIte, mem_filter, mem_powerset]
+          exact ⟨Finset.subset_univ _, mem_filter.mpr ⟨mem_univ _, rfl⟩, by
+            have hcard_eq : (Finset.univ \ S₁).card + S₁.card = v := by
+              simpa [Finset.card_univ, Fintype.card_fin] using hsd
+            have hS2c : S₂.card = (Finset.univ \ S₁).card := rfl
+            omega⟩
+        have hinj2_1 : Set.InjOn proj₂ S₁ := fun u hu w hw heq => f'.injective (Fin.ext (by
+          have hd : (f' u).val / n₂ = (f' w).val / n₂ := congrArg Fin.val ((mem_filter.mp hu).2.trans (mem_filter.mp hw).2.symm)
+          have hm' : (f' u).val % n₂ = (f' w).val % n₂ := congrArg Fin.val heq
+          have h1 := Nat.div_add_mod (f' u).val n₂; have h2 := Nat.div_add_mod (f' w).val n₂
+          rw [hd, hm'] at h1; omega))
+        rcases trie_decompose_lexPow hr hm π hπb k' S₁ hS₁_ne proj₂ hinj2_1 with ⟨τ₁, hτ₁, hτ₁_col, _⟩
+        let w₀ := S₂.min' hS₂_ne
+        have hw₀ : w₀ ∈ S₂ := Finset.min'_mem S₂ hS₂_ne
+        have hpw₀_ne : proj₁ w₀ ≠ q₀ := fun e => (mem_sdiff.mp hw₀).2 (mem_filter.mpr ⟨mem_univ _, e⟩)
+        let a : ZMod N := p w₀ - p u₀
+        have ha_ne : a ≠ 0 := sub_ne_zero.mpr fun he => hpw₀_ne (Fin.ext (by
+          have := congrArg ZMod.val he
+          dsimp only [p] at this
+          rwa [ZMod.val_natCast_of_lt (proj₁ w₀).isLt, ZMod.val_natCast_of_lt (proj₁ u₀).isLt] at this))
+        have hS₂_branch : ∃ (mode : Bool) (τ₂ : TrieSig v N),
+            mode ∈ (if S₂.card ≤ 1 then ({true} : Finset Bool) else {false, true}) ∧
+            τ₂ ∈ trieFinset N S₂ ∧
+            (∀ u ∈ S₂, ∀ w ∈ S₂, u ≠ w →
+              τ₂.1 u w ≠ 0 ∧ (lexPowC hn₀ (cyclicColoring hm π hπb) (k' + 1)).color (f' u) (f' w) = π (distIdx r m hrm (τ₂.1 u w))) ∧
+            (∀ u ∈ S₂, (if mode then a else a + τ₂.2 u) = p u - p u₀) := by
+          by_cases hconst2 : ∀ u ∈ S₂, ∀ w ∈ S₂, proj₁ u = proj₁ w
+          · have hinj2_2 : Set.InjOn proj₂ S₂ := fun u hu w hw heq => f'.injective (Fin.ext (by
+              have hd : (f' u).val / n₂ = (f' w).val / n₂ := congrArg Fin.val (hconst2 u hu w hw)
+              have hm' : (f' u).val % n₂ = (f' w).val % n₂ := congrArg Fin.val heq
+              have h1 := Nat.div_add_mod (f' u).val n₂; have h2 := Nat.div_add_mod (f' w).val n₂
+              rw [hd, hm'] at h1; omega))
+            rcases trie_decompose_lexPow hr hm π hπb k' S₂ hS₂_ne proj₂ hinj2_2 with ⟨τ₂, hτ₂, hτ₂_col, _⟩
+            refine ⟨true, τ₂, by split_ifs <;> simp, hτ₂, ?_, ?_⟩
+            · intro u hu w hw hne
+              rcases hτ₂_col u hu w hw hne with ⟨h0, hc⟩
+              refine ⟨h0, ?_⟩
+              change (if proj₁ u = proj₁ w then (lexPowC hn₀ (cyclicColoring hm π hπb) k').color (proj₂ u) (proj₂ w) else _) = _
+              rw [if_pos (hconst2 u hu w hw)]; exact hc
+            · intro u hu; simp only [↓reduceIte, a, p, hconst2 u hu w₀ hw₀]
+          · have h2_le : ¬ S₂.card ≤ 1 := fun hle => hconst2 fun u hu w hw =>
+              congrArg proj₁ (Finset.card_le_one.mp hle u hu w hw)
+            push Not at hconst2
+            rcases trie_decompose_lexPow hr hm π hπb (k' + 1) S₂ hS₂_ne f' (fun _ _ _ _ h => f'.injective h)
+              with ⟨τ₂, hτ₂, hτ₂_col, hτ₂_rho⟩
+            have hne_z : ∃ u ∈ S₂, ∃ w ∈ S₂, p u ≠ p w := by
+              rcases hconst2 with ⟨u, hu, w, hw, hne⟩
+              exact ⟨u, hu, w, hw, fun he => hne (Fin.ext (by
+                have := congrArg ZMod.val he
+                dsimp only [p] at this
+                rwa [ZMod.val_natCast_of_lt (proj₁ u).isLt, ZMod.val_natCast_of_lt (proj₁ w).isLt] at this))⟩
+            refine ⟨false, τ₂, by simp [h2_le], hτ₂, hτ₂_col, ?_⟩
+            intro u hu
+            have hr2 := hτ₂_rho p (fun u _ => by dsimp [p, proj₁, n₂, N]) hne_z u hu
+            simp only [Bool.false_eq_true, ↓reduceIte, a, hr2]; ring
+        rcases hS₂_branch with ⟨mode, τ₂, hmode, hτ₂, hτ₂_col, hS₂_rho⟩
+        rcases hflip S₁ mode a τ₁ τ₂ hS₁_mem ha_ne hmode hτ₁ hτ₂ with ⟨τ, hτT, hτ_ad, hτ_z⟩
+        have hrho_eq : ∀ u : Fin v, (combineSig S₁ S₂ mode a τ₁ τ₂).2 u = p u - p u₀ := by
+          intro u
+          by_cases hu1 : u ∈ S₁
+          · dsimp only [combineSig]; rw [if_pos hu1]; simp [p, (mem_filter.mp hu1).2, q₀]
+          · dsimp only [combineSig]; rw [if_neg hu1, if_pos (mem_sdiff.mpr ⟨mem_univ u, hu1⟩)]
+            exact hS₂_rho u (mem_sdiff.mpr ⟨mem_univ u, hu1⟩)
+        refine ⟨τ, hτT, fun u w hne => ?_⟩
+        have hdist_eq : distIdx r m hrm (τ.1 u w) =
+            distIdx r m hrm ((combineSig S₁ S₂ mode a τ₁ τ₂).1 u w) := by
+          have hae := hτ_ad u w
+          change absDist r m (τ.1 u w) 0 = absDist r m ((combineSig S₁ S₂ mode a τ₁ τ₂).1 u w) 0 at hae
+          simp only [distIdx, hae]
+        rw [hdist_eq]
+        by_cases h1 : u ∈ S₁ ∧ w ∈ S₁
+        · have hδ : (combineSig S₁ S₂ mode a τ₁ τ₂).1 u w = τ₁.1 u w := by dsimp only [combineSig]; rw [if_pos h1]
+          rw [hδ]; refine ⟨mt (hτ_z u w).mp (by rw [hδ]; exact (hτ₁_col u h1.1 w h1.2 hne).1), ?_⟩
+          change (if proj₁ u = proj₁ w then (lexPowC hn₀ (cyclicColoring hm π hπb) k').color (proj₂ u) (proj₂ w) else _) = _
+          rw [if_pos ((mem_filter.mp h1.1).2.trans (mem_filter.mp h1.2).2.symm)]
+          exact (hτ₁_col u h1.1 w h1.2 hne).2
+        · by_cases h2' : u ∈ S₂ ∧ w ∈ S₂
+          · have hδ : (combineSig S₁ S₂ mode a τ₁ τ₂).1 u w = τ₂.1 u w := by
+              dsimp only [combineSig]; rw [if_neg h1, if_pos h2']
+            rw [hδ]; refine ⟨mt (hτ_z u w).mp (by rw [hδ]; exact (hτ₂_col u h2'.1 w h2'.2 hne).1), ?_⟩
+            exact (hτ₂_col u h2'.1 w h2'.2 hne).2
+          · have hpair : (u ∈ S₁ ∧ w ∈ S₂) ∨ (u ∈ S₂ ∧ w ∈ S₁) := by
+              by_cases hu1 : u ∈ S₁
+              · exact Or.inl ⟨hu1, mem_sdiff.mpr ⟨mem_univ w, fun hw1 => h1 ⟨hu1, hw1⟩⟩⟩
+              · exact Or.inr ⟨mem_sdiff.mpr ⟨mem_univ u, hu1⟩, by
+                  by_contra hw1; exact h2' ⟨mem_sdiff.mpr ⟨mem_univ u, hu1⟩, mem_sdiff.mpr ⟨mem_univ w, hw1⟩⟩⟩
+            have hpne : proj₁ u ≠ proj₁ w := by
+              rcases hpair with ⟨hu1, hw2⟩ | ⟨hu2, hw1⟩
+              · intro e; exact (mem_sdiff.mp hw2).2 (mem_filter.mpr ⟨mem_univ _, e.symm.trans (mem_filter.mp hu1).2⟩)
+              · intro e; exact (mem_sdiff.mp hu2).2 (mem_filter.mpr ⟨mem_univ _, e.trans (mem_filter.mp hw1).2⟩)
+            have hun : u ∈ S₁ ∪ S₂ ∧ w ∈ S₁ ∪ S₂ := by
+              rcases hpair with ⟨hu1, hw2⟩ | ⟨hu2, hw1⟩
+              · exact ⟨mem_union_left _ hu1, mem_union_right _ hw2⟩
+              · exact ⟨mem_union_right _ hu2, mem_union_left _ hw1⟩
+            have hδ : (combineSig S₁ S₂ mode a τ₁ τ₂).1 u w = p u - p w := by
+              have hu' := hrho_eq u; have hw' := hrho_eq w
+              change (if u ∈ S₁ ∧ w ∈ S₁ then _ else if u ∈ S₂ ∧ w ∈ S₂ then _
+                else if u ∈ S₁ ∪ S₂ ∧ w ∈ S₁ ∪ S₂ then
+                  (combineSig S₁ S₂ mode a τ₁ τ₂).2 u - (combineSig S₁ S₂ mode a τ₁ τ₂).2 w else 0) = p u - p w
+              rw [if_neg h1, if_neg h2', if_pos hun, hu', hw']; ring
+            have hpz : p u ≠ p w := fun he => hpne (Fin.ext (by
+              have := congrArg ZMod.val he
+              dsimp only [p] at this
+              rwa [ZMod.val_natCast_of_lt (proj₁ u).isLt, ZMod.val_natCast_of_lt (proj₁ w).isLt] at this))
+            rw [hδ]; refine ⟨mt (hτ_z u w).mp (by rw [hδ]; exact sub_ne_zero.mpr hpz), ?_⟩
+            change (if proj₁ u = proj₁ w then _ else (cyclicColoring hm π hπb).color (proj₁ u) (proj₁ w)) = _
+            rw [if_neg hpne]; exact cyclicColor_eq_distIdx hm hrm π hπb (proj₁ u) (proj₁ w) hpne
+    rcases hex_half with ⟨τ, hτT, hτ_col⟩
+    have hτ_inj : Set.InjOn π (sigDistSet hrm H τ : Set (Fin (r * m))) := by
+      intro d1 hd1 d2 hd2 hpeq
+      rcases mem_image.mp hd1 with ⟨e1, he1, rfl⟩
+      rcases mem_image.mp hd2 with ⟨e2, he2, rfl⟩
+      have ha1 : H.Adj e1.out.1 e1.out.2 := SimpleGraph.mem_edgeFinset.mp (Quot.out_eq e1 ▸ he1)
+      have ha2 : H.Adj e2.out.1 e2.out.2 := SimpleGraph.mem_edgeFinset.mp (Quot.out_eq e2 ▸ he2)
+      have hcol1 := (hτ_col e1.out.1 e1.out.2 (H.ne_of_adj ha1)).2
+      have hcol2 := (hτ_col e2.out.1 e2.out.2 (H.ne_of_adj ha2)).2
+      have hs := hrain' ha1 ha2 (hcol1.trans (hpeq.trans hcol2.symm))
+      have he_eq : e1 = e2 := by rw [← Quot.out_eq e1, ← Quot.out_eq e2]; exact hs
+      rw [he_eq]
+    have hτ_card : (sigDistSet hrm H τ).card = e := by
+      have hds_inj : Set.InjOn (fun e : Sym2 (Fin v) => distIdx r m hrm (τ.1 e.out.1 e.out.2)) H.edgeFinset := by
+        intro e1 he1 e2 he2 hdeq
+        have ha1 : H.Adj e1.out.1 e1.out.2 := SimpleGraph.mem_edgeFinset.mp (Quot.out_eq e1 ▸ he1)
+        have ha2 : H.Adj e2.out.1 e2.out.2 := SimpleGraph.mem_edgeFinset.mp (Quot.out_eq e2 ▸ he2)
+        have hcol1 := (hτ_col e1.out.1 e1.out.2 (H.ne_of_adj ha1)).2
+        have hcol2 := (hτ_col e2.out.1 e2.out.2 (H.ne_of_adj ha2)).2
+        have hs := hrain' ha1 ha2 (hcol1.trans ((congrArg π hdeq).trans hcol2.symm))
+        rw [← Quot.out_eq e1, ← Quot.out_eq e2]; exact hs
+      rw [sigDistSet, Finset.card_image_of_injOn hds_inj]
+    exact mem_biUnion.mpr ⟨τ, mem_filter.mpr ⟨hτT, hτ_card⟩, mem_filter.mpr ⟨hπP, hτ_inj⟩⟩
+  -- Apply union bound + `card_parts_inj_on_finset_le` + `card_trieFinsetHalf_le`
+  have hmul : Bad.card * (r * m).choose e ≤ Parts.card * (T.card * (m.choose e * r ^ e)) := by
+    calc Bad.card * (r * m).choose e
+        ≤ (Tgood.biUnion (fun τ => Parts.filter (fun π => Set.InjOn π (sigDistSet hrm H τ : Set (Fin (r * m)))))).card *
+            (r * m).choose e := Nat.mul_le_mul_right _ (Finset.card_le_card hBad_sub)
+      _ ≤ (∑ τ ∈ Tgood, (Parts.filter (fun π => Set.InjOn π (sigDistSet hrm H τ : Set (Fin (r * m))))).card) *
+            (r * m).choose e := Nat.mul_le_mul_right _ Finset.card_biUnion_le
+      _ = ∑ τ ∈ Tgood, (Parts.filter (fun π => Set.InjOn π (sigDistSet hrm H τ : Set (Fin (r * m))))).card *
+            (r * m).choose e := Finset.sum_mul _ _ _
+      _ ≤ ∑ _τ ∈ Tgood, Parts.card * (m.choose e * r ^ e) := Finset.sum_le_sum fun τ hτ => by
+            have hc := (mem_filter.mp hτ).2
+            have hb := card_parts_inj_on_finset_le hr (sigDistSet hrm H τ) (by rw [hc]; exact hem)
+            dsimp only at hb; rw [hc] at hb
+            have hP_eq : Parts = Finset.univ.filter (IsBalancedCyclicPartition r m) := by
+              ext x; simp [Parts]
+            have hset_eq : Parts.filter (fun π => Set.InjOn π (sigDistSet hrm H τ : Set (Fin (r * m)))) =
+                (Finset.univ.filter (IsBalancedCyclicPartition r m)).filter
+                  (fun π => Set.InjOn π (sigDistSet hrm H τ : Set (Fin (r * m)))) := by
+              ext x; simp [Parts]
+            rw [hset_eq, hP_eq]
+            refine le_trans ?_ (le_of_eq (mul_assoc _ _ _))
+            convert hb
+            rfl
+      _ = Tgood.card * (Parts.card * (m.choose e * r ^ e)) := by simp
+      _ ≤ T.card * (Parts.card * (m.choose e * r ^ e)) := Nat.mul_le_mul_right _ (Finset.card_le_card (Finset.filter_subset _ _))
+      _ = Parts.card * (T.card * (m.choose e * r ^ e)) := by ring
+  have hT_le : T.card ≤ schroderT v * (r * m) * N ^ (v - 2) := card_trieFinsetHalf_le hr hm hv
+  have hBad_lt : Bad.card < Parts.card := by
+    have hch_pos : 0 < (r * m).choose e := Nat.choose_pos (le_trans hem (Nat.le_mul_of_pos_left m hr))
+    have hlt : Bad.card * (r * m).choose e < Parts.card * (r * m).choose e :=
+      calc Bad.card * (r * m).choose e
+          ≤ Parts.card * (T.card * (m.choose e * r ^ e)) := hmul
+        _ ≤ Parts.card * (schroderT v * (r * m) * N ^ (v - 2) * (m.choose e * r ^ e)) :=
+            Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hT_le)
+        _ < Parts.card * (r * m).choose e := Nat.mul_lt_mul_of_pos_left hbound hPpos
+    exact Nat.lt_of_mul_lt_mul_right hlt
+  have hsd : (Parts \ Bad).card + Bad.card = Parts.card :=
+    Finset.card_sdiff_add_card_eq_card (Finset.filter_subset _ _)
+  rcases Finset.card_pos.mp (by omega : 0 < (Parts \ Bad).card) with ⟨π, hπ⟩
+  rcases mem_sdiff.mp hπ with ⟨hπP, hπnB⟩
+  have hπb : IsBalancedCyclicPartition r m π := (mem_filter.mp hπP).2
+  exact ⟨π, hπb, fun k hrain => hπnB (mem_filter.mpr ⟨hπP, hπb, k, hrain⟩)⟩
+
+
+/-- **General Slack-Color Universal Tree-Quotient Disproof at m Colors**
+(ZERO 2-percolation, ZERO minimum-degree hypothesis!):
+For every threshold 	₀, there exist 	 ≥ t₀ and a balanced m-coloring of K_{m*t+1}
+containing NO rainbow copy of H. -/
+theorem not_hasBalancedRainbowPropertyAt_of_treeQuotient_bound {r m v : ℕ}
+    (hr : 1 ≤ r) (hv : 2 ≤ v)
+    (H : SimpleGraph (Fin v)) [DecidableRel H.Adj]
+    (he : 1 ≤ H.edgeFinset.card) (hem : H.edgeFinset.card ≤ m)
+    (hbound : schroderT v * (r * m) * (2 * r * m + 1) ^ (v - 2) *
+      (m.choose H.edgeFinset.card * r ^ H.edgeFinset.card) < (r * m).choose H.edgeFinset.card) :
+    ∀ t₀ : ℕ, ∃ t : ℕ, t₀ ≤ t ∧ ∃ c : BalancedColoring (m * t + 1) m t, ¬ HasRainbow c H := by
+  rcases exists_lexPow_noRainbow_of_treeQuotient_bound_slack hr hv H he hem hbound with ⟨π, hπ, hno⟩
+  intro t₀
+  have hn₀ : 0 < 2 * r * m + 1 := by omega
+  have hord_pos : ∀ k : ℕ, 0 < lexPowOrd (2 * r * m + 1) k := fun k => lexPowOrd_pos hn₀ k
+  have hdeg_ge : ∀ k : ℕ, k ≤ lexPowDeg (2 * r * m + 1) (2 * r) k := by
+    intro k; induction k with
+    | zero => simp [lexPowDeg]
+    | succ k ih =>
+      have hp : 1 ≤ lexPowOrd (2 * r * m + 1) k := hord_pos k
+      have : 1 ≤ lexPowOrd (2 * r * m + 1) k * (2 * r) := by nlinarith
+      simp only [lexPowDeg]; omega
+  have hord_eq : ∀ k : ℕ, lexPowOrd (2 * r * m + 1) k = m * lexPowDeg (2 * r * m + 1) (2 * r) k + 1 := by
+    intro k; induction k with
+    | zero => simp [lexPowOrd, lexPowDeg]; ring
+    | succ k ih => simp only [lexPowOrd, lexPowDeg]; rw [ih]; ring
+  refine ⟨lexPowDeg (2 * r * m + 1) (2 * r) t₀, hdeg_ge t₀, ?_⟩
+  have h1 : ∀ (n t : ℕ) (hn : n = m * t + 1) (c : BalancedColoring n m t),
+      ¬ HasRainbow c H → ∃ c' : BalancedColoring (m * t + 1) m t, ¬ HasRainbow c' H := by
+    intro n t hn c hc; subst hn; exact ⟨c, hc⟩
+  exact h1 _ _ (hord_eq t₀) (lexPowC hn₀ (cyclicColoring (le_trans he hem) π hπ) t₀) (hno t₀)
+
 /-! ### 4. Reusable `m`-Step & `v → v + 1` Closed-Form Induction Helpers -/
 
 private def phiQ (B : ℚ) (v m r : ℕ) : ℚ :=

@@ -476,3 +476,24 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.BookB3Ge8.hasRainbow_B3_ge8
 #print axioms Erdos811.BookB3Ge8.hasBalancedRainbowProperty_of_core_B3_ge8
 #print axioms Erdos811.BookB3Ge8.fc_hasRainbow_B3_ge8
+
+-- v2.5 Wave 14: Universal Laws Tier A Promotion & Full Asymptotic Zero-One Law (TreeQuotientLaw + UniversalLawsTierA, 19)
+#print axioms Erdos811.TreeQuotientLaw.exists_lexPow_noRainbow_of_treeQuotient_bound_slack
+#print axioms Erdos811.TreeQuotientLaw.not_hasBalancedRainbowPropertyAt_of_treeQuotient_bound
+#print axioms Erdos811.UniversalLawsTierA.choose_rm_lower_bound
+#print axioms Erdos811.UniversalLawsTierA.choose_slack_ratio_le_exp
+#print axioms Erdos811.UniversalLawsTierA.universal_slack_treeQuotient_lt
+#print axioms Erdos811.UniversalLawsTierA.not_hasBalancedRainbowPropertyAt_universal_slack_lb
+#print axioms Erdos811.UniversalLawsTierA.not_hasBalancedRainbowPropertyAt_clique_cube_div_log
+#print axioms Erdos811.UniversalLawsTierA.not_hasBalancedRainbowPropertyAt_biclique_cube_div_log
+#print axioms Erdos811.UniversalLawsTierA.not_hasBalancedRainbowProperty_of_log_degree_4
+#print axioms Erdos811.UniversalLawsTierA.fc_not_hasBalancedRainbowProperty_of_log_degree_4
+#print axioms Erdos811.UniversalLawsTierA.not_hasBalancedRainbowProperty_of_density_quarter
+#print axioms Erdos811.UniversalLawsTierA.fc_not_hasBalancedRainbowProperty_of_density_quarter
+#print axioms Erdos811.UniversalLawsTierA.not_hasBalancedRainbowProperty_of_density_tenth
+#print axioms Erdos811.UniversalLawsTierA.fc_not_hasBalancedRainbowProperty_of_density_tenth
+#print axioms Erdos811.UniversalLawsTierA.card_surviving_labeled_exp_bound
+#print axioms Erdos811.UniversalLawsTierA.tendsto_surviving_labeled_fraction_zero
+#print axioms Erdos811.UniversalLawsTierA.tendsto_fc_surviving_labeled_fraction_zero
+#print axioms Erdos811.UniversalLawsTierA.card_surviving_unlabeled_exp_bound
+#print axioms Erdos811.UniversalLawsTierA.tendsto_surviving_unlabeled_fraction_zero
