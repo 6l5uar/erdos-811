@@ -470,3 +470,9 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.K5MinusP4Ge8.hasRainbow_K5MinusP4_ge8
 #print axioms Erdos811.K5MinusP4Ge8.hasBalancedRainbowProperty_of_core_K5MinusP4_ge8
 #print axioms Erdos811.K5MinusP4Ge8.fc_hasRainbow_K5MinusP4_ge8
+
+-- v2.5 Wave 12b: Book B_3 = K_2 + \overline{K_3} for ALL m >= 8 (BookB3Ge8, 4)
+#print axioms Erdos811.BookB3Ge8.hasRainbow_B3_m8
+#print axioms Erdos811.BookB3Ge8.hasRainbow_B3_ge8
+#print axioms Erdos811.BookB3Ge8.hasBalancedRainbowProperty_of_core_B3_ge8
+#print axioms Erdos811.BookB3Ge8.fc_hasRainbow_B3_ge8
