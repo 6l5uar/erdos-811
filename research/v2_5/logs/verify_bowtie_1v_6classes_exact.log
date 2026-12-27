@@ -1,0 +1,11 @@
+=== Wave 15 Zero-Float Verification: Bowtie (m=6) 6 All-t (t>=1) 1-Vertex Eliminations ===
+Total maximal complement-free families mod S_6: 13 classes, 1024 families
+  [PASS] F11_STAR_uncond    cid=F11 mask= 1023 orb=  6 [UNCOND] RHS = (-5)*t^2 + (-30)*t < 0  min_col=0 pos_cols=30
+  [PASS] F08_K3Z_uncond     cid=F08 mask= 7295 orb= 20 [UNCOND] RHS = (0)*t^2 + (-3)*t < 0  min_col=0 pos_cols=12
+  [PASS] F06_uncond         cid=F06 mask= 1535 orb= 60 [UNCOND] RHS = (0)*t^2 + (-5)*t < 0  min_col=0 pos_cols=20
+  [PASS] F00_M0             cid=F00 mask= 3327 orb=180 [M=0   ] RHS = (0)*t^2 + (-9)*t < 0  min_col=0 pos_cols=17
+  [PASS] F07_M0_Mantel      cid=F07 mask=11455 orb= 60 [M=0   ] RHS = (-1)*t^2 + (-2)*t < 0  min_col=0 pos_cols=2
+  [PASS] F12_M0_Mantel      cid=F12 mask=76983 orb=  6 [M=0   ] RHS = (-3)*t^2 + (-2)*t < 0  min_col=0 pos_cols=0
+  [PASS] No-Complementary-Vertices gap(t,r) = 2*t^2 + 3*t*r + 8*t + 2*r > 0 (all t >= 1, r >= 0)
+Summary: UNCOND killed = 3/13 classes (86/1024 families), M=0 killed = 6/13 classes (332/1024 families)
+ALL CHECKS PASSED.

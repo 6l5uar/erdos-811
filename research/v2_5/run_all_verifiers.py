@@ -45,6 +45,8 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
      (Wave 12 Lean 4: K_5-(P_3⊔K_2) ALL m>=8 [m>=9 t0=1 zero-exc, m=8 t0=22] 5-val rain5 certs)
   18. verifiers/verify_b3_m8_exact.py
      (Wave 12 Tier B: Book B_3 m=8 [t0=406,319, n0=3,250,553] exact TB-PSD+Flag5 cert)
+  19. verifiers/verify_bowtie_1v_6classes_exact.py
+     (Wave 15 Lean 4: Bowtie m=6 6 all-t 1-vertex palette-class eliminations, 332/1,024 under M=0)
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
   14. diagnostics/probe_bowtie_m6_stability.py
@@ -166,6 +168,11 @@ STDLIB_CHECKS = [
         "Wave 12 Tier B: Book B_3 m=8 TB-PSD+Flag5 cert",
         os.path.join(V25_DIR, "verifiers", "verify_b3_m8_exact.py"),
         "verify_b3_m8_exact.log",
+    ),
+    (
+        "Wave 15 Lean 4: Bowtie (m=6) 1v 6-class rigidity",
+        os.path.join(V25_DIR, "verifiers", "verify_bowtie_1v_6classes_exact.py"),
+        "verify_bowtie_1v_6classes_exact.log",
     ),
 ]
 

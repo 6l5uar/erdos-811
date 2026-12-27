@@ -497,3 +497,14 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.UniversalLawsTierA.tendsto_fc_surviving_labeled_fraction_zero
 #print axioms Erdos811.UniversalLawsTierA.card_surviving_unlabeled_exp_bound
 #print axioms Erdos811.UniversalLawsTierA.tendsto_surviving_unlabeled_fraction_zero
+
+-- v2.5 Wave 15: Bowtie (m = 6) 1-Vertex Palette-Class Rigidity (BowtieOneVertexRigidity, 9)
+#print axioms Erdos811.BowtieOneVertexRigidity.mantel_O_le
+#print axioms Erdos811.BowtieOneVertexRigidity.palette_complement_free
+#print axioms Erdos811.BowtieOneVertexRigidity.no_vertex_F11
+#print axioms Erdos811.BowtieOneVertexRigidity.no_vertex_F08
+#print axioms Erdos811.BowtieOneVertexRigidity.no_vertex_F06
+#print axioms Erdos811.BowtieOneVertexRigidity.no_vertex_F00_of_M0
+#print axioms Erdos811.BowtieOneVertexRigidity.no_vertex_F07_of_M0
+#print axioms Erdos811.BowtieOneVertexRigidity.no_vertex_F12_of_M0
+#print axioms Erdos811.BowtieOneVertexRigidity.no_vertex_in_6_killed_classes_of_M0
