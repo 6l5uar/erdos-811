@@ -178,11 +178,11 @@ jobs:
           retention-days: 1
           compression-level: 1
 
-  lean-c7m10:
-    name: Lean 4.33.1 C7m10
+  lean-c7m10-base:
+    name: Lean 4.33.1 C7m10 Base & Heavy Data
     needs: lean-base
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
@@ -200,17 +200,247 @@ jobs:
           path: /tmp
       - name: Unpack base artifacts
         run: tar -xf /tmp/lean-base.tar -C lean
+      - name: Build C7m10 base and heavy data (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets C7m10Covers C7m10Analytic C7m10DPLLHeavyData0 C7m10DPLLHeavyData1 C7m10DPLLHeavyData2 C7m10DPLLHeavyData3
+          --workers 2
+          --pack-tar /tmp/lean-c7m10-base.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-c7m10-base-build
+          path: /tmp/lean-c7m10-base.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-c7m10-stage2b:
+    name: Lean 4.33.1 C7m10 Stage2B
+    needs: [lean-base, lean-c7m10-base]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-base-build
+          path: /tmp
+      - name: Unpack base and C7m10 base artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-c7m10-base.tar -C lean
+      - name: Build C7m10 Stage2B (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets C7m10Stage2B
+          --workers 2
+          --pack-tar /tmp/lean-c7m10-stage2b.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-c7m10-stage2b-build
+          path: /tmp/lean-c7m10-stage2b.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-c7m10-dpll-0:
+    name: Lean 4.33.1 C7m10 DPLL Shards (0..99)
+    needs: [lean-base, lean-c7m10-base]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-base-build
+          path: /tmp
+      - name: Unpack base and C7m10 base artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-c7m10-base.tar -C lean
+      - name: Build C7m10 DPLL shards 0..99 (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets $(printf 'C7m10DPLLS%d ' {0..99})
+          --workers 2
+          --pack-tar /tmp/lean-c7m10-dpll-0.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-c7m10-dpll-0-build
+          path: /tmp/lean-c7m10-dpll-0.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-c7m10-dpll-1:
+    name: Lean 4.33.1 C7m10 DPLL Shards (100..164)
+    needs: [lean-base, lean-c7m10-base]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-base-build
+          path: /tmp
+      - name: Unpack base and C7m10 base artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-c7m10-base.tar -C lean
+      - name: Build C7m10 DPLL shards 100..164 (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets $(printf 'C7m10DPLLS%d ' {100..164})
+          --workers 2
+          --pack-tar /tmp/lean-c7m10-dpll-1.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-c7m10-dpll-1-build
+          path: /tmp/lean-c7m10-dpll-1.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-c7m10-dpll-2:
+    name: Lean 4.33.1 C7m10 DPLL Shards (165..219)
+    needs: [lean-base, lean-c7m10-base]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-base-build
+          path: /tmp
+      - name: Unpack base and C7m10 base artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-c7m10-base.tar -C lean
+      - name: Build C7m10 DPLL shards 165..219 (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets $(printf 'C7m10DPLLS%d ' {165..219})
+          --workers 2
+          --pack-tar /tmp/lean-c7m10-dpll-2.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-c7m10-dpll-2-build
+          path: /tmp/lean-c7m10-dpll-2.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-c7m10-final:
+    name: Lean 4.33.1 C7m10 Final
+    needs: [lean-base, lean-c7m10-base, lean-c7m10-stage2b, lean-c7m10-dpll-0, lean-c7m10-dpll-1, lean-c7m10-dpll-2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-stage2b-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-dpll-0-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-dpll-1-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-dpll-2-build
+          path: /tmp
+      - name: Unpack base and C7m10 shard artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-c7m10-base.tar -C lean
+          tar -xf /tmp/lean-c7m10-stage2b.tar -C lean
+          tar -xf /tmp/lean-c7m10-dpll-0.tar -C lean
+          tar -xf /tmp/lean-c7m10-dpll-1.tar -C lean
+          tar -xf /tmp/lean-c7m10-dpll-2.tar -C lean
       - name: Build C7m10 (memory-bounded)
         run: >
           python .github/scripts/ci_build_lean.py
           --lean-dir lean
           --targets C7m10
           --workers 2
-          --pack-tar /tmp/lean-c7m10.tar
+          --pack-tar /tmp/lean-c7m10-final.tar
       - uses: actions/upload-artifact@v4
         with:
-          name: lean-c7m10-build
-          path: /tmp/lean-c7m10.tar
+          name: lean-c7m10-final-build
+          path: /tmp/lean-c7m10-final.tar
           retention-days: 1
           compression-level: 1
 
@@ -218,7 +448,7 @@ jobs:
     name: Lean 4.33.1 v2.0 General Theory Modules
     needs: lean-base
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
@@ -529,7 +759,7 @@ jobs:
 
   lean-final:
     name: Lean 4.33.1 Final Build & Axiom Audit
-    needs: [lean-base, lean-k5p4, lean-k23m6, lean-c7m10, lean-v2, lean-k4ge9, lean-k5p4ge8, lean-bookb3-base, lean-bookb3-mb, lean-bookb3-r, lean-bookb3-checks]
+    needs: [lean-base, lean-k5p4, lean-k23m6, lean-c7m10-base, lean-c7m10-stage2b, lean-c7m10-dpll-0, lean-c7m10-dpll-1, lean-c7m10-dpll-2, lean-c7m10-final, lean-v2, lean-k4ge9, lean-k5p4ge8, lean-bookb3-base, lean-bookb3-mb, lean-bookb3-r, lean-bookb3-checks]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -557,7 +787,27 @@ jobs:
           path: /tmp
       - uses: actions/download-artifact@v4
         with:
-          name: lean-c7m10-build
+          name: lean-c7m10-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-stage2b-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-dpll-0-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-dpll-1-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-dpll-2-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-c7m10-final-build
           path: /tmp
       - uses: actions/download-artifact@v4
         with:
@@ -592,7 +842,12 @@ jobs:
           tar -xf /tmp/lean-base.tar -C lean
           tar -xf /tmp/lean-k5p4.tar -C lean
           tar -xf /tmp/lean-k23m6.tar -C lean
-          tar -xf /tmp/lean-c7m10.tar -C lean
+          tar -xf /tmp/lean-c7m10-base.tar -C lean
+          tar -xf /tmp/lean-c7m10-stage2b.tar -C lean
+          tar -xf /tmp/lean-c7m10-dpll-0.tar -C lean
+          tar -xf /tmp/lean-c7m10-dpll-1.tar -C lean
+          tar -xf /tmp/lean-c7m10-dpll-2.tar -C lean
+          tar -xf /tmp/lean-c7m10-final.tar -C lean
           tar -xf /tmp/lean-v2.tar -C lean
           tar -xf /tmp/lean-k4ge9.tar -C lean
           tar -xf /tmp/lean-k5p4ge8.tar -C lean

@@ -1,6 +1,6 @@
 # External Registration Summary — Erdős Problem #811 (`v2.5.0`)
 
-Prepared from branch `v2.5-dev` (`d857d5e` verified build + docs). Target platforms: **`erdosproblemaday.com`** and **Palomar Registry (`submit.palomar-registry.org`)**.
+Prepared from branch `v2.5-dev` (synced through Wave 15 `BowtieOneVertexRigidity` & `C7m10` CI sharding). Target platforms: **`erdosproblemaday.com`** and **Palomar Registry (`submit.palomar-registry.org`)**.
 
 ---
 
@@ -13,20 +13,21 @@ Prepared from branch `v2.5-dev` (`d857d5e` verified build + docs). Target platfo
 - **Toolchain:** Lean `v4.33.1`, Mathlib `v4.33.1`, Python 3.12 stdlib (`int`/`fractions.Fraction`, zero floats)
 - **Verification Guarantees:**
   - `lake build --wfail`: **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms**
-  - `lean/AxiomAudit.lean`: **387/387** audited theorems (`114` Paper I + `87` Paper II + `186` `v2.5`), strictly within `[propext, Classical.choice, Quot.sound]`
-  - `research/v2_5/run_all_verifiers.py`: **15/15** pure-stdlib zero-float exact verifiers passing
-  - Verbatim compatibility with Google DeepMind `FormalConjectures` `ErdosProblems/811.lean` (`hasBalancedRainbowProperty_iff_fc` + **40** direct `fc_*` / `not_fc*` theorems)
+  - `lean/AxiomAudit.lean`: **432/432** audited theorems (`114` Paper I + `87` Paper II + `231` `v2.5`), strictly within `[propext, Classical.choice, Quot.sound]`
+  - `research/v2_5/run_all_verifiers.py`: **19/19** pure-stdlib zero-float exact verifiers passing
+  - Verbatim compatibility with Google DeepMind `FormalConjectures` `ErdosProblems/811.lean` (`hasBalancedRainbowProperty_iff_fc`, `tendsto_fc_surviving_labeled_fraction_zero`, + **46** direct `fc_*` / `not_fc*` theorems)
 
 ### Copy-Ready Summary (Orthogonal to Contemporaneous Dec 2026 Entries)
-> **Independent, pure-kernel Lean 4.33.1 structural theory & exact bounds for Erdős Problem #811 (`v2.5.0`, 387 audited theorems across 554 files / 137,969 lines, 0 `sorry`, 0 `native_decide`, standard axioms only).**
+> **Independent, pure-kernel Lean 4.33.1 structural theory & exact bounds for Erdős Problem #811 (`v2.5.0`, 432 audited theorems across 649 files / 157,591 lines, 0 `sorry`, 0 `native_decide`, standard axioms only).**
 >
-> Strictly complementary to contemporaneous entries (`PALOMAR-2026-12-19-000293` for $K_4$, `coleski/erdos811-class-a` for $2K_3$, `Javilop/erdos-811-balanced-rainbow` [`PARTIAL`], and `Javilop/erdos-811-rainbow-packings` [`UNVERIFIED`, citing our Paper II Open Problem 4]), `v2.5.0` establishes:
+> Strictly complementary to contemporaneous entries (`PALOMAR-2026-12-19-000293` for $K_4$, `coleski/erdos811-class-a` for $2K_3$, `Javilop/erdos-811-balanced-rainbow` [`PARTIAL`], `Javilop/erdos-811-bicliques` [`PARTIAL`, `nqjvyt`, building on our `ded387a` papers], `Javilop/erdos-811-rainbow-packings` [`VERIFIED`, `zchxfg`, citing our Paper II Open Problem 4 and `LinearDegeneracy.lean`], `ToskElCalcetin/erdos-lean` [`VERIFIED`, `e4886h`, resolving our Paper I long-cycle $(1+o(1))k$ question], `friedman-max/math` [`PARTIAL`, `h3bawf`, $K_{2,3}$ $t \ge 6$ via `native_decide`], and `1337isnot1337/solved-conjectures` [`#1827` crediting our `v1.5.0` $K_{2,3}$ proof; `#1809` Bowtie partial notes]), `v2.5.0` establishes:
 >
 > - **Tier A — $\Delta$-free linear degeneracy $O(de)$ for all $t \ge 1$ (`AbelPotential.lean`, `LinearDegeneracy.lean`):** discrete Abel-summation non-uniform potential gives $m \ge 2.7275\,de$ (general $d \ge 2$), $3.8052\,e$ ($d=2$), $6.4650\,e$ ($d=3$), $9.1852\,e$ ($d=4$), and $11.9085\,e$ (planar $d \le 5$), plus cliques $m \ge \lceil \frac{3}{2} k^3 \rceil$.
-> - **Tier A — Universal Tree-Quotient amplification & majority failure (`TreeQuotientUniversal.lean`, `TreeQuotientLaw.lean`):** with zero 2-percolation, zero minimum-degree, and zero external citations, proves $e \ge \lceil v^2/4 \rceil$ ($v \ge 57$), density $\rho = 1/2$ ($v \ge 58$), majority edges ($v \ge 59$), and **strictly $>50\%$ of all labeled graphs fail for every $v \ge 59$**.
+> - **Tier A — Universal Tree-Quotient amplification, slack lower bound & full Zero-One Law (`TreeQuotientUniversal.lean`, `TreeQuotientLaw.lean`, `UniversalLawsTierA.lean`):** with zero 2-percolation, zero minimum-degree, zero Stirling, and zero external citations, proves $e \ge \lceil v^2/4 \rceil$ ($v \ge 57$), $\rho = 1/2$ ($v \ge 58$), majority edges ($v \ge 59$), $e \ge 4v\ln v$ ($v \ge 100$), $\rho = 1/4$ ($v \ge 135$), $\rho = 1/10$ ($v \ge 380$), $m_0(H) \ge \frac{1}{20}\bar{d}(H)e(H)/\ln(2v)$ (yielding $\Omega(k^3/\ln k)$ and $\Omega(a^3/\ln a)$), and **full labeled, `FormalConjectures`, and unlabeled Asymptotic Zero-One Laws**.
+> - **Tier A — Finite-threshold extensions (`K4Ge9.lean`, `K5MinusP4Ge8.lean`, `BookB3Ge8.lean`):** $K_4$ for all $m \ge 9$ ($t_0 = 1$ for $m \ge 10$, $t_0 = 487$ for $m = 9$); $K_5-(P_3\sqcup K_2)$ for all $m \ge 8$ ($t_0 = 1$ for $m \ge 9$, $t_0 = 22$ for $m = 8$); Book $B_3 = K_2+\overline{K_3}$ for all $m \ge 8$ (83 RGS-sharded files, $t_0 = 1$ for $m \ge 9$, $t_0 = 406{,}319$ for $m = 8$).
 > - **Tier A — Complete Dirac boundary closure (`TreeQuotientUniversal.lean`, `CantelliCyclicWave78.lean`):** disproves all prisms $K_a \square K_2$ ($a \ge 15, v \ge 30$) and **every graph with $\delta(H) \ge v/2$ and $v \ge 35$** (down from $v \ge 106$ in `v2.0`).
 > - **Tier A — Projective bipartite families & zero-SNF odd $K_{5,b}$ (`ProjectiveBipartite.lean`, `PolygonWave8.lean`, `PolygonExtensions.lean`, `PolygonWave6b.lean`, `CantelliWave78.lean`):** coordinate-free $\mathbb{F}_q^D/H$ family $K_{2,q+1}$ ($q \equiv 1 \pmod 4$; `50` zero-slack $K_{2,b}$ for $b \le 200$), $\mathbb{F}_2^d$ $K_{3,2^{d-2}+1}$ ($m_0 \ge 4b-4$), Füredi $K_{a,b}$ reduction, odd $K_{5,b}$ ($b \ge 43$, $53\times$ smaller than `Javilop`'s `PARTIAL` prose $b \ge 2{,}300$), odd $K_{7,b}$ ($b \ge 23$ Tier A / $b \ge 21$ Tier B), $K_{9,b}$ ($b \ge 15$), $K_{11,b}$ ($b \ge 11$), $K_{10}$ ($N=136$), and 12 complete tripartite disproofs (`K_{4,7,7}`..`K_{5,6,8}`).
-> - **Tier A — $\mathrm{Bowtie}$ ($m=6$) quantitative stability (`BowtieStability.lean`, `BowtieWave3.lean`):** zero-exception ($t \ge 1$) $\rho(W_{\mathrm{cut}}(3,3)) \ge 3/20 = 0.15$ and `W_cut(3,3) ∧ M = 0` infeasibility ($t \ge 377$).
+> - **Tier A — $\mathrm{Bowtie}$ ($m=6$) quantitative stability & 1-vertex rigidity (`BowtieStability.lean`, `BowtieWave3.lean`, `BowtieOneVertexRigidity.lean`):** zero-exception ($t \ge 1$) $\rho(W_{\mathrm{cut}}(3,3)) \ge 3/20 = 0.15$, `W_cut(3,3) ∧ M = 0` infeasibility ($t \ge 377$), and 1-vertex palette-class eliminations (`3/13` = `86/1,024` unconditional, `6/13` = `332/1,024` under `M = 0`, all $t \ge 1$).
 > - **Tier A — End-to-end linear $rK_3$ (`LinearDegeneracy.lean`):** $m \ge 4r + 8, t \ge 9rm + 18r$, plus airtight weighted-3-graph cascade (`CantelliWave78.lean`).
 > - **Tier A (prior `v1.5`/`v2.0` foundation preserved):** unrestricted $K_{2,3}$ ($m=6, t_0=1{,}048$), `65/68` settled $e=6$ graphs (all 65 Tier A), 7 complete infinite 2-core families, $C_7(10)$, `K5MinusP4Mono`, $K_{6,6,6}$, $K_{2,6}$, $K_{3,5}$, $K_{4,10}$, $K_{11,11}$, and $\mathbb{F}_2^d$ double projective holes.
 > - **Tier B (zero-float `int`/`Fraction` stdlib):** citation-free all-integers $K_{5,b}$ ($b \ge 73{,}465$, 14/14 = 100%, backed by 27-theorem `K5bAllIntegers.lean` core), 4-block Bowtie $W_{\mathrm{cut}}(3,3) \ge 14/25$ & `Bowtie ∧ M=0 ∧ K4-free` infeasible, hardened gap-free log-degree ($4v\ln v$ at $v \ge 100$, $3v\ln v$ at $v \ge 1{,}243$), KL/$G(v,p)$ Chernoff tails, and universal lower bound $c_0 = 1/17$.
@@ -40,9 +41,9 @@ Prepared from branch `v2.5-dev` (`d857d5e` verified build + docs). Target platfo
 - **Core equivalence:** `Erdos811.EndToEnd.hasBalancedRainbowProperty_iff_fc`
 - **Verbatim definitions:** `TopEdgeLabeling (Fin n) (Fin m)`, `FCIsBalanced`, `FCIsRainbow`, `FCHasRainbowProperty` (matching Google DeepMind's `FormalConjectures/ErdosProblems/811.lean`).
 - **Palomar submission layout suggestion:** When packaging individual theorems for `submit.palomar-registry.org` (`Challenge.lean`, `Solution.lean`, `formalization.yaml`), set `Challenge.lean` to the `FormalConjectures` definitions + the target `fc_*` (or `not_fc*`) theorem signature, and import/re-export the matching theorem from `Erdos811` in `Solution.lean`.
-- **Axiom contract:** Every single theorem listed below is verified by `#print axioms` in `lean/AxiomAudit.lean` (`387` entries) to use ONLY `[propext, Classical.choice, Quot.sound]`.
+- **Axiom contract:** Every single theorem listed below is verified by `#print axioms` in `lean/AxiomAudit.lean` (`432` entries) to use ONLY `[propext, Classical.choice, Quot.sound]`.
 
-### Complete Theorem-by-Theorem Table (All 40 Direct `fc_*`/`not_fc*` Bridges + Headline Non-`fc` Theorems)
+### Complete Theorem-by-Theorem Table (All 46 Direct `fc_*`/`not_fc*` Bridges + Headline Non-`fc` Theorems)
 
 | # | Theme / Result | Lean Module (`lean/Erdos811/`) | Exact Theorem Declaration (verbatim in `AxiomAudit.lean`) | Tier |
 |---:|---|---|---|---|
@@ -87,12 +88,23 @@ Prepared from branch `v2.5-dev` (`d857d5e` verified build + docs). Target platfo
 | 38 | Universal Tree-Quotient $e \ge \lceil v^2/4 \rceil$ ($v \ge 57$) | `TreeQuotientLaw.lean` | `Erdos811.TreeQuotientLaw.fc_not_hasBalancedRainbowProperty_of_edges_ge_v_sq_div_4` | A |
 | 39 | Universal Tree-Quotient $\rho = 1/2$ ($v \ge 58$) | `TreeQuotientLaw.lean` | `Erdos811.TreeQuotientLaw.fc_not_hasBalancedRainbowProperty_of_density_half` | A |
 | 40 | Universal Tree-Quotient majority edges ($v \ge 59$) | `TreeQuotientLaw.lean` | `Erdos811.TreeQuotientLaw.fc_not_hasBalancedRainbowProperty_of_majority_edges_ge_59` | A |
+| 41 | $K_4$ for all $m \ge 9$ | `K4Ge9.lean` | `Erdos811.K4Ge9.fc_hasRainbow_K4_ge9` | A |
+| 42 | $K_5-(P_3\sqcup K_2)$ for all $m \ge 8$ | `K5MinusP4Ge8.lean` | `Erdos811.K5MinusP4Ge8.fc_hasRainbow_K5MinusP4_ge8` | A |
+| 43 | Book $B_3 = K_2 + \overline{K_3}$ for all $m \ge 8$ | `BookB3Ge8.lean` | `Erdos811.BookB3Ge8.fc_hasRainbow_B3_ge8` | A |
+| 44 | Gap-free log-degree $e \ge 4v\ln v$ ($v \ge 100$) | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.fc_not_hasBalancedRainbowProperty_of_log_degree_4` | A |
+| 45 | Sparse density $\rho = 1/4$ ($v \ge 135$) | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.fc_not_hasBalancedRainbowProperty_of_density_quarter` | A |
+| 46 | Sparse density $\rho = 1/10$ ($v \ge 380$) | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.fc_not_hasBalancedRainbowProperty_of_density_tenth` | A |
+| — | `FormalConjectures` labeled Zero-One Law | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.tendsto_fc_surviving_labeled_fraction_zero` | A |
 
 #### Selected Headline Non-`fc` Tier A Theorems (convertible via `hasBalancedRainbowProperty_iff_fc` where applicable)
 
 | Result | Lean Module (`lean/Erdos811/`) | Exact Theorem Declaration (verbatim in `AxiomAudit.lean`) |
 |---|---|---|
 | $>50\%$ labeled graphs fail for all $v \ge 59$ | `TreeQuotientLaw.lean` | `Erdos811.TreeQuotientLaw.card_failed_labeled_graphs_gt_half` |
+| Labeled Asymptotic Zero-One Law | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.tendsto_surviving_labeled_fraction_zero` |
+| Unlabeled Asymptotic Zero-One Law | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.tendsto_surviving_unlabeled_fraction_zero` |
+| Universal slack LB ($10mv\ln(2v) \le e^2$) | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.not_hasBalancedRainbowPropertyAt_universal_slack_lb` |
+| Bowtie ($m=6$) 6/13 palette classes (`M=0`, all $t \ge 1$) | `BowtieOneVertexRigidity.lean` | `Erdos811.BowtieOneVertexRigidity.no_vertex_in_6_killed_classes_of_M0` |
 | Abel $3$-deg ($m \ge 6.4650e$) | `AbelPotential.lean` | `Erdos811.AbelPotential.hasRainbow_abel_3deg_64650` |
 | Abel $4$-deg ($m \ge 9.1852e$) | `AbelPotential.lean` | `Erdos811.AbelPotential.hasRainbow_abel_4deg_91852` |
 | Odd $K_{5,43}$ (zero SNF) | `PolygonWave8.lean` | `Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_43` |
@@ -111,7 +123,7 @@ Prepared from branch `v2.5-dev` (`d857d5e` verified build + docs). Target platfo
 
 ## Part 3 — Exact One-Shot Reproducibility Commands
 
-### Tier A — Pure-Kernel Lean 4.33.1 Build & 387-Theorem Axiom Audit
+### Tier A — Pure-Kernel Lean 4.33.1 Build & 432-Theorem Axiom Audit
 ```powershell
 cd lean
 lake build --wfail

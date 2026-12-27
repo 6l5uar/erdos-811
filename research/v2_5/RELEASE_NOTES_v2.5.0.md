@@ -1,22 +1,22 @@
 # Release Notes Draft — `v2.5.0` (Erdős Problem #811)
 
-> **Status:** Draft prepared on branch `v2.5-dev` (synced through Wave 14 `UniversalLawsTierA`). **Do not tag or publish `v2.5.0` until GitHub Actions CI passes and release approval is confirmed.**
+> **Status:** Draft prepared on branch `v2.5-dev` (synced through Wave 15 `BowtieOneVertexRigidity` & CI `C7m10` sharding). **Do not tag or publish `v2.5.0` until GitHub Actions CI passes and release approval is confirmed.**
 
-## Release `v2.5.0` — Linear Degeneracy, Universal Tree-Quotient & Zero-One Laws, $K_4$/$K_5-(P_3\sqcup K_2)$/$B_3$ Extensions, Projective Bipartite Families, Bowtie Stability, and 423 Pure-Kernel Lean 4.33.1 Theorems
+## Release `v2.5.0` — Linear Degeneracy, Universal Tree-Quotient & Zero-One Laws, $K_4$/$K_5-(P_3\sqcup K_2)$/$B_3$ Extensions, Projective Bipartite Families, Bowtie Stability & 1-Vertex Rigidity, and 432 Pure-Kernel Lean 4.33.1 Theorems
 
-Major milestone building on `v2.0.0` (`201` audited theorems) with **26 logical pure-kernel Lean 4.33.1 modules / 108 files** (**222** newly audited theorems, **423 total**), **18/18 pure-stdlib zero-float exact Python verifiers** (`research/v2_5/`), and **46 direct `FormalConjectures` `TopEdgeLabeling` bridge theorems** (`45` `fc_*` + `not_fcHasRainbowProperty_K666`, plus `hasBalancedRainbowProperty_iff_fc`).
+Major milestone building on `v2.0.0` (`201` audited theorems) with **27 logical pure-kernel Lean 4.33.1 modules / 109 files** (**231** newly audited theorems, **432 total**), **19/19 pure-stdlib zero-float exact Python verifiers** (`research/v2_5/`), and **46 direct `FormalConjectures` `TopEdgeLabeling` bridge theorems** (`45` `fc_*` + `not_fcHasRainbowProperty_K666`, plus `hasBalancedRainbowProperty_iff_fc` and `tendsto_fc_surviving_labeled_fraction_zero`).
 
 ---
 
 ### Headline Verification Metrics
 
 - **Tier A — Pure-Kernel Lean 4.33.1 (`lean/`):**
-  - **648 `.lean` files** (**646** under `lean/Erdos811/` + `lean/Erdos811.lean` + `lean/AxiomAudit.lean`), **156,752 lines** total.
-  - `lake build --wfail` (`3,799/3,799` jobs): **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms**.
-  - All **423 audited theorems** in `lean/AxiomAudit.lean` (**114** Paper I + **87** Paper II + **222** `v2.5`) depend solely on `[propext, Classical.choice, Quot.sound]`.
-  - Exact progression across `v2.5` waves: Wave 1 (`LinearDegeneracy`: planar `16.49e`, `3.733de`) → Waves 2–6b (`PolygonExtensions`, `BowtieStability`, `BowtieWave3`, `K5bAllIntegers`, `ProjectiveBipartite`, `PolygonCC`, `PolygonWave6b`) → Waves 7–8 (`357` theorems, Dirac boundary `v ≥ 104`, odd $K_{5,b}$ $b \ge 43$) → Waves 9–10 (`387` theorems, Abel planar `11.9085e` / general `2.7275de`, unconditional Dirac boundary `v ≥ 35`, prisms `a ≥ 15`, majority labeled graphs failing for all `v ≥ 59`) → Waves 11–12b (`404` theorems: `K4Ge9`, `K5MinusP4Ge8`, and 83-file RGS-sharded `BookB3Ge8`) → Wave 14 (**`423` theorems**: `TreeQuotientLaw` slack theorems + `UniversalLawsTierA` promoting universal slack lower bound, `K_k`/`K_{a,a}` $\Omega(\cdot^3/\ln\cdot)$, gap-free `4v ln v`, `ρ=1/4` [`v≥135`], `ρ=1/10` [`v≥380`], and full labeled/FC/unlabeled Zero-One Law to Tier A!).
+  - **649 `.lean` files** (**647** under `lean/Erdos811/` + `lean/Erdos811.lean` + `lean/AxiomAudit.lean`), **157,591 lines** total.
+  - `lake build --wfail`: **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms**.
+  - All **432 audited theorems** in `lean/AxiomAudit.lean` (**114** Paper I + **87** Paper II + **231** `v2.5`) depend solely on `[propext, Classical.choice, Quot.sound]`.
+  - Exact progression across `v2.5` waves: Wave 1 (`LinearDegeneracy`: planar `16.49e`, `3.733de`) → Waves 2–6b (`PolygonExtensions`, `BowtieStability`, `BowtieWave3`, `K5bAllIntegers`, `ProjectiveBipartite`, `PolygonCC`, `PolygonWave6b`) → Waves 7–8 (`357` theorems, Dirac boundary `v ≥ 104`, odd $K_{5,b}$ $b \ge 43$) → Waves 9–10 (`387` theorems, Abel planar `11.9085e` / general `2.7275de`, unconditional Dirac boundary `v ≥ 35`, prisms `a ≥ 15`, majority labeled graphs failing for all `v ≥ 59`) → Waves 11–12b (`404` theorems: `K4Ge9`, `K5MinusP4Ge8`, and 83-file RGS-sharded `BookB3Ge8`) → Wave 14 (`423` theorems: `TreeQuotientLaw` slack theorems + `UniversalLawsTierA` promoting universal slack lower bound, `K_k`/`K_{a,a}` $\Omega(\cdot^3/\ln\cdot)$, gap-free `4v ln v`, `ρ=1/4` [`v≥135`], `ρ=1/10` [`v≥380`], and full labeled/FC/unlabeled Zero-One Law to Tier A) → Wave 15 (**`432` theorems**: `BowtieOneVertexRigidity`, 9 audited theorems eliminating `3/13` unconditional and `6/13` `M = 0` palette classes for all $t \ge 1$).
 - **Tier B — Pure-Stdlib Zero-Float Exact Verification (`int`/`fractions.Fraction`, `SymPy`):**
-  - `research/v2_5/run_all_verifiers.py`: **18/18 pure-stdlib PASS** (zero third-party dependencies, zero `float`/`math.log`/`math.exp` calls).
+  - `research/v2_5/run_all_verifiers.py`: **19/19 pure-stdlib PASS** (zero third-party dependencies, zero `float`/`math.log`/`math.exp` calls).
   - `research/v2_0/run_all_verifiers.py`: **4/4 pure-stdlib PASS** (**7/7 PASS** with `--include-symbolic`).
   - `research/v1_5/run_all_verifiers.py`: **15/15 PASS** (auditing all 11 rational/integer certificates in `research/v1_5/certs/`).
   - `research/` base suite: all **18 JSON certificates** (14 core + 4 Class A reduction) passing.
@@ -72,12 +72,17 @@ Major milestone building on `v2.0.0` (`201` audited theorems) with **26 logical 
 - **Self-Contained All-Integers $K_{5,b}$ (Tier B `verify_k5b_*` + Tier A `K5bAllIntegers.lean` 27-theorem core):**
   - Disproves **ALL integers $b \ge 73{,}465$** (`14/14 = 100%`, both $K_{5,b}$ and $K_{5,b}/e$, zero SNF citation, zero SSSZ citation, zero Stirling).
 
-#### 4. $\mathrm{Bowtie}$ ($m=6$) Frontier Stability (`BowtieStability`, `BowtieWave3`)
+#### 4. $\mathrm{Bowtie}$ ($m=6$) Frontier Stability & 1-Vertex Rigidity (`BowtieStability`, `BowtieWave3`, `BowtieOneVertexRigidity`)
 - **Tier A (zero-exception pure-kernel Lean 4):**
   - `BowtieStability.lean`: $\rho(W_{\mathrm{cut}}(3,3)) \ge \frac{19}{28819} > \frac{3}{5000}$ for all $t \ge 1$ (+ `fc_*`).
   - `BowtieWave3.lean`: **$\rho(W_{\mathrm{cut}}(3,3)) \ge \frac{3}{20} = 0.15$** for all $t \ge 1$ (**250× stronger**) and **`W_cut(3,3) ∧ M = 0` infeasible** ($t \ge 377, n \ge 2{,}263$, + `fc_*`).
-- **Tier B (`verify_bowtie_wave3_exact.py`, 4-block `v1/mono/bi/rain`):**
+  - `BowtieOneVertexRigidity.lean` (Wave 15, `9` audited): eliminates `3/13` maximal complement-free 10-triple palette classes (`86/1,024` families: `F11`, `F08`, `F06`) unconditionally and **`6/13` classes (`332/1,024` families: adds `F00`, `F07`, `F12` via 3-line Mantel)** under `M = 0` for all $t \ge 1$ (`no_vertex_in_6_killed_classes_of_M0`).
+- **Tier B (`verify_bowtie_wave3_exact.py`, 4-block `v1/mono/bi/rain`; `verify_bowtie_1v_6classes_exact.py`):**
   - Unconditional $W_{\mathrm{cut}}(3,3) \ge \frac{14}{25} = 0.56$ (`64` cuts, **933×** stronger than $\frac{3}{5000}$), `W_cut(3,3) ∧ M = 0` infeasible (`13` cuts), `Bowtie-free ∧ M = 0 ∧ K_4-free` infeasible (`47` cuts), and `Bowtie-free ∧ K_4-free ⇒ M ≥ 1/600` (`80` cuts).
+
+#### 5. Finite-Threshold Extensions (`K4Ge9`, `K5MinusP4Ge8`, `BookB3Ge8`) & Tier A Universal Laws (`UniversalLawsTierA`)
+- **Waves 11–12b (Tier A, + `fc_*`):** $K_4$ for all $m \ge 9$ (`t₀ = 1` for $m \ge 10$, `t₀ = 487` for $m = 9$); $K_5 - (P_3 \sqcup K_2)$ for all $m \ge 8$ (`t₀ = 1` for $m \ge 9$, `t₀ = 22` for $m = 8$); Book $B_3 = K_2 + \overline{K_3}$ for all $m \ge 8$ (`83` RGS-sharded files, `t₀ = 1` for $m \ge 9$, `t₀ = 406,319` for $m = 8$).
+- **Wave 14 (`UniversalLawsTierA.lean`, `17` audited + `TreeQuotientLaw.lean` `+2`):** Stirling-free pure-kernel proofs of $m_0(H) \ge \frac{1}{20}\bar{d}(H)e(H)/\ln(2v)$, $m_0(K_k) = \Omega(k^3/\ln k)$, $m_0(K_{a,a}) = \Omega(a^3/\ln a)$, gap-free $e \ge 4v\ln v$ ($v \ge 100$), $\rho = 1/4$ ($v \ge 135$), $\rho = 1/10$ ($v \ge 380$), and the full labeled, `FormalConjectures`, and unlabeled Asymptotic Zero-One Laws (`tendsto_surviving_*_fraction_zero`).
 
 ---
 
@@ -85,10 +90,14 @@ Major milestone building on `v2.0.0` (`201` audited theorems) with **26 logical 
 
 | Project / Entry | Date & Status | Scope | Positioning vs. `v2.5.0` |
 |---|---|---|---|
-| `PALOMAR-2026-12-19-000293` | Dec 19, 2026 (Lean 4) | Clemen–Wagner $K_4$ disproof on $K_{13^k}$ | Single graph $K_4$; we bridge all `40` `fc_*`/`not_fc*` theorems to `FormalConjectures` |
-| `coleski/erdos811-class-a` | Sept 13, 2026 | Class A reduction for $2K_3$ | Separate from our Class A No-Go Meta-Theorem & `Bowtie` stability |
-| `Javilop/erdos-811-balanced-rainbow` | Dec 24, 2026 (`PARTIAL`) | Multipartite stars, $v(\log v + 3\log\log v + C)$ via Speyer, $K_{3,3,3}/K_{4,4,4}/K_{5,5,5}$, $K_{5,b}$ ($b \ge 2{,}300$) prose | Our Lean 4.33.1 pure-kernel proofs cover **odd $K_{5,b}$ ($b \ge 43$, $53\times$ smaller)**, **all-integers $K_{5,b}$ ($b \ge 73{,}465$ Tier B)**, **zero-citation Tree-Quotient ($>50\%$ labeled graphs, $v \ge 59$)**, **Dirac boundary $v \ge 35$**, and **Abel $O(de)$** |
-| `Javilop/erdos-811-rainbow-packings` | Dec 24, 2026 (`UNVERIFIED`) | Cites our Paper II Open Problem 4; prose $m_0(rK_3) \le 3r+36$, $m_0(rK_{2,q}) \le (2r+35)q$ | Independent follow-up; our Tier A `hasRainbow_rK3_linear` ($m \ge 4r+8$) & airtight cascade are fully pure-kernel verified |
+| `PALOMAR-2026-12-19-000293` | Dec 19, 2026 (Lean 4) | Clemen–Wagner $K_4$ disproof on $K_{13^k}$ | Single graph $K_4$; we bridge `46` direct `fc_*`/`not_fc*` theorems + `iff_fc` + `tendsto_fc_*` to `FormalConjectures` |
+| `coleski/erdos811-class-a` | Sept 13, 2026 | Class A reduction for $2K_3$ | Separate from our Class A No-Go Meta-Theorem & `Bowtie` stability/rigidity |
+| `Javilop/erdos-811-balanced-rainbow` | Dec 24, 2026 (`PARTIAL`) | Multipartite stars, $v(\log v + 3\log\log v + C)$ via Speyer, $K_{3,3,3}/K_{4,4,4}/K_{5,5,5}$, $K_{5,b}$ ($b \ge 2{,}300$) prose | Our Lean 4.33.1 pure-kernel proofs cover **odd $K_{5,b}$ ($b \ge 43$, $53\times$ smaller)**, **all-integers $K_{5,b}$ ($b \ge 73{,}465$ Tier B)**, **zero-citation Tree-Quotient & full Zero-One Law**, **Dirac boundary $v \ge 35$**, and **Abel $O(de)$** |
+| `Javilop/erdos-811-bicliques` (+ 2 suppl.) | Dec 24, 2026 (`PARTIAL`, `nqjvyt`) | Builds on our `ded387a` papers; Lean $K_{2,2,2}$ disproof, excludes all $K_{a,b}$ except $K_{2,4}, K_{3,4}$ | Complementary finite/asymptotic biclique & octahedron classification; credits our papers |
+| `Javilop/erdos-811-rainbow-packings` | Dec 24–25, 2026 (**`VERIFIED`**, `zchxfg`) | Cites our Paper II Open Problem 4 & `LinearDegeneracy.lean` (`95493cf`); $m_0(rK_3) \le 3r+36$, $m_0(rK_{2,q}) \le (2r+35)q$ | Independent follow-up built on our `v2.5-dev` weighted reduction; our Tier A `hasRainbow_rK3_linear` ($m \ge 4r+8$) & airtight cascade remain distinct |
+| `ToskElCalcetin/erdos-lean` | Dec 26, 2026 (**`VERIFIED`**, `e4886h`) | Cites Paper I `v1.5.0` (Zenodo `25455766`); pure Lean $m \ge k+3$ for $C_k$, $k \ge 1{,}200$ ($t \ge m^2 k^2$) | Resolves the long-cycle $(1+o(1))k$ question posed in Paper I |
+| `friedman-max/math` | Dec 26, 2026 (`PARTIAL`, `h3bawf`) | Cites our `v1.5.0` pure-kernel $K_{2,3}$ ($t \ge 1{,}048$); lowers to $t \ge 6$ (`native_decide` on finite cases) | Sharpens $t_0$ for $K_{2,3}$ ($m=6$) using `Lean.ofReduceBool`; our `K23m6.lean` remains pure-kernel |
+| `1337isnot1337/solved-conjectures` | Dec 27, 2026 | `#1827` credits our `v1.5.0` $K_{2,3}$ proof; `#1809` (Bowtie, citing our `v1.0.0`, `ded387a`, `7415007`) posts partial stability notes (`FOUR`, `TOTAL`, `SIX`, `GROUPS`) | Bowtie ($m=6$) remains globally open; our `BowtieStability`/`BowtieWave3`/`BowtieOneVertexRigidity` provide zero-exception Lean 4 bounds |
 
 ---
 
@@ -109,4 +118,4 @@ python research/audit_classA_reduction_certs.py
 ```
 
 ### CI Status Note
-- Pre-release doc commit supersedes the in-progress CI run on `d857d5e` (`cancel-in-progress: true`). Do not tag `v2.5.0` until the full sharded GitHub Actions workflow (`Verify Certificates and Lean 4 Build`) reports `success`.
+- `.github/workflows/verify.yml` shards `lean-c7m10` into 6 parallel/staged jobs (`lean-c7m10-base`, `lean-c7m10-stage2b`, `lean-c7m10-dpll-0..2`, `lean-c7m10-final`) and increases `lean-v2` timeout to `90m` to fix the 120-minute `C7m10` timeout seen on `main` (`ded387a`) and earlier `v2.5-dev` runs. Do not tag `v2.5.0` until the full workflow (`Verify Certificates and Lean 4 Build`) reports `success`.
