@@ -93,4 +93,4 @@ WAVE 9 MASTER ZERO-FLOAT PURE-STDLIB VERIFIER (HARDENED)
   [PASS] K_(5, 5, 5, 50): v= 65, e= 825 => m_0 >=  825 (r=None)
 
 ==============================================================================
-ALL HARDENED WAVE 9 GRAND UNIVERSAL LAW ASSERTIONS PASSED! (elapsed 0.42s)
+ALL HARDENED WAVE 9 GRAND UNIVERSAL LAW ASSERTIONS PASSED! (elapsed 0.78s)

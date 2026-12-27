@@ -1,6 +1,6 @@
 # External Registration Summary — Erdős Problem #811 (`v2.5.0`)
 
-Prepared from branch `v2.5-dev` (synced through Wave 15 `BowtieOneVertexRigidity` & `C7m10` CI sharding). Target platforms: **`erdosproblemaday.com`** and **Palomar Registry (`submit.palomar-registry.org`)**.
+Prepared from branch `v2.5-dev` (synced through Wave 16 `ZeroDensityBarriers` & `C7m10` CI sharding). Target platforms: **`erdosproblemaday.com`** and **Palomar Registry (`submit.palomar-registry.org`)**.
 
 ---
 
@@ -13,12 +13,12 @@ Prepared from branch `v2.5-dev` (synced through Wave 15 `BowtieOneVertexRigidity
 - **Toolchain:** Lean `v4.33.1`, Mathlib `v4.33.1`, Python 3.12 stdlib (`int`/`fractions.Fraction`, zero floats)
 - **Verification Guarantees:**
   - `lake build --wfail`: **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms**
-  - `lean/AxiomAudit.lean`: **432/432** audited theorems (`114` Paper I + `87` Paper II + `231` `v2.5`), strictly within `[propext, Classical.choice, Quot.sound]`
-  - `research/v2_5/run_all_verifiers.py`: **19/19** pure-stdlib zero-float exact verifiers passing
+  - `lean/AxiomAudit.lean`: **444/444** audited theorems (`114` Paper I + `87` Paper II + `243` `v2.5`), strictly within `[propext, Classical.choice, Quot.sound]`
+  - `research/v2_5/run_all_verifiers.py`: **20/20** pure-stdlib zero-float exact verifiers passing
   - Verbatim compatibility with Google DeepMind `FormalConjectures` `ErdosProblems/811.lean` (`hasBalancedRainbowProperty_iff_fc`, `tendsto_fc_surviving_labeled_fraction_zero`, + **46** direct `fc_*` / `not_fc*` theorems)
 
 ### Copy-Ready Summary (Orthogonal to Contemporaneous Dec 2026 Entries)
-> **Independent, pure-kernel Lean 4.33.1 structural theory & exact bounds for Erdős Problem #811 (`v2.5.0`, 432 audited theorems across 649 files / 157,591 lines, 0 `sorry`, 0 `native_decide`, standard axioms only).**
+> **Independent, pure-kernel Lean 4.33.1 structural theory & exact bounds for Erdős Problem #811 (`v2.5.0`, 444 audited theorems across 650 files / 158,766 lines, 0 `sorry`, 0 `native_decide`, standard axioms only).**
 >
 > Strictly complementary to contemporaneous entries (`PALOMAR-2026-12-19-000293` for $K_4$, `coleski/erdos811-class-a` for $2K_3$, `Javilop/erdos-811-balanced-rainbow` [`PARTIAL`], `Javilop/erdos-811-bicliques` [`PARTIAL`, `nqjvyt`, building on our `ded387a` papers], `Javilop/erdos-811-rainbow-packings` [`VERIFIED`, `zchxfg`, citing our Paper II Open Problem 4 and `LinearDegeneracy.lean`], `ToskElCalcetin/erdos-lean` [`VERIFIED`, `e4886h`, resolving our Paper I long-cycle $(1+o(1))k$ question], `friedman-max/math` [`PARTIAL`, `h3bawf`, $K_{2,3}$ $t \ge 6$ via `native_decide`], and `1337isnot1337/solved-conjectures` [`#1827` crediting our `v1.5.0` $K_{2,3}$ proof; `#1809` Bowtie partial notes]), `v2.5.0` establishes:
 >
@@ -41,7 +41,7 @@ Prepared from branch `v2.5-dev` (synced through Wave 15 `BowtieOneVertexRigidity
 - **Core equivalence:** `Erdos811.EndToEnd.hasBalancedRainbowProperty_iff_fc`
 - **Verbatim definitions:** `TopEdgeLabeling (Fin n) (Fin m)`, `FCIsBalanced`, `FCIsRainbow`, `FCHasRainbowProperty` (matching Google DeepMind's `FormalConjectures/ErdosProblems/811.lean`).
 - **Palomar submission layout suggestion:** When packaging individual theorems for `submit.palomar-registry.org` (`Challenge.lean`, `Solution.lean`, `formalization.yaml`), set `Challenge.lean` to the `FormalConjectures` definitions + the target `fc_*` (or `not_fc*`) theorem signature, and import/re-export the matching theorem from `Erdos811` in `Solution.lean`.
-- **Axiom contract:** Every single theorem listed below is verified by `#print axioms` in `lean/AxiomAudit.lean` (`432` entries) to use ONLY `[propext, Classical.choice, Quot.sound]`.
+- **Axiom contract:** Every single theorem listed below is verified by `#print axioms` in `lean/AxiomAudit.lean` (`444` entries) to use ONLY `[propext, Classical.choice, Quot.sound]`.
 
 ### Complete Theorem-by-Theorem Table (All 46 Direct `fc_*`/`not_fc*` Bridges + Headline Non-`fc` Theorems)
 
@@ -105,6 +105,8 @@ Prepared from branch `v2.5-dev` (synced through Wave 15 `BowtieOneVertexRigidity
 | Unlabeled Asymptotic Zero-One Law | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.tendsto_surviving_unlabeled_fraction_zero` |
 | Universal slack LB ($10mv\ln(2v) \le e^2$) | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.not_hasBalancedRainbowPropertyAt_universal_slack_lb` |
 | Bowtie ($m=6$) 6/13 palette classes (`M=0`, all $t \ge 1$) | `BowtieOneVertexRigidity.lean` | `Erdos811.BowtieOneVertexRigidity.no_vertex_in_6_killed_classes_of_M0` |
+| Exact 2-core spectrum equivalence | `ZeroDensityBarriers.lean` | `Erdos811.ZeroDensityBarriers.hasBalancedRainbowProperty_iff_of_same_core` |
+| `Latin(Z_2^3)` zero-density barrier for $W_4$ | `ZeroDensityBarriers.lean` | `Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_W4` |
 | Abel $3$-deg ($m \ge 6.4650e$) | `AbelPotential.lean` | `Erdos811.AbelPotential.hasRainbow_abel_3deg_64650` |
 | Abel $4$-deg ($m \ge 9.1852e$) | `AbelPotential.lean` | `Erdos811.AbelPotential.hasRainbow_abel_4deg_91852` |
 | Odd $K_{5,43}$ (zero SNF) | `PolygonWave8.lean` | `Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_43` |
@@ -123,7 +125,7 @@ Prepared from branch `v2.5-dev` (synced through Wave 15 `BowtieOneVertexRigidity
 
 ## Part 3 — Exact One-Shot Reproducibility Commands
 
-### Tier A — Pure-Kernel Lean 4.33.1 Build & 432-Theorem Axiom Audit
+### Tier A — Pure-Kernel Lean 4.33.1 Build & 444-Theorem Axiom Audit
 ```powershell
 cd lean
 lake build --wfail

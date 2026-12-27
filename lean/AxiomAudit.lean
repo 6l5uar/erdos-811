@@ -508,3 +508,17 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.BowtieOneVertexRigidity.no_vertex_F07_of_M0
 #print axioms Erdos811.BowtieOneVertexRigidity.no_vertex_F12_of_M0
 #print axioms Erdos811.BowtieOneVertexRigidity.no_vertex_in_6_killed_classes_of_M0
+
+-- v2.5 Wave 16: Zero-Density Barriers & Exact 2-Core Spectrum Equivalence (ZeroDensityBarriers, 12)
+#print axioms Erdos811.ZeroDensityBarriers.hasBalancedRainbowProperty_iff_of_same_core
+#print axioms Erdos811.ZeroDensityBarriers.hasBalancedRainbowPropertyAt_of_degeneracy_27275
+#print axioms Erdos811.ZeroDensityBarriers.z2_sum_univ_eq_zero
+#print axioms Erdos811.ZeroDensityBarriers.sum_edges_z2Vec_eq_sum_oddVerts
+#print axioms Erdos811.ZeroDensityBarriers.z2Col_deg_eq
+#print axioms Erdos811.ZeroDensityBarriers.card_z2Repair_le
+#print axioms Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_of_two_odd
+#print axioms Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_of_four_odd
+#print axioms Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_W4
+#print axioms Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_K5_minus_P3
+#print axioms Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_K33_minus_e
+#print axioms Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_Theta224

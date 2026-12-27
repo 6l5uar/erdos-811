@@ -53,4 +53,4 @@ WAVE 7 MASTER ZERO-FLOAT PURE-STDLIB VERIFIER (HARDENED)
   [PASS] Strict Dirac v=34 (delta=18, m>=306, r=6): m-step=0.4483 < 1
 
 ========================================================================
-ALL HARDENED WAVE 7 ZERO-FLOAT ASSERTIONS PASSED! (elapsed 2.66s)
+ALL HARDENED WAVE 7 ZERO-FLOAT ASSERTIONS PASSED! (elapsed 6.22s)
