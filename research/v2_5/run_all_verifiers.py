@@ -49,6 +49,8 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
      (Wave 15 Lean 4: Bowtie m=6 6 all-t 1-vertex palette-class eliminations, 332/1,024 under M=0)
   20. verifiers/verify_latin_z2d_zero_density_exact.py
      (Wave 16 Lean 4: Latin(Z_2^d) balanced colorings & zero-density barriers for m=8 graphs)
+  21. verifiers/verify_polygon_abelian_barriers_exact.py
+     (Wave 17 Lean 4: Zero-repair-edge PolygonBlowup(F_p^d, s), K_{2,(3^d-1)/2}+e, G_{9,b}, B_4)
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
   14. diagnostics/probe_bowtie_m6_stability.py
@@ -180,6 +182,11 @@ STDLIB_CHECKS = [
         "Wave 16 Lean 4: Latin(Z_2^d) zero-density barriers",
         os.path.join(V25_DIR, "verifiers", "verify_latin_z2d_zero_density_exact.py"),
         "verify_latin_z2d_zero_density_exact.log",
+    ),
+    (
+        "Wave 17 Lean 4: PolygonBlowup(F_p^d) barriers",
+        os.path.join(V25_DIR, "verifiers", "verify_polygon_abelian_barriers_exact.py"),
+        "verify_polygon_abelian_barriers_exact.log",
     ),
 ]
 

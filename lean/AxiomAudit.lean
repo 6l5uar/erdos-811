@@ -522,3 +522,22 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_K5_minus_P3
 #print axioms Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_K33_minus_e
 #print axioms Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_Theta224
+
+-- v2.5 Wave 17: Zero-Repair-Edge Odd-Abelian PolygonBlowup(F_p^d, s) Barriers (PolygonAbelianBarriers, 17)
+#print axioms Erdos811.PolygonAbelianBarriers.polyColRaw_deg_eq
+#print axioms Erdos811.PolygonAbelianBarriers.sum_univ_fpVec_eq_zero
+#print axioms Erdos811.PolygonAbelianBarriers.sum_edges_fpVec_eq_sum_deg_odd
+#print axioms Erdos811.PolygonAbelianBarriers.card_disjoint_pairs_in_lineOrbits_le
+#print axioms Erdos811.PolygonAbelianBarriers.card_edges_graphK2bPlusE
+#print axioms Erdos811.PolygonAbelianBarriers.polygonBlowup_F3d_no_K2bPlusE
+#print axioms Erdos811.PolygonAbelianBarriers.not_hasBalancedRainbowProperty_K2bPlusE_F3d
+#print axioms Erdos811.PolygonAbelianBarriers.fc_not_hasBalancedRainbowProperty_K2bPlusE_F3d
+#print axioms Erdos811.PolygonAbelianBarriers.not_hasBalancedRainbowProperty_K24_plus_e
+#print axioms Erdos811.PolygonAbelianBarriers.fc_not_hasBalancedRainbowProperty_K24_plus_e
+#print axioms Erdos811.PolygonAbelianBarriers.polygonBlowup_F32_no_G9b
+#print axioms Erdos811.PolygonAbelianBarriers.not_hasBalancedRainbowProperty_G9b
+#print axioms Erdos811.PolygonAbelianBarriers.fc_not_hasBalancedRainbowProperty_G9b
+#print axioms Erdos811.PolygonAbelianBarriers.card_rainbowEmbeddings_K2b_Fpd_le
+#print axioms Erdos811.PolygonAbelianBarriers.not_hasPositiveRainbowDensity_of_two_mod_p
+#print axioms Erdos811.PolygonAbelianBarriers.not_hasPositiveRainbowDensity_of_four_mod_p
+#print axioms Erdos811.PolygonAbelianBarriers.not_hasPositiveRainbowDensity_B4

@@ -1,10 +1,10 @@
 === Pure-Stdlib Zero-Float Verifier: K5_minus_P4 (ALL m >= 8) ===
 [1/4] Exhaustively verified 0 K5_minus_P4-free K_5 orbits with >= 8 colors (checked 18 orbits).
 [2/4] Independently enumerated 1222 K5_minus_P4-free K_5 orbits (max color index 6).
-  [PASS] K5_minus_P4 m=10: orbits=1222/1222, cuts= 9, y_s3=203, x0_lean=   7, t0=  1, min_gv=300, min_gap=3960, finite_K21(20349 5-sets): bal_sum=0, psd_sum>=0 (8.47s)
-  [PASS] K5_minus_P4 m= 9: orbits=1222/1222, cuts= 8, y_s3=203, x0_lean=   6, t0=  1, min_gv=102, min_gap=3915, finite_K19(11628 5-sets): bal_sum=0, psd_sum>=0 (4.66s)
-  [PASS] K5_minus_P4 m= 8: orbits=1222/1222, cuts=17, y_s3=203, x0_lean= 173, t0= 22, min_gv=708, min_gap=704, finite_K17(6188 5-sets): bal_sum=0, psd_sum>=0 (4.28s)
+  [PASS] K5_minus_P4 m=10: orbits=1222/1222, cuts= 9, y_s3=203, x0_lean=   7, t0=  1, min_gv=300, min_gap=3960, finite_K21(20349 5-sets): bal_sum=0, psd_sum>=0 (9.15s)
+  [PASS] K5_minus_P4 m= 9: orbits=1222/1222, cuts= 8, y_s3=203, x0_lean=   6, t0=  1, min_gv=102, min_gap=3915, finite_K19(11628 5-sets): bal_sum=0, psd_sum>=0 (4.98s)
+  [PASS] K5_minus_P4 m= 8: orbits=1222/1222, cuts=17, y_s3=203, x0_lean= 173, t0= 22, min_gv=708, min_gap=704, finite_K17(6188 5-sets): bal_sum=0, psd_sum>=0 (3.89s)
 [3/4] Verified all 3 lean5val certs (m = 10, 9, 8) with 0 float ops!
 [4/4] Verified elementary m >= 11 inequality grid (11<=m<=50, 1<=t<=20, zero exceptions)!
 
-ALL K5_minus_P4 (m >= 8) CHECKS PASSED (19.31s)
+ALL K5_minus_P4 (m >= 8) CHECKS PASSED (19.85s)

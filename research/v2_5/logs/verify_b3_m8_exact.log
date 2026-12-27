@@ -1,9 +1,9 @@
 === Independent Pure-Stdlib Zero-Float Verifier: Book B_3 (m = 8) ===
-  [1/6] B_3-free K_5 orbits verified: 1246 (max colors=7; >=8 colors proved 0/all, 21.94s)
+  [1/6] B_3-free K_5 orbits verified: 1246 (max colors=7; >=8 colors proved 0/all, 18.14s)
   [2/6] TB(7v, nu<=2) templates verified: ['B3_S0_(5, 1, 1):42', 'B3_S0_(3, 3, 1):34', 'B3_S1_(3, 1, 1, 1):40', 'B3_S2_(1, 1, 1, 1, 1):44'], keys=22
-  [3/6] Exact (I2) <= 0 PASSED on ALL 4 TB templates (max_i2=0, max_err_num_mono=13831649432616, 0.04s)
-  [4/6] Exact balance, P_k5*120, and (mono, bi, rain) S5/D4 computed (2.93s)
+  [3/6] Exact (I2) <= 0 PASSED on ALL 4 TB templates (max_i2=0, max_err_num_mono=13831649432616, 0.02s)
+  [4/6] Exact balance, P_k5*120, and (mono, bi, rain) S5/D4 computed (2.51s)
   [5/6] Exact (I1) > 0 PASSED on ALL 1246 orbits! min_g5=62728152 (t0_exact=406319, n0=3250553, t0_mono=406319, n0_mono=3250553)
-  [6/6] Cyclic K_17 finite-graph audit PASSED: bal_sum=0, psd_sum=98631202082593440 >= 0, coupling_diff=0, TB_4x_bal_quad=OK (1.28s)
+  [6/6] Cyclic K_17 finite-graph audit PASSED: bal_sum=0, psd_sum=98631202082593440 >= 0, coupling_diff=0, TB_4x_bal_quad=OK (1.25s)
 
-ALL 6/6 INDEPENDENT ZERO-FLOAT CHECKS PASSED in 26.24s!
+ALL 6/6 INDEPENDENT ZERO-FLOAT CHECKS PASSED in 21.94s!
