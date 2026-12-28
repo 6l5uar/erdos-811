@@ -4,7 +4,7 @@
 
 ## Release `v2.5.0` — Linear Degeneracy, Universal Tree-Quotient & Zero-One Laws, $K_4$/$K_5-(P_3\sqcup K_2)$/$B_3$ Extensions, Sharp $K_{2,r}$ ($m=3r-2$), Projective Bipartite Families, Bowtie Stability & 1-Vertex Rigidity, `Latin(Z_2^d)` & `PolygonBlowup(𝔽_p^d, s)` Barriers, and 474 Pure-Kernel Lean 4.33.1 Theorems
 
-Major milestone building on `v2.0.0` (`201` audited theorems) with **30 logical pure-kernel Lean 4.33.1 modules / 112 files** (**273** newly audited theorems, **474 total**), **23/23 pure-stdlib zero-float exact Python verifiers** (`research/v2_5/`), and **51 direct `FormalConjectures` `TopEdgeLabeling` bridge theorems** (`50` `fc_*` + `not_fcHasRainbowProperty_K666`, plus `hasBalancedRainbowProperty_iff_fc` and `tendsto_fc_surviving_labeled_fraction_zero`).
+Major milestone building on `v2.0.0` (`201` audited theorems) with **Companion Paper III** ([`paper/erdos811_universal_laws_and_barriers.pdf`](../../paper/erdos811_universal_laws_and_barriers.pdf), 32 pages, 0 errors / 0 warnings / 0 overfull hboxes), **30 logical pure-kernel Lean 4.33.1 modules / 112 files** (**273** newly audited theorems, **474 total**), **23/23 pure-stdlib zero-float exact Python verifiers** (`research/v2_5/`), and **51 direct `FormalConjectures` `TopEdgeLabeling` bridge theorems** (`50` `fc_*` + `not_fcHasRainbowProperty_K666`, plus `hasBalancedRainbowProperty_iff_fc` and `tendsto_fc_surviving_labeled_fraction_zero`).
 
 ---
 
@@ -20,7 +20,7 @@ Major milestone building on `v2.0.0` (`201` audited theorems) with **30 logical 
   - `research/v2_0/run_all_verifiers.py`: **4/4 pure-stdlib PASS** (**7/7 PASS** with `--include-symbolic`).
   - `research/v1_5/run_all_verifiers.py`: **15/15 PASS** (auditing all 11 rational/integer certificates in `research/v1_5/certs/`).
   - `research/` base suite: all **18 JSON certificates** (14 core + 4 Class A reduction) passing.
-- **Preserved Artifacts:** `paper/` (`erdos811.pdf` & `erdos811_general_theory.pdf`), `v1.5-dev`, `v2.0-dev`, and tag `v2.0.0` are preserved untouched.
+- **Preserved Artifacts & Manuscripts:** Paper I (`paper/erdos811.pdf`), Paper II (`paper/erdos811_general_theory.pdf`), `v1.5-dev`, `v2.0-dev`, and tag `v2.0.0` are preserved untouched. **Companion Paper III** (`paper/erdos811_universal_laws_and_barriers.{tex,pdf}`, 32 pages, 0 errors / 0 warnings / 0 overfull hboxes, `172/172` Lean IDs cross-checked) documents all `v2.5.0` breakthroughs alongside the updated audit ledger in `paper/VERIFY_BY_AI.md`.
 
 ---
 

@@ -1,6 +1,6 @@
 # Erdős Problem #811 — Verification & Audit Ledger (`VERIFY_BY_AI.md`)
 
-This ledger provides an exact, auditable map between every mathematical claim in [`erdos811.tex`](erdos811.tex) / [`erdos811_general_theory.tex`](erdos811_general_theory.tex) / [`README.md`](../README.md) and its machine-checked or zero-float computational witness, cleanly separating **Tier A** (pure-kernel Lean 4.33.1) from **Tier B** (zero-float pure-`int`/`fractions.Fraction` & `SymPy` Python verifiers).
+This ledger provides an exact, auditable map between every mathematical claim in [`erdos811.tex`](erdos811.tex) (Paper I) / [`erdos811_general_theory.tex`](erdos811_general_theory.tex) (Paper II) / [`erdos811_universal_laws_and_barriers.tex`](erdos811_universal_laws_and_barriers.tex) (Paper III) / [`README.md`](../README.md) and its machine-checked or zero-float computational witness, cleanly separating **Tier A** (pure-kernel Lean 4.33.1) from **Tier B** (zero-float pure-`int`/`fractions.Fraction` & `SymPy` Python verifiers).
 
 ---
 
@@ -8,8 +8,8 @@ This ledger provides an exact, auditable map between every mathematical claim in
 
 | Tier | Technology & Trust Base | Strict Rules | Current Audited Scope |
 |---|---|---|---|
-| **Tier A** | **Lean 4.33.1 + Mathlib v4.33.1** (`lean/`) | `0 sorry`, `0 native_decide`, `0 custom axiom`, `0 warnings` (`lake build --wfail`); `AxiomAudit.lean` verifies `#print axioms` $\subseteq$ `[propext, Classical.choice, Quot.sound]` | **540 `.lean` files** (**538** files under `lean/Erdos811/` + `Erdos811.lean` + `AxiomAudit.lean`; **102,614 lines**), **201 audited theorems** (**114** Paper I + **87** Paper II) |
-| **Tier B** | **Pure Python Stdlib** (`int`, `fractions.Fraction`, bitmasks; `SymPy` optional for `v2_0/symbolic/`) | Zero `float` literals or `float()` assertions; independent re-enumeration and identity audits on finite balanced colorings | **4/4 stdlib + 7/7 `--include-symbolic` PASS** in `research/v2_0/run_all_verifiers.py` + **15/15 PASS** in `research/v1_5/run_all_verifiers.py` (11 certs) + **18** JSON certs in `research/` |
+| **Tier A** | **Lean 4.33.1 + Mathlib v4.33.1** (`lean/`) | `0 sorry`, `0 native_decide`, `0 custom axiom`, `0 warnings` (`lake build --wfail`); `AxiomAudit.lean` verifies `#print axioms` $\subseteq$ `[propext, Classical.choice, Quot.sound]` | **652 `.lean` files** (**650** files under `lean/Erdos811/` + `Erdos811.lean` + `AxiomAudit.lean`; **161,637 lines**), **474 audited theorems** (**114** Paper I + **87** Paper II + **273** Paper III / `v2.5.0`, incl. **51** direct `FormalConjectures` `fc_*`/`not_fc*` bridges) |
+| **Tier B** | **Pure Python Stdlib** (`int`, `fractions.Fraction`, bitmasks; `SymPy` optional for `v2_0/symbolic/`) | Zero `float` literals or `float()` assertions; independent re-enumeration and identity audits on finite balanced colorings | **23/23 pure-stdlib PASS** in `research/v2_5/run_all_verifiers.py` + **4/4 stdlib + 7/7 `--include-symbolic` PASS** in `research/v2_0/run_all_verifiers.py` + **15/15 PASS** in `research/v1_5/run_all_verifiers.py` (11 certs) + **18** JSON certs in `research/` |
 
 > **Label Clarification (`K5_minus_P4`):** Throughout `research/`, `research/v1_5/`, and `lean/Erdos811/K5MinusP4*`, the identifier `K5_minus_P4` (and `k5p4_*` / `graphK5MinusP4`) refers to the $5$-vertex $7$-edge graph with edge list `[(0,1),(0,2),(0,3),(1,2),(1,3),(2,4),(3,4)]` and degree sequence `(2,3,3,3,3)`, whose edge-complement in $K_5$ is $P_3 \sqcup K_2$ (`(0,4),(1,4),(2,3)`), i.e. **$K_5 - (P_3 \sqcup K_2)$**. (By contrast, deleting a $4$-vertex path $P_4$ from $K_5$ yields the fan graph $K_5 - P_4 \cong K_1 \vee P_4$ of degree sequence `(2,2,3,3,4)`, which fails the balanced rainbow property via iterated Fano powers in `TwoK3Bowtie.lean`.)
 
@@ -112,3 +112,75 @@ python research/v2_0/run_all_verifiers.py --include-symbolic # 7/7 with SymPy PA
 | 5 | `symbolic/verify_b_alpha_theorems.py` | `sympy` | `B_α` general theorems 1–3, $K_4$ ($m \ge 12$ vs $13$), optional `--lp-scan` (`numpy`, `scipy`) | `verify_b_alpha_theorems.log` |
 | 6 | `symbolic/verify_6_weapons_exact.py` | `sympy` | Multiplicative vertex-peeling table ($K_4, K_5, K_6, e=7$ cores), `B_α` super-extensions, Long-Ear, $\Delta$-free Theorem 2, Tutte–Berge $K_{2,r}/B_r$, augmenting cascade | `verify_6_weapons_exact.log` |
 | 7 | `symbolic/verify_4_breakthroughs_exact.py` | `sympy` | Reverse-Markov Long-Ear ($19{,}404$ cases), Sparse-$C_0$ $rK_{2,q}$ ($400$ pairs), Mixed-Cherry $O_k(\sqrt{r\ln r})$ cascade ($rK_3, k=4..6$), independent-map CE-LLL ($K_5..K_{60}$ & $\Delta=3,4,5$-regular) | `verify_4_breakthroughs_exact.log` |
+
+---
+
+## 6. Tier A — Paper III (`v2.5.0`) Pure-Kernel Lean 4.33.1 Modules
+
+Companion Paper III: [`erdos811_universal_laws_and_barriers.pdf`](erdos811_universal_laws_and_barriers.pdf) ([`.tex`](erdos811_universal_laws_and_barriers.tex), 32 pages, `0` errors, `0` warnings, `0` overfull hboxes, `172/172` Lean IDs cross-checked).
+
+Counts below match `wc -l` and `lean/AxiomAudit.lean` at `v2.5-dev` commit `f9c501b` (the historical Paper I + II snapshot at tag `v2.0.0` was `540` files / `102,614` lines / `201` audited theorems; after adding `v2.5.0` exports to `Erdos811.lean` and `AxiomAudit.lean`, those `540` files total `102,991` lines, so `102,991 + 58,646 = 161,637` lines across `652` files).
+
+| Lean Module / Bundle (`lean/Erdos811/`) | Files | Lines | Audited | Primary Role (`v2.5.0`) |
+|---|---:|---:|---:|---|
+| `LinearDegeneracy.lean` | 1 | 2,630 | 18 | Uniform $O(de)$ (`3.733de`, planar `16.49e`), $K_k$ ($\lceil \frac{3}{2}k^3\rceil$), end-to-end $rK_3$ ($m \ge 4r+8$) |
+| `PolygonExtensions.lean` | 1 | 2,164 | 12 | $K_{10}$ ($N=136$), $K_{4,7,7}$, $K_{5,6,7}$, odd $K_{7,b}$ ($b \ge 23$), $K_{9,b}$ ($b \ge 15$), $K_{11,b}$ ($b \ge 11$) |
+| `BowtieStability.lean` | 1 | 2,151 | 4 | Zero-exception $\mathrm{Bowtie}$ ($m=6$) $W_{\mathrm{cut}}(3,3) \ge \frac{19}{28819} > \frac{3}{5000}$ ($t \ge 1$) |
+| `BowtieWave3.lean` | 1 | 1,381 | 4 | $\mathrm{Bowtie}$ $W_{\mathrm{cut}}(3,3) \ge 3/20$ ($t \ge 1$) & $W_{\mathrm{cut}}(3,3) \wedge M=0$ infeas ($t \ge 377$) |
+| `BowtieOneVertexRigidity.lean` | 1 | 1,013 | 13 | Wave 15+19: `3/13` uncond. / `6/13` `M=0` classes (`332/1,024`) & $W_{33}$ `6/9 -> 3/9` rigidity ($t \ge 1$) |
+| `K5bAllIntegers.lean` | 1 | 3,213 | 27 | Self-contained $K_{5,b}$ occupancy/Schur/Collatz–Wielandt & high-deg `r=2,3` core |
+| `ProjectiveBipartite.lean` | 1 | 1,889 | 21 | Coordinate-free $\mathbb{F}_q^D/H$ $K_{2,q+1}$ ($q \equiv 1 \pmod 4$), $\mathbb{F}_2^d$ $K_{3,b}$, Füredi $K_{a,b}$ |
+| `PolygonCC.lean` | 1 | 2,706 | 12 | Zero-SNF Polygon CC-occupancy odd $K_{5,b}$ ($b \ge 59$) |
+| `PolygonWave6b.lean` | 1 | 1,176 | 13 | Maximal-Sidon $L_{\mathrm{tight}}(s) = 3\binom{s+1}{3}$, sound 5-set `P3_poly`, $K_{5,5,9}, K_{5,7,7}, K_{4,7,9}$ |
+| `CantelliWave78.lean` | 1 | 2,911 | 18 | Restricted-domain DS, airtight cascade, $K_{5,5,7}, K_{3,6,9}, K_{4,5,9}, K_{5,5,8}, K_{3,7,9}$ |
+| `CantelliCyclicWave78.lean` | 1 | 4,570 | 15 | Even-$m$ $K_{5,6,8}, K_{4,7,8}$, prisms $a \ge 52$, Dirac boundary $v \ge 104$ (non-prism $v \ge 35$) |
+| `PolygonWave8.lean` | 1 | 3,606 | 12 | Zero-SNF generic-degree stratification odd $K_{5,b}$ ($b \ge 43$) |
+| `AbelPotential.lean` | 1 | 1,535 | 14 | Discrete Abel potential (`2.7275de`, `d=2: 3.8052e`, `d=3: 6.4650e`, `d=4: 9.1852e`, planar `11.9085e`) |
+| `TreeQuotientUniversal.lean` | 1 | 3,257 | 7 | Schröder `A000311` EGF majorant, prisms $a \ge 15$, unconditional Dirac boundary $v \ge 35$ |
+| `TreeQuotientLaw.lean` | 1 | 2,348 | 11 | Universal TQ density ($e \ge \lceil v^2/4\rceil$ [$v \ge 57$], $\rho=1/2$ [$v \ge 58$]) & $>50\%$ failed ($v \ge 59$) |
+| `UniversalLawsTierA.lean` | 1 | 1,700 | 17 | Universal slack LB, $4v\ln v$ ($v \ge 100$), $\rho = 1/4$ ($135$), $\rho = 1/10$ ($380$), labeled/FC/unlabeled 0–1 Law |
+| `ZeroDensityBarriers.lean` | 1 | 1,162 | 12 | Exact 2-core spectrum equivalence & `Latin(Z_2^d)` zero-density barriers ($W_4, K_5-P_3, K_{3,3}-e, \Theta(2,2,4)$) |
+| `PolygonAbelianBarriers.lean` | 1 | 1,720 | 17 | Zero-repair-edge `PolygonBlowup(𝔽_p^d, s)`, $K_{2,(3^d-1)/2}+e$ (incl. $K_{2,4}+e$), $G_{9,b}$, Book $B_4$ |
+| `K2rSharp3rMinus2.lean` (+ root) | 1 | 909 | 8+1 | Sharp $K_{2,r}$ ($m=3r-2, t \ge 3$), `AG(d,3)` $t=2$ sharpness, $K_{2,4}/e \cong B_3$ (`no_lex_base_K24_m8`) |
+| `K4Ge9.lean` bundle | 5 | 3,401 | 6 | $K_4$ for all $m \ge 9$ ($m \ge 10$: $t_0=1$; $m=9$: $t_0=487$) |
+| `K5MinusP4Ge8.lean` bundle | 5 | 2,748 | 7 | $K_5-(P_3 \sqcup K_2)$ for all $m \ge 8$ ($m \ge 9$: $t_0=1$; $m=8$: $t_0=22$) |
+| `BookB3Ge8.lean` bundle | 83 | 10,456 | 4 | Book $B_3 = K_2+\overline{K_3}$ for all $m \ge 8$ ($m \ge 9$: $t_0=1$; $m=8$: $t_0=406{,}319$) |
+| **`v2.5.0` New Total** | **112** | **58,646** | **273** | **30 logical modules (22 entries incl. root export)** |
+| Paper I (`v1.5`) + Paper II (`v2.0.0`) | 540 | 102,991 | 201 | 114 Paper I + 87 Paper II (incl. `Erdos811.lean` / `AxiomAudit.lean`) |
+| **Full `Erdos811` Library** | **652** | **161,637** | **474** | **51 direct `FC` bridges, `0 sorry`, `0 native_decide`, standard axioms only** |
+
+---
+
+## 7. Tier B — Paper III (`v2.5.0`) Pure-Stdlib Zero-Float Suite (`research/v2_5/`, `23/23 PASS`)
+
+Run from repo root:
+```powershell
+python research/v2_5/run_all_verifiers.py                    # 23/23 pure-stdlib PASS
+python research/v2_5/run_all_verifiers.py --include-diagnostics # + Stage 2 probes
+```
+
+| # | Script (`research/v2_5/verifiers/`) | Verified Claims & Exact Audited Constants | Log (`research/v2_5/logs/`) |
+|---:|---|---|---|
+| 1 | `verify_c1_c2_exact.py` | Track C1 ($O(de)$, planar `16.49e`, `4`-deg `12.75e`, `3`-deg `9e`, `2`-deg `5.237e`, $K_k$ `3/2 k^3`) & C2 ($rK_3$ `m>=4r+8`, cascade) | `verify_c1_c2_exact.log` |
+| 2 | `verify_polygon_extensions_exact.py` | Wave 2: $K_{10}$ ($N=136$), $K_{4,7,7}$, $K_{5,6,7}$, odd $K_{7,b}/K_{9,b}/K_{11,b}$ | `verify_polygon_extensions_exact.log` |
+| 3 | `verify_bowtie_nonW33_exact.py` | Wave 2: $\mathrm{Bowtie}$ ($m=6$) non-$W_{33}$ `Flag5+PSD` stability cert (`t0=1`, $\rho \ge 19/28819$) | `verify_bowtie_nonW33_exact.log` |
+| 4 | `verify_bowtie_wave3_exact.py` | Wave 3: 4-block $W_{33} \ge 14/25$ (`64` cuts), $W_{33}\wedge M=0$ infeas, $M=0\wedge K_4$-free infeas, $K_4$-free $\Rightarrow M \ge 1/600$ | `verify_bowtie_wave3_exact.log` |
+| 5 | `verify_k5b_snf_classify_exact.py` | Wave 4: citation-free exact integer SNF classification of $|D|+|S|\le 22$ 5-sets | `verify_k5b_snf_classify_exact.log` |
+| 6 | `verify_k5b_all_integers_exact.py` | Wave 4: 100% zero-float $K_{5,b}$ all-integers disproof ($b \ge 73{,}465$, $K_{5,b}$ & $K_{5,b}/e$) | `verify_k5b_all_integers_exact.log` |
+| 7 | `verify_bowtie_wave3_rain_lean_exact.py` | Wave 3b: `rain`-only Lean 4 certs $W_{33} \ge 3/20$ (`t0=1`) & $W_{33}\wedge M=0$ infeas (`t0=377`) | `verify_bowtie_wave3_rain_lean_exact.log` |
+| 8 | `verify_fqd_mod_H_k2b_exact.py` | Wave 5: unified $\mathbb{F}_q^D/H$ projection-fiber $K_{2,b}$ (`50` zero-slack $b \le 200$, $K_{2,q+1}$) | `verify_fqd_mod_H_k2b_exact.log` |
+| 9 | `verify_wave5_kab_bounds_exact.py` | Wave 5: Füredi $K_{a,b}$ reduction (`9,000` checks) & $\mathbb{F}_2^d$ $K_{3,2^{d-2}+1}$ ($m_0 \ge 4b-4$) | `verify_wave5_kab_bounds_exact.log` |
+| 10 | `verify_polygon_cc_k5b_exact.py` | Wave 6a: Polygon CC-occupancy odd $K_{5,b}$ ($b=59..65$, zero SNF) | `verify_polygon_cc_k5b_exact.log` |
+| 11 | `verify_wave6b_max_sidon_tripartite_exact.py` | Wave 6b: Maximal-Sidon 3-stratum + `N_2eq` odd $K_{5,b}$ ($b \ge 47$), $K_{7,b}$ ($b \ge 21$); $K_{5,5,9}, K_{5,7,7}, K_{4,7,9}$ | `verify_wave6b_max_sidon_tripartite_exact.log` |
+| 12 | `verify_wave7_master_exact.py` | Wave 7 (hardened): $m_0(K_{a,b}) = \Theta(a^2 b/\ln a)$ (`87` patterns, Shearer), airtight $rK_3$ cascade, true-$M$ Polygon DS | `verify_wave7_master_exact.log` |
+| 13 | `verify_wave8_master_exact.py` | Wave 8 (hardened): restricted-domain DS tripartite/prisms, Dirac `v>=104`, generic-deg odd $K_{5,43..57}$ | `verify_wave8_master_exact.log` |
+| 14 | `verify_wave9_grand_universal_laws_exact.py` | Wave 9 (hardened): uniform-$\alpha$ degeneracy, Schröder `A000311` EGF, prisms $a \ge 15$, Dirac $v \ge 35$, Markov-$K$ | `verify_wave9_grand_universal_laws_exact.log` |
+| 15 | `verify_wave10_crowning_universal_laws_exact.py` | Wave 10 (hardened): Abel `K=200` potential, gap-free log-degree, $>50\%$ 0–1 law ($v \ge 59$), `4 ln v` LB (`c0=1/17`), Dirac `35..56` | `verify_wave10_crowning_universal_laws_exact.log` |
+| 16 | `verify_k4_m9_m10_m11_exact.py` | Wave 11: $K_4$ for $m \in \{11,10\}$ (`t0=1`) & $m=9$ (`t0=487`) 5-val `rain5` certs | `verify_k4_m9_m10_m11_exact.log` |
+| 17 | `verify_k5p4_ge8_exact.py` | Wave 12: $K_5-(P_3\sqcup K_2)$ all $m \ge 8$ (`m>=9`: `t0=1`, `m=8`: `t0=22`) 5-val `rain5` certs | `verify_k5p4_ge8_exact.log` |
+| 18 | `verify_b3_m8_exact.py` | Wave 12/12b: Book $B_3$ $m=8$ (`t0=406,319, n0=3,250,553`) exact `TB-PSD+Flag5` cert | `verify_b3_m8_exact.log` |
+| 19 | `verify_bowtie_1v_6classes_exact.py` | Wave 15: $\mathrm{Bowtie}$ ($m=6$) 6 all-$t$ 1-vertex palette-class eliminations (`332/1,024` under `M=0`) | `verify_bowtie_1v_6classes_exact.log` |
+| 20 | `verify_latin_z2d_zero_density_exact.py` | Wave 16: `Latin(Z_2^d)` balanced colorings & zero-density barriers for `m=8` graphs | `verify_latin_z2d_zero_density_exact.log` |
+| 21 | `verify_polygon_abelian_barriers_exact.py` | Wave 17: zero-repair-edge `PolygonBlowup(𝔽_p^d, s)`, $K_{2,(3^d-1)/2}+e$, $G_{9,b}$, Book $B_4$ | `verify_polygon_abelian_barriers_exact.log` |
+| 22 | `verify_k2r_3r_minus_2_exact.py` | Wave 18: sharp $K_{2,r}$ at $m=3r-2, t \ge 3$, `AG(d,3)` $t=2$ sharpness, $K_{2,4}$ ($m=10$) & $K_{2,4}/e \cong B_3$ | `verify_k2r_3r_minus_2_exact.log` |
+| 23 | `verify_bowtie_wcut_3of9_exact.py` | Wave 19: $\mathrm{Bowtie}$ ($m=6$) $W_{\mathrm{cut}}(3,3)$ 1-vertex `6/9 -> 3/9` rigidity (all $t \ge 1$) | `verify_bowtie_wcut_3of9_exact.log` |

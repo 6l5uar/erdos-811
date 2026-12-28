@@ -11,8 +11,9 @@ A complete, self-contained mathematical, computational, and machine-checked inve
 >   - `research/` base suite: all 18 JSON certificates (14 core + 4 Class A reduction) pass independent zero-NumPy `int`/`Fraction` verification (`audit_all_certs.py`, `audit_classA_reduction_certs.py`), alongside `verify_k13_complement_free.py`, `verify_constructions_and_census.py`, `verify_review_breakthroughs.py`, and `verify_2k3_bowtie_breakthroughs.py`.
 > - **Companion Manuscripts (`paper/`):**
 >   - **Paper I (`v1.5` classification & certificates):** [`paper/erdos811.pdf`](paper/erdos811.pdf) (preserved untouched; 0 errors, 0 warnings, 0 overfull hboxes).
->   - **Paper II (`v2.0` general structural theory):** [`paper/erdos811_general_theory.pdf`](paper/erdos811_general_theory.pdf) (companion monograph covering the 6 new Lean 4.33.1 modules and `research/v2_0/` suite; 0 errors, 0 warnings, 0 overfull hboxes).
->   - **Audit Ledger:** [`paper/VERIFY_BY_AI.md`](paper/VERIFY_BY_AI.md) records the complete claim-by-claim Tier A / Tier B audit ledger across both papers. Remaining Lean formalization targets are tracked in [`research/v1_5/LEAN_ROADMAP.md`](research/v1_5/LEAN_ROADMAP.md).
+>   - **Paper II (`v2.0` general structural theory):** [`paper/erdos811_general_theory.pdf`](paper/erdos811_general_theory.pdf) (companion monograph covering the 6 `v2.0` Lean 4.33.1 modules and `research/v2_0/` suite; 0 errors, 0 warnings, 0 overfull hboxes).
+>   - **Paper III (`v2.5.0` universal laws, sharp thresholds & algebraic barriers):** [`paper/erdos811_universal_laws_and_barriers.pdf`](paper/erdos811_universal_laws_and_barriers.pdf) ([`.tex`](paper/erdos811_universal_laws_and_barriers.tex); 32 pages covering all 30 logical `v2.5.0` Lean 4.33.1 modules / 273 audited theorems and the 23/23 `research/v2_5/` suite; 0 errors, 0 warnings, 0 overfull hboxes).
+>   - **Audit Ledger:** [`paper/VERIFY_BY_AI.md`](paper/VERIFY_BY_AI.md) records the complete claim-by-claim Tier A / Tier B audit ledger across all three papers. Remaining Lean formalization targets are tracked in [`research/v1_5/LEAN_ROADMAP.md`](research/v1_5/LEAN_ROADMAP.md).
 
 ---
 
@@ -198,7 +199,9 @@ erdos-811/
 │   ├── erdos811.pdf              # Compiled Paper I PDF (0 errors, 0 warnings, 0 overfull hboxes)
 │   ├── erdos811_general_theory.tex # Paper II: General Structural Theory (v2.0)
 │   ├── erdos811_general_theory.pdf # Compiled Paper II PDF (0 errors, 0 warnings, 0 overfull hboxes)
-│   └── VERIFY_BY_AI.md           # Claim-by-claim Tier A / Tier B audit ledger (v1.5 + v2.0)
+│   ├── erdos811_universal_laws_and_barriers.tex # Paper III: Universal Laws & Barriers (v2.5.0)
+│   ├── erdos811_universal_laws_and_barriers.pdf # Compiled Paper III PDF (32 pages, 0 errors/warnings/overfulls)
+│   └── VERIFY_BY_AI.md           # Claim-by-claim Tier A / Tier B audit ledger (Papers I, II & III)
 ├── lean/
 │   ├── lakefile.toml             # Lean 4.33.1 project config (Mathlib v4.33.1)
 │   ├── lean-toolchain            # leanprover/lean4:v4.33.1
@@ -310,6 +313,8 @@ pdflatex -interaction=nonstopmode erdos811.tex
 pdflatex -interaction=nonstopmode erdos811.tex
 pdflatex -interaction=nonstopmode erdos811_general_theory.tex
 pdflatex -interaction=nonstopmode erdos811_general_theory.tex
+pdflatex -interaction=nonstopmode erdos811_universal_laws_and_barriers.tex
+pdflatex -interaction=nonstopmode erdos811_universal_laws_and_barriers.tex
 ```
 
 ---

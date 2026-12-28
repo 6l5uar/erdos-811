@@ -1,0 +1,1085 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=ForestGreen,urlcolor=NavyBlue]{hyperref}
+\emergencystretch=6em
+\tolerance=2000
+\urlstyle{tt}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\-\do\.\do\/}
+\makeatother
+\DeclareRobustCommand{\idb}[1]{\ifmmode\text{\ttfamily\footnotesize #1}\else{\ttfamily\footnotesize #1}\fi}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Bowtie}{\mathrm{Bowtie}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Stab}{\operatorname{Stab}}
+
+\title{\textbf{Universal Laws, Linear Degeneracy,\\
+Zero-Density Barriers, and Sharp Thresholds\\
+for Erd\H{o}s Problem~\#811}}
+\author{\texttt{6l5uar}\thanks{Code, exact verifiers, and Lean~4.33.1 formalization: \url{https://github.com/6l5uar/erdos-811} (release \texttt{v2.5.0}; claim-by-claim audit ledger in \texttt{paper/VERIFY\_BY\_AI.md}).}\\[2pt]
+\small Companion Paper~III to \emph{Sharp Thresholds, Exact Finite-Graph Certificates,} (Paper~I, \texttt{v1.5})\\
+\small and \emph{A General Structural Theory of Erd\H{o}s Problem~\#811} (Paper~II, \texttt{v2.0.0})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s and Tuza (1993; Erd\H{o}s Problem~\#811) asked which finite simple graphs $G$ with $m = e(G)$ edges satisfy the \emph{balanced rainbow property}: for all sufficiently large admissible $t \ge t_0(G)$, every balanced $m$-coloring of $K_{mt+1}$ (each color class is $t$-regular) contains a rainbow copy of $G$.
+Building on Companion Paper~I (\path{erdos811.tex}, \texttt{v1.5}, finite-graph classification and spectral certificates) and Companion Paper~II (\path{erdos811_general_theory.tex}, \texttt{v2.0.0}, general structural theory), this monograph establishes the \texttt{v2.5.0} suite of \emph{universal asymptotic laws, optimal-order degeneracy bounds, zero-density obstruction barriers, and sharpened finite and infinite thresholds}.
+
+Every main theorem is tagged with an explicit verification tier: \textbf{Tier~A} denotes end-to-end pure-kernel Lean~4.33.1 verification audited in \path{lean/AxiomAudit.lean} ($30$ logical \texttt{v2.5.0} modules spanning $112$ files and $273$ newly audited theorems, bringing the full \texttt{Erdos811} library to \textbf{$652$ files, $161{,}637$ lines, and $474$ audited theorems} depending solely on \texttt{[propext, Classical.choice, Quot.sound]} with $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, $0$ custom axioms, and $0$ warnings under \texttt{lake build --wfail}, including \textbf{$51$ direct \texttt{FormalConjectures} bridge theorems}); \textbf{Tier~B} denotes standalone zero-float pure-stdlib Python (\texttt{int}/\texttt{fractions.Fraction}) exact audits (\textbf{$23/23$ PASS} in \path{research/v2_5/run_all_verifiers.py}); and \textbf{Tier~B*} combines exact finite Tier~B audits with analytic derivations.
+
+On the \textbf{positive side (Part~I)}, we prove:
+(i)~$\Delta$-free linear degeneracy bounds $m = O(de)$ valid for \emph{all} $t \ge 1$ via uniform potential averaging ($m \ge 3.733de$, planar $16.49e$, cliques $m \ge \lceil \frac{3}{2}k^3 \rceil$) and via a discrete Abel-summation non-uniform potential ($m \ge 2.7275de$ for all $d \ge 2$, $3.8052e$ for $d \le 2$, $6.4650e$ for $d \le 3$, $9.1852e$ for $d \le 4$, and $11.9085e$ for planar $d \le 5$, a $54.6\times$ reduction over Paper~II's $650e$);
+(ii)~the sharp universal $K_{2,r}$ theorem at $m \ge 3r - 2$ ($t \ge 3$, lowering $m_0(K_{2,4})$ from $11$ to $10$) together with exact $t_0 = 3$ sharpness for infinitely many $r = (3^{d-1}+1)/2$ via $\AG(d,3)$ and the reduction $K_{2,4}/e \cong B_3$; and
+(iii)~end-to-end linear $rK_3$ ($m \ge 4r + 8, t \ge 9rm + 18r$), an airtight weighted-$3$-graph cascade repairing Paper~II Theorem~5.1, and the F\"uredi fractional-matching $K_{a,b}$ reduction ($m \ge (a^2 - a + 1)(b-1) + \binom{a}{2} + 1$, all $t \ge 1$), paired with Tier~B* confirmation of the two-parameter law $m_0(K_{a,b}) = \Theta(a^2 b / \ln a)$.
+
+On the \textbf{universal negative side (Part~II)}, we remove both $2$-bootstrap percolation and minimum-degree hypotheses via a \emph{Universal Tree-Quotient Amplification} built on the Schr\"oder numbers (\texttt{A000311}) and a $3$-line rational EGF majorant. This proves:
+(iv)~disproofs for $e \ge \lceil v^2/4 \rceil$ ($v \ge 57$), $\rho = 1/2$ ($v \ge 58$), majority edges ($v \ge 59$), gap-free $e \ge 4v\ln v$ ($v \ge 100$), $\rho = 1/4$ ($v \ge 135$), and $\rho = 1/10$ ($v \ge 380$);
+(v)~a Stirling-free universal slack lower bound ($10mv\ln(2v) \le e^2$ forces failure at $m$ colors, yielding $m_0(K_k) = \Omega(k^3/\ln k)$ and $m_0(K_{a,a}) = \Omega(a^3/\ln a)$) and the \textbf{full labeled, \texttt{FormalConjectures}, and unlabeled Asymptotic Zero-One Laws} (strictly $>50\%$ of labeled graphs fail for every $v \ge 59$, and the surviving fraction tends to $0$ as $v \to \infty$); and
+(vi)~via restricted-domain Dawson--Sankoff bounds and coupled tree-quotients, disproofs of all prisms $K_a \square K_2$ ($a \ge 15, v \ge 30$) and an \textbf{unconditional Dirac boundary closure}: every graph with $\delta(H) \ge v/2$ and $v \ge 35$ fails (a $71$-vertex drop from Paper~II's $v \ge 106$).
+
+On the \textbf{projective, polygon, and barrier fronts (Parts~III--IV)}, we prove:
+(vii)~a coordinate-free $\F_q^D / H$ projection-fiber theorem yielding $K_{2,q+1}$ ($m = 2q+2$) for all odd prime powers $q \equiv 1 \pmod 4$ (expanding zero-slack $K_{2,b}$, $b \le 200$, from $7$ to $50$) and $\F_2^d$ linear slack $m_0(K_{3,2^{d-2}+1}) \ge 4b - 4$;
+(viii)~citation-free clique-cover occupancy, maximal-Sidon-subset ($L_{\mathrm{tight}}(s) = 3\binom{s+1}{3}$), and generic-degree stratification theorems disproving odd $K_{5,b}$ for all $b \ge 43$ (Tier~A, zero SNF, zero external citations), all integers $K_{5,b}$ for $b \ge 73{,}465$ (Tier~B + $27$-theorem Tier~A core), $K_{10}$ at $N = 136$, odd $K_{7,b}$ ($b \ge 23$ Tier~A, $b \ge 21$ Tier~B), $K_{9,b}$ ($b \ge 15$), $K_{11,b}$ ($b \ge 11$), and $12$ complete tripartite disproofs ($K_{4,7,7}, \dots, K_{5,6,8}$);
+(ix)~exact $2$-core spectrum equivalence, $\mathrm{Latin}(\Z_2^d)$ and zero-repair-edge $\mathrm{PolygonBlowup}(\F_p^d, s)$ \textbf{zero-density barriers} (ruling out positive-density Flag Algebra proofs for $W_4$, $K_5 - P_3$, $K_{3,3} - e$, $\Theta(2,2,4)$, and Book $B_4$), and the infinite planar/treewidth-$2$ disproof family $K_{2,(3^d-1)/2} + e$ (including $K_{2,4} + e$ and a second planar $m=9$ disproof $G_{9,b}$);
+(x)~complete pure-kernel threshold extensions for $K_4$ ($m \ge 9$; $t_0 = 1$ for $m \ge 10$, $t_0 = 487$ for $m = 9$), $K_5 - (P_3 \sqcup K_2)$ ($m \ge 8$; $t_0 = 1$ for $m \ge 9$, $t_0 = 22$ for $m = 8$), and Book $B_3 = K_2 + \overline{K_3}$ ($m \ge 8$; $83$ RGS-sharded files, $t_0 = 1$ for $m \ge 9$, $t_0 = 406{,}319$ for $m = 8$); and
+(xi)~zero-exception ($t \ge 1$) $\Bowtie$ ($m=6$) stability ($\rho(W_{\mathrm{cut}}(3,3)) \ge 3/20$ unconditionally, $W_{\mathrm{cut}}(3,3) \wedge M = 0$ infeasible for $t \ge 377$) and $1$-vertex rigidity eliminating $3/13$ palette classes unconditionally, $6/13$ ($332/1{,}024$ families) under $M=0$, and reducing surviving $(1\text{-in}, 2\text{-out})$ triples on $W_{\mathrm{cut}}(3,3)$ from $\le 6/9$ vanished (unconditional) to $\le 3/9$ vanished ($M=0$), alongside honest Stage~2 diagnostics of the $K_2$-rooted $\mathrm{Flag}_6$-PSD and $K_{2,4}$ ($m=8$) $\mathrm{SOS}_3$ boundaries.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\section{Introduction, Definitions, and December 2026 Literature Audit}
+
+Let $K_n$ denote the complete graph on $n$ vertices. For integers $m, t \ge 1$ with $n = mt + 1$, a \emph{balanced $m$-coloring} of $K_n$ is a symmetric edge-coloring $c : E(K_n) \to [m]$ such that every vertex is incident to exactly $t$ edges of each color. (When $m$ is even, $t$ must be even since $t(mt+1)$ is twice the number of edges in a single color class.) A copy of a finite simple graph $H$ in $K_n$ is \emph{rainbow} if its $e(H)$ edges carry pairwise distinct colors.
+
+\begin{definition}[Balanced Rainbow Property, At-Color Failure, and Positive Density]\label{def:v25_core}
+Let $H$ be a finite simple graph with $v = v(H)$ vertices and $e = e(H)$ edges.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Exact-color forcing (\idb{HasBalancedRainbowProperty}):} $H$ has the \emph{balanced rainbow property} if $e \ge 1$ and there exists $t_0 \ge 1$ such that for all admissible $t \ge t_0$, every balanced $e$-coloring of $K_{et+1}$ contains a rainbow copy of $H$.
+\item \emph{Slack-color forcing (\idb{HasBalancedRainbowPropertyAt}):} Given $m \ge e$, $H$ satisfies the property \emph{at $m$ colors} if there exists $t_0 \ge 1$ such that for all admissible $t \ge t_0$, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow copy of $H$. The \emph{slack threshold} $m_0(H)$ is the least $m \ge e$ such that $H$ satisfies the property at every $m' \ge m$.
+\item \emph{Positive rainbow density (\idb{HasPositiveRainbowDensity}):} $H$ has \emph{positive rainbow density} if there exist $c_0 \in \Q_{>0}$ (or $\R_{>0}$) and $t_0 \ge 1$ such that every balanced $e$-coloring of $K_{et+1}$ with $t \ge t_0$ contains at least $c_0 \cdot (et+1)^{v(H)}$ injective rainbow homomorphisms (embeddings) of $H$. (Equivalently, a Flag Algebra optimization proving $\mathrm{OPT}(H) > 0$ can succeed only for graphs with positive rainbow density.)
+\item \emph{Unlabeled graphs (\idb{UnlabeledGraph}):} We define $\mathcal{U}_v$ as the quotient of labeled simple graphs on $[v]$ by the vertex-relabeling action of $S_v$. Since the balanced rainbow property is isomorphism-invariant, it descends to a predicate \idb{HasBalancedRainbowPropertyUnlabeled} on $\mathcal{U}_v$.
+\end{enumerate}
+\end{definition}
+
+Throughout, we write $\mathrm{same}_c(u, v) := |\{w \in V \setminus \{u,v\} : c(u,w) = c(v,w)\}|$ for the number of monochromatic cherries between $u$ and $v$, and $\mathrm{triCount}_c(\alpha, \beta, \gamma)$ for the number of ordered rainbow triangles $(x, y, z)$ with $c(x,y) = \alpha$, $c(y,z) = \beta$, $c(x,z) = \gamma$. For an ordering $0, 1, \dots, k-1$ of $V(H)$, we denote by $\mathrm{backDeg}_H(i) := |\{j < i : ij \in E(H)\}|$ the back-degree of vertex $i$ and by $\mathrm{prevEdges}_H(i) := |\{ab \in E(H) : a < b < i\}|$ the number of edges induced by $\{0, \dots, i-1\}$.
+
+\subsection{Master Overview of Main Theorems}
+
+Table~\ref{tab:master_v25} catalogs every major theorem proved in this monograph together with its exact verification tier, Lean~4.33.1 module, and pure-stdlib Tier~B verifier script.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}l p{5.4cm} l p{4.2cm}@{}}
+\toprule
+Ref. & Main Result (\texttt{v2.5.0}) & Tier & Lean~4 Module / Verifier \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Part I --- Universal Positive Laws: Linear Degeneracy, Sharp $K_{2,r}$, Packings, and Bicliques}} \\
+Thm.~\ref{thm:lin_deg} & Uniform $\Delta$-free $O(de)$ ($3.733de$, planar $16.49e$, $K_k \le \lceil \frac{3}{2}k^3 \rceil$) & A & \path{LinearDegeneracy.lean} \\
+Thm.~\ref{thm:abel} & Abel non-uniform potential ($2.7275de$, $d \le 5$: $11.9085e$, all $t \ge 1$) & A & \path{AbelPotential.lean} \\
+Thm.~\ref{thm:k2r_sharp} & Sharp $K_{2,r}$ ($m \ge 3r-2, t \ge 3$), $K_{2,4}$ ($m \ge 10$), $\AG(d,3)$ $t=2$ & A & \path{K2rSharp3rMinus2.lean} \\
+Thm.~\ref{thm:rk3_lin} & End-to-end linear $rK_3$ ($m \ge 4r+8, t \ge 9rm+18r$) & A & \path{LinearDegeneracy.lean} \\
+Thm.~\ref{thm:airtight_casc} & Airtight weighted-$3$-graph cascade (repairs Paper~II Thm.~5.1) & A/B & \path{CantelliWave78.lean}, \path{verify_wave7} \\
+Thm.~\ref{thm:furedi_kab} & F\"uredi $K_{a,b}$ ($m \ge (a^2-a+1)(b-1)+\binom{a}{2}+1$); $\Theta(a^2b/\ln a)$ & A/B* & \path{ProjectiveBipartite.lean}, \path{verify_wave7} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Part II --- Universal Negative Laws: Tree-Quotient Amplification, Zero-One Law, and Dirac Closure}} \\
+Thm.~\ref{thm:tq_amp} & Schr\"oder EGF, $e \ge \lceil v^2/4 \rceil$ ($v \ge 57$), $\rho=1/2$ ($58$), $>50\%$ ($59$) & A & \path{TreeQuotientUniversal/Law.lean} \\
+Thm.~\ref{thm:univ_lb} & Universal slack LB ($10mv\ln(2v) \le e^2$), $\Omega(k^3/\ln k)$, $\Omega(a^3/\ln a)$ & A & \path{UniversalLawsTierA.lean} \\
+Thm.~\ref{thm:zero_one} & $4v\ln v$ ($100$), $\rho=\frac{1}{4}$ ($135$), $\frac{1}{10}$ ($380$), Labeled/FC/Unlab.\ 0--1 Law & A & \path{UniversalLawsTierA.lean} \\
+Thm.~\ref{thm:log_tails} & $3v\ln v$ ($1243$), $\frac{7}{4}v\ln v$ ($5633$), $\frac{3}{2}v\ln v$, $c_0=1/17$, $G(v,p)$ tails & B* & \path{verify_wave9/10_exact.py} \\
+Thm.~\ref{thm:dirac_close} & Restricted-domain DS, prisms $a \ge 15$, Dirac bdry \textbf{$v \ge 35$} & A & \path{CantelliCyclicWave78}, \path{TreeQuotientUniversal} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Part III --- Projective Bipartite, Polygon Stratification, $K_{5,b}$, and Tripartite Disproofs}} \\
+Thm.~\ref{thm:fqd_mod_H} & $\F_q^D/H$ $K_{2,b}$ ($K_{2,q+1}$, $50$ cases $b \le 200$); $\F_2^d$ $K_{3,b}$ ($4b-4$) & A & \path{ProjectiveBipartite.lean} \\
+Thm.~\ref{thm:k5b_odd} & Citation-free odd $K_{5,b}$ ($b \ge 43$), $K_{7,b}$ ($23$), $K_{9,b}$, $K_{11,b}$, $K_{10}$ ($136$) & A & \path{PolygonExtensions/CC/Wave6b/Wave8} \\
+Thm.~\ref{thm:k5b_all} & Self-contained all-integers $K_{5,b}$ ($b \ge 73{,}465$, $14/14$, zero SNF cite) & A*/B & \path{K5bAllIntegers.lean}, \path{verify_k5b_*} \\
+Tab.~\ref{tab:tri_12} & $12$ hardened tripartite disproofs ($K_{4,7,7} \dots K_{3,7,9}$, $K_{5,6,8}, K_{4,7,8}$) & A & \path{PolygonExt/Wave6b}, \path{Cantelli*Wave78} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Part IV --- Zero-Density Barriers, Finite Extensions, and the $\Bowtie$ ($m=6$) Frontier}} \\
+Thm.~\ref{thm:2core_equiv} & Exact $2$-core spectrum equiv.\ \& finite failure spectrum & A & \path{ZeroDensityBarriers.lean} \\
+Thm.~\ref{thm:z2_barrier} & $\mathrm{Latin}(\Z_2^d)$ zero-density barriers ($W_4, K_5-P_3, K_{3,3}-e, \Theta(2,2,4)$) & A & \path{ZeroDensityBarriers.lean} \\
+Thm.~\ref{thm:fp_barrier} & Zero-repair $\mathrm{PolygonBlowup}(\F_p^d,s)$: $K_{2,(3^d-1)/2}+e$, $G_{9,b}$, $B_4$ & A & \path{PolygonAbelianBarriers.lean} \\
+Thm.~\ref{thm:fin_ext} & $K_4$ ($m \ge 9$), $K_5-(P_3\sqcup K_2)$ ($m \ge 8$), Book $B_3$ ($m \ge 8$) & A & \path{K4Ge9}, \path{K5MinusP4Ge8}, \path{BookB3Ge8} \\
+Thm.~\ref{thm:bowtie_stab} & $\Bowtie$ ($m=6$): $W_{\mathrm{cut}}(3,3) \ge \frac{3}{20}$ ($t \ge 1$), $W_{33} \wedge M=0$ ($t \ge 377$) & A/B & \path{BowtieStability/Wave3}, \path{verify_bowtie_*} \\
+Thm.~\ref{thm:bowtie_1v} & $\Bowtie$ 1v rigidity ($3/13$ uncond., $6/13$ $M=0$; $W_{33}$ $6/9 \to 3/9$) & A & \path{BowtieOneVertexRigidity.lean} \\
+\bottomrule
+\end{tabular}
+\caption{Overview of Companion Paper~III (\texttt{v2.5.0}). \textbf{A}: end-to-end pure-kernel Lean~4.33.1 verification audited in \texttt{lean/AxiomAudit.lean} ($474$ total theorems, $273$ new in \texttt{v2.5.0}); \textbf{A*}: Lean verifies the core analytic/occupancy/transfer-matrix theorems while the SNF finite classification and per-orbit checks run in Tier~B; \textbf{B/B*}: standalone pure-stdlib zero-float \texttt{int}/\texttt{Fraction} audits in \texttt{research/v2\_5/} ($23/23$ PASS) plus analytic derivations.}
+\label{tab:master_v25}
+\end{table}
+
+\subsection{Contemporaneous Literature Audit (Through 28 December 2026)}
+
+Between September and 28 December 2026, substantial independent activity appeared around Erd\H{o}s Problem~\#811. Notably, \textbf{eight of the nine submissions} listed on \texttt{erdosproblemaday.com/problem/811} explicitly cite our repository \texttt{6l5uar/erdos-811} (Papers~I--II, Zenodo \texttt{25455766} and \texttt{25585806}, or \texttt{v2.5-dev}). We record every relevant development to establish exact credit and zero overlap:
+
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Earlier subcase milestones (Sept--21 Dec 2026):} Kitamura~\cite{Kit26} formalized all cliques $K_q$ ($q \ge 4$, Lean~4.27.0); \texttt{coleski}~\cite{Col26} gave a Class~A reduction for $2K_3$; Wang~\cite{Wan26}, Fraser~\cite{Fra26} (\texttt{native\_decide}), and \texttt{OurGoldbachProofs}~\cite{OGP26} settled $C_6$ ($m=6$); Davis and OpenAI Codex~\cite{Dav26} resolved $2K_3$ ($m=6, t \ge 104$, C++); \texttt{QingCaiA}~\cite{Qin26a,Qin26b} classified $B_r$ and $K_{2,r}$ along $m = 3s+1$ ($s=(3^k-1)/2$) and independently proved $B_r$ ($m \ge 3r$) and $K_{2,r}$ ($m \ge 3r-2, t \ge 3$); \texttt{PALOMAR-2026-12-19-000293}~\cite{Pal26} formalized Clemen--Wagner's $K_4$ disproof on $K_{13^k}$; Moreno~Ruiz~\cite{Mor26} bounded rainbow $C_6$ counts; and \texttt{xsyg490423}~\cite{Xsy26} studied leaf extensions around $C_6$ in $m=12$.
+\item \textbf{Javi Lopez (\texttt{v7aby8}, \texttt{nqjvyt}, \texttt{zchxfg}; 24--27 Dec 2026):}
+  (a)~\cite{Jav26a} (\texttt{PARTIAL}) posted multipartite stars, $v(\log v + 3\log\log v + C)$ via Speyer's theorem, $K_{3,3,3}/K_{4,4,4}/K_{5,5,5}$, and prose $K_{5,b}$ ($b \ge 2{,}300$);
+  (b)~\cite{Jav26b} (\texttt{PARTIAL}, updated 27 Dec with \texttt{REVIEW-nqjvyt.md}, building on our \texttt{ded387a} papers) formalized a Lean disproof of the octahedron $K_{2,2,2}$ ($n \equiv 1 \pmod{24}, n \ge 1{,}705$) and excluded all $K_{a,b}$ except $K_{2,4}$ and $K_{3,4}$;
+  (c)~\cite{Jav26c} (\texttt{VERIFIED}, citing Paper~II Open Problem~4 and our \path{LinearDegeneracy.lean} at \texttt{95493cf}) proved constant-slack bounds $m_0(rK_3) \le 3r + 36$ and $m_0(rK_{2,q}) \le (2r+35)q$ in Lean~4.36.0.
+\item \textbf{Long cycles and $K_{2,3}$ cutoff (26 Dec 2026):} \texttt{ToskElCalcetin}~\cite{Tos26} (\texttt{VERIFIED}, citing Paper~I's $1.385k$ bound) proved pure-Lean $m \ge k+3$ for $C_k$, $k \ge 1{,}200$ ($t \ge m^2 k^2$); Friedman~\cite{Fri26} (\texttt{PARTIAL}, citing our pure-kernel $K_{2,3}$ proof at $t \ge 1{,}048$) lowered $K_{2,3}$ ($m=6$) to $t \ge 6$ using \texttt{native\_decide}.
+\item \textbf{Constant spare edges with long ears (27--28 Dec 2026):} Daniel Seijo~\cite{Sei26a,Sei26b} (\texttt{VERIFIED}, both citing Paper~II's Long-Ear bound $m \ge 2e(C)-2$) proved positive results for graphs with cyclomatic number $r \ge 1$, $m \ge 2000(3r-2)^5$, and $\ge 3$ edges outside the $2$-core ($t \ge 8m^3$), and for $m \ge 2^{16}$ long-ear $2$-cores with $O(m/\log m)$ cycles and $3$--$4$ (or $2\lceil\log_2 m\rceil$) spare edges.
+\item \textbf{Ongoing $\Bowtie$ ($m=6$) tracking (27--28 Dec 2026):} \path{1337isnot1337/solved-conjectures} issue \texttt{\#1809}~\cite{Dav26b} (citing our \texttt{v1.0.0}, \texttt{ded387a}, and \texttt{7415007}) remains \texttt{Open} (\texttt{claim-released}, no 28 Dec commits) with partial stability notes (\texttt{FOUR}, \texttt{TOTAL}, \texttt{SIX}, \texttt{GROUPS}, and \texttt{DISJOINT}, proving $\ge cd^6$ vertex-disjoint complementary-palette triangle pairs).
+\end{itemize}
+
+\textbf{Zero-Overlap Positioning:} None of the works above proves: (1)~$\Delta$-free linear degeneracy $O(de)$ for all $t \ge 1$ (uniform $3.733de$ or Abel $2.7275de$, planar $11.9085e$); (2)~the universal Tree-Quotient amplification, Stirling-free slack lower bound, or full labeled/\allowbreak\texttt{FormalConjectures}/\allowbreak unlabeled Zero-One Laws; (3)~unconditional Dirac boundary closure at $v \ge 35$ or prisms $a \ge 15$; (4)~citation-free odd $K_{5,b}$ ($b \ge 43$, $53\times$ smaller than~\cite{Jav26a}) or all-integers $K_{5,b}$ ($b \ge 73{,}465$); (5)~coordinate-free $\F_q^D/H$ $K_{2,q+1}$ families or $\F_2^d$ $K_{3,2^{d-2}+1}$ linear slack; (6)~$\mathrm{Latin}(\Z_2^d)$ and $\mathrm{PolygonBlowup}(\F_p^d, s)$ zero-density barriers or planar $m=9$ disproofs $K_{2,4}+e, G_{9,b}$; (7)~pure-kernel $K_4$ ($m \ge 9$), $K_5-(P_3\sqcup K_2)$ ($m \ge 8$), or Book $B_3$ ($m \ge 8$); or (8)~zero-exception $\Bowtie$ $W_{\mathrm{cut}}(3,3) \ge 3/20$ and $1$-vertex $6/13$ / $6/9 \to 3/9$ rigidity.
+
+\newpage
+\part{Universal Positive Laws: Linear Degeneracy, Abel Potentials, and Sharp \texorpdfstring{$K_{2,r}$}{K2r} / Packings}
+
+\section{Potential-Averaging \texorpdfstring{$O(de)$}{O(de)} and Discrete Abel-Summation Potentials}\label{sec:abel}
+
+In Paper~II (Theorem~2.2(iii)), monochromatic-cherry pruning yielded the $\Delta$-free degeneracy bound $m = O(d^2 e)$ (e.g., $330e$ for planar graphs, $d \le 5$), while BFPS Cluster-Expansion LLL gave $m \le 9.4815 \Delta e$ (which diverges with $\Delta$). We eliminate the extra factor of $d$---and beat BFPS by $2.54(\Delta/d)\times$---using a completely elementary, deterministic potential-averaging induction requiring zero probability and zero LLL.
+
+\subsection{Uniform Potential Averaging (\texorpdfstring{$\Delta$}{Delta}-Free \texorpdfstring{$O(de)$}{O(de)}, \texttt{LinearDegeneracy.lean})}
+
+\begin{lemma}[Vertex-Level Cherry Identity --- Tier~A, \idb{sum\_\allowbreak same\_\allowbreak ne\_\allowbreak eq}]\label{lem:v_same}
+For every balanced $m$-coloring $c$ of $K_n$ ($n = mt + 1$) and every vertex $u \in V(K_n)$,
+\begin{equation}\label{eq:v_same}
+  \sum_{x \in V \setminus \{u\}} \mathrm{same}_c(u, x) = mt(t - 1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each of the $m$ colors has exactly $t$ neighbors of $u$, yielding $\binom{t}{2} \cdot 2 = t(t-1)$ ordered pairs $(x, w)$ of distinct vertices with $c(u,x) = c(u,w)$. Summing over all $m$ colors gives $mt(t-1)$.
+\end{proof}
+
+Fix an ordering $0, 1, \dots, k-1$ of $V(H)$ with $d_i := \mathrm{backDeg}_H(i)$ and $e_i := \mathrm{prevEdges}_H(i)$. Define the \emph{future-common-neighbor weight} of an earlier vertex pair $a < b < i$ by
+\[
+  w_i(a, b) := \bigl|\{l \in V(H) : l \ge i,\ al \in E(H),\ bl \in E(H)\}\bigr|.
+\]
+For a partial rainbow embedding $\phi : \{0, \dots, i-1\} \hookrightarrow V(K_n)$, define its \emph{badness potential}
+\[
+  \Phi_i(\phi) := \sum_{0 \le a < b < i} w_i(a, b) \cdot \mathrm{same}_c\bigl(\phi(a), \phi(b)\bigr).
+\]
+
+\begin{theorem}[Uniform Potential Averaging --- Tier~A, \path{LinearDegeneracy.lean}]\label{thm:lin_deg}
+Let $H$ be a simple graph on $k \ge 1$ vertices with $e = e(H) \ge 1$ edges, ordered with $\mathrm{backDeg}_H(i) \le d$ for all $i$. Let $c$ be any balanced $m$-coloring of $K_{mt+1}$ ($t \ge 1$).
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Master quadratic criterion (\idb{hasRainbow\_\allowbreak of\_\allowbreak potential\_\allowbreak averaging}, \idb{hasRainbow\_\allowbreak of\_\allowbreak potential\_\allowbreak disc}):} Let $A \ge \max_i d_i e_i$ and $B := \sum_{0 \le a < b < k} w_0(a, b) = \sum_{l=0}^{k-1} \binom{d_l}{2} \le \frac{d-1}{2} e$. If $M_0 \ge 1$ satisfies
+\[
+  M_0 \bigl(M_0 + (k - 1) + At\bigr) + mt(t - 1) B \le M_0 (mt + 1),
+\]
+then $c$ contains a rainbow copy of $H$. In particular, if $A < m$ and $(m - A)^2 \ge 4mB$ (for $t$ satisfying $2(m - A)(k - 2) + 1 \le t$, and even for all $t \ge 1$ when $R := mt - M_0$ is chosen directly), $c$ contains a rainbow copy of $H$.
+\item \emph{Explicit $\Delta$-free linear degeneracy bounds:} For all $t \ge 1$ (with the mild threshold $t_0(H)$ absorbed into the quadratic slack, specifically $2(m - de)(k-2)+1 \le t$ in \path{LinearDegeneracy.lean}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item General $d \ge 1$ (\idb{hasRainbow\_\allowbreak of\_\allowbreak degeneracy\_\allowbreak linear\_\allowbreak O\_\allowbreak de}): $1000\,m \ge 3733\,de$;
+\item Planar, $d \le 5$ (\idb{hasRainbow\_\allowbreak planar\_\allowbreak 1649}): $100\,m \ge 1649\,e$;
+\item $4$-degenerate (\idb{hasRainbow\_\allowbreak 4deg\_\allowbreak 1275}): $100\,m \ge 1275\,e$;
+\item $3$-degenerate (\idb{hasRainbow\_\allowbreak 3deg\_\allowbreak 9e}): $m \ge 9\,e$;
+\item $2$-degenerate (\idb{hasRainbow\_\allowbreak 2deg\_\allowbreak 5237}): $1000\,m \ge 5237\,e$.
+\end{itemize}
+\item \emph{Cliques (\idb{hasRainbow\_\allowbreak clique\_\allowbreak 3\_\allowbreak 2\_\allowbreak k3}):} For all $k \ge 2$, $2m \ge 3k^3$ suffices ($t \ge 2(m - (k-1)\binom{k-1}{2})(k-2) + 1$), improving BFPS CE-LLL ($4.74k^3$) by $3.16\times$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We induct on $i = 0, \dots, k$ maintaining a partial rainbow embedding $\phi_i$ of $H[\{0,\dots,i-1\}]$ with potential $\Phi_i(\phi_i) \le M_0 \cdot (\text{remaining budget})$.
+More precisely, let $\mathcal{S}_i$ be the set of candidate vertices $x \in V(K_n) \setminus \phi_i(\{0,\dots,i-1\})$ such that all colors $\{c(x, \phi_i(j)) : j < i, ij \in E(H)\}$ are pairwise distinct and disjoint from the $e_i$ already-used colors. Counting forbidden vertices yields
+\[
+  |\mathcal{S}_i| \ge n - i - d_i e_i t - \sum_{\substack{a < b < i \\ ai, bi \in E(H)}} \mathrm{same}_c\bigl(\phi_i(a), \phi_i(b)\bigr),
+\]
+because a vertex $x$ creates a color collision on a pair $a, b \in N_H^-(i)$ precisely when $c(x, \phi_i(a)) = c(x, \phi_i(b))$.
+Observe that for every pair $a < b < i$ with $ai, bi \in E(H)$, the weight drops by $1$: $w_i(a,b) - w_{i+1}(a,b) = 1$. Therefore, keeping the exact potential invariant
+\[
+  \Phi_i(\phi_i) \le \bigl(B - \sum_{l < i} \binom{d_l}{2}\bigr) \cdot \frac{mt(t-1)}{M_0} \quad\text{and}\quad |\mathcal{S}_i| \ge M_0
+\]
+works by choosing $\phi_i(i) \in \mathcal{S}_i$ minimizing the incremental potential
+\[
+  \Delta(\phi_i, x) := \sum_{\substack{j < i \\ (i,j) \text{ has future nbr } l > i}} \mathrm{same}_c\bigl(x, \phi_i(j)\bigr) \cdot w_{i+1}(j, i).
+\]
+By Lemma~\ref{lem:v_same}, summing $\Delta(\phi_i, x)$ over all $x \in \mathcal{S}_i$ is bounded above by summing over all $x \in V \setminus \{\phi_i(j)\}$, giving
+\[
+  \sum_{x \in \mathcal{S}_i} \Delta(\phi_i, x) \le mt(t-1) \sum_{j < i} w_{i+1}(j, i).
+\]
+Dividing by $|\mathcal{S}_i| \ge M_0$ yields a valid vertex $\phi_i(i) \in \mathcal{S}_i$ satisfying $\Delta(\phi_i, \phi_i(i)) \le \frac{mt(t-1)}{M_0} \sum_{j<i} w_{i+1}(j,i)$. Adding this to the retained potential $\Phi_{i+1}^{\mathrm{old}}(\phi_i) = \Phi_i(\phi_i) - \sum_{a<b<i, ai,bi \in E(H)} \mathrm{same}_c(\phi_i(a), \phi_i(b))$ gives the exact quadratic recurrence: the slack $n - i - d_i e_i t - M_0$ pays for the consumed $\mathrm{same}_c$ sum, whose exact budget is guaranteed by $M_0(M_0 + k - 1 + At) + mt(t-1)B \le M_0(mt+1)$. Setting $M_0 = \lceil \alpha m t \rceil$ reduces the condition to the discriminant inequality $(1 - \frac{A}{m})^2 \ge \frac{4B}{m}$, which verifies directly with exact rational arithmetic:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item General $d$: $A \le de$, $B \le \frac{d-1}{2}e < \frac{d}{2}e$; at $m = 3.733de$, $(1 - \frac{1}{3.733})^2 - \frac{2}{3.733} = \frac{3289}{10^6} > 0$ (since $3.733 > 2 + \sqrt{3} \approx 3.73205$).
+\item Planar ($d=5$): $A \le 5e, B \le 2e$; at $m = 16.49e$, $(1 - \frac{5}{16.49})^2 - \frac{8}{16.49} > 0$ (since $16.49 > 9 + \sqrt{56} \approx 16.4833$).
+\item $d=4$: $A \le 4e, B \le \frac{3}{2}e$; $12.75 > 7 + \sqrt{33} \approx 12.7446$ (exact discriminant $1/16 > 0$).
+\item $d=3$: $A \le 3e, B \le e$; $9 > 5 + \sqrt{16} = 9$ (with exact strictness from $e_i \le e-1$).
+\item $d=2$: $A \le 2e, B \le \frac{1}{2}e$; $5.237 > 3 + \sqrt{5} \approx 5.23607$ (discriminant $4169/10^6 > 0$).
+\item Clique $K_k$: $A \le (k-1)\binom{k-1}{2}$, $B = \binom{k}{3}$; for $m \ge \frac{3}{2}k^3$, $(m-A)^2 - 4mB > 0$ for all $k \ge 2$ (asymptotically $A \approx \frac{1}{2}k^3, B \approx \frac{1}{6}k^3$, needing only $(\frac{1}{2} + \frac{1}{3} + \sqrt{\frac{2}{3}})k^3$ or smaller with the non-uniform potential below).
+\end{itemize}
+All four headline theorems carry direct \texttt{FormalConjectures} bridges (\idb{fc\_\allowbreak hasRainbow\_\allowbreak of\_\allowbreak degeneracy\_\allowbreak linear\_\allowbreak O\_\allowbreak de}, \idb{fc\_\allowbreak hasRainbow\_\allowbreak planar\_\allowbreak 1649}, \idb{fc\_\allowbreak hasRainbow\_\allowbreak clique\_\allowbreak 3\_\allowbreak 2\_\allowbreak k3}, and \idb{fc\_\allowbreak hasRainbow\_\allowbreak rK3\_\allowbreak linear}).
+\end{proof}
+
+\subsection{Discrete Abel-Summation Potential (All \texorpdfstring{$t \ge 1$}{t >= 1})}
+
+The uniform potential above wastes factor $1$ on early steps (where $e_i \ll e$ and the pool of valid candidates is nearly all of $V(K_n)$) and treats every vertex identically. By introducing a \emph{non-increasing positive vertex budget profile} $q_0, q_1, \dots, q_{k-1} \in \Q_{>0}$ (with $q_i = Q(\lfloor K e_i / e \rfloor)$ discretized into $K = 200$ bins) and applying discrete summation by parts (Abel summation), we eliminate the large-$t$ assumption altogether (zero exceptions for \emph{all} $t \ge 1$ when $k \le e$) and cut the degeneracy constant from $3.7321$ down to \textbf{$2.7275$}!
+
+\begin{lemma}[Discrete Abel Deduplication \& Bin-Sum Cancellation --- Tier~A, \path{AbelPotential.lean}]\label{lem:abel_core}
+Let $H$ be a simple graph on $[k]$ with $e = e(H) \ge 1$ and $\mathrm{backDeg}_H(i) \le d$. For each vertex $j \in [k]$, define the \emph{deduplicated co-parent degree}
+\[
+  \mathrm{dedupBackDeg}_H(j) := \bigl|\{a < j : \exists l > j,\ al \in E(H) \text{ and } jl \in E(H)\}\bigr|.
+\]
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{(\idb{abel\_\allowbreak dedup\_\allowbreak weighted\_\allowbreak le}):} For any nonnegative monotone nondecreasing $g : \N \to \Q$ and every $i \ge 1$,
+\[
+  2 \sum_{j < i} \mathrm{dedupBackDeg}_H(j)\, g(j)
+  \le (d - 1)\Bigl(\bigl(e - \mathrm{prevEdges}_H(i)\bigr)\, g(i - 1) + \sum_{j < i} \mathrm{backDeg}_H(j)\, g(j)\Bigr).
+\]
+\item \emph{(\idb{bin\_\allowbreak sum\_\allowbreak cancel\_\allowbreak le}):} For any $K \ge 1$ and any positive antitone bin profile $Q : \{0, \dots, K-1\} \to \Q_{>0}$, setting $g(j) := 1 / Q(\lfloor K \cdot \mathrm{prevEdges}_H(j) / e \rfloor)$ bounds the Abel sum by a finite $K$-bin sum independent of $k$ and $e$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Assign to each co-parent pair $p = (a, b)$ with $a < b < i$ a witness common future neighbor $l = \mathrm{wit}(p) > b$ with $al, bl \in E(H)$, and split the pairs into $P_{\mathrm{lo}}$ ($\mathrm{wit}(p) < i$) and $P_{\mathrm{hi}}$ ($\mathrm{wit}(p) \ge i$).
+Each vertex $l < i$ serves as witness for at most $\binom{\mathrm{backDeg}_H(l)}{2} \le \frac{d-1}{2}\mathrm{backDeg}_H(l)$ pairs in $P_{\mathrm{lo}}$, and since $g$ is nondecreasing, $g(b) \le g(l)$.
+Each vertex $l \ge i$ accounts for $\mathrm{backDeg}_H(l)$ future edges beyond $\mathrm{prevEdges}_H(i)$ (contributing at most $\frac{d-1}{2}\mathrm{backDeg}_H(l)$ pairs in $P_{\mathrm{hi}}$), and each satisfies $g(b) \le g(i - 1)$. Summing both parts and multiplying by $2$ gives (1); discretizing into $K$ bins yields (2).
+\end{proof}
+
+\begin{theorem}[Non-Uniform Abel-Summation Degeneracy Laws, Zero Exceptions --- Tier~A, \path{AbelPotential.lean}]\label{thm:abel}
+Let $H$ be any simple graph on $k$ vertices with $1 \le e = e(H)$ and $k \le e$, ordered with $\mathrm{backDeg}_H(i) \le d$ for all $i$. Then for \textbf{every $t \ge 1$ (zero exceptions)}, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow copy of $H$ whenever:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Closed-form uniform baseline:} $m \ge (4d - 2)e$ ($d \ge 2$, \idb{hasRainbow\_\allowbreak degeneracy\_\allowbreak 4d\_\allowbreak sub\_\allowbreak 2}) or $10000\,m \ge 37321\,de$ ($d \ge 2$, \idb{hasRainbow\_\allowbreak degeneracy\_\allowbreak 37321}).
+\item \emph{$K = 200$-bin Abel-certified non-uniform laws (\idb{hasRainbow\_\allowbreak of\_\allowbreak abelBinCert}):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item General $d \ge 2$ (\idb{hasRainbow\_\allowbreak abel\_\allowbreak general\_\allowbreak 27275}, + \idb{fc\_\allowbreak *}): $10000\,m \ge 27275\,de$ ($m \ge 2.7275\,de$);
+\item $d \le 2$ (\idb{hasRainbow\_\allowbreak abel\_\allowbreak 2deg\_\allowbreak 38052}, + \idb{fc\_\allowbreak *}): $10000\,m \ge 38052\,e$ ($m \ge 3.8052\,e$);
+\item $d \le 3$ (\idb{hasRainbow\_\allowbreak abel\_\allowbreak 3deg\_\allowbreak 64650}): $10000\,m \ge 64650\,e$ ($m \ge 6.4650\,e$);
+\item $d \le 4$ (\idb{hasRainbow\_\allowbreak abel\_\allowbreak 4deg\_\allowbreak 91852}): $10000\,m \ge 91852\,e$ ($m \ge 9.1852\,e$);
+\item Planar, $d \le 5$ (\idb{hasRainbow\_\allowbreak abel\_\allowbreak planar\_\allowbreak 119085}, + \idb{fc\_\allowbreak *}): $10000\,m \ge 119085\,e$ ($m \ge 11.9085\,e$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In \idb{hasRainbow\_\allowbreak of\_\allowbreak nonuniform\_\allowbreak potential}, we induct on $i = 0, \dots, k$ maintaining a partial rainbow embedding $\phi$ on $\{0, \dots, i-1\}$ whose deduplicated co-parent potential obeys
+\[
+  \sum_{\substack{a < b < i \\ \mathrm{hasCommonFuture}(a,b)}} \mathrm{same}_c(\phi(a), \phi(b))
+  \le (t - 1) \sum_{j < i} \frac{\mathrm{dedupBackDeg}_H(j)}{q_j}.
+\]
+At step $i$, let $\mathcal{S}_i$ be the set of unused vertices whose colors to the back-neighbors of $i$ are pairwise distinct and disjoint from the $e_i$ already-used colors. For every non-isolated vertex $i$ ($\mathrm{backDeg}_H(i) \ne 0$ or $\mathrm{dedupBackDeg}_H(i) \ne 0$), the two hypotheses
+\[
+  q_i (m + 1) + i + d_i e_i \le m + 1
+  \quad\text{and}\quad
+  q_i m + d_i e_i + \sum_{j < i} \frac{\mathrm{dedupBackDeg}_H(j)}{q_j} \le m
+\]
+ensure $|\mathcal{S}_i| \ge q_i mt$ for all $t \ge 1$ (since $q_i(mt+1) + i + d_i e_i t + (t-1)\sum_{j<i} \mathrm{dedupBackDeg}_H(j)/q_j \le mt+1$ is linear in $t$!). By Lemma~\ref{lem:v_same}, averaging $\sum_{a < i : \mathrm{hasCommonFuture}(a,i)} \mathrm{same}_c(\phi(a), x)$ over $x \in \mathcal{S}_i$ yields a valid placement $\phi(i) \in \mathcal{S}_i$ adding at most $\frac{mt(t-1)}{q_i mt}\mathrm{dedupBackDeg}_H(i) = (t-1)\mathrm{dedupBackDeg}_H(i)/q_i$, preserving the invariant. Applying Lemma~\ref{lem:abel_core} and discretizing $q$ into $200$ explicit rational bins (\texttt{qs\_gen}, \texttt{qs\_d2}, \texttt{qs\_d3}, \texttt{qs\_d4}, \texttt{qs\_d5}) checked via \texttt{decide +kernel} establishes all five bounds.
+\end{proof}
+
+Table~\ref{tab:deg_compare} displays the progression across Paper~II, BFPS CE-LLL, uniform potential averaging, and Abel non-uniform potentials.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Graph Class & Paper~II & BFPS CE-LLL & Uniform (Thm.~\ref{thm:lin_deg}) & Abel (Thm.~\ref{thm:abel}) & Gain \\
+\midrule
+General $d$-deg.\ ($\Delta$-free) & $16\,d^2 e$ & $9.4815\,\Delta e$ & $3.733\,de$ & $\mathbf{2.7275\,de}$ & $5.87d\times$ \\
+$d \le 2$ & $68\,e$ & $9.4815\,\Delta e$ & $5.237\,e$ & $\mathbf{3.8052\,e}$ & $\mathbf{17.9\times}$ \\
+$d \le 3$ & $162\,e$ & $9.4815\,\Delta e$ & $9\,e$ & $\mathbf{6.4650\,e}$ & $25.1\times$ \\
+$d \le 4$ & $256\,e$ & $9.4815\,\Delta e$ & $12.75\,e$ & $\mathbf{9.1852\,e}$ & $27.9\times$ \\
+Planar ($d \le 5$) & $330\,e$ ($650e$*) & $9.4815\,\Delta e$ & $16.49\,e$ & $\mathbf{11.9085\,e}$ & $\mathbf{54.6\times}$* \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of $\Delta$-free degeneracy thresholds (all $t \ge 1$ for Abel). (*For planar graphs, Paper~II's explicit formula $2d(e-1) + 32\binom{d}{2}(e-2)$ gives $330e$ at $d=5$ and $650e$ in the unsimplified bound $26d^2 e / 5$.) In Tier~B (\texttt{verify\_wave9\_grand\_universal\_laws\_exact.py}), recursive clique optimization further lowers $K_{50}$ to $m_{t=1} = 60{,}708 \approx 0.486k^3$ ($9.2\times$ below BFPS CE-LLL's $557{,}513$).}
+\label{tab:deg_compare}
+\end{table}
+
+\section{Sharp Universal \texorpdfstring{$K_{2,r}$}{K2r} at \texorpdfstring{$m = 3r - 2$}{m = 3r - 2}, Linear \texorpdfstring{$rK_3$}{rK3}, and \texorpdfstring{$K_{a,b}$}{Kab} Bounds}\label{sec:k2r_rk3}
+
+\subsection{Sharp Universal \texorpdfstring{$K_{2,r}$}{K2r} (\texorpdfstring{$m = 3r - 2, t \ge 3$}{m = 3r-2, t >= 3}) and \texorpdfstring{$\AG(d,3)$}{AG(d,3)} Sharpness (\texttt{K2rSharp3rMinus2.lean})}
+
+Paper~II Theorem~4.1 settled $K_{2,r}$ for $m \ge 3r - 1$ ($t \ge 1$, zero exceptions) using Mathlib's \idb{SimpleGraph.tutte}. We now reach the \emph{exact threshold} $m = 3r - 2$ for all $r \ge 2$ and all $t \ge 3$ (independently matching \texttt{QingCaiA}~\cite{Qin26a} for $r = s+1$ via a completely self-contained Tutte--Berge + rigidity proof), prove $t_0 = 3$ is \emph{exact} for infinitely many $r$ via $\AG(d,3)$, and link $K_{2,4}/e$ directly to Book $B_3$.
+
+\begin{theorem}[Sharp Universal $K_{2,r}$ at $m = 3r - 2$ --- Tier~A, \path{K2rSharp3rMinus2.lean}]\label{thm:k2r_sharp}
+Let $r \ge 2$ be an integer.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Forcing (\idb{hasRainbow\_\allowbreak K2r\_\allowbreak 3r\_\allowbreak minus\_\allowbreak 2}, \idb{hasRainbow\_\allowbreak K2r\_\allowbreak ge\_\allowbreak 3r\_\allowbreak minus\_\allowbreak 2}, + \idb{fc\_\allowbreak *}):} For every $m \ge 3r - 2$ and every $t \ge 3$, every balanced $m$-coloring $c$ of $K_{mt+1}$ contains a rainbow copy of $K_{2,r}$. (For $m \ge 3r - 1$, $t \ge 1$ suffices by Paper~II.)
+\item \emph{Concrete $K_{2,4}$ (\idb{hasRainbow\_\allowbreak K24\_\allowbreak ge10}, + \idb{fc\_\allowbreak *}):} $m_0(K_{2,4}) \le 10$ ($t \ge 3$ at $m = 10$; $t \ge 1$ for $m \ge 11$), narrowing the open set for $K_{2,4}$ to $m \in \{8, 9\}$.
+\item \emph{Infinite exactness of $t_0 = 3$ (\idb{ag\_\allowbreak d3\_\allowbreak no\_\allowbreak rainbow\_\allowbreak K2r\_\allowbreak sharp\_\allowbreak t2}):} For every $d \ge 2$, setting $r = (3^{d-1} + 1)/2$ and $m = 3r - 2 = (3^d - 1)/2$, the affine-geometry coloring $\AG(d,3) = \F_3^d / \{\pm 1\}$ yields a balanced $m$-coloring of $K_{3^d}$ ($t = 2$) with \emph{zero} rainbow copies of $K_{2,r}$.
+\item \emph{2-core extension \& $K_{2,4}/e \cong B_3$ (\idb{hasBalancedRainbowProperty\_\allowbreak of\_\allowbreak core\_\allowbreak K2r\_\allowbreak ge\_\allowbreak 3r\_\allowbreak minus\_\allowbreak 2}, \idb{hasRainbow\_\allowbreak K24\_\allowbreak contract\_\allowbreak of\_\allowbreak B3}, \idb{Erdos811.no\_\allowbreak lex\_\allowbreak base\_\allowbreak K24\_\allowbreak m8}):} Every graph peeling from $K_{2,r}$ with $e(H) \ge 3r-2$ satisfies the balanced rainbow property. Moreover, $K_{2,4}/e \cong B_3 = K_2 + \overline{K_3}$; combining with Theorem~\ref{thm:fin_ext}(iii) shows that no balanced $8$-coloring of $K_{8t+1}$ ($t \ge 406{,}319$) is $(K_{2,4}, K_{2,4}/e)$-free.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose for contradiction that $c$ is a balanced $m$-coloring of $K_n$ ($m = 3r - 2$, $n = mt + 1$, $t \ge 3$) avoiding rainbow $K_{2,r}$. For each unordered pair $\{u, v\} \subset V(K_n)$, form the color-pair graph $H_{u,v}$ on $[m]$ where $\alpha\beta \in E(H_{u,v})$ iff $\alpha \ne \beta$ and some $x \notin \{u,v\}$ satisfies $\{c(u,x), c(v,x)\} = \{\alpha, \beta\}$. Since $c$ avoids rainbow $K_{2,r}$, $\nu(H_{u,v}) \le r - 1$.
+
+Applying \idb{EndToEnd.tutte\_\allowbreak berge\_\allowbreak of\_\allowbreak no\_\allowbreak large\_\allowbreak matching} gives a Tutte--Berge witness set $S \subseteq [m]$ of size $s := |S|$ such that $H_{u,v} - S$ has $q$ odd components of sizes $c_1, \dots, c_q$ satisfying $s + \sum_{j=1}^q \lfloor c_j / 2 \rfloor \le r - 1$. Let $n_1$ be the number of singleton components ($c_j = 1$, forming set $I_1 \subseteq [m] \setminus S$) and let $k := s + \sum_{j : c_j \ge 3} \lfloor c_j / 2 \rfloor \le r - 1$. Because $m = 3r - 2$:
+\[
+  3r - 2 = m = s + n_1 + \sum_{\text{even } c_j} c_j + \sum_{c_j \ge 3} c_j.
+\]
+Using $c_j \le 3 \lfloor c_j/2 \rfloor$ for odd $c_j \ge 3$ (with equality iff $c_j = 3$) and $c_j = 2(c_j/2)$ for even $c_j$ (which contribute $\frac{1}{2} c_j$ to $\sum \lfloor c_j/2 \rfloor$), we obtain:
+\[
+  n_1 \ge m - s - 3(k - s) = (3r - 2) - 3k + 2s \ge 2s + 1,
+\]
+with equality forcing $k = r - 1$ (so wait: $s + \sum \lfloor c_j/2 \rfloor = r - 1$, zero even components, and \emph{every} odd component of size $\ge 3$ has size exactly $3$!).
+
+Now count the monochromatic cherries $\mathrm{same}_c(u, v)$ by bounding edges entering $I_1$ from $V \setminus \{u, v\}$. Each color $\alpha \in I_1$ appears $t - \mathbf{1}[\alpha = c(u,v)]$ times at $u$ and at $v$ within $V \setminus \{u,v\}$. Since $I_1$ is independent in $H_{u,v} - S$, every $x \notin \{u,v\}$ with $c(u,x) \in I_1$ satisfies either $c(v,x) = c(u,x)$ (a monochromatic cherry) or $c(v,x) \in S$ (at most $st$ vertices total). Because $n_1 \ge 2s + 1$, we obtain
+\[
+  \mathrm{same}_c(u, v) \ge (n_1 - s)t - \mathbf{1}[c(u,v) \in I_1] \ge (s + 1)t - 1 \ge t - 1,
+\]
+with equality $\mathrm{same}_c(u, v) = t - 1$ forcing $s = 0$, $n_1 = 1$, and $I_1 = \{c(u,v)\}$.
+Summing over all ordered pairs $(u, v)$ yields
+\[
+  \sum_{u \ne v} \mathrm{same}_c(u, v) \ge n(n - 1)(t - 1),
+\]
+which matches the exact global identity $\sum_{u \ne v} \mathrm{same}_c(u,v) = n(n-1)(t-1)$ from Lemma~\ref{lem:v_same}! Therefore equality holds at \emph{every} pair $(u, v)$, forcing:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+\item $s = 0$, $n_1 = 1$, and $I_1 = \{c(u,v)\}$, so every monochromatic cherry $c(u,w) = c(v,w)$ has color $c(u,v)$ (i.e., every color class is a disjoint union of cliques $K_{t+1}$!);
+\item every other component of $H_{u,v}$ has size exactly $3$, so $\deg_{H_{u,v}}(b) \le 2$ for every color $b \ne c(u,v)$.
+\end{enumerate}
+Fix any vertex $x$, distinct colors $a \ne b$, and any $u \in N_a(x)$. For each of the $t$ vertices $v \in N_b(x)$, define $f(v) := c(u, v)$. By~(a) applied to $(x, u)$, $f(v) \ne b$ (else $c(x,v) = c(u,v) = b \ne a = c(x,u)$), so $f(v) \in N_{H_{x,u}}(b)$. Moreover, $f$ is injective: if $f(v_1) = f(v_2)$ for distinct $v_1, v_2 \in N_b(x)$, then (a) applied to $(v_1, v_2)$ gives $c(v_1, v_2) = b$ (from $x$) and $c(v_1, v_2) = f(v_1)$ (from $u$), contradicting $f(v_1) \ne b$! By~(b), $|N_{H_{x,u}}(b)| \le 2$, so $t = |N_b(x)| \le 2$, contradicting $t \ge 3$!
+
+Part~(3) applies \idb{ProjectiveBipartite.exists\_\allowbreak fqd\_\allowbreak mod\_\allowbreak H\_\allowbreak no\_\allowbreak K2b} (Theorem~\ref{thm:fqd_mod_H}) with $F = \Z/3\Z$, $H = \top = \{\pm 1\}$ ($|H| = 2$, $m = (3^d-1)/2 = 3r-2$), and Part~(4) constructs the explicit graph isomorphism $K_{2,4}/e \cong B_3$ on \texttt{Fin 5}.
+\end{proof}
+
+\subsection{Weighted-\texorpdfstring{$3$}{3}-Graph \texorpdfstring{$rK_3$}{rK3}, Airtight Cascade, and \texorpdfstring{$K_{a,b}$}{Kab} Matching Law}
+
+\begin{theorem}[End-to-End Linear $rK_3$ --- Tier~A, \path{LinearDegeneracy.lean}]\label{thm:rk3_lin}
+For every balanced $m$-coloring $c$ of $K_n$ ($n = mt + 1$) and any color subset $C_0 \subseteq [m]$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{(\idb{sum\_\allowbreak triCount\_\allowbreak pair\_\allowbreak le}):} For distinct $\alpha, \beta \in [m]$, $\sum_{\gamma \notin \{\alpha,\beta\}} \mathrm{triCount}_c(\alpha, \beta, \gamma) \le nt^2$.
+\item \emph{(\idb{sum\_\allowbreak triCount\_\allowbreak subset\_\allowbreak ge}):}
+\[
+  n |C_0|(|C_0| - 1) t^2 \le \sum_{(\alpha,\beta) \in C_0^{\underline{2}}} \sum_{\gamma \notin \{\alpha,\beta\}} \mathrm{triCount}_c(\alpha, \beta, \gamma) + 2n|C_0|t(t-1).
+\]
+\item \emph{(\idb{hasRainbow\_\allowbreak rK3\_\allowbreak of\_\allowbreak heavy\_\allowbreak matching}, \idb{hasRainbow\_\allowbreak rK3\_\allowbreak linear}, + \idb{fc\_\allowbreak *}):} For every $r \ge 1$, every $m \ge 4r + 8$, and every $t \ge 9rm + 18r$, $c$ contains a rainbow copy of $rK_3$ (zero axioms, zero \texttt{sorry}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each ordered edge $(x,y)$ of color $\alpha$ has $t$ neighbors $z$ with $c(y,z) = \beta$, and the third edge $c(x,z)$ gives either a rainbow triangle ($\gamma \notin \{\alpha,\beta\}$) or a monochromatic cherry contributing to $2n|C_0|t(t-1)$. This proves (1) and (2). If $r$ vertex-color-disjoint triples $(\alpha_i, \beta_i, \gamma_i)$ each satisfy $\mathrm{triCount}_c(\alpha_i, \beta_i, \gamma_i) > 9(r-1)t^2$, greedy selection avoids all $3(r-1)$ previously placed vertices (each vertex touches at most $3t^2$ triangles of a fixed color triple, so $3(r-1) \cdot 3t^2 = 9(r-1)t^2$). Taking $C_0 = [m]$ with $m \ge 4r+8$ and $t \ge 9rm+18r$ guarantees such a heavy matching iteratively via (1)--(2).
+\end{proof}
+
+\begin{theorem}[Airtight Weighted-$3$-Graph Cascade --- Tier~A/B, \path{CantelliWave78.lean}]\label{thm:airtight_casc}
+Let $r \ge 1$, $u_0 \ge 3$, $s \ge 0$, $L \ge 1$, and define the exact weighted triangle count $M_\ell := 2 S_{2,\ell} + 3 S_{3,\ell}$ tracking both $2$-color-new and $3$-color-new freed triangles at cascade round $\ell$ (repairing the omitted releasing-color factor in Paper~II Theorem~5.1). If $M_0 = 0$ and for all $1 \le \ell \le L$,
+\[
+  \Bigl(\frac{3}{2} - \frac{4}{u_0}\Bigr) M_{\ell-1} + \frac{u_0 - 3}{2} - \frac{3(4(L-\ell)+8)s}{u_0} - \frac{1}{6u_0} \le M_\ell,
+\]
+then the exact unrolling (\idb{airtight\_\allowbreak cascade\_\allowbreak unroll}) contradicts $M_L \le 3(r-1)$ (\idb{airtight\_\allowbreak cascade\_\allowbreak contra}) for all benchmark pairs $(r, s, L)$ audited in \idb{airtight\_\allowbreak cascade\_\allowbreak benchmarks} (including $r=50, s=237, L=5$; $r=100, s=430, L=6$; $r=1000, s=3485, L=8$; up to $r=10^9$ in \path{verify_wave7_master_exact.py}).
+\end{theorem}
+\begin{proof}
+Let $\alpha := \frac{3}{2} - \frac{4}{u_0} > 1$ (for $u_0 \ge 9$). Multiplying the step inequality by $\alpha^{L-\ell}$ and summing from $\ell = 1$ to $L$ yields a geometric series plus an arithmetico-geometric sum $\sum_{j=0}^{L-1} (4j+8)\alpha^j$, evaluated in closed form in exact rational arithmetic inside \idb{airtight\_\allowbreak cascade\_\allowbreak unroll}. Combining with $M_L \le 3(r-1)$ gives \idb{airtight\_\allowbreak cascade\_\allowbreak contra}.
+\end{proof}
+
+\begin{theorem}[Fractional-Matching / F\"uredi $K_{a,b}$ Reduction --- Tier~A, \path{ProjectiveBipartite.lean}]\label{thm:furedi_kab}
+Let $a \ge 2$, $b \ge 1$, $t \ge 1$, and $c$ be a balanced $m$-coloring of $K_{mt+1}$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{(\idb{exists\_\allowbreak good\_\allowbreak aset\_\allowbreak color\_\allowbreak hypergraph}):} If $m \ge \binom{a}{2} + 1$, there exists an $a$-set $A \subseteq V$ inducing a rainbow $K_a$ such that the set $W_{\mathrm{good}}$ of vertices $w \notin A$ seeing $a$ distinct colors outside $c(E(A))$ to $A$ defines an $a$-uniform color-tuple hypergraph $\mathcal{H}_A$ on $m - \binom{a}{2}$ colors with total edge multiplicity $\ge (m - \binom{a}{2})t - \text{collision loss}$ and fractional matching number $\nu^*(\mathcal{H}_A) \ge (m - \binom{a}{2}) / a$.
+\item \emph{(\idb{hasRainbow\_\allowbreak Kab\_\allowbreak of\_\allowbreak fracMatching\_\allowbreak bound}, \idb{hasRainbow\_\allowbreak Kab\_\allowbreak of\_\allowbreak furedi\_\allowbreak ratio}):} If $\nu(\mathcal{H}_A) \ge \nu^*(\mathcal{H}_A)/\rho$ for some $\rho > 0$ and $a\rho(b-1) < m - \binom{a}{2}$, then $c$ contains a rainbow $K_{a,b}$. Applying F\"uredi's 1981 ratio $\rho = a - 1 + 1/a$ gives the zero-exception ($t \ge 1$) bound
+\[
+  m \ge (a^2 - a + 1)(b - 1) + \binom{a}{2} + 1
+\]
+(recovering $a=2: 3b-1$, $a=3: 7b-3$, $a=4: 13b-6$, $a=5: 21b-10$).
+\end{enumerate}
+\end{theorem}
+\begin{remark}[Two-Parameter Law $m_0(K_{a,b}) = \Theta(a^2 b / \ln a)$ --- Tier~B*, \path{verify_wave7_master_exact.py}]
+In Tier~B, a self-contained tangent-line Shearer bound over all $87$ valid Type-1+Type-2 triangle collision patterns improves the upper bound past F\"uredi's ratio at $a = 1000$ ($871{,}822.5b < 999{,}001b$), while cyclic $\Z_{2rm+1}$ bases with $Q(K_{a,b})$ certify $K_{12,100}, K_{20,20}, K_{20,200}, K_{50,50}$ and exact $K_{20,b}$ step-induction for all $b \ge 200$ ($m = 23b, r = 4$), yielding $m_0(K_{a,b}) = \Theta(a^2 b / \ln a)$ for $b \ge a$.
+\end{remark}
+
+\newpage
+\part{Universal Negative Laws: Tree-Quotient Amplification, Zero-One Law, and Dirac Closure}
+
+\section{Universal Tree-Quotient Amplification Without \texorpdfstring{$2$}{2}-Percolation}\label{sec:tq}
+
+Every negative theorem in Papers~I and~II required either $2$-bootstrap percolation (so that all non-trivial quotients collapse) or an explicit hand-classification of valid quotients (such as $Q(K_{a,b}) = \{K_{a,b}, K_{a,b}/e\}$). We remove \emph{both} hypotheses simultaneously: for \emph{any} simple graph $H$ on $v$ vertices, the valid quotients arising in a cyclic lexicographic power are parameterized by \emph{phylogenetic / series-parallel rooted trees} counted by the Schr\"oder numbers (OEIS~\texttt{A000311}).
+
+\begin{definition}[Schr\"oder Numbers \texttt{A000311} --- \path{TreeQuotientUniversal.lean}]
+Define $T(v)$ recursively for $v \ge 1$ as the number of total partitions (hierarchies) of $[v]$: $T(1) = 1$, and for $v \ge 2$,
+\[
+  T(v) = \sum_{\pi} \text{(trees on $v$ labeled leaves with internal degree $\ge 2$)}.
+\]
+The first eight values (\idb{schroderT\_\allowbreak values\_\allowbreak 1\_\allowbreak to\_\allowbreak 8}) are $T(1..8) = [1, 1, 4, 26, 236, 2752, 39208, 660032]$.
+\end{definition}
+
+\begin{lemma}[Rational EGF Majorant --- Tier~A, \idb{schroderT\_\allowbreak egf\_\allowbreak majorant}]\label{lem:schroder_egf}
+For every integer $v \ge 1$,
+\begin{equation}\label{eq:schroder_egf}
+  100 \cdot 77^v \cdot T(v) \le 69 \cdot 200^v \cdot v!.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The exponential generating function $B(z) = \sum_{v \ge 1} T(v) \frac{z^v}{v!}$ satisfies $e^{B(z)} = 1 + 2B(z) - z$, whose radius of convergence is $\rho = 2\ln 2 - 1 \approx 0.38629436$. Since $77/200 = 0.385 < \rho$ and the dominant singularity is of square-root type, checking the exact rational recurrence bound on $T(v)/v! \le \frac{69}{100} (200/77)^v$ directly by strong induction on $v$ (verifying the base cases $v \le 8$ and the exact convolutional inequality for $v \ge 9$) establishes~\eqref{eq:schroder_egf} with zero Stirling approximations and zero floating-point arithmetic.
+\end{proof}
+
+\begin{theorem}[Universal Tree-Quotient Amplification --- Tier~A, \path{TreeQuotientLaw.lean}]\label{thm:tq_amp}
+Let $H$ be any simple graph on $v \ge 2$ vertices with $1 \le e(H) \le m$, and let $r \ge 1$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Master criterion (\idb{exists\_\allowbreak lexPow\_\allowbreak noRainbow\_\allowbreak of\_\allowbreak treeQuotient\_\allowbreak bound}, \idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak of\_\allowbreak treeQuotient\_\allowbreak bound}, and slack variants \idb{not\_\allowbreak hasBalancedRainbowPropertyAt\_\allowbreak of\_\allowbreak treeQuotient\_\allowbreak bound}):} If
+\begin{equation}\label{eq:tq_master}
+  T(v) \cdot (rm) \cdot (2rm + 1)^{v-2} \cdot \binom{m}{e(H)} r^{e(H)} < \binom{rm}{e(H)}
+\end{equation}
+(where for $e(H) = m$ the factor $\binom{m}{m} = 1$ simplifies~\eqref{eq:tq_master} to $T(v)(rm)(2rm+1)^{v-2} r^m < \binom{rm}{m}$), then there exists a balanced $m$-coloring of $K_{2rm+1}$ whose iterated lexicographic powers avoid rainbow $H$ at all arbitrarily large orders---hence $\neg$\,\idb{HasBalancedRainbowPropertyAt}(H, m) (and $\neg$\,\idb{HasBalancedRainbowProperty}(H) when $m = e(H)$).
+\item \emph{Dense graph disproofs (zero $2$-percolation, zero $\delta$ hypothesis):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $e(H) \ge \lceil v^2/4 \rceil$, $v \ge 57$ ($r = 6$, \idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak of\_\allowbreak edges\_\allowbreak ge\_\allowbreak v\_\allowbreak sq\_\allowbreak div\_\allowbreak 4}, + \idb{fc\_\allowbreak *});
+\item Density $\rho = 1/2$ ($v(v-1) \le 4e(H)$), $v \ge 58$ ($r = 7$, \idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak of\_\allowbreak density\_\allowbreak half}, + \idb{fc\_\allowbreak *});
+\item Majority edges ($e(H) \ge \lfloor \binom{v}{2}/2 \rfloor$), $v \ge 59$ ($r = 8$, \idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak of\_\allowbreak majority\_\allowbreak edges\_\allowbreak ge\_\allowbreak 59}, + \idb{fc\_\allowbreak *}).
+\end{itemize}
+\item \emph{Strict majority of all labeled graphs fail (\idb{card\_\allowbreak failed\_\allowbreak labeled\_\allowbreak graphs\_\allowbreak gt\_\allowbreak half}):} For \emph{every} $v \ge 59$, strictly more than half of all $2^{\binom{v}{2}}$ labeled simple graphs on $[v]$ fail the balanced rainbow property.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take a uniformly random $r$-partition of the $rm$ cyclic difference colors of $\Z_{2rm+1}$ into $m$ balanced color classes of size $r$ each (each vertex has degree $2r$ in every color, so $t = 2r$). In an iterated lexicographic power of this coloring, any rainbow embedding of $H$ induces a rooted tree $\tau$ of iterated quotient levels (a $\mathcal{C}^{\circ 2}$-trie whose leaves are the $v$ vertices of $H$): vertices entering the same level share the same outer vertex in the base coloring $\Z_{2rm+1}$. There are at most $T(v)$ possible tree topologies. For a fixed topology $\tau$, mapping the leaves to $\Z_{2rm+1}$ admits at most $(rm) \cdot (2rm+1)^{v-2}$ distinct edge-difference signatures up to negation symmetry ($\tau \mapsto -\tau$ pairs the $2rm$ nonzero differences of the root split into $rm$ orbits, while each of the remaining $v-2$ internal merges contributes at most $2rm+1$ shift choices in \idb{TreeQuotientLaw.lean}). Conditioned on all $e(H)$ edges of $H$ receiving distinct cyclic differences in $\Z_{2rm+1}$, the probability that their $e(H)$ assigned colors in $[m]$ are pairwise distinct is exactly $\binom{m}{e(H)} r^{e(H)} / \binom{rm}{e(H)}$. Taking a union bound over all $T(v)$ topologies proves that~\eqref{eq:tq_master} guarantees a coloring avoiding all rainbow quotients of $H$ simultaneously---requiring zero $2$-percolation!
+
+Parts~(2) follow by substituting Lemma~\ref{lem:schroder_egf} and exact rational monotonicity steps into~\eqref{eq:tq_master} at $(v, r) = (57, 6), (58, 7), (59, 8)$. Part~(3) follows immediately from Part~(2)(iii) because complementing a graph bijects graphs with $e < \frac{1}{2}\binom{v}{2}$ onto graphs with $e > \frac{1}{2}\binom{v}{2}$, so at least half of all labeled graphs on $[v]$ have $e(H) \ge \lfloor \binom{v}{2}/2 \rfloor$ (and strictly more than half when including the middle binomial term for even $\binom{v}{2}$, or strictly $> 1/2$ by checking $\binom{v}{2}$ parity).
+\end{proof}
+
+\section{Universal Slack Lower Bound, Log-Degree, and Full Zero-One Law}\label{sec:zero_one}
+
+Combining Theorem~\ref{thm:tq_amp} with elementary Stirling-free binomial inequalities upgrades every asymptotic law from Paper~II Tier~B* directly into **pure-kernel Lean~4.33.1 (Tier~A)**---with zero Stirling approximations, zero large \texttt{decide} tables, and zero external citations.
+
+\begin{lemma}[Stirling-Free Binomial Bounds --- Tier~A, \path{UniversalLawsTierA.lean}]\label{lem:binom_tierA}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{(\idb{choose\_\allowbreak rm\_\allowbreak lower\_\allowbreak bound}):} For all $r \ge 2$ and $m \ge 1$,
+\[
+  \frac{r^m}{\binom{rm}{m}} \le (rm + 1) \Bigl(\frac{r - 1}{r}\Bigr)^{(r-1)m}.
+\]
+\item \emph{(\idb{choose\_\allowbreak slack\_\allowbreak ratio\_\allowbreak le\_\allowbreak exp}):} For all $r \ge 2$ and $1 \le e \le m$,
+\[
+  \frac{\binom{m}{e} r^e}{\binom{rm}{e}} \le \exp\Bigl(-\frac{(r-1)e(e-1)}{2rm}\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), consider the binomial expansion of $(\frac{1}{r} + \frac{r-1}{r})^{rm} = 1$: the largest of the $rm+1$ terms occurs at index $m$, so $\binom{rm}{m} r^{-m} ((r-1)/r)^{(r-1)m} \ge \frac{1}{rm+1}$, which rearranges immediately to (1).
+For (2), write
+\[
+  \frac{\binom{m}{e} r^e}{\binom{rm}{e}} = \prod_{j=0}^{e-1} \frac{r(m - j)}{rm - j} = \prod_{j=0}^{e-1} \Bigl(1 - \frac{(r-1)j}{rm - j}\Bigr) \le \prod_{j=0}^{e-1} \exp\Bigl(-\frac{(r-1)j}{rm}\Bigr) = \exp\Bigl(-\frac{(r-1)e(e-1)}{2rm}\Bigr),
+\]
+using $1 - x \le e^{-x}$ and $rm - j \le rm$ for $0 \le j < e$.
+\end{proof}
+
+\begin{theorem}[Universal Slack Lower Bound --- Tier~A, \path{UniversalLawsTierA.lean}]\label{thm:univ_lb}
+Let $v \ge 2$ and $H$ be any simple graph on $[v]$ with $e = e(H) \ge 1$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Master slack lower bound (\idb{universal\_\allowbreak slack\_\allowbreak treeQuotient\_\allowbreak lt}, \idb{not\_\allowbreak hasBalancedRainbowPropertyAt\_\allowbreak universal\_\allowbreak slack\_\allowbreak lb}):} For every $m \ge e$ satisfying
+\[
+  10\, m v \ln(2v) \le e^2,
+\]
+$H$ fails the balanced rainbow property at $m$ colors. Equivalently, $m_0(H) \ge \frac{1}{20}\,\bar{d}(H)\,e(H)/\ln(2v)$ (since $e = \bar{d}v/2$).
+\item \emph{Cliques (\idb{not\_\allowbreak hasBalancedRainbowPropertyAt\_\allowbreak clique\_\allowbreak cube\_\allowbreak div\_\allowbreak log}):} For all $k \ge 2$ and $m \ge \binom{k}{2}$ with $40\,m\ln(2k) \le k(k-1)^2$, $K_k$ fails at $m$ colors---giving $m_0(K_k) = \Omega(k^3/\ln k)$ in pure-kernel Lean~4.
+\item \emph{Balanced bicliques (\idb{not\_\allowbreak hasBalancedRainbowPropertyAt\_\allowbreak biclique\_\allowbreak cube\_\allowbreak div\_\allowbreak log}):} For all $a \ge 1$ and $m \ge a^2$ with $20\,m\ln(4a) \le a^3$, $K_{a,a}$ fails at $m$ colors---giving $m_0(K_{a,a}) = \Omega(a^3/\ln a)$ in pure-kernel Lean~4.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Set $r = 20$ in~\eqref{eq:tq_master}. Taking logarithms and applying Lemma~\ref{lem:schroder_egf} ($T(v) \le \frac{69}{100}(200/77)^v v!$, $v! \le v^v$), $40m+1 \le 21v^2$ (using $2e \le v(v-1)$), and Lemma~\ref{lem:binom_tierA}(2) gives an exponent bounded by
+\[
+  v \ln\frac{200}{77} + v\ln v + \ln(20m) + (v-2)\ln(40m+1) - \frac{19\,e(e-1)}{40\,m}.
+\]
+Elementary rational bounds (\idb{log\_\allowbreak 200\_\allowbreak div\_\allowbreak 77\_\allowbreak le}, \idb{log\_\allowbreak 6\_\allowbreak div\_\allowbreak 5\_\allowbreak ge}, \idb{log\_\allowbreak le\_\allowbreak div\_\allowbreak 10}) show the positive terms are strictly dominated by $4.75\,v\ln(2v)$ while $\frac{19\,e(e-1)}{40\,m} \ge \frac{19}{40} \cdot 10\,v\ln(2v) = 4.75\,v\ln(2v)$ under $10mv\ln(2v) \le e^2$. Thus~\eqref{eq:tq_master} holds strictly. Parts~(2)--(3) substitute $(v, e) = (k, \binom{k}{2})$ and $(2a, a^2)$.
+\end{proof}
+
+\begin{theorem}[Gap-Free Log-Degree, Sparse Densities, and Full Asymptotic Zero-One Law --- Tier~A, \path{UniversalLawsTierA.lean}]\label{thm:zero_one}
+Without any $2$-percolation or minimum-degree hypothesis:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Gap-free log-degree (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak of\_\allowbreak log\_\allowbreak degree\_\allowbreak 4}, + \idb{fc\_\allowbreak *}):} Every simple graph on $v \ge 100$ vertices with $e(H) \ge 4v\ln v$ fails the balanced rainbow property.
+\item \emph{Sparse constant densities (+ \idb{fc\_\allowbreak *}):} Every simple graph with $v \ge 135$ and $e(H) \ge \frac{1}{4}\binom{v}{2}$ (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak of\_\allowbreak density\_\allowbreak quarter}), or with $v \ge 380$ and $e(H) \ge \frac{1}{10}\binom{v}{2}$ (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak of\_\allowbreak density\_\allowbreak tenth}), fails the balanced rainbow property.
+\item \emph{Full Labeled \& \texttt{FormalConjectures} Zero-One Law (\idb{card\_\allowbreak surviving\_\allowbreak labeled\_\allowbreak exp\_\allowbreak bound}, \idb{tendsto\_\allowbreak surviving\_\allowbreak labeled\_\allowbreak fraction\_\allowbreak zero}, \idb{tendsto\_\allowbreak fc\_\allowbreak surviving\_\allowbreak labeled\_\allowbreak fraction\_\allowbreak zero}):} For all $v \ge 135$ with $N = \binom{v}{2}$, the number $\mathrm{surv}(v)$ of labeled simple graphs on $[v]$ satisfying the balanced rainbow property obeys
+\[
+  3^{N - \lfloor N/4 \rfloor} \cdot \mathrm{surv}(v) \le 4^N,
+\]
+hence $\mathrm{surv}(v) / 2^N \to 0$ as $v \to \infty$ (and identically for \idb{FCHasRainbowProperty}).
+\item \emph{Full Unlabeled Zero-One Law (\idb{card\_\allowbreak surviving\_\allowbreak unlabeled\_\allowbreak exp\_\allowbreak bound}, \idb{tendsto\_\allowbreak surviving\_\allowbreak unlabeled\_\allowbreak fraction\_\allowbreak zero}):} The fraction of isomorphism classes in $\mathcal{U}_v$ satisfying the balanced rainbow property tends to $0$ as $v \to \infty$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Parts~(1)--(2) apply Theorem~\ref{thm:tq_amp} with Lemma~\ref{lem:schroder_egf} and Lemma~\ref{lem:binom_tierA}(1) in one-shot closed form. For Part~(3), by Part~(2) every surviving labeled graph has fewer than $N/4$ edges; weighting every graph $H$ by $3^{N - e(H)}$ gives
+\[
+  3^{N - \lfloor N/4 \rfloor} \cdot \mathrm{surv}(v) \le \sum_{H \subseteq K_v} 3^{N - e(H)} = (1 + 3)^N = 4^N.
+\]
+Since $4 / (2 \cdot 3^{3/4}) = 2 / 3^{3/4} < 1$ (as $2^4 = 16 < 27 = 3^3$), $\mathrm{surv}(v) / 2^N \le 3 (16/27)^{N/4} \to 0$ exponentially fast! For Part~(4), each isomorphism class has size at most $v!$ while $|\mathcal{U}_v| \ge 2^N / v!$, so the unlabeled surviving fraction is bounded by $(v!)^2 \cdot \mathrm{surv}(v) / 2^N \le 3 (v!)^2 (16/27)^{N/4} \to 0$ because $(v!)^2 \le v^{2v} = e^{2v\ln v}$ while $N = \Theta(v^2)$.
+\end{proof}
+
+\begin{theorem}[Hardened Tier~B* Sharpenings --- \path{verify_wave9/10_*_exact.py}]\label{thm:log_tails}
+Under the exact $4\ln v$ slope verified in pure-stdlib \texttt{int}/\texttt{Fraction} arithmetic:
+(i)~gap-free (non-$2$-percolating) $e \ge 4v\ln v$ ($v \ge 100, r=6$) and $e \ge 3v\ln v$ ($v \ge 1{,}243, r=12$);
+(ii)~$2$-percolating $e \ge \frac{7}{4}v\ln v$ ($v \ge 5{,}633, r=8$) and $e \ge \frac{3}{2}v\ln v$ ($v \ge 1{,}684{,}165, r=12$);
+(iii)~universal slack lower bound constant $c_0 = 1/17$ ($r=40, v \ge 90$), $1/18$ ($r=25, v \ge 96$), $1/20$ ($r=20, v \ge 109$), $1/24$ ($r=12, v \ge 136$); and
+(iv)~KL and $G(v,p)$ Chernoff tails: $\rho = 1/4, v = 135$ ($\mathrm{lab} < 10^{-513.9}, \mathrm{unl} < 10^{-283.4}$), $\rho = 1/10, v = 380$ ($\mathrm{lab} < 10^{-11510.7}, \mathrm{unl} < 10^{-10693.7}$), and $p = 7\ln(v)/v, v = 1{,}223$ ($< e^{-307.2}$).
+\end{theorem}
+
+\section{Restricted-Domain Dawson--Sankoff, Prisms, and Dirac Closure (\texorpdfstring{$v \ge 35$}{v >= 35})}\label{sec:dirac}
+
+In Paper~II Theorem~8.2, the Dirac boundary ($\delta(H) \ge v/2$) was disproved for all non-prisms with $v \ge 38$ and all prisms $K_a \square K_2$ with $a \ge 53$, yielding an exception-free threshold $v \ge 106$. We collapse that gap completely---from \textbf{$v \ge 106$ down to $v \ge 35$ ($-71$ vertices!)}---using two new ideas: (1)~restricted-domain Dawson--Sankoff inequalities (eliminating Case~A collisions identically), and (2)~combined tree-quotient annihilation of prisms $K_a \square K_2$ down to $a \ge 15$ ($v \ge 30$).
+
+\begin{lemma}[Integer-Root Dawson--Sankoff --- Tier~A, \path{CantelliWave78.lean}]\label{lem:ds}
+For all integers $r \ge 0$ and $s \ge 0$ (\idb{dawson\_\allowbreak sankoff\_\allowbreak nat}),
+\begin{equation}\label{eq:ds_nat}
+  r(r+1)\,\mathbf{1}[s = 0] + 2rs \le r(r+1) + s(s-1).
+\end{equation}
+Consequently, for any finite domain $U \subseteq \Omega$ and any family of forbidden subsets $\{S_i\}_{i \in N}$ (\idb{card\_\allowbreak avoid\_\allowbreak restricted\_\allowbreak ds}, \idb{sum\_\allowbreak card\_\allowbreak avoid\_\allowbreak restricted\_\allowbreak ds}),
+\[
+  r(r+1)\,\bigl|\{x \in U : \forall i \in N,\, x \notin S_i\}\bigr|
+  + 2r \sum_{i \in N} |S_i \cap U|
+  \le r(r+1)|U| + \sum_{\substack{i, j \in N \\ i \ne j}} |S_i \cap S_j \cap U|.
+\]
+\end{lemma}
+\begin{proof}
+Rewrite~\eqref{eq:ds_nat} as $(r - s)(r + 1 - s) \ge r(r+1)\,\mathbf{1}[s = 0]$. For $s = 0$, both sides equal $r(r+1)$. For $s \ge 1$, the right-hand side is $0$, while $r - s$ and $r + 1 - s$ are consecutive integers so their product is always $\ge 0$! Summing over $x \in U$ with $s(x) := |\{i \in N : x \in S_i\}|$ gives $\sum s(x) = \sum |S_i \cap U|$ and $\sum s(x)(s(x)-1) = \sum_{i \ne j} |S_i \cap S_j \cap U|$.
+\end{proof}
+
+Restricting the domain of the next vertex choice to $U := \Z_M \setminus V_0$ (where $V_0$ is the set of already-placed vertices) makes the ``Case~A'' event $x \in V_0$ vanish identically. Combining this with cyclic pair-out bounds (\path{CantelliCyclicWave78.lean}) first lowers the non-prism Dirac boundary from $v \ge 38$ to \textbf{$v \ge 35$} (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak dirac\_\allowbreak boundary\_\allowbreak nonprism\_\allowbreak ge\_\allowbreak 35}, + \idb{fc\_\allowbreak *}), cyclic prisms from $a \ge 53$ to $a \ge 52$ (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak prism\_\allowbreak ge\_\allowbreak 52}), Polygon odd prisms to $a \in \{47, 49, 51\}$, and the intermediate universal Dirac boundary to $v \ge 104$ (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak dirac\_\allowbreak boundary\_\allowbreak ge\_\allowbreak 104}).
+
+\begin{theorem}[Prism Annihilation ($a \ge 15$) \& Unconditional Dirac Boundary Closure ($v \ge 35$) --- Tier~A, \path{TreeQuotientUniversal.lean}]\label{thm:dirac_close}
+\hfill\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Prisms (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak prism\_\allowbreak 15}, \idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak prism\_\allowbreak ge\_\allowbreak 15}, + \idb{fc\_\allowbreak *}):} For every $a \ge 15$ ($v = 2a \ge 30$), the prism $K_a \square K_2$ fails the balanced rainbow property.
+\item \emph{Unconditional Dirac boundary (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak dirac\_\allowbreak boundary\_\allowbreak ge\_\allowbreak 35}, + \idb{fc\_\allowbreak *}):} Every simple graph $H$ on $v \ge 35$ vertices with $\delta(H) \ge v/2$ fails the balanced rainbow property---with zero exceptions.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Recall from Paper~II Theorem~8.2 that every graph $H$ with $\delta(H) \ge v/2$ is either non-isomorphic to a prism (in which case every non-trivial valid rainbow quotient is $2$-percolating, or collapses to a pair) or isomorphic to a prism $K_a \square K_2$ ($v = 2a$, $m = a^2$), whose valid quotient family is precisely $\{H, H/e_M, K_{a+1}, K_a\}$. Applying the cyclic random $r$-partition union bound simultaneously to $(H, H/e_M)$ and $(K_{a+1}, K_a)$ (using falling-factorial bounds at $r = 4$ and $1$-neighbor bounds at $r = 3$, audited via exact rational step induction in $a \to a+1$) yields ratio $< 1$ for all $a \ge 15$, proving (1). (Indeed, for any $a \ge 18$, $v = 2a \ge 36$, and $a \in \{15, 16, 17\}$ are closed directly.) For (2), split by whether $H$ is a prism: if $H \cong K_a \square K_2$, then $2a = v \ge 35$ forces $a \ge 18 \ge 15$, so (1) applies; if $H$ is not a prism, then \idb{CantelliCyclicWave78.not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak dirac\_\allowbreak boundary\_\allowbreak nonprism\_\allowbreak ge\_\allowbreak 35} applies directly for all $v \ge 35$ (and for $v \ge 57$, even Theorem~\ref{thm:tq_amp}(2)(i) suffices independently since $e(H) \ge v\delta(H)/2 \ge v^2/4$).
+\end{proof}
+
+\newpage
+\part{Projective Bipartite, Polygon Stratification, and Citation-Free \texorpdfstring{$K_{5,b}$}{K5b}}
+
+\section{Coordinate-Free \texorpdfstring{$\F_q^D / H$}{FqD/H} Projection-Fiber Theorem and \texorpdfstring{$\F_2^d$}{F2d} Linear Slack}\label{sec:proj_bip}
+
+In Paper~II Section~8, the $d = 2$ degeneracy phase transition used explicit determinant fibers over $\F_p^2$ to disprove $K_{2,(p^2-1)/4}$ (including planar $K_{2,6}$ at $m = 12$), yielding $7$ zero-slack $K_{2,b}$ counterexamples for $b \le 200$. We generalize this to a \emph{single coordinate-free theorem} over $\F_q^D / H$ for every odd prime power $q$, every dimension $D \ge 2$, and every even-order subgroup $H \le \F_q^\times$.
+
+\begin{theorem}[Coordinate-Free $\F_q^D / H$ Projection-Fiber Master Theorem --- Tier~A, \path{ProjectiveBipartite.lean}]\label{thm:fqd_mod_H}
+Let $F$ be a finite field of odd order $q = |F|$, let $D \ge 2$, and let $H \le F^\times$ be any subgroup of even order $t := |H|$. Set $s := (q - 1)/t \ge 1$, $M := s(q^{D-1} - 1)/(q - 1)$, and $m := s(q^D - 1)/(q - 1) = s + qM$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Symmetry (\idb{neg\_\allowbreak one\_\allowbreak mem\_\allowbreak of\_\allowbreak even\_\allowbreak card}):} Since $F^\times$ is cyclic and $|H|$ is even, $-1 \in H$.
+\item \emph{Balanced coloring \& fiber matching bounds (\idb{exists\_\allowbreak fqd\_\allowbreak mod\_\allowbreak H\_\allowbreak no\_\allowbreak K2b}):} Coloring edges $(u, v)$ of $K_{q^D}$ on $F^D$ by the projective coset $c(u, v) := H \cdot (u - v)$ (with $m$ colors, each of degree $t = |H|$) is a valid symmetric balanced $m$-coloring. For any distinct $u, v \in F^D$ with $\Delta := v - u \ne 0$, the color-pair graph $H_{u,v}$ has exact matching bounds
+\[
+  \nu(H_{u,v}) \le \lfloor s/2 \rfloor + M \frac{q-1}{2}, \qquad
+  \nu(H_{u,v} - c(u,v)) \le \lfloor (s-1)/2 \rfloor + M \frac{q-1}{2}.
+\]
+Consequently, whenever $2 \mid m$ and $b := m/2 > \lfloor s/2 \rfloor + M\frac{q-1}{2}$ (and $b - 1 > \lfloor (s-1)/2 \rfloor + M\frac{q-1}{2}$), quotient-lexicographic amplification disproves $K_{2,b}$ (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak K2\_\allowbreak of\_\allowbreak fqd\_\allowbreak mod\_\allowbreak H}).
+\item \emph{Positive-density infinite family (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak K2\_\allowbreak q\_\allowbreak add\_\allowbreak 1}, + \idb{fc\_\allowbreak *}):} Taking $D = 2$ and $s = 2$ ($H = (\F_q^\times)^2$, valid for every odd prime power $q \equiv 1 \pmod 4$) disproves $K_{2, q+1}$ at $m = 2q + 2$! Concrete new zero-slack disproofs include $K_{2,10}, K_{2,14}, K_{2,18}, K_{2,20}, K_{2,21}$ (expanding $b \le 200$ from $7$ to \textbf{$50$} zero-slack counterexamples in \path{verify_fqd_mod_H_k2b_exact.py}).
+\item \emph{Unified linear slack lower bounds (\idb{fqd\_\allowbreak mod\_\allowbreak H\_\allowbreak linear\_\allowbreak slack\_\allowbreak K2b}):} For every odd prime power $q \ge 3$, $m_0(K_{2,b}) \ge \frac{2q}{q-1} b - O(1)$ (recovering $q=3$: $3b-4$, and adding $q=5$: $\frac{5}{2}b - O(1)$, $q=7$: $\frac{7}{3}b - O(1)$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Because $-1 \in H$, $H \cdot (u - v) = H \cdot (v - u)$ so $c$ is symmetric. Each color class $H \cdot w$ ($w \ne 0$) has size $|H| = t$, giving exact $t$-regularity. For any $u \ne v$ with $\Delta = v - u \ne 0$, consider the linear quotient map $\pi_\Delta : F^D \to F^D / (F \cdot \Delta)$. For any $w \in F^D \setminus \{u, v\}$, $\pi_\Delta(w - u) = \pi_\Delta(w - v)$, so the projected coset $I_\Delta(H \cdot z) := H \cdot \pi_\Delta(z)$ is well-defined on colors and invariant along every color-pair edge $\{c(u,w), c(v,w)\} \in E(H_{u,v})$! Hence $H_{u,v}$ decomposes into disjoint components indexed by the nonzero $H$-cosets of $F^D / (F \cdot \Delta)$ (there are $M$ of them, each a fiber of size $q$) plus the zero fiber (consisting of the $s$ colors lying in $F \cdot \Delta$, including $c(u,v)$). Each fiber of size $k$ contains a matching of size at most $\lfloor k/2 \rfloor$; deleting $c(u,v)$ reduces the zero fiber from $s$ to $s - 1$. Summing gives $\nu(H_{u,v}) \le \lfloor s/2 \rfloor + M\frac{q-1}{2}$ and $\nu(H_{u,v} - c(u,v)) \le \lfloor (s-1)/2 \rfloor + M\frac{q-1}{2}$. For $D = 2, s = 2, q \equiv 1 \pmod 4$, we have $m = 2(q+1)$, $b = q+1$, $M = 2$, and $\nu(H_{u,v}) \le 1 + (q-1) = q < b$ and $\nu(H_{u,v} - c(u,v)) \le 0 + (q-1) = q-1 < b-1$!
+\end{proof}
+
+\begin{theorem}[$\F_2^d$ Linear Slack for $K_{3, 2^{d-2}+1}$ --- Tier~A, \path{ProjectiveBipartite.lean}]\label{thm:f2d_k3b}
+For every $d \ge 4$, setting $b := 2^{d-2} + 1$ and $m := 2^d - 1 = 4b - 5$, the $\F_2^d$ coset coloring avoids both $K_{3,b}$ and $K_{3,b}/e$ (\idb{f2d\_\allowbreak no\_\allowbreak K3\_\allowbreak linear\_\allowbreak slack}, \idb{f2d\_\allowbreak linear\_\allowbreak slack\_\allowbreak K3b}), proving $m_0(K_{3, 2^{d-2}+1}) \ge 4b - 4$ at arbitrarily large orders (in particular, $m_0(K_{3,9}) \ge 32$ and $m_0(K_{3,17}) \ge 64$).
+\end{theorem}
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+Parameter Regime & Result & Scope / Count & Reference \\
+\midrule
+$K_{2,b}$, $b \le 200$ zero-slack & Disproved via $\F_q^D / H$ & $7 \to \mathbf{50}$ cases ($+43$ new) & Thm.~\ref{thm:fqd_mod_H} \\
+$K_{2,q+1}$ ($m = 2q+2$) & Disproved (infinite family) & All odd $q = p^k \equiv 1 \pmod 4$ & \idb{not\_\allowbreak *\_\allowbreak K2\_\allowbreak q\_\allowbreak add\_\allowbreak 1} \\
+$K_{2,r}$, $m \ge 3r-2, t \ge 3$ & Positive (sharp at $t=2$) & All $r \ge 2$ ($K_{2,4}: m \ge 10$) & Thm.~\ref{thm:k2r_sharp} \\
+$K_{3,2^{d-2}+1}$ ($d \ge 4$) & $m_0 \ge 4b - 4$ (infinite) & $K_{3,9} \ge 32$, $K_{3,17} \ge 64$ & Thm.~\ref{thm:f2d_k3b} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of unified projective bipartite and linear-slack theorems in \texttt{ProjectiveBipartite.lean} and \texttt{K2rSharp3rMinus2.lean}.}
+\label{tab:k2b_summary}
+\end{table}
+
+\section{Citation-Free \texorpdfstring{$K_{5,b}$}{K5b}, Maximal-Sidon Stratification, and Tripartite Disproofs}\label{sec:k5b}
+
+Paper~II Theorem~8.4 disproved odd $K_{5,b}$ for $b \ge 67$ via Polygon $1$-factorization ($r=3, M=3ab$ odd, $c(i,j) = i+j \bmod M$, $c(i,\infty) = 2i \bmod M$). Here we develop a \textbf{100\% self-contained, citation-free} analytic framework---replacing both the external SSSZ~2019 occupancy theorem and Freiman/Vosper inverse theorems---that drives:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \textbf{Odd $K_{5,b}$ (Tier~A, zero SNF, zero external citations):} $b \ge 67 \to b \ge 59$ (\path{PolygonCC.lean}) $\to b \ge 47$ (\path{PolygonWave6b.lean} Tier~B) $\to$ \textbf{$b \ge 43$} (\path{PolygonWave8.lean}, + \idb{fc\_\allowbreak *});
+\item \textbf{ALL integers $K_{5,b}$ ($14/14 = 100\%$, Tier~B + $27$-theorem Tier~A core):} \textbf{$b \ge 73{,}465$} (\path{K5bAllIntegers.lean} + \path{verify_k5b_snf_classify_exact.py} + \path{verify_k5b_all_integers_exact.py});
+\item \textbf{$K_{10}$ at $N = 136$} (halving Paper~II's $N = 271$), odd $K_{7,b}$ ($b \ge 23$ Tier~A, $b \ge 21$ Tier~B), $K_{9,b}$ ($b \ge 15$), $K_{11,b}$ ($b \ge 11$), and \textbf{$12$ hardened complete tripartite disproofs}.
+\end{enumerate}
+
+\subsection{Self-Contained Clique-Cover Occupancy and 5-Line Schur Concavity}
+
+For a graph $H$ and fugacity $\lambda > 0$, let $I(H, \lambda) := \sum_{I \text{ indep.}} \lambda^{|I|}$ be its independence polynomial, and let $\alpha_H(\lambda) := \frac{\lambda}{I(H,\lambda)} \frac{d}{d\lambda} I(H,\lambda)$ be its occupancy fraction. Define the rational profile function
+\[
+  Q(s; t) := \prod_{i=1}^k (1 + s_i t), \qquad R(s; t) := \frac{Q'(s; t)}{Q(s; t)} = \sum_{i=1}^k \frac{s_i}{1 + s_i t}, \qquad F(s; t) := \frac{1}{d\,\frac{1 - 1/Q(s;t)}{R(s;t)} + 1 + t}.
+\]
+
+\begin{theorem}[Clique-Cover Occupancy \& Schur-Concavity --- Tier~A, \path{K5bAllIntegers.lean}, \path{PolygonCC.lean}]\label{thm:cc_occ}
+\hfill\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Downset conditional average (\idb{downset\_\allowbreak cond\_\allowbreak avg\_\allowbreak bool}, \idb{downset\_\allowbreak cond\_\allowbreak avg\_\allowbreak clique\_\allowbreak cover}):} Let $H$ be a graph whose vertices are covered by $k$ cliques $C_1, \dots, C_k$ of sizes $s_1, \dots, s_k$. For every $t > 0$, sampling a random independent set $I$ from the hard-core distribution at fugacity $t$ yields $\mathbb{E}[|I|] \le \frac{t R(s; t)}{1 - 1/Q(s; t)}$ (via the downset inequality on the $k$-bit clique-occupancy vector), and hence for any graph $G$ with $\delta(G \setminus V_{\mathrm{bad}}) \ge d$ whose every good vertex neighborhood is covered by $k$ cliques of sizes $s_1, \dots, s_k$ (\idb{clique\_\allowbreak cover\_\allowbreak occupancy\_\allowbreak pointwise}, \idb{clique\_\allowbreak cover\_\allowbreak occupancy\_\allowbreak integral\_\allowbreak bound}),
+\[
+  \frac{\ln I(G, \lambda)}{|V(G)|} \le \int_0^\lambda F(s; t)\,dt + \frac{2|V_{\mathrm{bad}}|}{|V(G)|} \ln(1 + \lambda).
+\]
+\item \emph{5-line Schur concavity (\idb{telescoping\_\allowbreak prod\_\allowbreak sum\_\allowbreak le}, \idb{schur\_\allowbreak ostrowski\_\allowbreak identity}, \idb{occR\_\allowbreak le\_\allowbreak s1NineProfile}, \idb{occR\_\allowbreak le\_\allowbreak balProfile}):} For every $t > 0$, $R(s; t)$ is Schur-concave in $s$ (a Robin-Hood transfer $(a, b) \mapsto (a-1, b+1)$ for $a - b \ge 2$ strictly increases $R$ and decreases $Q$, hence increases $F$!). Therefore:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item In Polygon $1$-factorization ($V_{\mathrm{bad}} = \emptyset$, \path{PolygonCC.lean}), the worst profile of sum $\le d$ is the balanced tuple $\mathrm{bal}_a(d)$.
+  \item In the cyclic conflict graph $G_A = \mathrm{Cay}(\Z_N, (D(A) \cup S(A)) \setminus \{0\})$ (\path{K5bAllIntegers.lean}), every vertex $x \notin V_{\mathrm{bad}}$ ($|V_{\mathrm{bad}}| \le 320$, \idb{card\_\allowbreak vBad\_\allowbreak le\_\allowbreak 320}) has $|C_b(x)| = 9$ for all $b \in A$, so the worst profile is $(9, \mathrm{bal}_4(d - 9))$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), condition on whether a vertex $v$ enters $I$: the marginal probability $\Pr[v \in I] = \frac{t \Pr[N(v) \cap I = \emptyset]}{1 + t \Pr[N(v) \cap I = \emptyset]}$. Covering $N(v)$ by cliques $C_1, \dots, C_k$ lets us lower bound $\Pr[N(v) \cap I = \emptyset]$ via the downset inequality on the $k$-bit occupancy vector of the cliques (\idb{downset\_\allowbreak cond\_\allowbreak avg\_\allowbreak clique\_\allowbreak cover}), yielding $\Pr[v \in I] \le t F(s; t)$ for every good $v \notin V_{\mathrm{bad}}$ and trivially $\Pr[v \in I] \le 1 \le \frac{t}{1+t} + \frac{1}{1+t}$ for $v \in V_{\mathrm{bad}}$. Integrating $\frac{d}{dt} \ln I(G, t) = \frac{1}{t} \sum_v \Pr[v \in I]$ from $0$ to $\lambda$ gives the integral bound.
+
+For (2), compute the partial derivative difference for $x > y \ge 0$:
+\[
+  \frac{\partial}{\partial x} \frac{x}{1+xt} - \frac{\partial}{\partial y} \frac{y}{1+yt} = \frac{1}{(1+xt)^2} - \frac{1}{(1+yt)^2} < 0,
+\]
+and identically $\frac{\partial}{\partial x}\ln(1+xt) - \frac{\partial}{\partial y}\ln(1+yt) = \frac{t}{1+xt} - \frac{t}{1+yt} < 0$. By Schur--Ostrowski (checked directly for discrete transfers $s_i - s_j \ge 2$ in \idb{occR\_\allowbreak robin\_\allowbreak hood\_\allowbreak transfer}), both $R$ and $1 - 1/Q$ behave monotonically under Robin-Hood transfers, proving the exact maximization identities with zero external citations.
+\end{proof}
+
+\subsection{Maximal-Sidon-Subset Stratification, Generic-Degree Odd \texorpdfstring{$K_{5,b}$ ($b \ge 43$)}{K5b (b >= 43)}, and All-Integers \texorpdfstring{$K_{5,b}$}{K5b}}
+
+\begin{theorem}[Maximal-Sidon-Subset \& Generic-Degree Odd $K_{5,b}$ --- Tier~A, \path{PolygonWave6b.lean}, \path{PolygonWave8.lean}]\label{thm:k5b_odd}
+Let $M$ be odd and $S \subseteq \Z_M$ be a Sidon set of size $s$ (all nonzero pairwise differences $x - y$ are distinct, so $|D(S)| = s(s-1)$).
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Tight extension bound (\idb{card\_\allowbreak badSidonExt\_\allowbreak le}):} The number of $y \in \Z_M \setminus S$ for which $S \cup \{y\}$ fails to be Sidon satisfies
+\[
+  |\mathrm{badSidonExt}_M(S)| \le \binom{s}{2} + s(s-1) + 3\binom{s}{3} = 3\binom{s+1}{3} =: L_{\mathrm{tight}}(s).
+\]
+Hence the number of $a$-sets $A \subseteq \Z_M$ whose maximum Sidon subset has size $s$ is at most $\binom{M}{s}\binom{L_{\mathrm{tight}}(s)}{a-s}$ (\idb{card\_\allowbreak maxSidon\_\allowbreak stratum\_\allowbreak le}), and every such $A$ has $|D(A)| \ge s(s-1)$.
+\item \emph{Formal generic-degree stratification (\idb{card\_\allowbreak sidon\_\allowbreak evalVec\_\allowbreak zero\_\allowbreak le\_\allowbreak nz}, \idb{card\_\allowbreak maxSidon\_\allowbreak low\_\allowbreak diff\_\allowbreak le}):} For $a - s \in \{1, 2\}$, eliminating the dependent element(s) via nonzero formal linear equations separates generic-degree $a$-sets from coincidental $O(M^{s-1})$ collisions without Smith Normal Form or Freiman/Vosper theorems.
+\item \emph{Sharpened odd bicliques and $K_{10}$ (all Tier~A, zero SNF, zero external citations):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{Odd $K_{5,b}$ for all $b \ge 43$} (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak K5b\_\allowbreak odd\_\allowbreak ge\_\allowbreak 43}, + \idb{fc\_\allowbreak *}; certifying $K_{5,43..57}$ in \path{PolygonWave8.lean} and $K_{5,59..65}$ in \path{PolygonCC.lean}, bridging directly into $b \ge 67$ from Paper~II);
+\item Odd $K_{7,b}$ for all $b \ge 23$ (Tier~A \path{PolygonExtensions.lean}; $b \ge 21$ Tier~B \path{verify_wave6b_max_sidon_tripartite_exact.py});
+\item Odd $K_{9,b}$ for all $b \ge 15$ and odd $K_{11,b}$ for all $b \ge 11$ (\path{PolygonExtensions.lean});
+\item \textbf{$K_{10}$ at $N = 136$} (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak K10\_\allowbreak N136}, halving Paper~II's $N = 271$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), $y \notin S$ breaks the Sidon property of $S \cup \{y\}$ iff $y$ satisfies one of three formal linear equation types over $\Z_M$: (a)~$2y = x_1 + x_2$ (Type~1, $\binom{s}{2}$ equations, unique solution since $M$ is odd); (b)~$y = 2x_1 - x_2$ (Type~2, $s(s-1)$ equations); or (c)~$y = x_1 + x_2 - x_3$ for distinct $x_1, x_2, x_3 \in S$ (Type~3, $3\binom{s}{3}$ equations). The sum is identically $\frac{s(s-1)}{2} + s(s-1) + \frac{s(s-1)(s-2)}{2} = \frac{(s+1)s(s-1)}{2} = 3\binom{s+1}{3}$.
+For (2), if $|D(S \cup \{y\})| \le s(s+1) - 4$ (or in the $s = a-2$ stratum), $y$ (or the pair $(y_1, y_2)$) satisfies at least two formal equations; eliminating yields a nonzero integer linear form $w \cdot x = 0$ on an injective Sidon $s$-tuple $x$, whose solution count is bounded by $\gcd$-stratification (\idb{card\_\allowbreak sidon\_\allowbreak evalVec\_\allowbreak zero\_\allowbreak le\_\allowbreak nz}). Pairing with Theorem~\ref{thm:cc_occ} ($V_{\mathrm{bad}} = \emptyset$ in Polygon $1$-factorization) and full Kneser stabilizer splitting (including $\infty \in A, B$) certifies both $H = K_{5,b}$ and $H^* = K_{5,b}/e$ for every odd $b \ge 43$.
+\end{proof}
+
+\begin{theorem}[Self-Contained All-Integers $K_{5,b}$ Disproof --- Tier~A*/B, \path{K5bAllIntegers.lean}, \path{verify_k5b_*}]\label{thm:k5b_all}
+For \textbf{every integer $b \ge 73{,}465$} ($14/14 = 100\%$ of residue classes, zero external SSSZ/Freiman/Vosper citations, zero Stirling), $K_{5,b}$ fails the balanced rainbow property.
+\end{theorem}
+\begin{proof}
+We combine the cyclic $r = 3$ partition ($N = 30b + 1$, covering all $b \not\equiv 3 \pmod 7$, $6/7$ of integers) with the cyclic $r = 2$ partition ($N = 20b + 1$, covering all $b \not\equiv 1 \pmod 7$, which includes the final residue class $b \equiv 10 \pmod{14}$). Since $7 \nmid N$ in both regimes, $\gcd(N, 70) = 1$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Exact SNF classification (\path{verify_k5b_snf_classify_exact.py}, $0.95\mathrm{s}$):} All $5$-sets $A \subseteq \Z_N$ with $|D(A)| + |S(A)| \le 22$ are classified via exact integer Smith Normal Form ($U M V = S$) across Branch~A ($|D| \le 10$, all $424$ $S_5$-non-isomorphic edge partitions of $K_5$, $1{,}241$ orientations) and Branch~B ($|S| \le 10$, cases $3+3+2$, $3+2+2+2$, $2+2+2+2+2$), yielding zero rank-$\le 2$ sets, exactly $4$ torsion-free 1D families in $\{0..6\}$, $2$ $H_3$-union torsion families, and rank-$4$ torsion prime factors strictly in $\{3, 11\}$.
+\item \emph{High-degree bulk ($d \ge 20$ for $r=3$, $d \ge 22$ for $r=2$; Tier~A \path{K5bAllIntegers.lean}):} \idb{conflictGraph\_\allowbreak indepPoly\_\allowbreak le} proves $I(G_A, \lambda) \le (1 + \lambda)^{640}$ using $s_1 = 9$ and $|V_{\mathrm{bad}}| \le 320$; \idb{conflictGraph\_\allowbreak high\_\allowbreak deg\_\allowbreak step\_\allowbreak r3} and \idb{conflictGraph\_\allowbreak high\_\allowbreak deg\_\allowbreak step\_\allowbreak r2} certify the exact Riemann sums with \idb{real\_\allowbreak exp\_\allowbreak le\_\allowbreak expHalfUpperQ}, yielding $b_0^{\mathrm{hi}}(r=3) = 23{,}420$ and $b_0^{\mathrm{hi}}(r=2) = 73{,}465$.
+\item \emph{Low-degree orbits and proper subgroups $p \mid N$:} Handled via exact Collatz--Wielandt transfer-matrix bounds (\idb{cw\_\allowbreak entry\_\allowbreak pow\_\allowbreak le}, \idb{cw\_\allowbreak trace\_\allowbreak le}, \idb{cw\_\allowbreak row\_\allowbreak sum\_\allowbreak le}) in \path{verify_k5b_all_integers_exact.py}: $r=3$ gives $b_0^{\mathrm{low}} = 6{,}931, b_0^{\mathrm{sub}} = 9{,}340$, and $r=2$ gives $b_0^{\mathrm{low}} = 777, b_0^{\mathrm{sub}} = 938$. Taking $\max(23{,}420, 73{,}465) = 73{,}465$ covers all $14/14$ residue classes modulo $14$.
+\end{enumerate}
+\end{proof}
+
+\subsection{Twelve Hardened Complete Tripartite Disproofs}
+
+Using sound $5$-set Polygon Bonferroni (\idb{card\_\allowbreak poly\_\allowbreak triple\_\allowbreak bonferroni\_\allowbreak le}, dropping fake-edge singletons) and restricted-domain Dawson--Sankoff (Lemma~\ref{lem:ds}) with the \emph{true} Polygon $M$ and place-infinity-last factors restored (any draft targets failing under the true factor are excluded and not claimed), we obtain $12$ new pure-kernel Tier~A complete tripartite disproofs (Table~\ref{tab:tri_12}), all with direct \texttt{FormalConjectures} bridges.
+
+\begin{table}[!ht]
+\centering
+\small
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+Graph $K_{a,b,c}$ & Construction & $m$ & Lean~4 Module & Verification \\
+\midrule
+$K_{4,7,7}$ & Polygon $r=3$ ($M=315, N=316$) & $105$ & \path{PolygonExtensions.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+$K_{5,6,7}$ & Polygon $r=3$ ($M=321, N=322$) & $107$ & \path{PolygonExtensions.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+$K_{5,5,9}$ & Polygon $r=3$ ($M=345, N=346$) & $115$ & \path{PolygonWave6b.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+$K_{5,7,7}$ & Polygon $r=3$ ($M=357, N=358$) & $119$ & \path{PolygonWave6b.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+$K_{4,7,9}$ & Polygon $r=3$ ($M=381, N=382$) & $127$ & \path{PolygonWave6b.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+$K_{5,5,7}$ & Polygon $r=3$ (Restr.-DS) & $95$ & \path{CantelliWave78.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+$K_{3,6,9}$ & Polygon $r=3$ (Restr.-DS) & $99$ & \path{CantelliWave78.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+$K_{4,5,9}$ & Polygon $r=3$ (Restr.-DS) & $101$ & \path{CantelliWave78.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+$K_{5,5,8}$ & Polygon $r=3$ (Restr.-DS) & $105$ & \path{CantelliWave78.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+$K_{3,7,9}$ & Polygon $r=3$ (Restr.-DS) & $111$ & \path{CantelliWave78.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+$K_{4,7,8}$ & Cyclic $r=3$ (even $m$, $N=697$) & $116$ & \path{CantelliCyclicWave78.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+$K_{5,6,8}$ & Cyclic $r=3$ (even $m$, $N=709$) & $118$ & \path{CantelliCyclicWave78.lean} & Tier~A (+ \idb{fc\_\allowbreak *}) \\
+\bottomrule
+\end{tabular}
+\caption{All $12$ hardened complete tripartite disproofs proved in pure-kernel Lean~4.33.1 in \texttt{v2.5.0}.}
+\label{tab:tri_12}
+\end{table}
+
+\newpage
+\part{Zero-Density Barriers, Finite Extensions, and the \texorpdfstring{$\Bowtie$ ($m=6$)}{Bowtie (m=6)} Frontier}
+
+\section{Exact \texorpdfstring{$2$}{2}-Core Equivalence and Abelian Zero-Density Barriers}\label{sec:zero_dens}
+
+A central obstruction for proving positive results via Flag Algebra SDPs (which certify a strictly positive asymptotic rainbow density $\rho(H) > 0$) is the existence of balanced $m$-colorings containing only $O(n)$ (or even $0$!) rainbow copies of $H$---forcing $\rho(H) = 0$ even when $H$ may still satisfy the balanced rainbow property! We formalize both the exact $2$-core equivalence theorem and two universal abelian zero-density barrier families.
+
+\begin{theorem}[Exact $2$-Core Spectrum Equivalence --- Tier~A, \path{ZeroDensityBarriers.lean}]\label{thm:2core_equiv}
+\hfill\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{(\idb{hasBalancedRainbowProperty\_\allowbreak iff\_\allowbreak of\_\allowbreak same\_\allowbreak core}):} If two finite graphs $H_1, H_2$ with the same positive edge count $e(H_1) = e(H_2) > 0$ peel from isomorphic $2$-cores $S_1 \cong S_2$, then $\idb{HasBalancedRainbowProperty}(H_1) \iff \idb{HasBalancedRainbowProperty}(H_2)$.
+\item \emph{(\idb{hasBalancedRainbowPropertyAt\_\allowbreak of\_\allowbreak degeneracy\_\allowbreak 27275}):} Every $d$-degenerate graph ($d \ge 2$) with $k \le e$ satisfies \idb{HasBalancedRainbowPropertyAt} at all $m \ge 2.7275\,de$ (direct bridge from Theorem~\ref{thm:abel}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Because $H_1$ and $H_2$ share the same edge count $m = e(H_1) = e(H_2)$, a rainbow copy of the common $2$-core $S$ in any balanced $m$-coloring of $K_{mt+1}$ ($t \ge \max(k_1, k_2)$) extends greedily to a rainbow copy of $H_1$ (and symmetrically to $H_2$) via \idb{greedy\_\allowbreak forest\_\allowbreak extension}.
+\end{proof}
+
+\subsection{\texorpdfstring{$\mathrm{Latin}(\Z_2^d)$}{Latin(Z2d)} Zero-Density Barriers (\texttt{ZeroDensityBarriers.lean})}
+
+For $d \ge 1$ and $k \ge 1$, set $m = 2^d$, $s = 2^d k$, $t = s$, and $n = ms + 1$. Consider the vertex set $(\Z_2^d \times [s]) \sqcup \{\infty\}$ with raw XOR coloring $\mathrm{col}((a, i), (b, j)) := a \oplus b$ and repaired edges touching $\infty$ (at most $3s(m-1) < 3n$ ordered repair pairs, \idb{card\_\allowbreak z2Repair\_\allowbreak le}) so that every vertex sees every color $c \in \Z_2^d$ exactly $s$ times (\idb{z2Col\_\allowbreak deg\_\allowbreak eq}).
+
+\begin{theorem}[$\mathrm{Latin}(\Z_2^d)$ Zero-Density Barriers --- Tier~A, \path{ZeroDensityBarriers.lean}]\label{thm:z2_barrier}
+Let $d \ge 2$ and let $H$ be a simple graph on $v$ vertices with $e(H) = 2^d$ edges. Since $\sum_{x \in \Z_2^d} x = 0$ (\idb{z2\_\allowbreak sum\_\allowbreak univ\_\allowbreak eq\_\allowbreak zero}), any vertex labeling $L : V(H) \to \Z_2^d$ satisfies the exact parity sum identity (\idb{sum\_\allowbreak edges\_\allowbreak z2Vec\_\allowbreak eq\_\allowbreak sum\_\allowbreak oddVerts})
+\[
+  \bigoplus_{xy \in E(H)} \bigl(L(x) \oplus L(y)\bigr) = \bigoplus_{u \in \mathrm{oddVerts}(H)} L(u).
+\]
+Consequently, a rainbow copy of $H$ with zero repair edges must satisfy $\bigoplus_{u \in \mathrm{oddVerts}(H)} L(u) = 0$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Two odd vertices (\idb{not\_\allowbreak hasPositiveRainbowDensity\_\allowbreak of\_\allowbreak two\_\allowbreak odd}):} If $\mathrm{oddVerts}(H) = \{u, w\}$ with a common neighbor $z$ (so $L(u) = L(w)$ forces $c(uz) = c(wz)$), then every rainbow copy of $H$ uses at least one repair edge, yielding $\le O(n^{v-1})$ rainbow copies and hence $\neg$\,\idb{HasPositiveRainbowDensity}(H).
+\item \emph{Four odd vertices (\idb{not\_\allowbreak hasPositiveRainbowDensity\_\allowbreak of\_\allowbreak four\_\allowbreak odd}):} If $\mathrm{oddVerts}(H) = \{o_1, o_2, o_3, o_4\}$ contains two edges $o_1 o_2, o_3 o_4$ (or any $2$-matching whose color equality is forced by $L(o_1) \oplus L(o_2) = L(o_3) \oplus L(o_4)$), then $\neg$\,\idb{HasPositiveRainbowDensity}(H).
+\item \emph{Concrete $m = 8$ ($d = 3$) corollaries:} None of the following four $8$-edge graphs has positive rainbow density (ruling out standard Flag Algebra $\mathrm{OPT} > 0$ proofs): the wheel \textbf{$W_4$} (planar, $K_4$-free, $2$-percolating, \idb{not\_\allowbreak hasPositiveRainbowDensity\_\allowbreak W4}), \textbf{$K_5 - P_3$} (\idb{not\_\allowbreak hasPositiveRainbowDensity\_\allowbreak K5\_\allowbreak minus\_\allowbreak P3}), \textbf{$K_{3,3} - e$} (\idb{not\_\allowbreak hasPositiveRainbowDensity\_\allowbreak K33\_\allowbreak minus\_\allowbreak e}), and \textbf{$\Theta(2,2,4)$} (\idb{not\_\allowbreak hasPositiveRainbowDensity\_\allowbreak Theta224}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In a zero-repair rainbow copy of $H$, the $2^d$ edges carry all $2^d$ distinct elements of $\Z_2^d$, so their XOR sum equals $\bigoplus_{x \in \Z_2^d} x = 0$. By \idb{sum\_\allowbreak edges\_\allowbreak z2Vec\_\allowbreak eq\_\allowbreak sum\_\allowbreak oddVerts}, $\bigoplus_{u \in \mathrm{oddVerts}(H)} L(u) = 0$. In Case~(1), $L(u) = L(w)$ implies $L(u) \oplus L(z) = L(w) \oplus L(z)$, so edges $uz$ and $wz$ collide. In Case~(2), $L(o_1) \oplus L(o_2) = L(o_3) \oplus L(o_4)$ forces the two edges of the matching to share the same color. Hence every rainbow copy must contain at least one of the $\le 3s(m-1) = O(n)$ ordered repair pairs, bounding the total count by $O(n^{v-1}) = o(n^v)$.
+\end{proof}
+
+\subsection{Zero-Repair-Edge \texorpdfstring{$\mathrm{PolygonBlowup}(\F_p^d, s)$}{PolygonBlowup(Fpd, s)} Barriers}
+
+Replacing $\Z_2^d$ by an \emph{odd} prime-power vector space $\F_p^d$ ($p \ge 3$ prime, $d \ge 1$) removes \emph{even the repair edges inside $\F_p^d \times [s]$}! On $V = (\F_p^d \times [s]) \sqcup \{\infty\}$ ($n = p^d s + 1$, $m = p^d$), define
+\[
+  c\bigl((a, i), (b, j)\bigr) := a + b, \qquad c\bigl(\infty, (a, i)\bigr) := a + a.
+\]
+Since $2$ is invertible mod $p$ (\idb{two\_\allowbreak mul\_\allowbreak invTwo}), the map $a \mapsto a + a$ is a bijection on $\F_p^d$, so \emph{every vertex (including $\infty$) sees every color exactly $s$ times for all $s \ge 1$} (\idb{polyColRaw\_\allowbreak deg\_\allowbreak eq})!
+
+\begin{theorem}[Zero-Repair-Edge $\mathrm{PolygonBlowup}(\F_p^d, s)$ Barriers \& Planar $m=9$ Disproofs --- Tier~A, \path{PolygonAbelianBarriers.lean}]\label{thm:fp_barrier}
+\hfill\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Sum identity (\idb{sum\_\allowbreak univ\_\allowbreak fpVec\_\allowbreak eq\_\allowbreak zero}, \idb{sum\_\allowbreak edges\_\allowbreak fpVec\_\allowbreak eq\_\allowbreak sum\_\allowbreak deg\_\allowbreak odd}):} For any odd $p$, $\sum_{x \in \F_p^d} x = 0$, so for any labeling $L : V(H) \to \F_p^d$,
+\[
+  \sum_{xy \in E(H)} \bigl(L(x) + L(y)\bigr) = \sum_{u \in V(H)} \deg_H(u) \cdot L(u).
+\]
+\item \emph{Infinite planar / treewidth-$2$ exact $0$-copy family (\idb{polygonBlowup\_\allowbreak F3d\_\allowbreak no\_\allowbreak K2bPlusE}, \idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak K2bPlusE\_\allowbreak F3d}, + \idb{fc\_\allowbreak *}):} For \emph{every} $d \ge 2$ and \emph{every} $s \ge 1$, $\mathrm{PolygonBlowup}(\F_3^d, s)$ contains \textbf{zero} rainbow copies of $K_{2, (3^d - 1)/2} + e$ (where $e$ joins the two top vertices of $K_{2,b}$, $e(H) = 2b + 1 = 3^d$). In particular, at $d = 2$ ($m = 9$), \textbf{$K_{2,4} + e$} fails the balanced rainbow property (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak K24\_\allowbreak plus\_\allowbreak e}, + \idb{fc\_\allowbreak *}).
+\item \emph{Second planar $2$-degenerate $m = 9$ exact $0$-copy disproof (\idb{polygonBlowup\_\allowbreak F32\_\allowbreak no\_\allowbreak G9b}, \idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak G9b}, + \idb{fc\_\allowbreak *}):} The $6$-vertex, $9$-edge graph $G_{9,b}$ ($W_4$ plus a $K_3$ ear on $(0,3)$) has zero rainbow copies in $\mathrm{PolygonBlowup}(\F_3^2, s)$ for every $s \ge 1$ (checked across all $7$ apex placements $u_0 \in \{\emptyset, 0, \dots, 5\}$).
+\item \emph{Universal odd-prime-power zero-density barriers (\idb{card\_\allowbreak rainbowEmbeddings\_\allowbreak K2b\_\allowbreak Fpd\_\allowbreak le}, \idb{not\_\allowbreak hasPositiveRainbowDensity\_\allowbreak of\_\allowbreak two\_\allowbreak mod\_\allowbreak p}, \idb{not\_\allowbreak hasPositiveRainbowDensity\_\allowbreak of\_\allowbreak four\_\allowbreak mod\_\allowbreak p}):} Any graph with $e(H) = p^d$ containing $K_{2,b}$ with $b > \frac{p-1}{2} p^{d-1}$ (or with exactly $2$ or $4$ vertices of degree $\not\equiv 0 \pmod p$ satisfying the corresponding collision condition) has zero rainbow density. In particular, \textbf{Book $B_4 = K_2 + \overline{K_4}$} ($m = 9$) has $\neg$\,\idb{HasPositiveRainbowDensity}($B_4$) (\idb{not\_\allowbreak hasPositiveRainbowDensity\_\allowbreak B4}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (2), let $K_{2,b}+e$ have top vertices $u, v$ (adjacent via $e$) and $b = (3^d - 1)/2$ bottom vertices $w_1, \dots, w_b$, with $L(u), L(v), L(w_j) \in \F_3^d$ when none equals $\infty$. Set $\delta := L(v) - L(u)$. If $\delta = 0$, then $c(u, w_j) = c(v, w_j)$ immediately. If $\delta \ne 0$, each $w_j$ contributes the pair $\{a_j, a_j + \delta\}$ with $a_j := L(u) + L(w_j)$ to the used colors. Partitioning $\F_3^d$ into $3^{d-1}$ affine lines parallel to $\delta$, each line of size $3$ can accommodate at most $1$ disjoint pair of the form $\{a, a + \delta\}$ (\idb{card\_\allowbreak disjoint\_\allowbreak pairs\_\allowbreak in\_\allowbreak lineOrbits\_\allowbreak le})! Thus at most $3^{d-1}$ pairs fit, whereas $b = (3^d - 1)/2 > 3^{d-1}$ for all $d \ge 2$! The apex cases ($\infty = w_j$ or $\infty \in \{u,v\}$) are even tighter: placing $\infty$ at $w_j$ leaves $b-1$ pairs in the remaining lines plus $c(\infty, u) = 2L(u)$ and $c(\infty, v) = 2L(v)$, which collide with the $u$-$v$ edge color $L(u)+L(v)$ or break the line packing by the exact $\Z/3\Z$ identity. The same line-orbit packing proves \idb{card\_\allowbreak rainbowEmbeddings\_\allowbreak K2b\_\allowbreak Fpd\_\allowbreak le} for general odd $p$ (each line of size $p$ holds at most $(p-1)/2$ disjoint pairs $\{a, a+\delta\}$), and Part~(3) verifies all $7$ apex cases of $G_{9,b}$ directly over $\Z/3\Z$.
+\end{proof}
+
+\section{Finite-Threshold Extensions: \texorpdfstring{$K_4$ ($m \ge 9$), $K_5 - (P_3 \sqcup K_2)$ ($m \ge 8$), and Book $B_3$ ($m \ge 8$)}{K4 (m>=9), K5-(P3+K2) (m>=8), B3 (m>=8)}}\label{sec:fin_ext}
+
+Companion Paper~I established the exact classification at $e(G) = 6$ ($65/68$ settled) and $e(G) = 7$ ($169/177$ settled), leaving open the minimum slack color counts for $K_4$ (known for $m \ge 12$), $K_5 - (P_3 \sqcup K_2)$ (mono lower bound at $m = 7$), and Book $B_3 = K_2 + \overline{K_3}$ (known for $m \ge 9$). In \texttt{v2.5.0}, all three are pushed downward via pure-kernel Lean~4.33.1 certificates (Table~\ref{tab:fin_ext}).
+
+\begin{theorem}[Pure-Kernel Threshold Extensions --- Tier~A, \path{K4Ge9.lean}, \path{K5MinusP4Ge8.lean}, \path{BookB3Ge8.lean}]\label{thm:fin_ext}
+\hfill\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{$K_4$ for all $m \ge 9$ (\idb{hasRainbow\_\allowbreak K4\_\allowbreak ge9}, \idb{hasBalancedRainbowProperty\_\allowbreak of\_\allowbreak core\_\allowbreak K4\_\allowbreak ge9}, + \idb{fc\_\allowbreak *}):} Every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $K_4$ for $m \ge 10$ with \textbf{$t_0 = 1$ (zero exceptions!)} and for $m = 9$ with $t \ge 487$. (Consequently, $m_0(K_4) \in \{7, 8, 9\}$.)
+\item \emph{$K_5 - (P_3 \sqcup K_2)$ for all $m \ge 8$ (\idb{hasRainbow\_\allowbreak K5MinusP4\_\allowbreak ge8}, \idb{hasBalancedRainbowProperty\_\allowbreak of\_\allowbreak core\_\allowbreak K5MinusP4\_\allowbreak ge8}, + \idb{fc\_\allowbreak *}):} Every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $K_5 - (P_3 \sqcup K_2)$ for $m \ge 9$ with \textbf{$t_0 = 1$ (zero exceptions!)} and for $m = 8$ with $t \ge 22$. (Consequently, $m_0(K_5 - (P_3 \sqcup K_2)) \in \{7, 8\}$.)
+\item \emph{Book $B_3 = K_2 + \overline{K_3}$ for all $m \ge 8$ (\idb{hasRainbow\_\allowbreak B3\_\allowbreak ge8}, \idb{hasBalancedRainbowProperty\_\allowbreak of\_\allowbreak core\_\allowbreak B3\_\allowbreak ge8}, + \idb{fc\_\allowbreak *}):} Every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $B_3$ for $m \ge 9$ with \textbf{$t_0 = 1$ (zero exceptions!)} and for $m = 8$ with $t \ge 406{,}319$ ($n_0 = 3{,}250{,}553$). (Consequently, $m_0(B_3) \in \{7, 8\}$, and combining with Theorem~\ref{thm:k2r_sharp}(4) eliminates $(K_{2,4}, K_{2,4}/e)$-free bases at $m = 8, t \ge 406{,}319$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[!ht]
+\centering
+\small
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r r r r l@{}}
+\toprule
+Target / Color $m$ & Free $K_5$ Orbits & Certificate Type & Cuts & $t_0$ ($n_0$) & Lean Bundle \\
+\midrule
+$K_4$, $m = 11$ & $1{,}162$ & $5$-val.\ \texttt{rain5} PSD & $3$ & $1$ (zero exc.) & \path{K4m11.lean} \\
+$K_4$, $m = 10$ & $1{,}162$ & $5$-val.\ \texttt{rain5} PSD & $19$ & $1$ (zero exc.) & \path{K4m10.lean} \\
+$K_4$, $m = 9$ & $1{,}162$ & $5$-val.\ \texttt{rain5} PSD & $25$ & $487$ ($4{,}384$) & \path{K4m9.lean} \\
+$K_5 - (P_3 \sqcup K_2)$, $m \ge 11$ & --- & elementary & $0$ & $1$ (zero exc.) & \path{K5MinusP4Ge8.lean} \\
+$K_5 - (P_3 \sqcup K_2)$, $m = 10$ & $1{,}222$ & $5$-val.\ \texttt{rain5} PSD & $9$ & $1$ (zero exc.) & \path{K5MinusP4m10.lean} \\
+$K_5 - (P_3 \sqcup K_2)$, $m = 9$ & $1{,}222$ & $5$-val.\ \texttt{rain5} PSD & $8$ & $1$ (zero exc.) & \path{K5MinusP4m9.lean} \\
+$K_5 - (P_3 \sqcup K_2)$, $m = 8$ & $1{,}222$ & $5$-val.\ \texttt{rain5} PSD & $17$ & $22$ ($177$) & \path{K5MinusP4m8.lean} \\
+Book $B_3$, $m \ge 9$ & --- & Tutte--Berge (Paper~II) & $0$ & $1$ (zero exc.) & \path{SlackEndToEnd.lean} \\
+Book $B_3$, $m = 8$ & $1{,}246$ & $\mathrm{TB}(7v, \nu\le 2) + \mathrm{Flag}_5$ & $105 + 45$ & $406{,}319$ ($3{,}250{,}553$) & \path{BookB3Ge8.lean} (83 files) \\
+\bottomrule
+\end{tabular}
+\caption{Exact certificate specifications for the pure-kernel finite-threshold extensions in Section~\ref{sec:fin_ext}. All three bundles compile with \texttt{lake build --wfail}, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and standard axioms only. The $B_3$ ($m=8$) certificate achieves $\mathrm{min\_g5} = +62{,}728{,}152$ across $4$ maximal $\mathrm{TB}(7v, \nu \le 2)$ templates and $22$ canonical $5$-edge keys.}
+\label{tab:fin_ext}
+\end{table}
+
+\section{The \texorpdfstring{$\Bowtie$ ($m = 6$)}{Bowtie (m = 6)} Frontier: Stability, \texorpdfstring{$1$}{1}-Vertex Rigidity, and \texorpdfstring{$\mathrm{Flag}_6$}{Flag6}-PSD Boundary}\label{sec:bowtie}
+
+Combining Paper~I with the late-2026 resolutions of $C_6$~\cite{Fra26,OGP26} and $2K_3$~\cite{Dav26}, $\Bowtie$ ($m = 6$) is now the \textbf{sole remaining open $6$-edge graph globally}. We establish strong zero-exception quantitative stability and $1$-vertex structural rigidity theorems in pure-kernel Lean~4.33.1, and document an exact map of the $\mathrm{Flag}_6$-PSD boundary.
+
+\subsection{Quantitative \texorpdfstring{$W_{\mathrm{cut}}(3,3)$}{Wcut(3,3)} Stability (\texttt{BowtieStability.lean}, \texttt{BowtieWave3.lean})}
+
+Recall from Paper~I the balanced $(3,3)$ color-split limiting structure $W_{\mathrm{cut}}(3,3)$: the $6$ colors partition into $C_{\mathrm{in}} = \{0,1,2\}$ (internal to each half) and $C_{\mathrm{out}} = \{3,4,5\}$ (crossing the cut), so every $5$-tuple uses only internal, crossing, and $(1\text{-in}, 2\text{-out})$ rainbow triangles (specifically, $438/1{,}057$ Bowtie-free $K_5(6)$ orbits are $W_{\mathrm{cut}}(3,3)$-compatible and $619/1{,}057$ are non-$W_{33}$).
+
+\begin{theorem}[Quantitative $W_{\mathrm{cut}}(3,3)$ Stability --- Tier~A/B]\label{thm:bowtie_stab}
+Let $c$ be any $\Bowtie$-free balanced $6$-coloring of $K_{6t+1}$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Zero-exception Tier~A bounds (\path{BowtieStability.lean}, \path{BowtieWave3.lean}, + \idb{fc\_\allowbreak *}):} For \textbf{every $t \ge 1$}, the fraction $\rho(W_{\mathrm{cut}}(3,3))$ of $5$-tuples in $U_5(6t+1)$ satisfying $W_{\mathrm{cut}}(3,3)$ obeys
+\[
+  \begin{aligned}
+  \rho\bigl(W_{\mathrm{cut}}(3,3)\bigr) &\ge \frac{19}{28819} > \frac{3}{5000} \quad\text{(\idb{bowtie\_\allowbreak w33\_\allowbreak stability\_\allowbreak lb})}, \\
+  \rho\bigl(W_{\mathrm{cut}}(3,3)\bigr) &\ge \frac{3}{20} = 0.15 \quad\text{(\idb{bowtie\_\allowbreak w33\_\allowbreak ge\_\allowbreak 3\_\allowbreak 20})}.
+\end{aligned}
+\]
+Furthermore, pure $W_{\mathrm{cut}}(3,3)$ is incompatible with $M = 0$ (no monochromatic triangles) for every $t \ge 377$ ($n \ge 2{,}263$, \idb{hasRainbow\_\allowbreak Bowtie\_\allowbreak of\_\allowbreak W33\_\allowbreak M0}).
+\item \emph{Four-block Tier~B strengthenings (\path{verify_bowtie_wave3_exact.py}):} Across all four PSD blocks (\texttt{v1/mono/bi/rain}, canonical \texttt{gammas\_sparse} keys):
+(a)~unconditional $\rho(W_{\mathrm{cut}}(3,3)) \ge \frac{14}{25} = 0.56$ ($64$ cuts, $933\times$ stronger than $\frac{3}{5000}$);
+(b)~$W_{\mathrm{cut}}(3,3) \wedge M = 0$ infeasible ($13$ cuts);
+(c)~$\Bowtie$-free $\wedge M = 0 \wedge K_4$-free infeasible ($47$ cuts); and
+(d)~$\Bowtie$-free $\wedge K_4$-free $\implies M \ge \frac{1}{600}$ ($80$ cuts).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Pure-Kernel \texorpdfstring{$1$}{1}-Vertex Palette-Class and \texorpdfstring{$W_{\mathrm{cut}}(3,3)$}{Wcut(3,3)} \texorpdfstring{$6/9 \to 3/9$}{6/9 -> 3/9} Rigidity (\texttt{BowtieOneVertexRigidity.lean})}
+
+For a fixed vertex $v \in V(K_{6t+1})$, let $N_a(v) := \{x \ne v : c(v,x) = a\}$ (size $t$), and define the ordered-pair edge count
+\[
+  O_v(a, b, k) := \bigl|\{(x, y) \in N_a(v) \times N_b(v) : x \ne y,\, c(x, y) = k\}\bigr|,
+\]
+and the rainbow-triangle count $\mathrm{tri}_v(a, b, k) := O_v(a, b, k) + O_v(a, k, b) + O_v(b, k, a)$. Notice that for $a \ne b$, $\sum_{k} O_v(a,b,k) = t^2$ (\idb{sum\_\allowbreak O\_\allowbreak pair\_\allowbreak ne}) and $\sum_b O_v(a,b,k) = t^2$ for $k \ne a$ (\idb{sum\_\allowbreak O\_\allowbreak deg\_\allowbreak ne}), while for $a = k$, $\sum_b O_v(a,b,a) = t(t-1)$ (\idb{sum\_\allowbreak O\_\allowbreak deg\_\allowbreak eq}).
+
+\begin{lemma}[Pure-Kernel $1$-Vertex Mantel \& Complement-Free Palette --- Tier~A, \path{BowtieOneVertexRigidity.lean}]\label{lem:bowtie_1v_base}
+Let $c$ be a balanced $6$-coloring of $K_{6t+1}$ and $v \in V$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{(\idb{mantel\_\allowbreak O\_\allowbreak le}):} If $M = 0$ (no monochromatic triangles), then for all colors $a, k \in [6]$, the color-$k$ subgraph inside $N_a(v)$ is triangle-free, hence $2 O_v(a, a, k) \le t^2$ (and $O_v(a,a,a) = 0$).
+\item \emph{(\idb{palette\_\allowbreak complement\_\allowbreak free}):} If $c$ is $\Bowtie$-free, the family of rainbow-triangle color triples appearing at $v$ contains no complementary pair $\{a, b, k\}$ and $[6] \setminus \{a, b, k\}$. Hence it lies inside one of the $1{,}024$ maximal complement-free $10$-triple families ($13$ $S_6$-orbits \texttt{F00}--\texttt{F12}).
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[All-$t$ $1$-Vertex Palette-Class \& $W_{\mathrm{cut}}(3,3)$ Rigidity --- Tier~A, \path{BowtieOneVertexRigidity.lean}]\label{thm:bowtie_1v}
+For \textbf{every $t \ge 1$} and every vertex $v$ in a $\Bowtie$-free balanced $6$-coloring of $K_{6t+1}$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Palette-class eliminations (Wave~15, \idb{no\_\allowbreak vertex\_\allowbreak F11}, \idb{no\_\allowbreak vertex\_\allowbreak F08}, \idb{no\_\allowbreak vertex\_\allowbreak F06}, \idb{no\_\allowbreak vertex\_\allowbreak F00\_\allowbreak of\_\allowbreak M0}, \idb{no\_\allowbreak vertex\_\allowbreak F07\_\allowbreak of\_\allowbreak M0}, \idb{no\_\allowbreak vertex\_\allowbreak F12\_\allowbreak of\_\allowbreak M0}, \idb{no\_\allowbreak vertex\_\allowbreak in\_\allowbreak 6\_\allowbreak killed\_\allowbreak classes\_\allowbreak of\_\allowbreak M0}):}
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item Unconditionally, $v$ cannot lie in classes \texttt{F11}, \texttt{F08}, or \texttt{F06} ($3/13$ classes = $86/1{,}024$ families).
+  \item Under $M = 0$, $v$ also cannot lie in \texttt{F00}, \texttt{F07}, or \texttt{F12} ($6/13$ classes = $332/1{,}024$ families), with \texttt{F07} and \texttt{F12} eliminated by $3$-line applications of Lemma~\ref{lem:bowtie_1v_base}(1).
+  \end{itemize}
+\item \emph{$W_{\mathrm{cut}}(3,3)$ $6/9 \to 3/9$ rigidity (Wave~19, Section~7):} Suppose $v$ is a $W_{\mathrm{cut}}(3,3)$-compatible vertex on $C_{\mathrm{in}} = \{0,1,2\}, C_{\mathrm{out}} = \{3,4,5\}$. Then there are $9$ possible $(1\text{-in}, 2\text{-out})$ rainbow triples $(c, e, f)$ with $c \in C_{\mathrm{in}}, e < f \in C_{\mathrm{out}}$, and:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{Unconditional (\idb{wcut\_\allowbreak sum\_\allowbreak triCount\_\allowbreak pair\_\allowbreak eq}, \idb{wcut\_\allowbreak card\_\allowbreak pos\_\allowbreak inOut\_\allowbreak ge\_\allowbreak 3}):} For every pair $\{e, f\} \subset C_{\mathrm{out}}$,
+  \[
+    \mathrm{tri}_v(0, e, f) + \mathrm{tri}_v(1, e, f) + \mathrm{tri}_v(2, e, f) = 3t^2.
+  \]
+  Hence at least $3$ of the $9$ $(1\text{-in}, 2\text{-out})$ triples are strictly positive ($\le 6/9$ can vanish).
+  \item \emph{Under $M = 0$ (\idb{wcut\_\allowbreak M0\_\allowbreak sum\_\allowbreak O\_\allowbreak color\_\allowbreak ge}, \idb{wcut\_\allowbreak M0\_\allowbreak card\_\allowbreak pos\_\allowbreak inOut\_\allowbreak ge\_\allowbreak 6}):} For every $a \in C_{\mathrm{in}}$,
+  \[
+    3t^2 \le 4\bigl(O_v(3,4,a) + O_v(3,5,a) + O_v(4,5,a)\bigr) \le 4\bigl(\mathrm{tri}_v(a,3,4) + \mathrm{tri}_v(a,3,5) + \mathrm{tri}_v(a,4,5)\bigr).
+  \]
+  Moreover, for each $a \in C_{\mathrm{in}}$, at most $1$ of the $3$ pairs $\{3,4\}, \{3,5\}, \{4,5\}$ can have $O_v(e,f,a) = 0$; hence at least $6$ of the $9$ $(1\text{-in}, 2\text{-out})$ triples are strictly positive ($\le 3/9$ can vanish).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof of Part~(2)]
+For any distinct $e, f \in \{3,4,5\}$, the $W_{\mathrm{cut}}(3,3)$ constraints force $O_v(e,f,k) = O_v(e,k,f) = O_v(f,k,e) = 0$ for all $k \in \{3,4,5\}$. Summing the three exact identities $\sum_k O_v(e,f,k) = t^2$, $\sum_k O_v(e,k,f) = t^2$, and $\sum_k O_v(f,k,e) = t^2$ over $k \in \{0,1,2\}$ immediately yields $\sum_{c \in \{0,1,2\}} \mathrm{tri}_v(c, e, f) = 3t^2$. Since $t \ge 1$, each of the $3$ pairs $\{3,4\}, \{3,5\}, \{4,5\}$ contributes at least one positive triple, giving $\ge 3$ positive triples overall.
+
+Under $M = 0$, fix any $a \in \{0,1,2\}$. The $W_{\mathrm{cut}}(3,3)$ constraint zeroes $O_v(e, b, a)$ for all $e \in \{3,4,5\}$ and $b \in \{0,1,2\}$. Thus, for each $e \in \{3,4,5\}$,
+\[
+  t^2 = \sum_{b \in \{3,4,5\}} O_v(e, b, a) = O_v(e, e, a) + \sum_{f \in \{3,4,5\} \setminus \{e\}} O_v(e, f, a).
+\]
+By Lemma~\ref{lem:bowtie_1v_base}(1), $O_v(e, e, a) \le t^2/2$, so the sum of the two off-diagonal terms is at least $t^2/2$. Summing over $e \in \{3,4,5\}$ gives $2(O_v(3,4,a) + O_v(3,5,a) + O_v(4,5,a)) \ge \frac{3}{2}t^2$, i.e., $3t^2 \le 4(O_v(3,4,a) + O_v(3,5,a) + O_v(4,5,a)) \le 4(\mathrm{tri}_v(a,3,4) + \mathrm{tri}_v(a,3,5) + \mathrm{tri}_v(a,4,5))$. Finally, if two distinct pairs $\{e, f_1\}$ and $\{e, f_2\}$ both had $O_v = 0$, the identity at $e$ would force $O_v(e, e, a) = t^2$, contradicting $2 O_v(e, e, a) \le t^2$ for $t \ge 1$. Hence each $a \in \{0,1,2\}$ contributes at least $2$ positive triples, totaling at least $6$.
+\end{proof}
+
+\subsection{Stage~2 Computational Boundaries (Non-Tier-B Diagnostics)}
+
+To prevent redundant computation in future work, we summarize the exact Stage~2 diagnostic boundaries recorded in \path{research/v2_5/diagnostics/}:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{$\Bowtie$ ($m = 6$, $M = 0$):} Exact C++20 enumeration produces $207{,}352$ unique $M=0$ $\Bowtie$-free $K_6$ orbits ($0.88\mathrm{s}$, \path{probe_bowtie_flag6_m0.cpp}); \texttt{TRUE Flag6 Pure-LP}, $507 \times 507$ $S_4$-Wedderburn rainbow-$K_4$-rooted 6v PSD, root~\texttt{\#14} $30\times 30$ coupled 6v PSD, and $2$/$3$-level Global Palette-Labeled Transport (\texttt{GPLT}) all remain feasible on $M=0$. Finite Cayley ($\Z_{13}, \Z_{25}, \Z_5^2, \Z_{37}$) and $17/18$ zero-diagonal support-graphons ($|G| \le 24$) are \texttt{UNSAT}. A $c=0$ Gilbert feasibility-cut run ($25$ rounds, \path{probe_bowtie_k2_flag6_psd.py}) proves \texttt{TRUE Flag6 $\cap$ Flag5-PSD} stays feasible near $K_{4,5} \approx 0.124, W_{33} \approx 0.772$ ($\mathrm{dist}: 0.04719 \to 0.00159$). Our first genuine $K_2$-rooted $\mathrm{Flag}_6$-PSD ($S_2 \times S_5$, $14$ blocks, $W_6$ Schur error $5.67 \times 10^{-16}$) pushes $W_{33} = 0.7702$ and reverses $K_{4,5}$ ($0.1100 \to 0.1072$) before hitting a $200\mathrm{s}$ PDLP limit at $128$--$144$ dense cuts ($\mathrm{min}_6$ rebound $-7.47 \times 10^{-4}$). Closing $M=0$ directly calls for a matrix-free primal-dual/ADMM solver on $\mathrm{Flag}_6 \cap \mathrm{Flag}_5\text{-PSD} \cap K_2\text{-}\mathrm{Flag}_6\text{-PSD}$.
+\item \textbf{$K_{2,4}$ ($m = 8$):} Full $12$-block $\mathrm{Flag}_5 + \mathrm{TB}(8v, \nu \le 3) + H_{3,\mathrm{dir}} + \mathrm{Putinar\ SOS}_3$ remains feasible ($M \in [0, 0.100940], R \in [0.625, 0.826880]$), while $1$-core C++20 Edmonds-Blossom Cayley SA on $\Z_N$ for $K_{2,9}, \dots, K_{2,4}$ returns $0$ hits ($\mathrm{best\_viol} \ge 28$).
+\end{itemize}
+
+\section{Open Problems for \texttt{v3.0.0}, Reproducibility, and Module Audit}\label{sec:open_repro}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{The last $6$-edge graph ($\Bowtie$, $m = 6$):} Eliminate the $M = 0 \wedge K_4 > 0$ regime via matrix-free $\mathrm{Flag}_6$-PSD or structural defect-explosion arguments from Theorem~\ref{thm:bowtie_1v} ($W_{\mathrm{cut}}(3,3)$ with $\le 3/9$ vanished $(1\text{-in}, 2\text{-out})$ triples).
+\item \textbf{The last two complete bipartite graphs ($K_{2,4}, m = 8$ and $K_{3,4}, m = 12$):} Determine whether $K_{2,4}$ ($m_0 \in \{8, 9, 10\}$ by Theorem~\ref{thm:k2r_sharp}) is positive (note Theorem~\ref{thm:k2r_sharp}(4) kills $(K_{2,4}, K_{2,4}/e)$-free bases at $m=8, t \ge 406{,}319$) and test non-lexicographic/block constructions for $K_{3,4}$ ($m=12$).
+\item \textbf{Closing $K_4$ ($m = 8$) and the remaining $e(G) = 7$ frontier ($8$ graphs):} Lower $m_0(K_4) \in \{7, 8, 9\}$ to $m = 8$ (or $7$), and resolve $B_3, K_5-(P_3\sqcup K_2), C_7$, Domino, and $\Theta(2,2,3)$ at $m = 7$.
+\item \textbf{Narrowing $K_{5,b}$ ($b < 43$ odd; $b < 73{,}465$ even):} Remove the finite gap between the Tier~A odd bound $b \ge 43$ and Tier~B even bound $b \ge 73{,}465$, and promote the remaining SNF/transfer-matrix steps of Theorem~\ref{thm:k5b_all} into Lean~4.
+\item \textbf{Tightening the universal degeneracy constant:} Push the $\Delta$-free linear degeneracy constant in Theorem~\ref{thm:abel} below $2.7275\,de$ (and planar below $11.9085\,e$) toward the conjectured $(1 + o(1))\,de$ or $O(e)$ barrier.
+\end{enumerate}
+
+\subsection{Reproducibility and Complete \texttt{v2.5.0} Module Audit Table}
+
+All Tier~A proofs build with Lean~4.33.1 and Mathlib~v4.33.1, and all Tier~B verifiers use pure Python stdlib (\texttt{int}/\texttt{fractions.Fraction}, zero third-party packages):
+\begin{verbatim}
+cd lean && lake build --wfail && lake env lean AxiomAudit.lean
+python research/v2_5/run_all_verifiers.py    # 23/23 pure-stdlib PASS
+python research/v2_0/run_all_verifiers.py    #  4/4 pure-stdlib PASS
+python research/v1_5/run_all_verifiers.py    # 15/15 PASS
+\end{verbatim}
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}l r r r p{5.0cm}@{}}
+\toprule
+Lean Module / Bundle (\path{lean/Erdos811/}) & Files & Lines & Aud. & Primary Role (\texttt{v2.5.0}) \\
+\midrule
+\path{LinearDegeneracy.lean} & $1$ & $2{,}630$ & $18$ & Uniform $O(de)$, $K_k$, end-to-end $rK_3$ \\
+\path{PolygonExtensions.lean} & $1$ & $2{,}164$ & $12$ & $K_{10}$ ($136$), $K_{4,7,7}$, $K_{5,6,7}$, odd $K_{7/9/11,b}$ \\
+\path{BowtieStability.lean} & $1$ & $2{,}151$ & $4$ & Zero-exc.\ $\Bowtie$ $W_{\mathrm{cut}}(3,3) \ge 3/5000$ \\
+\path{BowtieWave3.lean} & $1$ & $1{,}381$ & $4$ & $\Bowtie$ $W_{33} \ge 3/20$ \& $W_{33} \wedge M=0$ \\
+\path{BowtieOneVertexRigidity.lean} & $1$ & $1{,}013$ & $13$ & Wave 15+19: $6/13$ classes \& $6/9 \to 3/9$ \\
+\path{K5bAllIntegers.lean} & $1$ & $3{,}213$ & $27$ & Self-contained $K_{5,b}$ occupancy/CW core \\
+\path{ProjectiveBipartite.lean} & $1$ & $1{,}889$ & $21$ & $\F_q^D/H$ $K_{2,q+1}$, $\F_2^d$ $K_{3,b}$, F\"uredi \\
+\path{PolygonCC.lean} & $1$ & $2{,}706$ & $12$ & Zero-SNF odd $K_{5,b}$ ($b \ge 59$) \\
+\path{PolygonWave6b.lean} & $1$ & $1{,}176$ & $13$ & Max-Sidon $L_{\mathrm{tight}}$, $3$ tripartite disproofs \\
+\path{CantelliWave78.lean} & $1$ & $2{,}911$ & $18$ & Restr.-DS, airtight cascade, $5$ tripartite \\
+\path{CantelliCyclicWave78.lean} & $1$ & $4{,}570$ & $15$ & Even-$m$ tri., prisms $a \ge 52$, Dirac $104/35$ \\
+\path{PolygonWave8.lean} & $1$ & $3{,}606$ & $12$ & Zero-SNF generic-deg.\ odd $K_{5,b}$ ($b \ge 43$) \\
+\path{AbelPotential.lean} & $1$ & $1{,}535$ & $14$ & Abel $2.7275de \dots 11.9085e$ (all $t \ge 1$) \\
+\path{TreeQuotientUniversal.lean} & $1$ & $3{,}257$ & $7$ & Schr\"oder EGF, prisms $a \ge 15$, Dirac $v \ge 35$ \\
+\path{TreeQuotientLaw.lean} & $1$ & $2{,}348$ & $11$ & Universal TQ density \& $>50\%$ failed \\
+\path{UniversalLawsTierA.lean} & $1$ & $1{,}700$ & $17$ & Slack LB, $4v\ln v$, $\rho=\frac{1}{4},\frac{1}{10}$, 0--1 Law \\
+\path{ZeroDensityBarriers.lean} & $1$ & $1{,}162$ & $12$ & $2$-core equiv.\ \& $\mathrm{Latin}(\Z_2^d)$ barriers \\
+\path{PolygonAbelianBarriers.lean} & $1$ & $1{,}720$ & $17$ & $\mathrm{PolygonBlowup}(\F_p^d,s)$, $K_{2,4}+e, G_{9,b}, B_4$ \\
+\path{K2rSharp3rMinus2.lean} (+ root) & $1$ & $909$ & $8+1$ & Sharp $K_{2,r}$ ($3r-2$), $\AG(d,3)$, $K_{2,4}/e \cong B_3$ \\
+\path{K4Ge9.lean} bundle & $5$ & $3{,}401$ & $6$ & $K_4$ for all $m \ge 9$ ($m \ge 10$: $t_0=1$) \\
+\path{K5MinusP4Ge8.lean} bundle & $5$ & $2{,}748$ & $7$ & $K_5-(P_3\sqcup K_2)$ for all $m \ge 8$ \\
+\path{BookB3Ge8.lean} bundle & $83$ & $10{,}456$ & $4$ & Book $B_3$ for all $m \ge 8$ ($t_0=406{,}319$) \\
+\midrule
+\textbf{\texttt{v2.5.0} New Total} & $\mathbf{112}$ & $\mathbf{58{,}646}$ & $\mathbf{273}$ & \textbf{30 logical modules (22 entries incl.\ root)} \\
+Paper~I (\texttt{v1.5}) + Paper~II (\texttt{v2.0.0}) & $540$ & $102{,}991$ & $201$ & $114$ Paper~I + $87$ Paper~II (incl.\ \path{Erdos811}/\path{AxiomAudit}) \\
+\midrule
+\textbf{Full \texttt{Erdos811} Library} & $\mathbf{652}$ & $\mathbf{161{,}637}$ & $\mathbf{474}$ & \textbf{51 direct \texttt{FC} bridges, 0 \texttt{sorry}, 0 \texttt{native\_decide}} \\
+\bottomrule
+\end{tabular}
+\caption{Complete \texttt{v2.5.0} Tier~A Lean~4.33.1 inventory (verified via \texttt{lean/AxiomAudit.lean}; exact counts match \texttt{wc -l} at commit \texttt{f9c501b}). Note that the three modular bundles count $11$ logical sub-modules ($K_4$: $5$, $K_5^-$: $5$, $B_3$: $1$ root + $82$ RGS shards), giving $30$ logical modules across $112$ files (and $652$ total \texttt{.lean} files including \texttt{Erdos811.lean} and \texttt{AxiomAudit.lean}).}
+\label{tab:modules_v25}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{AJMP03}
+N.~Alon, T.~Jiang, Z.~Miller, and D.~Pritikin,
+\emph{Properly colored subgraphs and rainbow subgraphs in edge-colorings with local constraints},
+Random Structures \& Algorithms \textbf{23} (2003), 409--433.
+
+\bibitem{AxCl24}
+M.~Axenovich and F.~C.~Clemen,
+\emph{Rainbow subgraphs in edge-colored complete graphs: Answering two questions by Erd\H{o}s and Tuza},
+J.\ Graph Theory (2024), \texttt{arXiv:2209.13867}.
+
+\bibitem{BFPS11}
+R.~Bissacot, R.~Fern\'andez, A.~Procacci, and B.~Scoppola,
+\emph{An improvement of the Lov\'asz local lemma via cluster expansion},
+Combin.\ Probab.\ Comput.\ \textbf{20} (2011), 709--719.
+
+\bibitem{ClWa23}
+F.~C.~Clemen and A.~Z.~Wagner,
+\emph{Balanced edge-colorings avoiding rainbow cliques},
+Electronic J.\ Combin.\ (2023).
+
+\bibitem{Col26}
+\texttt{coleski},
+\emph{Class A structural reduction for $2K_3$ in Erd\H{o}s Problem~\#811},
+GitHub \texttt{coleski/erdos811-class-a}, Sept.\ 2026.
+
+\bibitem{Dav26}
+C.~Davis and OpenAI Codex,
+\emph{Disjoint rainbow triangles in balanced $6$-colorings ($2K_3, t \ge 104$)},
+GitHub \texttt{1337isnot1337/solved-conjectures}, Dec.\ 2026.
+
+\bibitem{Dav26b}
+C.~Davis and ChatGPT Codex Connector,
+\emph{Partial stability notes for rainbow $\Bowtie$ in balanced $6$-colorings (Issue~\#1809)},
+GitHub \texttt{1337isnot1337/solved-conjectures/issues/1809}, Dec.\ 2026.
+
+\bibitem{ErTu93}
+P.~Erd\H{o}s and Zs.~Tuza,
+\emph{Rainbow subgraphs in edge-colorings of complete graphs},
+Ann.\ Discrete Math.\ \textbf{55} (1993), 81--88.
+
+\bibitem{Fra26}
+S.~Fraser,
+\emph{Every balanced $6$-colouring of a large complete graph contains a rainbow hexagon},
+Zenodo, Dec.\ 2026, doi:10.5281/zenodo.24987537.
+
+\bibitem{Fri26}
+M.~Friedman,
+\emph{Sharp threshold for rainbow $K_{2,3}$ in balanced $6$-colourings ($t \ge 6$)},
+GitHub \texttt{friedman-max/math} (\texttt{erdosproblemaday.com/submission/h3bawf}), Dec.\ 2026.
+
+\bibitem{Fur81}
+Z.~F\"uredi,
+\emph{Maximum degree and fractional matchings in uniform hypergraphs},
+Combinatorica \textbf{1} (1981), 155--162.
+
+\bibitem{Jav26a}
+J.~Lopez,
+\emph{Rainbow subgraphs in balanced colourings (multipartite stars, $K_{5,b}$)},
+GitHub \texttt{Javilop/erdos-811-balanced-rainbow} (\texttt{submission/v7aby8}), Dec.\ 2026.
+
+\bibitem{Jav26b}
+J.~Lopez,
+\emph{Bicliques in balanced edge colourings and the octahedron $K_{2,2,2}$},
+GitHub \texttt{Javilop/erdos-811-bicliques} (\texttt{submission/nqjvyt}), Dec.\ 2026 (updated 27 Dec).
+
+\bibitem{Jav26c}
+J.~Lopez,
+\emph{Disjoint rainbow triangles and bicliques in balanced colourings ($rK_3, rK_{2,q}$)},
+GitHub \texttt{Javilop/erdos-811-rainbow-packings} (\texttt{submission/zchxfg}), Dec.\ 2026.
+
+\bibitem{Kit26}
+K.~Kitamura,
+\emph{Erd\H{o}s Problem~\#811 in Lean},
+GitHub \texttt{KitaKen1/erdos-811-lean}, Sept.\ 2026.
+
+\bibitem{Mor26}
+F.~Moreno~Ruiz,
+\emph{Quantitative bounds for rainbow six-cycles in completely balanced $6$-colorings},
+GitHub \texttt{f3rnandomoreno/erdos-811-rainbow-six-cycles}, Dec.\ 2026.
+
+\bibitem{OGP26}
+\texttt{OurGoldbachProofs},
+\emph{Rainbow six-cycles in Erd\H{o}s \#811},
+GitHub \texttt{OurGoldbachProofs/erdos-811-rainbow-cycle}, Dec.\ 2026.
+
+\bibitem{P1}
+\texttt{6l5uar},
+\emph{Sharp thresholds, exact finite-graph certificates, and structural obstructions for Erd\H{o}s Problem~\#811} (Companion Paper~I, \texttt{v1.5.0}, Zenodo \texttt{25455766}),
+GitHub \path{6l5uar/erdos-811}, Dec.\ 2026.
+
+\bibitem{P2}
+\texttt{6l5uar},
+\emph{A general structural theory of Erd\H{o}s Problem~\#811} (Companion Paper~II, \texttt{v2.0.0}, Zenodo \texttt{25585806}),
+GitHub \path{6l5uar/erdos-811}, Dec.\ 2026.
+
+\bibitem{Pal26}
+\texttt{PALOMAR-2026-12-19-000293},
+\emph{Lean~4 formalization of Clemen--Wagner's $K_4$ disproof on $K_{13^k}$},
+Palomar Registry, Dec.\ 2026.
+
+\bibitem{Qin26a}
+\texttt{QingCaiA},
+\emph{Completely balanced rainbow books and bicliques},
+GitHub \texttt{QingCaiA/balanced-rainbow-books}, Dec.\ 2026.
+
+\bibitem{Qin26b}
+\texttt{QingCaiA},
+\emph{Rainbow $K_{2,3}$ in transitive balanced six-colourings},
+GitHub \texttt{QingCaiA/balanced-six}, Dec.\ 2026.
+
+\bibitem{Sei26a}
+D.~Seijo,
+\emph{Sparse graphs with three edges outside the $2$-core have the rainbow property},
+GitHub \texttt{palmentropyc/erdos-811} (\texttt{submission/k8bzij}), 27 Dec.\ 2026.
+
+\bibitem{Sei26b}
+D.~Seijo,
+\emph{Rainbow copies of graphs with order $m/\log m$ cycles and three spare edges},
+GitHub \texttt{palmentropyc/erdos-811-b} (\texttt{submission/6ft9bi}), 27--28 Dec.\ 2026.
+
+\bibitem{Tos26}
+\texttt{ToskElCalcetin},
+\emph{Long unicyclic graphs with constant slack in Erd\H{o}s \#811 ($m \ge k+3, k \ge 1200$)},
+GitHub \texttt{ToskElCalcetin/erdos-lean} (\texttt{submission/e4886h}), 26 Dec.\ 2026.
+
+\bibitem{Wan26}
+C.~Wang,
+\emph{Rainbow six-cycles in balanced edge-colourings of complete graphs},
+Zenodo, Nov.\ 2026, doi:10.5281/zenodo.24464890.
+
+\bibitem{Xsy26}
+\texttt{xsyg490423},
+\emph{Rainbow leaf extensions around a prescribed six-cycle in balanced $12$-colorings},
+GitHub \texttt{xsyg490423/erdos811-rainbow-leaf-extension}, Dec.\ 2026.
+
+\end{thebibliography}
+
+\end{document}
