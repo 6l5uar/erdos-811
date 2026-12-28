@@ -1,6 +1,6 @@
 # External Registration Summary — Erdős Problem #811 (`v2.5.0`)
 
-Prepared from branch `v2.5-dev` (synced through Wave 18 `K2rSharp3rMinus2` & `C7m10` CI sharding). Target platforms: **`erdosproblemaday.com`** and **Palomar Registry (`submit.palomar-registry.org`)**.
+Prepared from branch `v2.5-dev` (synced through Wave 19 `BowtieOneVertexRigidity` Section 7 & Dec 27–28 external updates). Target platforms: **`erdosproblemaday.com`** and **Palomar Registry (`submit.palomar-registry.org`)**.
 
 ---
 
@@ -13,21 +13,21 @@ Prepared from branch `v2.5-dev` (synced through Wave 18 `K2rSharp3rMinus2` & `C7
 - **Toolchain:** Lean `v4.33.1`, Mathlib `v4.33.1`, Python 3.12 stdlib (`int`/`fractions.Fraction`, zero floats)
 - **Verification Guarantees:**
   - `lake build --wfail`: **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms**
-  - `lean/AxiomAudit.lean`: **470/470** audited theorems (`114` Paper I + `87` Paper II + `269` `v2.5`), strictly within `[propext, Classical.choice, Quot.sound]`
-  - `research/v2_5/run_all_verifiers.py`: **22/22** pure-stdlib zero-float exact verifiers passing
+  - `lean/AxiomAudit.lean`: **474/474** audited theorems (`114` Paper I + `87` Paper II + `273` `v2.5`), strictly within `[propext, Classical.choice, Quot.sound]`
+  - `research/v2_5/run_all_verifiers.py`: **23/23** pure-stdlib zero-float exact verifiers passing
   - Verbatim compatibility with Google DeepMind `FormalConjectures` `ErdosProblems/811.lean` (`hasBalancedRainbowProperty_iff_fc`, `tendsto_fc_surviving_labeled_fraction_zero`, + **51** direct `fc_*` / `not_fc*` theorems)
 
 ### Copy-Ready Summary (Orthogonal to Contemporaneous Dec 2026 Entries)
-> **Independent, pure-kernel Lean 4.33.1 structural theory & exact bounds for Erdős Problem #811 (`v2.5.0`, 470 audited theorems across 652 files / 161,441 lines, 0 `sorry`, 0 `native_decide`, standard axioms only).**
+> **Independent, pure-kernel Lean 4.33.1 structural theory & exact bounds for Erdős Problem #811 (`v2.5.0`, 474 audited theorems across 652 files / 161,637 lines, 0 `sorry`, 0 `native_decide`, standard axioms only).**
 >
-> Strictly complementary to contemporaneous entries (`PALOMAR-2026-12-19-000293` for $K_4$, `coleski/erdos811-class-a` for $2K_3$, `Javilop/erdos-811-balanced-rainbow` [`PARTIAL`], `Javilop/erdos-811-bicliques` [`PARTIAL`, `nqjvyt`, building on our `ded387a` papers], `Javilop/erdos-811-rainbow-packings` [`VERIFIED`, `zchxfg`, citing our Paper II Open Problem 4 and `LinearDegeneracy.lean`], `ToskElCalcetin/erdos-lean` [`VERIFIED`, `e4886h`, resolving our Paper I long-cycle $(1+o(1))k$ question], `friedman-max/math` [`PARTIAL`, `h3bawf`, $K_{2,3}$ $t \ge 6$ via `native_decide`], and `1337isnot1337/solved-conjectures` [`#1827` crediting our `v1.5.0` $K_{2,3}$ proof; `#1809` Bowtie partial notes]), `v2.5.0` establishes:
+> Strictly complementary to contemporaneous entries (`PALOMAR-2026-12-19-000293` for $K_4$, `coleski/erdos811-class-a` for $2K_3$, `Javilop/erdos-811-balanced-rainbow` [`PARTIAL`], `Javilop/erdos-811-bicliques` [`PARTIAL`, `nqjvyt`, building on our `ded387a` papers], `palmentropyc/erdos-811` & `palmentropyc/erdos-811-b` [`VERIFIED`, `k8bzij`/`6ft9bi`, citing our Paper II Long-Ear bound], `Javilop/erdos-811-rainbow-packings` [`VERIFIED`, `zchxfg`, citing our Paper II Open Problem 4 and `LinearDegeneracy.lean`], `ToskElCalcetin/erdos-lean` [`VERIFIED`, `e4886h`, resolving our Paper I long-cycle $(1+o(1))k$ question], `friedman-max/math` [`PARTIAL`, `h3bawf`, $K_{2,3}$ $t \ge 6$ via `native_decide`], and `1337isnot1337/solved-conjectures` [`#1827` crediting our `v1.5.0` $K_{2,3}$ proof; `#1809` Bowtie partial notes]), `v2.5.0` establishes:
 >
 > - **Tier A — $\Delta$-free linear degeneracy $O(de)$ for all $t \ge 1$ (`AbelPotential.lean`, `LinearDegeneracy.lean`):** discrete Abel-summation non-uniform potential gives $m \ge 2.7275\,de$ (general $d \ge 2$), $3.8052\,e$ ($d=2$), $6.4650\,e$ ($d=3$), $9.1852\,e$ ($d=4$), and $11.9085\,e$ (planar $d \le 5$), plus cliques $m \ge \lceil \frac{3}{2} k^3 \rceil$.
 > - **Tier A — Universal Tree-Quotient amplification, slack lower bound & full Zero-One Law (`TreeQuotientUniversal.lean`, `TreeQuotientLaw.lean`, `UniversalLawsTierA.lean`):** with zero 2-percolation, zero minimum-degree, zero Stirling, and zero external citations, proves $e \ge \lceil v^2/4 \rceil$ ($v \ge 57$), $\rho = 1/2$ ($v \ge 58$), majority edges ($v \ge 59$), $e \ge 4v\ln v$ ($v \ge 100$), $\rho = 1/4$ ($v \ge 135$), $\rho = 1/10$ ($v \ge 380$), $m_0(H) \ge \frac{1}{20}\bar{d}(H)e(H)/\ln(2v)$ (yielding $\Omega(k^3/\ln k)$ and $\Omega(a^3/\ln a)$), and **full labeled, `FormalConjectures`, and unlabeled Asymptotic Zero-One Laws**.
 > - **Tier A — Finite-threshold extensions (`K4Ge9.lean`, `K5MinusP4Ge8.lean`, `BookB3Ge8.lean`):** $K_4$ for all $m \ge 9$ ($t_0 = 1$ for $m \ge 10$, $t_0 = 487$ for $m = 9$); $K_5-(P_3\sqcup K_2)$ for all $m \ge 8$ ($t_0 = 1$ for $m \ge 9$, $t_0 = 22$ for $m = 8$); Book $B_3 = K_2+\overline{K_3}$ for all $m \ge 8$ (83 RGS-sharded files, $t_0 = 1$ for $m \ge 9$, $t_0 = 406{,}319$ for $m = 8$).
 > - **Tier A — Complete Dirac boundary closure (`TreeQuotientUniversal.lean`, `CantelliCyclicWave78.lean`):** disproves all prisms $K_a \square K_2$ ($a \ge 15, v \ge 30$) and **every graph with $\delta(H) \ge v/2$ and $v \ge 35$** (down from $v \ge 106$ in `v2.0`).
 > - **Tier A — Projective bipartite families & zero-SNF odd $K_{5,b}$ (`ProjectiveBipartite.lean`, `PolygonWave8.lean`, `PolygonExtensions.lean`, `PolygonWave6b.lean`, `CantelliWave78.lean`):** coordinate-free $\mathbb{F}_q^D/H$ family $K_{2,q+1}$ ($q \equiv 1 \pmod 4$; `50` zero-slack $K_{2,b}$ for $b \le 200$), $\mathbb{F}_2^d$ $K_{3,2^{d-2}+1}$ ($m_0 \ge 4b-4$), Füredi $K_{a,b}$ reduction, odd $K_{5,b}$ ($b \ge 43$, $53\times$ smaller than `Javilop`'s `PARTIAL` prose $b \ge 2{,}300$), odd $K_{7,b}$ ($b \ge 23$ Tier A / $b \ge 21$ Tier B), $K_{9,b}$ ($b \ge 15$), $K_{11,b}$ ($b \ge 11$), $K_{10}$ ($N=136$), and 12 complete tripartite disproofs (`K_{4,7,7}`..`K_{5,6,8}`).
-> - **Tier A — $\mathrm{Bowtie}$ ($m=6$) quantitative stability & 1-vertex rigidity (`BowtieStability.lean`, `BowtieWave3.lean`, `BowtieOneVertexRigidity.lean`):** zero-exception ($t \ge 1$) $\rho(W_{\mathrm{cut}}(3,3)) \ge 3/20 = 0.15$, `W_cut(3,3) ∧ M = 0` infeasibility ($t \ge 377$), and 1-vertex palette-class eliminations (`3/13` = `86/1,024` unconditional, `6/13` = `332/1,024` under `M = 0`, all $t \ge 1$).
+> - **Tier A — $\mathrm{Bowtie}$ ($m=6$) quantitative stability & 1-vertex rigidity (`BowtieStability.lean`, `BowtieWave3.lean`, `BowtieOneVertexRigidity.lean`):** zero-exception ($t \ge 1$) $\rho(W_{\mathrm{cut}}(3,3)) \ge 3/20 = 0.15$, `W_cut(3,3) ∧ M = 0` infeasibility ($t \ge 377$), 1-vertex palette-class eliminations (`3/13` = `86/1,024` unconditional, `6/13` = `332/1,024` under `M = 0`, all $t \ge 1$), and `W_cut(3,3)` 1-vertex `6/9 → 3/9` rigidity (all $t \ge 1$).
 > - **Tier A — End-to-end linear $rK_3$ (`LinearDegeneracy.lean`):** $m \ge 4r + 8, t \ge 9rm + 18r$, plus airtight weighted-3-graph cascade (`CantelliWave78.lean`).
 > - **Tier A (prior `v1.5`/`v2.0` foundation preserved):** unrestricted $K_{2,3}$ ($m=6, t_0=1{,}048$), `65/68` settled $e=6$ graphs (all 65 Tier A), 7 complete infinite 2-core families, $C_7(10)$, `K5MinusP4Mono`, $K_{6,6,6}$, $K_{2,6}$, $K_{3,5}$, $K_{4,10}$, $K_{11,11}$, and $\mathbb{F}_2^d$ double projective holes.
 > - **Tier B (zero-float `int`/`Fraction` stdlib):** citation-free all-integers $K_{5,b}$ ($b \ge 73{,}465$, 14/14 = 100%, backed by 27-theorem `K5bAllIntegers.lean` core), 4-block Bowtie $W_{\mathrm{cut}}(3,3) \ge 14/25$ & `Bowtie ∧ M=0 ∧ K4-free` infeasible, hardened gap-free log-degree ($4v\ln v$ at $v \ge 100$, $3v\ln v$ at $v \ge 1{,}243$), KL/$G(v,p)$ Chernoff tails, and universal lower bound $c_0 = 1/17$.
@@ -41,7 +41,7 @@ Prepared from branch `v2.5-dev` (synced through Wave 18 `K2rSharp3rMinus2` & `C7
 - **Core equivalence:** `Erdos811.EndToEnd.hasBalancedRainbowProperty_iff_fc`
 - **Verbatim definitions:** `TopEdgeLabeling (Fin n) (Fin m)`, `FCIsBalanced`, `FCIsRainbow`, `FCHasRainbowProperty` (matching Google DeepMind's `FormalConjectures/ErdosProblems/811.lean`).
 - **Palomar submission layout suggestion:** When packaging individual theorems for `submit.palomar-registry.org` (`Challenge.lean`, `Solution.lean`, `formalization.yaml`), set `Challenge.lean` to the `FormalConjectures` definitions + the target `fc_*` (or `not_fc*`) theorem signature, and import/re-export the matching theorem from `Erdos811` in `Solution.lean`.
-- **Axiom contract:** Every single theorem listed below is verified by `#print axioms` in `lean/AxiomAudit.lean` (`470` entries) to use ONLY `[propext, Classical.choice, Quot.sound]`.
+- **Axiom contract:** Every single theorem listed below is verified by `#print axioms` in `lean/AxiomAudit.lean` (`474` entries) to use ONLY `[propext, Classical.choice, Quot.sound]`.
 
 ### Complete Theorem-by-Theorem Table (All 51 Direct `fc_*`/`not_fc*` Bridges + Headline Non-`fc` Theorems)
 
@@ -110,6 +110,10 @@ Prepared from branch `v2.5-dev` (synced through Wave 18 `K2rSharp3rMinus2` & `C7
 | Unlabeled Asymptotic Zero-One Law | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.tendsto_surviving_unlabeled_fraction_zero` |
 | Universal slack LB ($10mv\ln(2v) \le e^2$) | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.not_hasBalancedRainbowPropertyAt_universal_slack_lb` |
 | Bowtie ($m=6$) 6/13 palette classes (`M=0`, all $t \ge 1$) | `BowtieOneVertexRigidity.lean` | `Erdos811.BowtieOneVertexRigidity.no_vertex_in_6_killed_classes_of_M0` |
+| Bowtie ($m=6$) `W_cut(3,3)` pair sum $= 3t^2$ (all $t \ge 1$) | `BowtieOneVertexRigidity.lean` | `Erdos811.BowtieOneVertexRigidity.wcut_sum_triCount_pair_eq` |
+| Bowtie ($m=6$) `W_cut(3,3)` $\ge 3/9$ pos. triples (all $t \ge 1$) | `BowtieOneVertexRigidity.lean` | `Erdos811.BowtieOneVertexRigidity.wcut_card_pos_inOut_ge_3` |
+| Bowtie ($m=6$) `W_cut(3,3)` `M=0` Mantel sum (all $t \ge 1$) | `BowtieOneVertexRigidity.lean` | `Erdos811.BowtieOneVertexRigidity.wcut_M0_sum_O_color_ge` |
+| Bowtie ($m=6$) `W_cut(3,3)` `M=0` $\ge 6/9$ pos. triples (all $t \ge 1$) | `BowtieOneVertexRigidity.lean` | `Erdos811.BowtieOneVertexRigidity.wcut_M0_card_pos_inOut_ge_6` |
 | Exact 2-core spectrum equivalence | `ZeroDensityBarriers.lean` | `Erdos811.ZeroDensityBarriers.hasBalancedRainbowProperty_iff_of_same_core` |
 | `Latin(Z_2^3)` zero-density barrier for $W_4$ | `ZeroDensityBarriers.lean` | `Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_W4` |
 | Odd-prime-power zero-density barrier for Book $B_4$ ($m=9$) | `PolygonAbelianBarriers.lean` | `Erdos811.PolygonAbelianBarriers.not_hasPositiveRainbowDensity_B4` |
@@ -134,7 +138,7 @@ Prepared from branch `v2.5-dev` (synced through Wave 18 `K2rSharp3rMinus2` & `C7
 
 ## Part 3 — Exact One-Shot Reproducibility Commands
 
-### Tier A — Pure-Kernel Lean 4.33.1 Build & 470-Theorem Axiom Audit
+### Tier A — Pure-Kernel Lean 4.33.1 Build & 474-Theorem Axiom Audit
 ```powershell
 cd lean
 lake build --wfail

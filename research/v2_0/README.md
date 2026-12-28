@@ -1,6 +1,6 @@
-# Erdős Problem #811 — `v2.0-dev` General Structural Theory Suite
+# Erdős Problem #811 — `v2.0.0` General Structural Theory Suite
 
-This directory collects the exact zero-float (`int`/`fractions.Fraction`) and symbolic (`SymPy`/`Fraction`) verification scripts accompanying the 6 new pure-kernel Lean 4.33.1 modules integrated in `v2.0-dev`.
+This directory collects the exact zero-float (`int`/`fractions.Fraction`) and symbolic (`SymPy`/`Fraction`) verification scripts accompanying the 6 new pure-kernel Lean 4.33.1 modules integrated in `v2.0.0`.
 
 ## Tier A — Pure-Kernel Lean 4.33.1 Modules (`lean/Erdos811/`)
 

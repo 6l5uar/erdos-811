@@ -34,7 +34,7 @@
 \title{\textbf{A General Structural Theory of Erd\H{o}s Problem~\#811:\\
 Linear Slack Bounds, Quotient-Lexicographic Amplification,\\
 Degeneracy Phase Transitions, and Universal Disproofs}}
-\author{\texttt{6l5uar}\thanks{Code, exact verifiers, and Lean~4.33.1 formalization: \url{https://github.com/6l5uar/erdos-811} (development branch \texttt{v2.0-dev}; claim-by-claim audit ledger in \texttt{paper/VERIFY\_BY\_AI.md}).}\\[2pt]
+\author{\texttt{6l5uar}\thanks{Code, exact verifiers, and Lean~4.33.1 formalization: \url{https://github.com/6l5uar/erdos-811} (release \texttt{v2.0.0}; claim-by-claim audit ledger in \texttt{paper/VERIFY\_BY\_AI.md}).}\\[2pt]
 \small Companion Paper~II to \emph{Sharp Thresholds, Exact Finite-Graph Certificates,}\\
 \small \emph{and Structural Obstructions for Erd\H{o}s Problem~\#811}}
 \date{December 2026}
@@ -119,7 +119,7 @@ Thm.~\ref{thm:f2d} & $\F_2^d$ Eulerian $2$-perc.\ holes ($e(C) \in \{2^d-2, 2^d-
 Thm.~\ref{thm:tierb_laws} & $m_0(K_k) = \Theta(k^3/\ln k)$, $m_0(K_{a,a}) = \Theta(a^3/\ln a)$, LogDeg, Paley, $K_{2^7}$ & B*/B & \path{verify_theory_of_811*.py} + \cite{AJMP03} \\
 \bottomrule
 \end{tabular}
-\caption{Overview of the general structural theory in \texttt{v2.0-dev}. \textbf{A}: end-to-end pure-kernel Lean~4.33.1 verification audited in \texttt{lean/AxiomAudit.lean} ($201$ theorems); \textbf{A*}: Lean verifies the algebraic/recurrence/collision core while the combinatorial assembly or external citation (\cite{BFPS11}) is proved in prose; \textbf{B}: finite exact zero-float \texttt{int}/\texttt{Fraction} (or \texttt{SymPy}) audit in \texttt{research/v2\_0/}; \textbf{B*}: analytic prose derivation (plus external upper bound~\cite{AJMP03} for parts~(i)--(ii)) backed by finite exact Tier~B base-case and benchmark audits.}
+\caption{Overview of the general structural theory in \texttt{v2.0.0}. \textbf{A}: end-to-end pure-kernel Lean~4.33.1 verification audited in \texttt{lean/AxiomAudit.lean} ($201$ theorems); \textbf{A*}: Lean verifies the algebraic/recurrence/collision core while the combinatorial assembly or external citation (\cite{BFPS11}) is proved in prose; \textbf{B}: finite exact zero-float \texttt{int}/\texttt{Fraction} (or \texttt{SymPy}) audit in \texttt{research/v2\_0/}; \textbf{B*}: analytic prose derivation (plus external upper bound~\cite{AJMP03} for parts~(i)--(ii)) backed by finite exact Tier~B base-case and benchmark audits.}
 \label{tab:overview}
 \end{table}
 

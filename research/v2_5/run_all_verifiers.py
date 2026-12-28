@@ -1,5 +1,5 @@
 """
-Master Verification Runner for Erdős #811 (v2.5-dev — Linear Degeneracy O(d*e)
+Master Verification Runner for Erdős #811 (v2.5.0 — Linear Degeneracy O(d*e)
 & End-to-End r*K_3 + Stage 2 Frontier Diagnostics).
 
 Pure-stdlib verifiers (always run, zero third-party dependencies):
@@ -224,7 +224,7 @@ DIAGNOSTIC_CHECKS = [
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run v2.5-dev exact verifiers.")
+    parser = argparse.ArgumentParser(description="Run v2.5.0 exact verifiers.")
     parser.add_argument("--include-diagnostics", action="store_true", help="Also run Stage 2 diagnostic probes.")
     parser.add_argument("--write-logs", action="store_true", help="Write verifier outputs to research/v2_5/logs/*.log.")
     args = parser.parse_args()
@@ -265,7 +265,7 @@ def main():
             print(f"\nERROR: {label} failed with exit code {proc.returncode}.", file=sys.stderr)
             sys.exit(proc.returncode)
 
-    print("\n=== v2.5-dev Verification Summary ===")
+    print("\n=== v2.5.0 Verification Summary ===")
     for label, dt, status in results:
         print(f"  [{status}] {label:50s} ({dt:.2f}s)")
     print(f"All {len(results)} checks PASSED in {time.time() - t_total:.2f}s.")

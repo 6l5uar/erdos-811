@@ -1,5 +1,5 @@
 """
-Master Verification Runner for Erdős #811 (v2.0-dev — General Structural Theory).
+Master Verification Runner for Erdős #811 (v2.0.0 — General Structural Theory).
 
 Runs the 4 pure-stdlib (zero third-party dependencies, exact int/Fraction)
 verifiers in research/v2_0/verifiers/, and optionally the 3 exact SymPy/Fraction
@@ -44,7 +44,7 @@ SYMBOLIC_CHECKS = [
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run v2.0-dev exact general-theory verifiers.")
+    parser = argparse.ArgumentParser(description="Run v2.0.0 exact general-theory verifiers.")
     parser.add_argument("--include-symbolic", action="store_true", help="Also run the 3 SymPy/Fraction scripts in symbolic/.")
     parser.add_argument("--write-logs", action="store_true", help="Write each verifier stdout/stderr to research/v2_0/logs/*.log.")
     args = parser.parse_args()
@@ -86,7 +86,7 @@ def main():
             print(f"\nERROR: {label} failed with exit code {proc.returncode}.", file=sys.stderr)
             sys.exit(proc.returncode)
 
-    print("\n=== v2.0-dev Verification Summary ===")
+    print("\n=== v2.0.0 Verification Summary ===")
     for label, dt, status in results:
         print(f"  [{status}] {label:46s} ({dt:.2f}s)")
     print(f"All {len(results)} checks PASSED in {time.time() - t_total:.2f}s.")
