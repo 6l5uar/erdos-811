@@ -820,4 +820,194 @@ theorem no_vertex_in_6_killed_classes_of_M0 {t : ℕ}
   · exact no_vertex_F11 (recolorBalanced c σ) v ht hf
   · exact no_vertex_F12_of_M0 (recolorBalanced c σ) v ht (not_hasMonoTri_recolor σ hM0) hf
 
+/-! ### Section 7: `W_cut(3,3)` 1-Vertex `6/9 → 3/9` Rigidity Laws (`∀ t ≥ 1`) -/
+
+/-- Clean `W_cut(3,3)` neighborhood support at vertex `v` (`C_in = {0,1,2}`, `C_out = {3,4,5}`):
+    edges inside `C_in × C_in` and `C_out × C_out` have color in `C_in`;
+    edges across `C_in × C_out` and `C_out × C_in` have color in `C_out`. -/
+def IsWcutVertex {t : ℕ} (c : BalancedColoring (6 * t + 1) 6 t) (v : Fin (6 * t + 1)) : Prop :=
+  ∀ a b k : Fin 6,
+    (a.val < 3 ∧ b.val < 3 ∧ 3 ≤ k.val → O c v a b k = 0) ∧
+    (3 ≤ a.val ∧ 3 ≤ b.val ∧ 3 ≤ k.val → O c v a b k = 0) ∧
+    (((a.val < 3 ∧ 3 ≤ b.val) ∨ (3 ≤ a.val ∧ b.val < 3)) ∧ k.val < 3 → O c v a b k = 0)
+
+/-- Exact ordered-pair rainbow triangle count `tri_v(a, b, k)` at `v` for distinct colors `a, b, k`. -/
+def triCount1v {t : ℕ} (c : BalancedColoring (6 * t + 1) 6 t) (v : Fin (6 * t + 1))
+    (a b k : Fin 6) : ℕ :=
+  O c v a b k + O c v a k b + O c v b k a
+
+/-- The 9 `(1-in, 2-out)` rainbow triples `{c, e, f}` with `c ∈ {0,1,2}` and `e < f ∈ {3,4,5}`. -/
+def inOutTriples : Finset (Fin 6 × Fin 6 × Fin 6) :=
+  {(0, 3, 4), (0, 3, 5), (0, 4, 5),
+   (1, 3, 4), (1, 3, 5), (1, 4, 5),
+   (2, 3, 4), (2, 3, 5), (2, 4, 5)}
+
+/-- **Unconditional `W_cut(3,3)` exact pair identity (`∀ t ≥ 0`)**:
+    For every distinct pair `e, f ∈ {3, 4, 5}`,
+    `∑_{c ∈ {0,1,2}} tri_v(c, e, f) = 3 * t^2`. -/
+theorem wcut_sum_triCount_pair_eq {t : ℕ} (c : BalancedColoring (6 * t + 1) 6 t)
+    (v : Fin (6 * t + 1)) (hw : IsWcutVertex c v)
+    (e f : Fin 6) (he : 3 ≤ e.val) (hf : 3 ≤ f.val) (hef : e ≠ f) :
+    triCount1v c v 0 e f + triCount1v c v 1 e f + triCount1v c v 2 e f = 3 * (t * t) := by
+  have hP := sum_O_pair_ne c v hef
+  have hDe := sum_O_deg_ne c v (a := e) (k := f) hef.symm
+  have hDf := sum_O_deg_ne c v (a := f) (k := e) hef
+  rw [Fin.sum_univ_six] at hP hDe hDf
+  have hzP3 : O c v e f 3 = 0 := (hw e f 3).2.1 ⟨he, hf, by decide⟩
+  have hzP4 : O c v e f 4 = 0 := (hw e f 4).2.1 ⟨he, hf, by decide⟩
+  have hzP5 : O c v e f 5 = 0 := (hw e f 5).2.1 ⟨he, hf, by decide⟩
+  have hzDe3 : O c v e 3 f = 0 := (hw e 3 f).2.1 ⟨he, by decide, hf⟩
+  have hzDe4 : O c v e 4 f = 0 := (hw e 4 f).2.1 ⟨he, by decide, hf⟩
+  have hzDe5 : O c v e 5 f = 0 := (hw e 5 f).2.1 ⟨he, by decide, hf⟩
+  have hzDf3 : O c v f 3 e = 0 := (hw f 3 e).2.1 ⟨hf, by decide, he⟩
+  have hzDf4 : O c v f 4 e = 0 := (hw f 4 e).2.1 ⟨hf, by decide, he⟩
+  have hzDf5 : O c v f 5 e = 0 := (hw f 5 e).2.1 ⟨hf, by decide, he⟩
+  rw [hzP3, hzP4, hzP5] at hP
+  rw [hzDe3, hzDe4, hzDe5] at hDe
+  rw [hzDf3, hzDf4, hzDf5] at hDf
+  unfold triCount1v
+  simp only [O_symm c v 0 e f, O_symm c v 0 f e, O_symm c v 1 e f, O_symm c v 1 f e,
+             O_symm c v 2 e f, O_symm c v 2 f e]
+  omega
+
+/-- **Unconditional `W_cut(3,3)` `6/9` vanishing ceiling (`∀ t ≥ 1`)**:
+    At least `3` of the `9` `(1-in, 2-out)` rainbow triples remain strictly positive at `v`
+    (equivalently, at most `6/9` can vanish simultaneously). -/
+theorem wcut_card_pos_inOut_ge_3 {t : ℕ} (c : BalancedColoring (6 * t + 1) 6 t)
+    (v : Fin (6 * t + 1)) (ht : 1 ≤ t) (hw : IsWcutVertex c v) :
+    3 ≤ (inOutTriples.filter (fun p => 0 < triCount1v c v p.1 p.2.1 p.2.2)).card := by
+  let S := inOutTriples.filter (fun p => 0 < triCount1v c v p.1 p.2.1 p.2.2)
+  have ht2 : 0 < 3 * (t * t) := by positivity
+  have hmem_pair : ∀ (e f : Fin 6), 3 ≤ e.val → 3 ≤ f.val → e ≠ f →
+      (0, e, f) ∈ inOutTriples → (1, e, f) ∈ inOutTriples → (2, e, f) ∈ inOutTriples →
+      0 < triCount1v c v 0 e f ∨ 0 < triCount1v c v 1 e f ∨ 0 < triCount1v c v 2 e f := by
+    intro e f he hf hef _ _ _
+    have hs := wcut_sum_triCount_pair_eq c v hw e f he hf hef
+    omega
+  have h01 : 0 < triCount1v c v 0 3 4 ∨ 0 < triCount1v c v 1 3 4 ∨ 0 < triCount1v c v 2 3 4 :=
+    hmem_pair 3 4 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  have h02 : 0 < triCount1v c v 0 3 5 ∨ 0 < triCount1v c v 1 3 5 ∨ 0 < triCount1v c v 2 3 5 :=
+    hmem_pair 3 5 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  have h12 : 0 < triCount1v c v 0 4 5 ∨ 0 < triCount1v c v 1 4 5 ∨ 0 < triCount1v c v 2 4 5 :=
+    hmem_pair 4 5 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  have hex : ∀ (e f : Fin 6),
+      (0, e, f) ∈ inOutTriples → (1, e, f) ∈ inOutTriples → (2, e, f) ∈ inOutTriples →
+      (0 < triCount1v c v 0 e f ∨ 0 < triCount1v c v 1 e f ∨ 0 < triCount1v c v 2 e f) →
+      ∃ a : Fin 6, (a, e, f) ∈ S := by
+    intro e f m0 m1 m2 hor
+    rcases hor with h | h | h
+    · exact ⟨0, Finset.mem_filter.mpr ⟨m0, h⟩⟩
+    · exact ⟨1, Finset.mem_filter.mpr ⟨m1, h⟩⟩
+    · exact ⟨2, Finset.mem_filter.mpr ⟨m2, h⟩⟩
+  obtain ⟨a1, ha1⟩ := hex 3 4 (by decide) (by decide) (by decide) h01
+  obtain ⟨a2, ha2⟩ := hex 3 5 (by decide) (by decide) (by decide) h02
+  obtain ⟨a3, ha3⟩ := hex 4 5 (by decide) (by decide) (by decide) h12
+  have hsub : ({(a1, 3, 4), (a2, 3, 5), (a3, 4, 5)} : Finset (Fin 6 × Fin 6 × Fin 6)) ⊆ S := by
+    intro p hp
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+    rcases hp with rfl | rfl | rfl <;> assumption
+  have hcard : ({(a1, 3, 4), (a2, 3, 5), (a3, 4, 5)} : Finset (Fin 6 × Fin 6 × Fin 6)).card = 3 := by
+    simp [Finset.card_insert_of_notMem]
+  calc 3 = ({(a1, 3, 4), (a2, 3, 5), (a3, 4, 5)} : Finset (Fin 6 × Fin 6 × Fin 6)).card := hcard.symm
+    _ ≤ S.card := Finset.card_le_card hsub
+
+/-- **Under `M = 0`, `W_cut(3,3)` exact Mantel lower bound (`∀ t ≥ 0`)**:
+    For every `a ∈ {0, 1, 2}`,
+    `3 * t^2 ≤ 4 * (O(3, 4, a) + O(3, 5, a) + O(4, 5, a))`
+    (and hence `3 * t^2 ≤ 4 * (tri_v(a, 3, 4) + tri_v(a, 3, 5) + tri_v(a, 4, 5))`). -/
+theorem wcut_M0_sum_O_color_ge {t : ℕ} (c : BalancedColoring (6 * t + 1) 6 t)
+    (v : Fin (6 * t + 1)) (hM0 : ¬ HasMonoTri c) (hw : IsWcutVertex c v)
+    (a : Fin 6) (ha : a.val < 3) :
+    3 * (t * t) ≤ 4 * (O c v 3 4 a + O c v 3 5 a + O c v 4 5 a) ∧
+    3 * (t * t) ≤ 4 * (triCount1v c v a 3 4 + triCount1v c v a 3 5 + triCount1v c v a 4 5) := by
+  have hne3 : a ≠ 3 := by intro h; subst h; simp at ha
+  have hne4 : a ≠ 4 := by intro h; subst h; simp at ha
+  have hne5 : a ≠ 5 := by intro h; subst h; simp at ha
+  have hD3 := sum_O_deg_ne c v (a := 3) (k := a) hne3
+  have hD4 := sum_O_deg_ne c v (a := 4) (k := a) hne4
+  have hD5 := sum_O_deg_ne c v (a := 5) (k := a) hne5
+  rw [Fin.sum_univ_six] at hD3 hD4 hD5
+  have hz : ∀ (e b : Fin 6), 3 ≤ e.val → b.val < 3 → O c v e b a = 0 :=
+    fun e b he hb => (hw e b a).2.2 ⟨Or.inr ⟨he, hb⟩, ha⟩
+  rw [hz 3 0 (by decide) (by decide), hz 3 1 (by decide) (by decide), hz 3 2 (by decide) (by decide)] at hD3
+  rw [hz 4 0 (by decide) (by decide), hz 4 1 (by decide) (by decide), hz 4 2 (by decide) (by decide)] at hD4
+  rw [hz 5 0 (by decide) (by decide), hz 5 1 (by decide) (by decide), hz 5 2 (by decide) (by decide)] at hD5
+  have hM3 := mantel_O_le c v hM0 3 a
+  have hM4 := mantel_O_le c v hM0 4 a
+  have hM5 := mantel_O_le c v hM0 5 a
+  simp only [O_symm c v 4 3 a, O_symm c v 5 3 a, O_symm c v 5 4 a] at hD4 hD5
+  have hmain : 3 * (t * t) ≤ 4 * (O c v 3 4 a + O c v 3 5 a + O c v 4 5 a) := by omega
+  refine ⟨hmain, ?_⟩
+  unfold triCount1v
+  simp only [O_symm c v 3 4 a, O_symm c v 3 5 a, O_symm c v 4 5 a] at hmain ⊢
+  omega
+
+/-- **Under `M = 0`, `W_cut(3,3)` `3/9` vanishing ceiling (`∀ t ≥ 1`)**:
+    For every color `a ∈ {0, 1, 2}`, at most `1` of the `3` pairs `{3,4}, {3,5}, {4,5}` can vanish
+    (otherwise two vanishing pairs share a vertex `e ∈ {3,4,5}`, forcing `O(e,e,a) = t^2` against
+    Mantel `2 * O(e,e,a) ≤ t^2`). Hence at least `6` of the `9` `(1-in, 2-out)` rainbow triples
+    remain strictly positive at `v` (equivalently, at most `3/9` can vanish simultaneously). -/
+theorem wcut_M0_card_pos_inOut_ge_6 {t : ℕ} (c : BalancedColoring (6 * t + 1) 6 t)
+    (v : Fin (6 * t + 1)) (ht : 1 ≤ t) (hM0 : ¬ HasMonoTri c) (hw : IsWcutVertex c v) :
+    6 ≤ (inOutTriples.filter (fun p => 0 < triCount1v c v p.1 p.2.1 p.2.2)).card := by
+  let S := inOutTriples.filter (fun p => 0 < triCount1v c v p.1 p.2.1 p.2.2)
+  have ht2 : 0 < t * t := by positivity
+  -- For each color a ∈ {0,1,2}, at least 2 of the 3 pairs have 0 < O c v e f a
+  have hslice : ∀ (a : Fin 6), a.val < 3 →
+      2 ≤ (({(a, 3, 4), (a, 3, 5), (a, 4, 5)} : Finset (Fin 6 × Fin 6 × Fin 6)).filter
+            (fun p => 0 < triCount1v c v p.1 p.2.1 p.2.2)).card := by
+    intro a ha
+    have hne3 : a ≠ 3 := by intro h; subst h; simp at ha
+    have hne4 : a ≠ 4 := by intro h; subst h; simp at ha
+    have hne5 : a ≠ 5 := by intro h; subst h; simp at ha
+    have hD3 := sum_O_deg_ne c v (a := 3) (k := a) hne3
+    have hD4 := sum_O_deg_ne c v (a := 4) (k := a) hne4
+    have hD5 := sum_O_deg_ne c v (a := 5) (k := a) hne5
+    rw [Fin.sum_univ_six] at hD3 hD4 hD5
+    have hz : ∀ (e b : Fin 6), 3 ≤ e.val → b.val < 3 → O c v e b a = 0 :=
+      fun e b he hb => (hw e b a).2.2 ⟨Or.inr ⟨he, hb⟩, ha⟩
+    rw [hz 3 0 (by decide) (by decide), hz 3 1 (by decide) (by decide), hz 3 2 (by decide) (by decide)] at hD3
+    rw [hz 4 0 (by decide) (by decide), hz 4 1 (by decide) (by decide), hz 4 2 (by decide) (by decide)] at hD4
+    rw [hz 5 0 (by decide) (by decide), hz 5 1 (by decide) (by decide), hz 5 2 (by decide) (by decide)] at hD5
+    simp only [O_symm c v 4 3 a, O_symm c v 5 3 a, O_symm c v 5 4 a] at hD4 hD5
+    have hM3 := mantel_O_le c v hM0 3 a
+    have hM4 := mantel_O_le c v hM0 4 a
+    have hM5 := mantel_O_le c v hM0 5 a
+    have hno_both3 : 0 < O c v 3 4 a ∨ 0 < O c v 3 5 a := by omega
+    have hno_both4 : 0 < O c v 3 4 a ∨ 0 < O c v 4 5 a := by omega
+    have hno_both5 : 0 < O c v 3 5 a ∨ 0 < O c v 4 5 a := by omega
+    have hle : ∀ e f : Fin 6, O c v e f a ≤ triCount1v c v a e f := by
+      intro e f; unfold triCount1v; rw [O_symm c v a e f]; omega
+    have ht1 : 0 < triCount1v c v a 3 4 ∨ 0 < triCount1v c v a 3 5 :=
+      hno_both3.imp (fun h => lt_of_lt_of_le h (hle 3 4)) (fun h => lt_of_lt_of_le h (hle 3 5))
+    have ht2' : 0 < triCount1v c v a 3 4 ∨ 0 < triCount1v c v a 4 5 :=
+      hno_both4.imp (fun h => lt_of_lt_of_le h (hle 3 4)) (fun h => lt_of_lt_of_le h (hle 4 5))
+    have ht3 : 0 < triCount1v c v a 3 5 ∨ 0 < triCount1v c v a 4 5 :=
+      hno_both5.imp (fun h => lt_of_lt_of_le h (hle 3 5)) (fun h => lt_of_lt_of_le h (hle 4 5))
+    by_cases p1 : 0 < triCount1v c v a 3 4 <;>
+    by_cases p2 : 0 < triCount1v c v a 3 5 <;>
+    by_cases p3 : 0 < triCount1v c v a 4 5
+    all_goals simp_all [Finset.filter_insert, Finset.filter_singleton, Finset.card_insert_of_notMem]
+  let P (a : Fin 6) : Finset (Fin 6 × Fin 6 × Fin 6) :=
+    ({(a, 3, 4), (a, 3, 5), (a, 4, 5)} : Finset (Fin 6 × Fin 6 × Fin 6)).filter
+      (fun p => 0 < triCount1v c v p.1 p.2.1 p.2.2)
+  have hunion : P 0 ∪ P 1 ∪ P 2 = S := by
+    ext p
+    simp only [P, S, inOutTriples, Finset.mem_union, Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]
+    tauto
+  have hdisj01 : Disjoint (P 0) (P 1) := by
+    rw [Finset.disjoint_left]; intro p hp0 hp1
+    simp only [P, Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton] at hp0 hp1
+    rcases hp0.1 with rfl | rfl | rfl <;> simp at hp1
+  have hdisj012 : Disjoint (P 0 ∪ P 1) (P 2) := by
+    rw [Finset.disjoint_left]; intro p hp01 hp2
+    simp only [P, Finset.mem_union, Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton] at hp01 hp2
+    rcases hp2.1 with rfl | rfl | rfl <;> simp at hp01
+  have h0 : 2 ≤ (P 0).card := hslice 0 (by decide)
+  have h1 : 2 ≤ (P 1).card := hslice 1 (by decide)
+  have h2 : 2 ≤ (P 2).card := hslice 2 (by decide)
+  change 6 ≤ S.card
+  rw [← hunion, Finset.card_union_of_disjoint hdisj012, Finset.card_union_of_disjoint hdisj01]
+  omega
+
 end Erdos811.BowtieOneVertexRigidity

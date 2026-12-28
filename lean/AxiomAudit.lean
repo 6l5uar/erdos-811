@@ -552,3 +552,9 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.K2rSharp3rMinus2.fc_hasRainbow_K24_ge10
 #print axioms Erdos811.K2rSharp3rMinus2.hasRainbow_K24_contract_of_B3
 #print axioms Erdos811.no_lex_base_K24_m8
+
+-- v2.5 Wave 19: Bowtie W_cut(3,3) 1-Vertex 6/9 -> 3/9 Rigidity (BowtieOneVertexRigidity, 4)
+#print axioms Erdos811.BowtieOneVertexRigidity.wcut_sum_triCount_pair_eq
+#print axioms Erdos811.BowtieOneVertexRigidity.wcut_card_pos_inOut_ge_3
+#print axioms Erdos811.BowtieOneVertexRigidity.wcut_M0_sum_O_color_ge
+#print axioms Erdos811.BowtieOneVertexRigidity.wcut_M0_card_pos_inOut_ge_6

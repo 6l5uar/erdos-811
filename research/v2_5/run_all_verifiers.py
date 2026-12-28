@@ -53,6 +53,8 @@ Pure-stdlib verifiers (always run, zero third-party dependencies):
      (Wave 17 Lean 4: Zero-repair-edge PolygonBlowup(F_p^d, s), K_{2,(3^d-1)/2}+e, G_{9,b}, B_4)
   22. verifiers/verify_k2r_3r_minus_2_exact.py
      (Wave 18 Lean 4: Sharp K_{2,r} at m=3r-2 t>=3, AG(d,3) t=2 sharpness, K_{2,4} m=10 & K_{2,4}/e ≅ B_3)
+  23. verifiers/verify_bowtie_wcut_3of9_exact.py
+     (Wave 19 Lean 4: Bowtie m=6 W_cut(3,3) 1-vertex 6/9->3/9 rigidity, all t>=1)
 
 Optional Stage 2 diagnostics (with --include-diagnostics; requires numpy/scipy/pysat/cvxpy):
   14. diagnostics/probe_bowtie_m6_stability.py
@@ -194,6 +196,11 @@ STDLIB_CHECKS = [
         "Wave 18 Lean 4: Sharp K_{2,r} at m=3r-2 & AG(d,3)",
         os.path.join(V25_DIR, "verifiers", "verify_k2r_3r_minus_2_exact.py"),
         "verify_k2r_3r_minus_2_exact.log",
+    ),
+    (
+        "Wave 19 Lean 4: Bowtie W_cut(3,3) 1v 6/9->3/9",
+        os.path.join(V25_DIR, "verifiers", "verify_bowtie_wcut_3of9_exact.py"),
+        "verify_bowtie_wcut_3of9_exact.log",
     ),
 ]
 
