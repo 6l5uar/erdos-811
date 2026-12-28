@@ -541,3 +541,14 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.PolygonAbelianBarriers.not_hasPositiveRainbowDensity_of_two_mod_p
 #print axioms Erdos811.PolygonAbelianBarriers.not_hasPositiveRainbowDensity_of_four_mod_p
 #print axioms Erdos811.PolygonAbelianBarriers.not_hasPositiveRainbowDensity_B4
+
+-- v2.5 Wave 18: Sharp Universal K_{2,r} at m = 3r - 2 & K_{2,4}/e ≅ B_3 (K2rSharp3rMinus2 + Erdos811, 9)
+#print axioms Erdos811.K2rSharp3rMinus2.hasRainbow_K2r_3r_minus_2
+#print axioms Erdos811.K2rSharp3rMinus2.hasRainbow_K2r_ge_3r_minus_2
+#print axioms Erdos811.K2rSharp3rMinus2.hasRainbow_K24_ge10
+#print axioms Erdos811.K2rSharp3rMinus2.ag_d3_no_rainbow_K2r_sharp_t2
+#print axioms Erdos811.K2rSharp3rMinus2.hasBalancedRainbowProperty_of_core_K2r_ge_3r_minus_2
+#print axioms Erdos811.K2rSharp3rMinus2.fc_hasRainbow_K2r_ge_3r_minus_2
+#print axioms Erdos811.K2rSharp3rMinus2.fc_hasRainbow_K24_ge10
+#print axioms Erdos811.K2rSharp3rMinus2.hasRainbow_K24_contract_of_B3
+#print axioms Erdos811.no_lex_base_K24_m8

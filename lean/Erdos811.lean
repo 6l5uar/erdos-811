@@ -45,6 +45,7 @@ import Erdos811.K5MinusP4Ge8
 import Erdos811.BookB3Ge8
 import Erdos811.ZeroDensityBarriers
 import Erdos811.PolygonAbelianBarriers
+import Erdos811.K2rSharp3rMinus2
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -91,7 +92,7 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.TheoryOf811Extensions` (`Erdos811.TheoryOf811Ext`): $\mathbb{F}_2^d$ Eulerian 2-percolating $e(C) \in \{2^d-2, 2^d-3\}$ projective holes & $K_5 \sqcup r' K_3$ family, 5-line zero-exception $K_{a,b}$ upper bound, $K_{6,b}$ ($b \ge 80$) disproof, and Dirac boundary $\delta \ge v/2$ quotient classification + $v \ge 38$ (non-prism) / $v \ge 106$ (exception-free, prisms $a \ge 53$) disproof
    - `Erdos811.DegeneracyTransition`: Degeneracy phase transition across $d \in \{2, 3, 4, 5\}$ — $\mathbb{F}_p^2$ $K_{2,(p^2-1)/4}$ ($K_{2,6}$ planar, treewidth 2, $m=12$), $\mathbb{F}_2^{2j}$ $K_{3,5}$ ($m=15$), $\mathbb{F}_3^{2j}$ $K_{4,10}$ ($m=40$), Polygon 1-factorization $K_{5,b}$ (all odd $b \ge 67$), and sharpened $K_{a,a}$ for all $a \ge 11$ ($K_{11,11}$ at $r=3, N=364$)
 
-5. **Post-`v2.0` Breakthroughs (`v2.5-dev`, 29 logical modules / 111 pure-kernel files, 260 additional audited theorems)**:
+5. **Post-`v2.0` Breakthroughs (`v2.5-dev`, 30 logical modules / 112 pure-kernel files, 269 additional audited theorems)**:
    - `Erdos811.LinearDegeneracy`: Potential-averaging `Δ`-free linear degeneracy $O(d e)$ (`1000 * m ≥ 3733 * d * e`), planar `d ≤ 5` (`100 * m ≥ 1649 * e`), `d ≤ 4` (`100 * m ≥ 1275 * e`), `d ≤ 3` (`m ≥ 9 * e`), `d ≤ 2` (`1000 * m ≥ 5237 * e`), cliques `K_k` (`2 * m ≥ 3 * k^3`), Weighted-3-Graph subset reduction, end-to-end linear `r K_3` (`m ≥ 4 * r + 8`, `t ≥ 9 * r * m + 18 * r`), and direct `FormalConjectures` `TopEdgeLabeling` bridges
    - `Erdos811.PolygonExtensions`: General tripartite 2-bootstrap percolation (`isTwoPercolating_graphTripartite`), `K_{10}` base order halved (`N = 136`), tripartite disproofs (`K_{4,7,7}`, `K_{5,6,7}`), infinite odd bipartite families (`K_{7,b}` for odd `b ≥ 23`, `K_{9,b}` for odd `b ≥ 15`, `K_{11,b}` for odd `b ≥ 11`), and `FormalConjectures` bridges
    - `Erdos811.BowtieStability`: Quantitative `W_cut(3,3)` stability for `Bowtie` (`m = 6`, all `t ≥ 1`, density `≥ 19/28819 > 3/5000`), zero-exception `hasRainbow_Bowtie_of_no_W33`, and `FormalConjectures` bridge
@@ -113,6 +114,7 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.BookB3Ge8` (`BookB3m8Core`, `BookB3m8TBData`, `BookB3m8CertEvalData`, `BookB3m8CertMatData`, `BookB3m8QTreeData`, `BookB3m8FastShardRGS`, `BookB3m8RgsData_*` [3], `BookB3m8QShard*` [39], `BookB3m8Check*` [33], `BookB3m8`, `BookB3Ge8`; 83 modular RGS-sharded files, 4 audited theorems): Pure-kernel `Flag5(mono, bi, rain) + TB(7v, ν ≤ 2)` proof for Book `B_3 = K_2 + \overline{K_3}` across ALL `m ≥ 8` — `hasRainbow_B3_m8` (`m = 8, t₀ = 406,319`), unified `hasRainbow_B3_ge8` (`t₀ = 1` zero exceptions for `m ≥ 9` via `EndToEnd.hasRainbow_Book_Br_zero_exc`), `hasBalancedRainbowProperty_of_core_B3_ge8`, and `FormalConjectures` bridge `fc_hasRainbow_B3_ge8`
    - `Erdos811.ZeroDensityBarriers` (Wave 16, 12 audited theorems): Exact 2-core spectrum equivalence (`hasBalancedRainbowProperty_iff_of_same_core`), finite failure spectrum (`hasBalancedRainbowPropertyAt_of_degeneracy_27275`), exact balanced `latinZ2dColoring` on `K_{2^d * (2^d * k) + 1}` (`d ≥ 3, k ≥ 1`, `≤ 3 * s * (m - 1)` ordered repair pairs), general `Latin(Z_2^d)` zero-density barrier theorems (`not_hasPositiveRainbowDensity_of_two_odd`, `not_hasPositiveRainbowDensity_of_four_odd`), and concrete `m = 8` corollaries `W_4`, `K_5 - P_3`, `K_{3,3} - e`, and `Θ(2,2,4)`
    - `Erdos811.PolygonAbelianBarriers` (Wave 17, 17 audited theorems): Zero-repair-edge odd-abelian `polygonBlowupColoring` on `K_{p^d * s + 1}` (`∀` odd prime `p`, `d ≥ 1`, `s ≥ 1`), infinite planar/treewidth-2 counterexample family `K_{2, (3^d - 1)/2} + e` (`∀ d ≥ 2, ∀ s ≥ 1`, incl. `K_{2,4} + e` at `m = 9` + `fc_*`), second `m = 9` counterexample `G_{9,b}` (`∀ s ≥ 1` + `fc_*`), and odd-prime-power zero-density barriers (`card_rainbowEmbeddings_K2b_Fpd_le`, `not_hasPositiveRainbowDensity_of_two_mod_p`, `not_hasPositiveRainbowDensity_of_four_mod_p`, `not_hasPositiveRainbowDensity_B4`)
+   - `Erdos811.K2rSharp3rMinus2` (Wave 18, 9 audited theorems incl. `Erdos811.no_lex_base_K24_m8`): Sharp universal `K_{2, r}` at `m = 3r - 2` (`∀ r ≥ 2, ∀ t ≥ 3`), concrete `m₀(K_{2, 4}) ≤ 10`, infinite `t = 2` sharpness via `AG(d, 3) = 𝔽_3^d / {±1}` (`r = (3^(d - 1) + 1) / 2, m = 3r - 2`), 2-core extension, `FormalConjectures` bridges, and `K_{2, 4} / e ≅ B_3` corollary (`hasRainbow_K24_contract_of_B3`, `no_lex_base_K24_m8`)
 -/
 
 namespace Erdos811
@@ -483,5 +485,14 @@ theorem hasBalancedRainbowProperty_of_core_Ck_ge_2k_sub_5 {N k : ℕ}
   hasBalancedRainbowProperty_of_peelsFrom_core H (graphCycle k) S e himg hadj hpeel (by omega)
     (4 * (k - 4) * H.edgeFinset.card + (k - 4) * (k - 3))
     (fun _ ht c => hasRainbow_Ck_ge_2k_sub_5 c rfl hk hm ht)
+
+/-- **No Quotient-Lexicographic Base for `K_{2, 4}` at `m = 8`** (Wave 18 corollary):
+Combines `K2rSharp3rMinus2.hasRainbow_K24_contract_of_B3` (`K_{2, 4} / e ≅ B_3`) with
+`BookB3Ge8.hasRainbow_B3_m8`: for every `t ≥ 406,319`, every balanced `8`-coloring of
+`K_{8t + 1}` contains a rainbow `K_{2, 4} / e`, so none is `(K_{2, 4}, K_{2, 4} / e)`-free. -/
+theorem no_lex_base_K24_m8 {n t : ℕ} (c : BalancedColoring n 8 t)
+    (hn : n = 8 * t + 1) (ht : 406319 ≤ t) :
+    HasRainbow c (TheoryOf811.graphKabContract 2 4) :=
+  K2rSharp3rMinus2.hasRainbow_K24_contract_of_B3 c (BookB3Ge8.hasRainbow_B3_m8 c hn ht)
 
 end Erdos811

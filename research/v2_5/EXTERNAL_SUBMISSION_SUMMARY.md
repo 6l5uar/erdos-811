@@ -1,6 +1,6 @@
 # External Registration Summary — Erdős Problem #811 (`v2.5.0`)
 
-Prepared from branch `v2.5-dev` (synced through Wave 17 `PolygonAbelianBarriers` & `C7m10` CI sharding). Target platforms: **`erdosproblemaday.com`** and **Palomar Registry (`submit.palomar-registry.org`)**.
+Prepared from branch `v2.5-dev` (synced through Wave 18 `K2rSharp3rMinus2` & `C7m10` CI sharding). Target platforms: **`erdosproblemaday.com`** and **Palomar Registry (`submit.palomar-registry.org`)**.
 
 ---
 
@@ -13,12 +13,12 @@ Prepared from branch `v2.5-dev` (synced through Wave 17 `PolygonAbelianBarriers`
 - **Toolchain:** Lean `v4.33.1`, Mathlib `v4.33.1`, Python 3.12 stdlib (`int`/`fractions.Fraction`, zero floats)
 - **Verification Guarantees:**
   - `lake build --wfail`: **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms**
-  - `lean/AxiomAudit.lean`: **461/461** audited theorems (`114` Paper I + `87` Paper II + `260` `v2.5`), strictly within `[propext, Classical.choice, Quot.sound]`
-  - `research/v2_5/run_all_verifiers.py`: **21/21** pure-stdlib zero-float exact verifiers passing
-  - Verbatim compatibility with Google DeepMind `FormalConjectures` `ErdosProblems/811.lean` (`hasBalancedRainbowProperty_iff_fc`, `tendsto_fc_surviving_labeled_fraction_zero`, + **49** direct `fc_*` / `not_fc*` theorems)
+  - `lean/AxiomAudit.lean`: **470/470** audited theorems (`114` Paper I + `87` Paper II + `269` `v2.5`), strictly within `[propext, Classical.choice, Quot.sound]`
+  - `research/v2_5/run_all_verifiers.py`: **22/22** pure-stdlib zero-float exact verifiers passing
+  - Verbatim compatibility with Google DeepMind `FormalConjectures` `ErdosProblems/811.lean` (`hasBalancedRainbowProperty_iff_fc`, `tendsto_fc_surviving_labeled_fraction_zero`, + **51** direct `fc_*` / `not_fc*` theorems)
 
 ### Copy-Ready Summary (Orthogonal to Contemporaneous Dec 2026 Entries)
-> **Independent, pure-kernel Lean 4.33.1 structural theory & exact bounds for Erdős Problem #811 (`v2.5.0`, 461 audited theorems across 651 files / 160,510 lines, 0 `sorry`, 0 `native_decide`, standard axioms only).**
+> **Independent, pure-kernel Lean 4.33.1 structural theory & exact bounds for Erdős Problem #811 (`v2.5.0`, 470 audited theorems across 652 files / 161,441 lines, 0 `sorry`, 0 `native_decide`, standard axioms only).**
 >
 > Strictly complementary to contemporaneous entries (`PALOMAR-2026-12-19-000293` for $K_4$, `coleski/erdos811-class-a` for $2K_3$, `Javilop/erdos-811-balanced-rainbow` [`PARTIAL`], `Javilop/erdos-811-bicliques` [`PARTIAL`, `nqjvyt`, building on our `ded387a` papers], `Javilop/erdos-811-rainbow-packings` [`VERIFIED`, `zchxfg`, citing our Paper II Open Problem 4 and `LinearDegeneracy.lean`], `ToskElCalcetin/erdos-lean` [`VERIFIED`, `e4886h`, resolving our Paper I long-cycle $(1+o(1))k$ question], `friedman-max/math` [`PARTIAL`, `h3bawf`, $K_{2,3}$ $t \ge 6$ via `native_decide`], and `1337isnot1337/solved-conjectures` [`#1827` crediting our `v1.5.0` $K_{2,3}$ proof; `#1809` Bowtie partial notes]), `v2.5.0` establishes:
 >
@@ -41,9 +41,9 @@ Prepared from branch `v2.5-dev` (synced through Wave 17 `PolygonAbelianBarriers`
 - **Core equivalence:** `Erdos811.EndToEnd.hasBalancedRainbowProperty_iff_fc`
 - **Verbatim definitions:** `TopEdgeLabeling (Fin n) (Fin m)`, `FCIsBalanced`, `FCIsRainbow`, `FCHasRainbowProperty` (matching Google DeepMind's `FormalConjectures/ErdosProblems/811.lean`).
 - **Palomar submission layout suggestion:** When packaging individual theorems for `submit.palomar-registry.org` (`Challenge.lean`, `Solution.lean`, `formalization.yaml`), set `Challenge.lean` to the `FormalConjectures` definitions + the target `fc_*` (or `not_fc*`) theorem signature, and import/re-export the matching theorem from `Erdos811` in `Solution.lean`.
-- **Axiom contract:** Every single theorem listed below is verified by `#print axioms` in `lean/AxiomAudit.lean` (`461` entries) to use ONLY `[propext, Classical.choice, Quot.sound]`.
+- **Axiom contract:** Every single theorem listed below is verified by `#print axioms` in `lean/AxiomAudit.lean` (`470` entries) to use ONLY `[propext, Classical.choice, Quot.sound]`.
 
-### Complete Theorem-by-Theorem Table (All 49 Direct `fc_*`/`not_fc*` Bridges + Headline Non-`fc` Theorems)
+### Complete Theorem-by-Theorem Table (All 51 Direct `fc_*`/`not_fc*` Bridges + Headline Non-`fc` Theorems)
 
 | # | Theme / Result | Lean Module (`lean/Erdos811/`) | Exact Theorem Declaration (verbatim in `AxiomAudit.lean`) | Tier |
 |---:|---|---|---|---|
@@ -97,6 +97,8 @@ Prepared from branch `v2.5-dev` (synced through Wave 17 `PolygonAbelianBarriers`
 | 47 | Infinite planar family $K_{2,(3^d-1)/2}+e$ ($\forall d \ge 2$) | `PolygonAbelianBarriers.lean` | `Erdos811.PolygonAbelianBarriers.fc_not_hasBalancedRainbowProperty_K2bPlusE_F3d` | A |
 | 48 | Planar $m = 9$ disproof $K_{2,4}+e$ | `PolygonAbelianBarriers.lean` | `Erdos811.PolygonAbelianBarriers.fc_not_hasBalancedRainbowProperty_K24_plus_e` | A |
 | 49 | Planar $m = 9$ disproof $G_{9,b}$ | `PolygonAbelianBarriers.lean` | `Erdos811.PolygonAbelianBarriers.fc_not_hasBalancedRainbowProperty_G9b` | A |
+| 50 | Sharp $K_{2,r}$ ($r \ge 2, m \ge 3r-2, t \ge 3$) | `K2rSharp3rMinus2.lean` | `Erdos811.K2rSharp3rMinus2.fc_hasRainbow_K2r_ge_3r_minus_2` | A |
+| 51 | Concrete $K_{2,4}$ ($m \ge 10, t \ge 3$) | `K2rSharp3rMinus2.lean` | `Erdos811.K2rSharp3rMinus2.fc_hasRainbow_K24_ge10` | A |
 | — | `FormalConjectures` labeled Zero-One Law | `UniversalLawsTierA.lean` | `Erdos811.UniversalLawsTierA.tendsto_fc_surviving_labeled_fraction_zero` | A |
 
 #### Selected Headline Non-`fc` Tier A Theorems (convertible via `hasBalancedRainbowProperty_iff_fc` where applicable)
@@ -111,6 +113,9 @@ Prepared from branch `v2.5-dev` (synced through Wave 17 `PolygonAbelianBarriers`
 | Exact 2-core spectrum equivalence | `ZeroDensityBarriers.lean` | `Erdos811.ZeroDensityBarriers.hasBalancedRainbowProperty_iff_of_same_core` |
 | `Latin(Z_2^3)` zero-density barrier for $W_4$ | `ZeroDensityBarriers.lean` | `Erdos811.ZeroDensityBarriers.not_hasPositiveRainbowDensity_W4` |
 | Odd-prime-power zero-density barrier for Book $B_4$ ($m=9$) | `PolygonAbelianBarriers.lean` | `Erdos811.PolygonAbelianBarriers.not_hasPositiveRainbowDensity_B4` |
+| Sharp $K_{2,r}$ at $m = 3r-2, t \ge 3$ | `K2rSharp3rMinus2.lean` | `Erdos811.K2rSharp3rMinus2.hasRainbow_K2r_3r_minus_2` |
+| Exact `AG(d,3)` $t = 2$ sharpness for $K_{2,r}$ | `K2rSharp3rMinus2.lean` | `Erdos811.K2rSharp3rMinus2.ag_d3_no_rainbow_K2r_sharp_t2` |
+| No `(K_{2,4}, K_{2,4}/e)`-free base at $m = 8, t \ge 406{,}319$ | `Erdos811.lean` | `Erdos811.no_lex_base_K24_m8` |
 | Abel $3$-deg ($m \ge 6.4650e$) | `AbelPotential.lean` | `Erdos811.AbelPotential.hasRainbow_abel_3deg_64650` |
 | Abel $4$-deg ($m \ge 9.1852e$) | `AbelPotential.lean` | `Erdos811.AbelPotential.hasRainbow_abel_4deg_91852` |
 | Odd $K_{5,43}$ (zero SNF) | `PolygonWave8.lean` | `Erdos811.PolygonWave8.not_hasBalancedRainbowProperty_K5_43` |
@@ -129,7 +134,7 @@ Prepared from branch `v2.5-dev` (synced through Wave 17 `PolygonAbelianBarriers`
 
 ## Part 3 — Exact One-Shot Reproducibility Commands
 
-### Tier A — Pure-Kernel Lean 4.33.1 Build & 461-Theorem Axiom Audit
+### Tier A — Pure-Kernel Lean 4.33.1 Build & 470-Theorem Axiom Audit
 ```powershell
 cd lean
 lake build --wfail
