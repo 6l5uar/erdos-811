@@ -29,10 +29,10 @@ Major milestone building on `v2.0.0` (`201` audited theorems) with **Companion P
 #### 1. Positive Slack Theory (`LinearDegeneracy`, `AbelPotential`, `ProjectiveBipartite`, `CantelliWave78`)
 - **Discrete Abel-Summation Non-Uniform Potential (Tier A `AbelPotential.lean`, 14 audited; all $t \ge 1$, `K = 200` bins):**
   - General $d$-degenerate ($d \ge 2$, $\Delta$-free): **$m \ge 2.7275\,de$** (`hasRainbow_abel_general_27275`, + `fc_*`).
-  - $d = 2$: **$m \ge 3.8052\,e$** (`hasRainbow_abel_2deg_38052`, + `fc_*`) — **17.9×** below `v2.0`'s `68e`.
+  - $d = 2$: **$m \ge 3.8052\,e$** (`hasRainbow_abel_2deg_38052`, + `fc_*`) — **9.46×** below Paper II's `36e`.
   - $d = 3$: **$m \ge 6.4650\,e$** (`hasRainbow_abel_3deg_64650`); $d = 4$: **$m \ge 9.1852\,e$** (`hasRainbow_abel_4deg_91852`).
-  - Planar ($d \le 5$): **$m \ge 11.9085\,e$** (`hasRainbow_abel_planar_119085`, + `fc_*`) — **54.6×** below `v2.0`'s `650e`.
-- **Uniform Potential-Averaging Linear Degeneracy (Tier A `LinearDegeneracy.lean`, 18 audited; all $t \ge 1$):**
+  - Planar ($d \le 5$): **$m \ge 11.9085\,e$** (`hasRainbow_abel_planar_119085`, + `fc_*`) — **27.7×** below Paper II's `330e`.
+- **Uniform Potential-Averaging Linear Degeneracy (Tier A `LinearDegeneracy.lean`, 18 audited; $t \ge 2(m - d(e - 1))(k - 2) + 1$):**
   - General $\Delta$-free $d$-degenerate: $1000m \ge 3733de$ (`hasRainbow_of_degeneracy_linear_O_de`, + `fc_*`).
   - Planar: `16.49e`; $4$-deg: `12.75e`; $3$-deg: `9e`; $2$-deg: `5.237e`; Cliques $K_k$ ($k \ge 2$): **$m \ge \lceil \frac{3}{2} k^3 \rceil$** (`hasRainbow_clique_3_2_k3`, **3.16×** below BFPS CE-LLL `4.74 k^3`).
   - Tier B recursive clique bounds (`verify_wave9_grand_universal_laws_exact.py`): $K_{50}$ at `m_{t=1} = 60,708 ≈ 0.486 k^3` (**9.2×** below CE-LLL `557,513`).
@@ -40,9 +40,9 @@ Major milestone building on `v2.0.0` (`201` audited theorems) with **Companion P
   - `hasRainbow_rK3_linear` ($r \ge 1, m \ge 4r + 8, t \ge 9rm + 18r$, + `fc_*`).
   - `CantelliWave78.lean` repairs Paper II Theorem 5.1 with full `S2_l`/`S3_l` bookkeeping (`airtight_cascade_unroll`, `airtight_cascade_contra`, `airtight_cascade_benchmarks`).
   - Tier B sharpened weighted-3-graph cascade saves `1.30×`–`1.39×` in $m_{\mathrm{free}}$ vs `v2.0` Table 4.
-- **Füredi $K_{a,b}$ Reduction & Two-Parameter Law (Tier A & B):**
-  - `ProjectiveBipartite.lean`: `hasRainbow_Kab_of_fracMatching_bound` & `hasRainbow_Kab_of_furedi_ratio` ($m \ge (a^2 - a + 1)(b - 1) + \binom{a}{2} + 1$, all $t \ge 1$).
-  - Tier B (`verify_wave7_master_exact.py`): all `87` valid Type-1+Type-2 triangle patterns verified for $m_0(K_{a,b}) = \Theta(a^2 b/\ln a)$ with Tangent-Line Shearer beating Füredi at $a = 1000$ (`871,822.5 < 999,001`).
+- **Conditional Füredi $K_{a,b}$ Reduction & Two-Parameter Evidence (Tier A* & B):**
+  - `ProjectiveBipartite.lean`: `hasRainbow_Kab_of_fracMatching_bound` & `hasRainbow_Kab_of_furedi_ratio` take the matching-ratio inequality (`hfuredi`) as an explicit Lean hypothesis; supplying Füredi (1981) gives $m \ge (a^2 - a + 1)(b - 1) + \binom{a}{2} + 1$ (all $t \ge 1$).
+  - Tier B (`verify_wave7_master_exact.py`): benchmark evidence toward $m_0(K_{a,b}) = \Theta(a^2 b/\ln a)$ — all `87` valid Type-1+Type-2 triangle patterns verified with Tangent-Line Shearer beating Füredi at $a = 1000$ (`871,822.5 < 999,001`), plus exact $K_{20,b}$ ($b \ge 200$) step-induction.
 
 #### 2. Universal Negative Theory, Tree-Quotient Amplification & Complete Dirac Closure (`TreeQuotientUniversal`, `TreeQuotientLaw`, `CantelliCyclicWave78`, `CantelliWave78`)
 - **Universal Tree-Quotient Amplification (Tier A, ZERO 2-percolation, ZERO min-degree, ZERO external citations):**

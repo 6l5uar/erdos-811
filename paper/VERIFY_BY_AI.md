@@ -15,7 +15,9 @@ This ledger provides an exact, auditable map between every mathematical claim in
 
 ---
 
-## 2. Tier A — Pure-Kernel Lean 4.33.1 Inventory (`lean/`)
+## 2. Tier A — Paper I (`v1.5`) & Paper II (`v2.0.0`) Pure-Kernel Lean 4.33.1 Snapshot
+
+> **Snapshot note:** This table records the historical `v2.0.0` inventory (`540` files, `102,614` lines, `201` audited theorems). For the `v2.5.0` additions (`+112` files / `+58,646` lines / `+273` audited theorems, bringing the full library to **`652` files / `161,637` lines / `474` audited theorems**), see **Section 6** below.
 
 Run from `lean/`:
 ```powershell
@@ -129,7 +131,7 @@ Counts below match `wc -l` and `lean/AxiomAudit.lean` at `v2.5-dev` commit `f9c5
 | `BowtieWave3.lean` | 1 | 1,381 | 4 | $\mathrm{Bowtie}$ $W_{\mathrm{cut}}(3,3) \ge 3/20$ ($t \ge 1$) & $W_{\mathrm{cut}}(3,3) \wedge M=0$ infeas ($t \ge 377$) |
 | `BowtieOneVertexRigidity.lean` | 1 | 1,013 | 13 | Wave 15+19: `3/13` uncond. / `6/13` `M=0` classes (`332/1,024`) & $W_{33}$ `6/9 -> 3/9` rigidity ($t \ge 1$) |
 | `K5bAllIntegers.lean` | 1 | 3,213 | 27 | Self-contained $K_{5,b}$ occupancy/Schur/Collatz–Wielandt & high-deg `r=2,3` core |
-| `ProjectiveBipartite.lean` | 1 | 1,889 | 21 | Coordinate-free $\mathbb{F}_q^D/H$ $K_{2,q+1}$ ($q \equiv 1 \pmod 4$), $\mathbb{F}_2^d$ $K_{3,b}$, Füredi $K_{a,b}$ |
+| `ProjectiveBipartite.lean` | 1 | 1,889 | 21 | Coordinate-free $\mathbb{F}_q^D/H$ $K_{2,q+1}$ ($q \equiv 1 \pmod 4$), $\mathbb{F}_2^d$ $K_{3,b}$, cond. Füredi $K_{a,b}$ |
 | `PolygonCC.lean` | 1 | 2,706 | 12 | Zero-SNF Polygon CC-occupancy odd $K_{5,b}$ ($b \ge 59$) |
 | `PolygonWave6b.lean` | 1 | 1,176 | 13 | Maximal-Sidon $L_{\mathrm{tight}}(s) = 3\binom{s+1}{3}$, sound 5-set `P3_poly`, $K_{5,5,9}, K_{5,7,7}, K_{4,7,9}$ |
 | `CantelliWave78.lean` | 1 | 2,911 | 18 | Restricted-domain DS, airtight cascade, $K_{5,5,7}, K_{3,6,9}, K_{4,5,9}, K_{5,5,8}, K_{3,7,9}$ |
@@ -172,7 +174,7 @@ python research/v2_5/run_all_verifiers.py --include-diagnostics # + Stage 2 prob
 | 9 | `verify_wave5_kab_bounds_exact.py` | Wave 5: Füredi $K_{a,b}$ reduction (`9,000` checks) & $\mathbb{F}_2^d$ $K_{3,2^{d-2}+1}$ ($m_0 \ge 4b-4$) | `verify_wave5_kab_bounds_exact.log` |
 | 10 | `verify_polygon_cc_k5b_exact.py` | Wave 6a: Polygon CC-occupancy odd $K_{5,b}$ ($b=59..65$, zero SNF) | `verify_polygon_cc_k5b_exact.log` |
 | 11 | `verify_wave6b_max_sidon_tripartite_exact.py` | Wave 6b: Maximal-Sidon 3-stratum + `N_2eq` odd $K_{5,b}$ ($b \ge 47$), $K_{7,b}$ ($b \ge 21$); $K_{5,5,9}, K_{5,7,7}, K_{4,7,9}$ | `verify_wave6b_max_sidon_tripartite_exact.log` |
-| 12 | `verify_wave7_master_exact.py` | Wave 7 (hardened): $m_0(K_{a,b}) = \Theta(a^2 b/\ln a)$ (`87` patterns, Shearer), airtight $rK_3$ cascade, true-$M$ Polygon DS | `verify_wave7_master_exact.log` |
+| 12 | `verify_wave7_master_exact.py` | Wave 7 (hardened): $K_{a,b}$ Shearer/$K_{20,b}$ evidence (`87` patterns), airtight $rK_3$ cascade, true-$M$ Polygon DS | `verify_wave7_master_exact.log` |
 | 13 | `verify_wave8_master_exact.py` | Wave 8 (hardened): restricted-domain DS tripartite/prisms, Dirac `v>=104`, generic-deg odd $K_{5,43..57}$ | `verify_wave8_master_exact.log` |
 | 14 | `verify_wave9_grand_universal_laws_exact.py` | Wave 9 (hardened): uniform-$\alpha$ degeneracy, Schröder `A000311` EGF, prisms $a \ge 15$, Dirac $v \ge 35$, Markov-$K$ | `verify_wave9_grand_universal_laws_exact.log` |
 | 15 | `verify_wave10_crowning_universal_laws_exact.py` | Wave 10 (hardened): Abel `K=200` potential, gap-free log-degree, $>50\%$ 0–1 law ($v \ge 59$), `4 ln v` LB (`c0=1/17`), Dirac `35..56` | `verify_wave10_crowning_universal_laws_exact.log` |
