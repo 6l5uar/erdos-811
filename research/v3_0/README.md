@@ -1,6 +1,6 @@
-# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–6)
+# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–7)
 
-Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/VerstraeteWilson4Uniform.lean`](../../lean/Erdos811/VerstraeteWilson4Uniform.lean) (7 audited theorems), [`lean/Erdos811/CliqueMatchingLaw.lean`](../../lean/Erdos811/CliqueMatchingLaw.lean) (5 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/CycleSpectralBarriers.lean`](../../lean/Erdos811/CycleSpectralBarriers.lean) (6 audited theorems), [`lean/Erdos811/CyclomaticDegeneracy.lean`](../../lean/Erdos811/CyclomaticDegeneracy.lean) (14 audited theorems incl. 4 `fc_*` bridges), [`lean/Erdos811/SlackOneZeroDensityBarriers.lean`](../../lean/Erdos811/SlackOneZeroDensityBarriers.lean) (9 audited theorems), [`lean/Erdos811/GeneralOddAbelianBarriers.lean`](../../lean/Erdos811/GeneralOddAbelianBarriers.lean) (15 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/JansonInequality.lean`](../../lean/Erdos811/JansonInequality.lean) (4 audited theorems), and [`lean/Erdos811/CycleJansonLaw.lean`](../../lean/Erdos811/CycleJansonLaw.lean) (9 audited theorems incl. 2 `fc_*` bridges), advancing the library from **474 → 578** audited theorems.
+Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/VerstraeteWilson4Uniform.lean`](../../lean/Erdos811/VerstraeteWilson4Uniform.lean) (7 audited theorems), [`lean/Erdos811/CliqueMatchingLaw.lean`](../../lean/Erdos811/CliqueMatchingLaw.lean) (5 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/CycleSpectralBarriers.lean`](../../lean/Erdos811/CycleSpectralBarriers.lean) (6 audited theorems), [`lean/Erdos811/CyclomaticDegeneracy.lean`](../../lean/Erdos811/CyclomaticDegeneracy.lean) (14 audited theorems incl. 4 `fc_*` bridges), [`lean/Erdos811/SlackOneZeroDensityBarriers.lean`](../../lean/Erdos811/SlackOneZeroDensityBarriers.lean) (9 audited theorems), [`lean/Erdos811/GeneralOddAbelianBarriers.lean`](../../lean/Erdos811/GeneralOddAbelianBarriers.lean) (15 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/JansonInequality.lean`](../../lean/Erdos811/JansonInequality.lean) (4 audited theorems), [`lean/Erdos811/CycleJansonLaw.lean`](../../lean/Erdos811/CycleJansonLaw.lean) (9 audited theorems incl. 2 `fc_*` bridges), and [`lean/Erdos811/K24m9Rigidity.lean`](../../lean/Erdos811/K24m9Rigidity.lean) (+ `K24m9DfsCore`, `K24m9DfsPart1`, `K24m9DfsPart2`; 9 audited theorems incl. 2 `fc_*` bridges), advancing the library from **474 → 587** audited theorems.
 
 ## Quick Start
 
@@ -137,6 +137,27 @@ python research/v3_0/run_all_verifiers.py --include-heavy --write-logs
 ### Wave 6 Stage 2 Diagnostic (Track B — Non-Tier-B)
 
 - **Universal log-saving degeneracy `O(de / ln d)` probe:** For complete multipartite `K_{a₁, …, aᵣ}` (`A = ∑_{i<r} aᵢ`), `aᵣ ≤ A` is already closed via `CliqueMatchingLaw` (`≤ 3,200,000 de / ln(d+2)`), and `aᵣ ≥ A ln(A+2)` yields `m₀ ≤ O(de / ln d)` via union bound + `KabMatchingLaw` Shearer; the middle band `A < aᵣ < A ln(A+2)` and general bipartite graphs (`Δ(B) ≤ d`) require local triangle-freeness/Shearer on the color-tuple conflict graph.
+
+## Wave 7 Summary (`578 → 587` Audited Theorems)
+
+### Tier A — Pure-Kernel Lean 4.33.1 (`0` `sorry`, `0` `native_decide`, `0` `maxHeartbeats`, `0` `maxRecDepth`, standard axioms only)
+
+- **`lean/Erdos811/K24m9Rigidity.lean` (+ `K24m9DfsCore`, `K24m9DfsPart1`, `K24m9DfsPart2`; 9 audited theorems incl. 2 `fc_*` bridges):**
+  - `tutte_berge_3r_minus_3_dichotomy`, `hasRainbow_K2r_3r_minus_3_of_no_triplePartition` — exact Tutte–Berge `(3, 3, ..., 3)` dichotomy for balanced `(3r - 3)`-colorings avoiding rainbow `K_{2,r}`.
+  - `hasRainbow_K24_m9_of_no_333` (+ `fc_hasRainbow_K24_m9_of_no_333`), `hasRainbow_K23_m6_of_no_33`, `hasRainbow_K25_m12_of_no_3333`.
+  - `polygon_F32_1_exact_9_bad` — exact `K_{10}` (`m = 9, t = 1`) extremal sharpness (`9` non-rainbow pairs uniquely incident to apex `9` in `Polygon(𝔽₃², 1)`).
+  - `hasRainbow_K24_m9_t1` (+ `fc_hasRainbow_K24_m9_t1`) — zero-exception theorem that every `1`-factorization of `K_{10}` contains a rainbow `K_{2,4}`, proved via pure-kernel `S₉ × B₄` symmetry reduction to `14` canonical representatives (`19,822` DFS nodes across `99` depth-split leaves with right-associated `&&`).
+
+### Tier B — Pure-Stdlib Zero-Float Verifier (`11/11` fast + `1/1` heavy = `12/12 PASS`)
+
+- **`verifiers/verify_k24_m9_rigidity_exact.py` (`2.16s PASS`, `AST_AUDIT_HITS = 0`, pure stdlib `int`/`itertools`, zero floats):** Independent verification of the `2 × 44 = 88` `B₄`-orbit reduction to the `14` canonical representatives, `Polygon(𝔽₃², 1)` exact `9`-bad extremality, and full `K_{10}` DFS refutation.
+
+### Wave 7 Stage 2 Frontier Diagnostics (Non-Tier-B, Duplicate-Prevention Record)
+
+- **`K₄` (`m = 8, M = 0`):** All `17` `K₄`-free `M = 0` `4`-vertex roots have `dead6 ≤ 4.93%` (`flags = 2,335..3,746`, max `(0, 0, 1, 2, 0, 0)`).
+- **`Bowtie` (`m = 6, M = 0`) ghost spectrum:** `W33 = 0.71150, K4_5 = 0.07934, K4_6 = 0.19809`, Top `15/15` `K₅` orbits all `W33 = 1`, `12/14` `K₂-Flag6` irreps still have `min_eig < -1e-6` (`min = -2.431e-4` at `+_(3,2)`).
+- **`K₁₇` (`m = 8, t = 2, RAND`) SA (2 seeds):** `130 → 46/136`, `131 → 47/136` (stalled, no counterexample).
+- **`K₁₉` (`m = 9, t = 2`) SA:** `RAND` `best_bad = 149/171`, `F32` `best_bad = 18/171` (did not beat `Polygon(𝔽₃², 2)`).
 
 ## Recorded Overnight Stage 2 Frontier Diagnostics (Non-Tier-B)
 

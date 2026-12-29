@@ -686,3 +686,14 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.CycleJanson.hasRainbow_Ck_polylog_slack
 #print axioms Erdos811.CycleJanson.fc_hasRainbow_Ck_cubeRoot_slack
 #print axioms Erdos811.CycleJanson.fc_hasRainbow_Ck_polylog_slack
+
+-- v3.0 Wave 7: K_{2,4} (m=9) Tutte-Berge (3,3,3) Dichotomy & Exact K_{10} Extremal Rigidity (K24m9Rigidity, 9)
+#print axioms Erdos811.K24m9Rigidity.tutte_berge_3r_minus_3_dichotomy
+#print axioms Erdos811.K24m9Rigidity.hasRainbow_K2r_3r_minus_3_of_no_triplePartition
+#print axioms Erdos811.K24m9Rigidity.hasRainbow_K24_m9_of_no_333
+#print axioms Erdos811.K24m9Rigidity.fc_hasRainbow_K24_m9_of_no_333
+#print axioms Erdos811.K24m9Rigidity.hasRainbow_K23_m6_of_no_33
+#print axioms Erdos811.K24m9Rigidity.hasRainbow_K25_m12_of_no_3333
+#print axioms Erdos811.K24m9Rigidity.polygon_F32_1_exact_9_bad
+#print axioms Erdos811.K24m9Rigidity.hasRainbow_K24_m9_t1
+#print axioms Erdos811.K24m9Rigidity.fc_hasRainbow_K24_m9_t1

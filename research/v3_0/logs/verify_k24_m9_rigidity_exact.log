@@ -1,0 +1,9 @@
+[Zero-Float Exact Verifier: Wave 7 — K_{2,4} (m=9) Rigidity & K_{10} Extremality]
+  [PASS] TB (m=9, nu<=3): 18 tight types; 17/18 force mono>=t-1; ONLY (s=0,(3,3,3)) exempt!
+  [PASS] Divisibility (t+1)|(3r-4) exact exclusions: r=3:{4}, r=4:{1,3,7}, r=5:{10}
+  [PASS] Row 1 symmetry reduction: valid=3808/40320, B_4-orbit reps=14
+  [PASS] K_10 max_bad=0: 0 solutions (19822 nodes) => hasRainbow_K24_m9_t1!
+  [PASS] K_10 max_bad=8: 0 solutions (565373 nodes) => EVERY K_10 1-fact has >= 9 bad pairs!
+  [PASS] K_10 max_bad=9: 2 labeled solutions (589737 nodes), isomorphic under (2<->3, c1<->c2), unique apex=2, 36 good pairs all (1,2,3,3), F_3^2 verified!
+
+ALL CHECKS PASSED (0 floats, 0 external deps) in 3.08s!
