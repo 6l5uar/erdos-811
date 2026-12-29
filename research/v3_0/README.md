@@ -1,6 +1,6 @@
-# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–2)
+# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–3)
 
-Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), and [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), advancing the library from **474 → 509** audited theorems.
+Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/VerstraeteWilson4Uniform.lean`](../../lean/Erdos811/VerstraeteWilson4Uniform.lean) (7 audited theorems), and [`lean/Erdos811/CliqueMatchingLaw.lean`](../../lean/Erdos811/CliqueMatchingLaw.lean) (5 audited theorems incl. 1 `fc_*` bridge), advancing the library from **474 → 521** audited theorems.
 
 ## Quick Start
 
@@ -42,6 +42,23 @@ python research/v3_0/run_all_verifiers.py --write-logs
    - **`kab_two_parameter_matching_law`:** `(1/46) a² b / ln(a + 2) ≤ m₀(K_{a,b}) ≤ 22 a² b / ln(a + 2)` (`1 ≤ m` on the lower bound, **ALL `t ≥ 1`** on the upper bound)
    - Lower bound (cyclic `r = 4`): `not_hasBalancedRainbowPropertyAt_of_Kab_base`, `exists_aut_graphKab`, `exists_aut_graphKabContract`, `not_hasBalancedRainbowPropertyAt_Kab_lower_ge250`, `not_hasBalancedRainbowPropertyAt_Kab_lower_all`
    - Upper bound (`C_up = 22`, `a₀ = 100,000`, `D₀ = √a / (10√ln(a+2))`, `87/87` canonical RGS triangle patterns checked by `decide`): `hasRainbow_Kab_upper_all`, `hasBalancedRainbowPropertyAt_Kab_upper_all`, `fc_hasRainbow_Kab_upper_all`
+
+## Wave 3 Summary (`509 → 521` Audited Theorems)
+
+### Tier A — Pure-Kernel Lean 4.33.1 (`0` `sorry`, `0` `native_decide`, `0` `maxHeartbeats`, standard axioms only)
+
+1. **`lean/Erdos811/VerstraeteWilson4Uniform.lean` (7 audited theorems)** — First pure-kernel Lean 4 formalization of the Verstraëte–Wilson (2024/2026, *Random Structures & Algorithms*, arXiv:2409.19908) locally sparse 4-uniform hypergraph independence number theorem, with explicit constants, bugfixed `f_s^+`, and 1-line finite Gibbs-entropy Claim 2:
+   - `caro_tuza_4uniform`, `card_indepSets_le`, `gibbs_entropy_le`, `claim1_Xtot_le`, `claim2_EX_le`
+   - **`verstraete_wilson_4uniform`:** `α(H) ≥ (1/18) N (ln d / d)^(1/3)` for all `d ≥ 10⁹`
+   - **`verstraete_wilson_4uniform_cube`:** `(1/5832) N³ ln d ≤ α(H)³ d`
+2. **`lean/Erdos811/CliqueMatchingLaw.lean` (5 audited theorems incl. 1 `fc_*` bridge)** — First pure-kernel Lean 4 bound breaking `O(k³)` for Erdős Problem #811, **zero exceptions, zero `t₀`, zero Stirling, zero external citations**:
+   - **`clique_exact_matching_law`:** `(1/50) k³ / ln(k + 2) ≤ m₀(K_k) ≤ 200,000 k³ / ln(k + 2)` for **ALL integers `k ≥ 2`** (`1 ≤ m` on the lower bound, **ALL `t ≥ 1`** on the upper bound)
+   - `not_hasBalancedRainbowPropertyAt_clique_lower_all` (`cyclicColoring` pigeonhole + `UniversalLawsTierA` for `k ≥ 119`)
+   - `hasRainbow_clique_cube_div_log`, `hasBalancedRainbowPropertyAt_clique_cube_div_log`, `fc_hasRainbow_clique_cube_div_log` (`CliqueThreeQuarters` for `2 ≤ k < 10³⁶` + 5-structure probabilistic subsampling & `VerstraeteWilson4Uniform` for `k ≥ 10³⁶`)
+
+### Tier B — Pure-Stdlib Zero-Float Verifier (`5/5 PASS`)
+
+- `verifiers/verify_clique_matching_law_exact.py` — Exact `int`/`Fraction` audit of all `VerstraeteWilson4Uniform` and `CliqueMatchingLaw` rational constants (`C_up = 200,000`, `margin = 1.12025 ≥ 1`, `c_lo = 1/50`, `k_min = 119`) plus exact `Fraction` Claim 3/4 verification on `loose_C4` (`N = 12, |I(H)| = 3,217`) and `loose_C4_plus_branch` (`N = 15, |I(H)| = 24,327`).
 
 ## Recorded Overnight Stage 2 Frontier Diagnostics (Non-Tier-B)
 

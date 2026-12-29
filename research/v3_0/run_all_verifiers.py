@@ -14,6 +14,9 @@ Pure-stdlib zero-float verifiers (always run, zero third-party dependencies):
   4. verifiers/verify_kab_all_ab_master_exact.py
      (Wave 1: Zero-exception, citation-free two-parameter law for ALL a>=2, b>=a:
       (1/46) a^2 b / ln(a+2) <= m_0(K_{a,b}) <= 10 a^2 b / ln(a+2), 87/87 Type-2 patterns)
+  5. verifiers/verify_clique_matching_law_exact.py
+     (Wave 3: Verstraete-Wilson 4-uniform constants & exact Fraction Claim 3/4 checks,
+      plus zero-exception K_k matching law (1/50) k^3 / ln(k+2) <= m_0(K_k) <= 200,000 k^3 / ln(k+2))
 
 Usage:
   python research/v3_0/run_all_verifiers.py
@@ -48,6 +51,11 @@ STDLIB_CHECKS = [
         "Wave 1: Zero-exception K_{a,b} all-(a,b) law Theta(a^2 b / ln(a+2))",
         os.path.join(V30_DIR, "verifiers", "verify_kab_all_ab_master_exact.py"),
         "verify_kab_all_ab_master_exact.log",
+    ),
+    (
+        "Wave 3: Verstraete-Wilson 4-uniform & exact K_k law Theta(k^3 / ln(k+2))",
+        os.path.join(V30_DIR, "verifiers", "verify_clique_matching_law_exact.py"),
+        "verify_clique_matching_law_exact.log",
     ),
 ]
 

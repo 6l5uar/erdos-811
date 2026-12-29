@@ -601,3 +601,19 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.KabMatchingLaw.hasBalancedRainbowPropertyAt_Kab_upper_all
 #print axioms Erdos811.KabMatchingLaw.fc_hasRainbow_Kab_upper_all
 #print axioms Erdos811.KabMatchingLaw.kab_two_parameter_matching_law
+
+-- v3.0 Wave 3: Verstraete-Wilson Locally Sparse 4-Uniform Hypergraph Theorem (VerstraeteWilson4Uniform, 7)
+#print axioms Erdos811.VerstraeteWilson4Uniform.caro_tuza_4uniform
+#print axioms Erdos811.VerstraeteWilson4Uniform.card_indepSets_le
+#print axioms Erdos811.VerstraeteWilson4Uniform.gibbs_entropy_le
+#print axioms Erdos811.VerstraeteWilson4Uniform.claim1_Xtot_le
+#print axioms Erdos811.VerstraeteWilson4Uniform.claim2_EX_le
+#print axioms Erdos811.VerstraeteWilson4Uniform.verstraete_wilson_4uniform
+#print axioms Erdos811.VerstraeteWilson4Uniform.verstraete_wilson_4uniform_cube
+
+-- v3.0 Wave 3: Zero-Exception Exact Clique Matching Law Theta(k^3 / ln(k+2)) (CliqueMatchingLaw, 5)
+#print axioms Erdos811.CliqueMatchingLaw.not_hasBalancedRainbowPropertyAt_clique_lower_all
+#print axioms Erdos811.CliqueMatchingLaw.hasRainbow_clique_cube_div_log
+#print axioms Erdos811.CliqueMatchingLaw.hasBalancedRainbowPropertyAt_clique_cube_div_log
+#print axioms Erdos811.CliqueMatchingLaw.fc_hasRainbow_clique_cube_div_log
+#print axioms Erdos811.CliqueMatchingLaw.clique_exact_matching_law
