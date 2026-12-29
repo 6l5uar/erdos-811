@@ -583,3 +583,21 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.CliqueThreeQuarters.hasRainbow_clique_71_100_k3
 #print axioms Erdos811.CliqueThreeQuarters.fc_hasRainbow_clique_3_4_k3
 #print axioms Erdos811.CliqueThreeQuarters.fc_hasRainbow_clique_71_100_k3
+
+-- v3.0 Wave 2: Self-Contained Shearer Independence Lower Bound (ShearerIndep, 5)
+#print axioms Erdos811.ShearerIndep.shearerF_ode_le_one
+#print axioms Erdos811.ShearerIndep.shearerF_tangent_le
+#print axioms Erdos811.ShearerIndep.shearer_triangle_free_indepSet_lb
+#print axioms Erdos811.ShearerIndep.shearer_linearized_indepSet_lb
+#print axioms Erdos811.ShearerIndep.shearer_subsample_indepSet_lb
+
+-- v3.0 Wave 2: Zero-Exception Citation-Free K_{a,b} Two-Parameter Matching Law (KabMatchingLaw, 9)
+#print axioms Erdos811.KabMatchingLaw.not_hasBalancedRainbowPropertyAt_of_Kab_base
+#print axioms Erdos811.KabMatchingLaw.exists_aut_graphKab
+#print axioms Erdos811.KabMatchingLaw.exists_aut_graphKabContract
+#print axioms Erdos811.KabMatchingLaw.not_hasBalancedRainbowPropertyAt_Kab_lower_ge250
+#print axioms Erdos811.KabMatchingLaw.not_hasBalancedRainbowPropertyAt_Kab_lower_all
+#print axioms Erdos811.KabMatchingLaw.hasRainbow_Kab_upper_all
+#print axioms Erdos811.KabMatchingLaw.hasBalancedRainbowPropertyAt_Kab_upper_all
+#print axioms Erdos811.KabMatchingLaw.fc_hasRainbow_Kab_upper_all
+#print axioms Erdos811.KabMatchingLaw.kab_two_parameter_matching_law

@@ -1,6 +1,6 @@
-# `research/v3_0/` — `v3.0-dev` Breakthroughs (Wave 1)
+# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–2)
 
-Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges) and [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), advancing the library from **474 → 495** audited theorems.
+Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), and [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), advancing the library from **474 → 509** audited theorems.
 
 ## Quick Start
 
@@ -30,6 +30,18 @@ python research/v3_0/run_all_verifiers.py --write-logs
 - `verifiers/verify_clique_3_4_k3_exact.py` — Universal cliques `m₀(K_k) ≤ ⌈(3/4) k³⌉` (`∀ k ≥ 2, ∀ t ≥ 1`) and `0.71 k³` (`k ≥ 100`).
 - `verifiers/verify_kab_all_ab_master_exact.py` — **Zero-exception, citation-free (0 Stirling, 0 Füredi) two-parameter law for ALL integers `a ≥ 2, b ≥ a`:**
   `(1/46) a² b / ln(a + 2) ≤ m₀(K_{a,b}) ≤ 10 a² b / ln(a + 2)` (`87/87` Type-2 triangle patterns verified; sharpened asymptotic constants `C_up ∈ {8, 6, 5, 4, 3}` and `c_lo = 1/12` for `a ≥ 250`).
+
+## Wave 2 Summary (`495 → 509` Audited Theorems)
+
+### Tier A — Pure-Kernel Lean 4.33.1 (`0` `sorry`, `0` `native_decide`, `0` `maxHeartbeats`, standard axioms only)
+
+1. **`lean/Erdos811/ShearerIndep.lean` (5 audited theorems)** — Self-contained, singularity-free Shearer independence-number bound via `shearerF x = ln(x + 5) / (2(x + 5))`:
+   - `shearerF_ode_le_one`, `shearerF_tangent_le` — closed-form ODE and convexity/tangent-line lemmas
+   - `shearer_triangle_free_indepSet_lb`, `shearer_linearized_indepSet_lb`, `shearer_subsample_indepSet_lb`
+2. **`lean/Erdos811/KabMatchingLaw.lean` (9 audited theorems incl. 1 `fc_*` bridge)** — Zero-exception, citation-free (0 Stirling, 0 Füredi) two-parameter matching law for **ALL integers `a ≥ 2, b ≥ a`**:
+   - **`kab_two_parameter_matching_law`:** `(1/46) a² b / ln(a + 2) ≤ m₀(K_{a,b}) ≤ 22 a² b / ln(a + 2)` (`1 ≤ m` on the lower bound, **ALL `t ≥ 1`** on the upper bound)
+   - Lower bound (cyclic `r = 4`): `not_hasBalancedRainbowPropertyAt_of_Kab_base`, `exists_aut_graphKab`, `exists_aut_graphKabContract`, `not_hasBalancedRainbowPropertyAt_Kab_lower_ge250`, `not_hasBalancedRainbowPropertyAt_Kab_lower_all`
+   - Upper bound (`C_up = 22`, `a₀ = 100,000`, `D₀ = √a / (10√ln(a+2))`, `87/87` canonical RGS triangle patterns checked by `decide`): `hasRainbow_Kab_upper_all`, `hasBalancedRainbowPropertyAt_Kab_upper_all`, `fc_hasRainbow_Kab_upper_all`
 
 ## Recorded Overnight Stage 2 Frontier Diagnostics (Non-Tier-B)
 
