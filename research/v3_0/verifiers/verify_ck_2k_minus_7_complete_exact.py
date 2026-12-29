@@ -21,6 +21,7 @@ Stages:
      - If ck_v3_all_exact_certs.json also contains ALL of 12..17 at m = 2k - 8,
        automatically runs the matching 18 <= k <= 34 + universal induction for m = 2k - 8!
 """
+import argparse
 from collections import defaultdict
 from fractions import Fraction
 import itertools
@@ -514,14 +515,51 @@ def verify_mobius_induction(c_shift, k_start, k_ind, z_num, z_den):
     )
 
 
+def _parse_pair_spec(spec):
+    pairs = set()
+    if not spec:
+        return pairs
+    for tok in spec.split(";"):
+        tok = tok.strip()
+        if not tok:
+            continue
+        parts = [p.strip() for p in tok.split(",")]
+        assert len(parts) == 2, f"Invalid k,m pair token: {tok!r}"
+        pairs.add((int(parts[0]), int(parts[1])))
+    return pairs
+
+
 def main():
+    ap = argparse.ArgumentParser(description="Zero-float exact verifier for v3.0 cycle PSD certificates")
+    ap.add_argument("--only", default="", help="Semicolon-separated k,m pairs to verify (e.g. '15,23')")
+    ap.add_argument("--exclude", default="", help="Semicolon-separated k,m pairs to exclude (e.g. '15,23')")
+    args = ap.parse_args()
+
+    only_pairs = _parse_pair_spec(args.only)
+    exclude_pairs = _parse_pair_spec(args.exclude)
+    sharded = bool(only_pairs or exclude_pairs)
+
     t0 = time.time()
-    print("[Zero-Float Exact Verifier: v3.0 Wave 2 Cycle PSD & Universal m >= 2k - 7]", flush=True)
-    print("\n[1/2] Independent Zero-Float Audit of All Certificates in ck_v3_all_exact_certs.json", flush=True)
+    print("[Zero-Float Exact Verifier: v3.0 Wave 2-5 Cycle PSD & Universal m >= 2k - 7]", flush=True)
+    print("\n[1/2] Independent Zero-Float Audit of Certificates in ck_v3_all_exact_certs.json", flush=True)
     with open(CERT_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
-    verified = set()
+    all_pairs = {(int(c["k"]), int(c["m"])) for c in data["cases"]}
+    for pair in (only_pairs | exclude_pairs):
+        assert pair in all_pairs, f"Requested pair {pair} not present in {sorted(all_pairs)}"
+
+    selected = []
     for case in data["cases"]:
+        km = (int(case["k"]), int(case["m"]))
+        if only_pairs and km not in only_pairs:
+            continue
+        if km in exclude_pairs:
+            continue
+        selected.append(case)
+    assert len(selected) > 0, "Empty certificate selection after filtering!"
+
+    verified = set()
+    for case in selected:
         k, m, _, _ = verify_single_case(case)
         verified.add((k, m))
 
@@ -533,7 +571,9 @@ def main():
     present_2k7 = sorted(need_2k7 & verified)
     missing_2k7 = sorted(need_2k7 - verified)
     verify_mobius_induction(c_shift=7, k_start=16, k_ind=30, z_num=1, z_den=2)
-    if not missing_2k7:
+    if sharded:
+        print(f"  >>> SHARDED RUN: verified subset={sorted(verified)}, universal Mobius tail CLOSED for ALL k >= 16! <<<", flush=True)
+    elif not missing_2k7:
         print("  >>> VERIFIED: m >= 2k - 7 CLOSED FOR ALL k >= 8 (combined with v1.5 C_8(9) & C_9(11)/v3 C_9(10))! <<<", flush=True)
     else:
         print(f"  >>> m = 2k - 7 coverage: verified finite={present_2k7}, remaining open={missing_2k7}, universal Mobius tail CLOSED for ALL k >= 16! <<<", flush=True)

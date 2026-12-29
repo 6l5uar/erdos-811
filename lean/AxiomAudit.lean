@@ -652,3 +652,20 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Ehf_m9
 #print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensity_Ehew
 #print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensity_Exf
+
+-- v3.0 Wave 5: General Odd-Order Abelian PolygonBlowup(G, s) Barriers & Book Disproofs (GeneralOddAbelianBarriers, 15)
+#print axioms Erdos811.GeneralOddAbelianBarriers.polygonBlowupColoring
+#print axioms Erdos811.GeneralOddAbelianBarriers.card_disjoint_add_shift_le
+#print axioms Erdos811.GeneralOddAbelianBarriers.polygonBlowup_hits_apex_of_K2b
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasPositiveRainbowDensityAt_of_K2b_oddAbelian
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasPositiveRainbowDensity_graphBook_nonSquarefree
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasPositiveRainbowDensity_B22
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasPositiveRainbowDensity_B31
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasPositiveRainbowDensity_B37
+#print axioms Erdos811.GeneralOddAbelianBarriers.card_disjoint_four_smul_F7d_le
+#print axioms Erdos811.GeneralOddAbelianBarriers.polygonBlowup_F7d_no_graphBook
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasBalancedRainbowPropertyAt_graphBook_F7d
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasBalancedRainbowProperty_graphBook_F7d
+#print axioms Erdos811.GeneralOddAbelianBarriers.fc_not_hasBalancedRainbowProperty_graphBook_F7d
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasBalancedRainbowProperty_B24
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasBalancedRainbowPropertyAt_B23_m49

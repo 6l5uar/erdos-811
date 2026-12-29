@@ -1,6 +1,6 @@
-# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–4)
+# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–5)
 
-Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/VerstraeteWilson4Uniform.lean`](../../lean/Erdos811/VerstraeteWilson4Uniform.lean) (7 audited theorems), [`lean/Erdos811/CliqueMatchingLaw.lean`](../../lean/Erdos811/CliqueMatchingLaw.lean) (5 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/CycleSpectralBarriers.lean`](../../lean/Erdos811/CycleSpectralBarriers.lean) (6 audited theorems), [`lean/Erdos811/CyclomaticDegeneracy.lean`](../../lean/Erdos811/CyclomaticDegeneracy.lean) (14 audited theorems incl. 4 `fc_*` bridges), and [`lean/Erdos811/SlackOneZeroDensityBarriers.lean`](../../lean/Erdos811/SlackOneZeroDensityBarriers.lean) (9 audited theorems), advancing the library from **474 → 550** audited theorems.
+Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/VerstraeteWilson4Uniform.lean`](../../lean/Erdos811/VerstraeteWilson4Uniform.lean) (7 audited theorems), [`lean/Erdos811/CliqueMatchingLaw.lean`](../../lean/Erdos811/CliqueMatchingLaw.lean) (5 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/CycleSpectralBarriers.lean`](../../lean/Erdos811/CycleSpectralBarriers.lean) (6 audited theorems), [`lean/Erdos811/CyclomaticDegeneracy.lean`](../../lean/Erdos811/CyclomaticDegeneracy.lean) (14 audited theorems incl. 4 `fc_*` bridges), [`lean/Erdos811/SlackOneZeroDensityBarriers.lean`](../../lean/Erdos811/SlackOneZeroDensityBarriers.lean) (9 audited theorems), and [`lean/Erdos811/GeneralOddAbelianBarriers.lean`](../../lean/Erdos811/GeneralOddAbelianBarriers.lean) (15 audited theorems incl. 1 `fc_*` bridge), advancing the library from **474 → 565** audited theorems.
 
 ## Quick Start
 
@@ -73,14 +73,15 @@ python research/v3_0/run_all_verifiers.py --include-heavy --write-logs
    - Concrete `e = 8, m = 9` (slack `+1`) corollary: `Ehf_`.
    - Bonus `e = 9, m = 9` corollaries on `PolygonBlowup(𝔽₃², s)`: `Ehew`, `Exf_`.
 
-### Tier B — Pure-Stdlib Zero-Float Verifiers (`8/8` fast + `1/1` heavy = `9/9 PASS`)
+### Tier B — Pure-Stdlib Zero-Float Verifiers (`9/9` fast + `1/1` heavy = `10/10 PASS`)
 
-- Fast suite (`python-v3_0-audit`, ~15s):
+- Fast suite (`python-v3_0-audit`, ~20s):
   - `verifiers/verify_cycle_spectral_barriers_exact.py`
   - `verifiers/verify_cyclomatic_degeneracy_exact.py`
   - `verifiers/verify_slack1_zero_density_barriers_exact.py`
-- Heavy suite (dedicated parallel CI job `python-v3_0-ck-audit`, `timeout-minutes: 45`; run locally with `--include-heavy`):
-  - `verifiers/verify_ck_2k_minus_7_complete_exact.py` — Independent pure-`Fraction` audit of all **7** exact integer rank-1 PSD certificates in `certs/ck_v3_all_exact_certs.json` plus the exact `k ≥ 16` universal Distinct-Block Spectral Möbius tail (`16 ≤ k ≤ 30` finite `t₀` + `k ≥ 30` induction at `z = 1/2`), closing **`m ≥ 2k - 7` for ALL `k ≥ 8` except literally one finite odd cycle: `C₁₅(23)`**.
+  - `verifiers/verify_general_odd_abelian_barriers_exact.py` (Wave 5)
+- Heavy suite (split into two parallel CI jobs: `python-v3_0-ck-audit-c9-c14` [`timeout-minutes: 60`, `--exclude 15,23`] and `python-v3_0-ck-audit-c15` [`timeout-minutes: 90`, `--only 15,23`]; run locally with `--include-heavy`):
+  - `verifiers/verify_ck_2k_minus_7_complete_exact.py` — Independent pure-`Fraction` audit of all **8** exact integer rank-1 PSD certificates in `certs/ck_v3_all_exact_certs.json` plus the exact `k ≥ 16` universal Distinct-Block Spectral Möbius tail (`16 ≤ k ≤ 30` finite `t₀` + `k ≥ 30` induction at `z = 1/2`), closing **`m ≥ 2k - 7` for ALL `k ≥ 8` with zero exceptions** (including Wave 5's `C₁₅(23)`).
 
 | Cycle | `m` | Relation | Exact Ratio `< 1` | Exact `t₀` | Exact `n₀ = m·t₀ + 1` | Rank-1 Terms |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -91,13 +92,32 @@ python research/v3_0/run_all_verifiers.py --include-heavy --write-logs
 | `C₁₂` | `17` | `2k - 7` | `0.903064` | `11,593` | `197,082` | `467` |
 | `C₁₃` | `19` | `2k - 7` | `0.968570` | `47,198` | `896,763` | `413` |
 | `C₁₄` | `21` | `2k - 7` | `0.767107` | `8,210` | `172,411` | `48` |
+| `C₁₅` | `23` | `2k - 7` | `0.997883` | `1,141,389` | `26,251,948` | `156` |
 
 ### Wave 4 Stage 2 Diagnostics (Non-Tier-B, Duplicate-Prevention Record)
 
-- **Remaining PDHG floors:** `C₁₅(23)` (`m = 2k - 7`, lone open case: `total = 1.4127`, best PDHG `1.192151`, `rem_ratio = 0.9039`, `1,659,719` active pats); `C₁₂(16)` (`m = 2k - 8`, best PDHG `1.470211`, `rem_ratio = 0.0000`).
+- **Remaining PDHG floors:** `C₁₂(16)` (`m = 2k - 8`, best PDHG `1.470211`, `rem_ratio = 0.0000`). *(`C₁₅(23)` was cracked and verified in Wave 5!)*
 - **`Latin(G)` zero-density barrier census:** `26/37` connected 2-core graphs (`v ≤ 6, e ∈ {7, 8, 9}`) across 10 abelian groups have proper zero-density barriers (`K_{2,4}` blocked in `ℤ₈, ℤ₄×ℤ₂, ℤ₂³, ℤ₃²`; `K_{3,3}` in `ℤ₉, ℤ₃²`; 5 `e = 9` graphs blocked even non-properly in `ℤ₃²`).
 - **`𝔽_q^D / H` 2- & 3-vertex projection fiber scan (`m = 12`):** `𝔽₅²/H₂` and `𝔽₁₁²/𝔽₁₁*` both give `b₃ ≥ 4` (`K_{3,4}` present) and `b₃e ≥ 3` (`K_{3,4}/e` avoided).
 - **`W₄` repair-edge anatomy (`latinZ2d(3,1)`):** 100% of copies use 2 repair edges, forcing `Θ(n³) = O(n^{v-2})` across any repair matching.
+
+## Wave 5 Summary (`550 → 565` Audited Theorems)
+
+### Tier A — Pure-Kernel Lean 4.33.1 (`0` `sorry`, `0` `native_decide`, `0` `maxHeartbeats`, standard axioms only)
+
+1. **`lean/Erdos811/GeneralOddAbelianBarriers.lean` (15 audited theorems incl. `fc_*` bridge)** — Generalizes `PolygonAbelianBarriers.lean` from `𝔽_p^d` to **EVERY odd-order finite `AddCommGroup G`** (`Odd (Fintype.card G)`), unlocking composite non-prime-power colorings (`m = 15, 21, 25, 45, 63, 75, ...`):
+   - `polygonBlowupColoring` (exact balanced zero-repair-edge coloring on `K_{|G|·s+1}`, `∀ s ≥ 1`)
+   - `card_disjoint_add_shift_le` (5-line odd-order coset-shift matching lemma: `2 |Y| ≤ |G| - |G|/e`)
+   - `polygonBlowup_hits_apex_of_K2b`, `not_hasPositiveRainbowDensityAt_of_K2b_oddAbelian`
+   - `not_hasPositiveRainbowDensity_graphBook_nonSquarefree` (**ALL** non-squarefree odd `m = p² r`, zero-slack `B_{(m-1)/2}`) + concrete composite corollaries `B₂₂` (`m = 45`), `B₃₁` (`m = 63`), `B₃₇` (`m = 75`)
+   - `card_disjoint_four_smul_F7d_le`, `polygonBlowup_F7d_no_graphBook`, `not_hasBalancedRainbowPropertyAt_graphBook_F7d`, `not_hasBalancedRainbowProperty_graphBook_F7d`, `fc_not_hasBalancedRainbowProperty_graphBook_F7d` (`∀ d ≥ 2`) + concrete `m = 49` corollaries `B₂₄` (zero slack) and `B₂₃` (slack `+2`)
+
+### Tier B — Pure-Stdlib Zero-Float Completions
+
+- **`C₁₅(23)` cracked — `m ≥ 2k - 7` 100% CLOSED for ALL `k ≥ 8` (zero exceptions!):**
+  - Appended `(15, 23)` to `certs/ck_v3_all_exact_certs.json` (exact ratio `11289770483209521827 / 11313718416000000000 ≈ 0.997883 < 1`, exact `t₀ = 1,141,389`, `n₀ = 26,251,948`, `156` rank-1 terms).
+  - Independent pure-`Fraction` audit sharded across two parallel CI jobs (`python-v3_0-ck-audit-c9-c14` via `--exclude 15,23` and `python-v3_0-ck-audit-c15` via `--only 15,23`); local `C₁₅(23)` log saved in `logs/verify_ck_c15_23_exact.log`.
+- **`verifiers/verify_general_odd_abelian_barriers_exact.py` (`4/4 PASS`):** Exhaustive balance, coset-shift matching, `𝔽₇²` 3-orbit, and non-squarefree `Book B_b` (`m ≤ 200`) audits.
 
 ## Recorded Overnight Stage 2 Frontier Diagnostics (Non-Tier-B)
 

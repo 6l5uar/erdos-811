@@ -9,4 +9,4 @@
 [3] Comparison vs v2.5 LinearDegeneracy.lean:
     v2.5: m >= (3/2) k^3, requires t >= 2*(m - (k-1)*C(k-1,2))*(k-2) + 1
     NEW:  m >= (3/4) k^3, ZERO t_0 (ALL t >= 1!!), ALL k >= 2!!
-    Elapsed 0.31s (exact integer/rational)
+    Elapsed 0.21s (exact integer/rational)
