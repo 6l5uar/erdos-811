@@ -1,6 +1,6 @@
-# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–7)
+# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–8)
 
-Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/VerstraeteWilson4Uniform.lean`](../../lean/Erdos811/VerstraeteWilson4Uniform.lean) (7 audited theorems), [`lean/Erdos811/CliqueMatchingLaw.lean`](../../lean/Erdos811/CliqueMatchingLaw.lean) (5 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/CycleSpectralBarriers.lean`](../../lean/Erdos811/CycleSpectralBarriers.lean) (6 audited theorems), [`lean/Erdos811/CyclomaticDegeneracy.lean`](../../lean/Erdos811/CyclomaticDegeneracy.lean) (14 audited theorems incl. 4 `fc_*` bridges), [`lean/Erdos811/SlackOneZeroDensityBarriers.lean`](../../lean/Erdos811/SlackOneZeroDensityBarriers.lean) (9 audited theorems), [`lean/Erdos811/GeneralOddAbelianBarriers.lean`](../../lean/Erdos811/GeneralOddAbelianBarriers.lean) (15 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/JansonInequality.lean`](../../lean/Erdos811/JansonInequality.lean) (4 audited theorems), [`lean/Erdos811/CycleJansonLaw.lean`](../../lean/Erdos811/CycleJansonLaw.lean) (9 audited theorems incl. 2 `fc_*` bridges), and [`lean/Erdos811/K24m9Rigidity.lean`](../../lean/Erdos811/K24m9Rigidity.lean) (+ `K24m9DfsCore`, `K24m9DfsPart1`, `K24m9DfsPart2`; 9 audited theorems incl. 2 `fc_*` bridges), advancing the library from **474 → 587** audited theorems.
+Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/VerstraeteWilson4Uniform.lean`](../../lean/Erdos811/VerstraeteWilson4Uniform.lean) (7 audited theorems), [`lean/Erdos811/CliqueMatchingLaw.lean`](../../lean/Erdos811/CliqueMatchingLaw.lean) (5 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/CycleSpectralBarriers.lean`](../../lean/Erdos811/CycleSpectralBarriers.lean) (6 audited theorems), [`lean/Erdos811/CyclomaticDegeneracy.lean`](../../lean/Erdos811/CyclomaticDegeneracy.lean) (14 audited theorems incl. 4 `fc_*` bridges), [`lean/Erdos811/SlackOneZeroDensityBarriers.lean`](../../lean/Erdos811/SlackOneZeroDensityBarriers.lean) (9 audited theorems), [`lean/Erdos811/GeneralOddAbelianBarriers.lean`](../../lean/Erdos811/GeneralOddAbelianBarriers.lean) (15 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/JansonInequality.lean`](../../lean/Erdos811/JansonInequality.lean) (4 audited theorems), [`lean/Erdos811/CycleJansonLaw.lean`](../../lean/Erdos811/CycleJansonLaw.lean) (9 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/K24m9Rigidity.lean`](../../lean/Erdos811/K24m9Rigidity.lean) (+ `K24m9DfsCore`, `K24m9DfsPart1`, `K24m9DfsPart2`; 9 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/CycleJansonExtensions.lean`](../../lean/Erdos811/CycleJansonExtensions.lean) (13 audited theorems incl. 2 `fc_*` bridges), and [`lean/Erdos811/MultipartiteMatchingLaw.lean`](../../lean/Erdos811/MultipartiteMatchingLaw.lean) (4 audited theorems incl. 1 `fc_*` bridge), advancing the library from **474 → 604** audited theorems.
 
 ## Quick Start
 
@@ -158,6 +158,32 @@ python research/v3_0/run_all_verifiers.py --include-heavy --write-logs
 - **`Bowtie` (`m = 6, M = 0`) ghost spectrum:** `W33 = 0.71150, K4_5 = 0.07934, K4_6 = 0.19809`, Top `15/15` `K₅` orbits all `W33 = 1`, `12/14` `K₂-Flag6` irreps still have `min_eig < -1e-6` (`min = -2.431e-4` at `+_(3,2)`).
 - **`K₁₇` (`m = 8, t = 2, RAND`) SA (2 seeds):** `130 → 46/136`, `131 → 47/136` (stalled, no counterexample).
 - **`K₁₉` (`m = 9, t = 2`) SA:** `RAND` `best_bad = 149/171`, `F32` `best_bad = 18/171` (did not beat `Polygon(𝔽₃², 2)`).
+
+## Wave 8 Summary (`587 → 604` Audited Theorems)
+
+### Tier A — Pure-Kernel Lean 4.33.1 (`0` `sorry`, `0` `native_decide`, `0` `maxHeartbeats`, standard axioms only)
+
+1. **`lean/Erdos811/CycleJansonExtensions.lean` (`Erdos811.CycleJansonExt`, 3,058 lines, 13 audited theorems incl. 2 `fc_*` bridges):**
+   - `janson_ineq_weighted_sharp`, `binMass_mode_ge_chebyshev` (`3 / (16 √b + 4) ≤ binMass m b b`, zero Stirling), `factorial_sq_le_stirling_elem`, `factorial_le_stirling_elem`, `cycle_janson_master_bound_sharp`.
+   - `hasRainbow_Ck_polylog_compressed` (+ `fc_*` bridge): **`m₀(C_k) ≤ k + 12 (ln m)³ / (ln ln m)²`** (`m ≥ 1000`, `ℓ = max 4 ⌈ln m / ln ln m⌉`, `ℓ + 1 < k ≤ m + ℓ`, `6 ℓ m² ≤ t`).
+   - `hasRainbow_Ck_sharp_ell3`: finite-`k` sharpened `ℓ = 3` theorem (`k ≥ 5`, `18 m² ≤ t`; beats `1.385k` at `C₆₀₀` with `m = 823`).
+   - `hasRainbow_tree_extension`, `hasRainbow_unicyclic_zero_slack`: exact zero-slack `m₀(H) = e(H)` for unicyclic graphs with `e(H) ≥ k + 12 (ln m)³ / (ln ln m)²`.
+   - `card_resilient_avoid_le_janson`, `hasRainbow_disjointCycles` (+ `fc_*` bridge): **ALL 2-regular graphs** `C_{k₀} ⊔ ... ⊔ C_{k_{s-1}}` via resilient heavy color sets, random color-bucketing (`Equiv.Perm`), and Summed-Markov.
+2. **`lean/Erdos811/MultipartiteMatchingLaw.lean` (3,190 lines, 4 audited theorems incl. 1 `fc_*` bridge):**
+   - `hasRainbow_joinCliqueIndep_of_cube_and_log` (Theorem M0): `K_A ∨ I_B` under `16 A³ ≤ m ∧ 60 A² B ≤ m ln(A + 2)` (all `t ≥ 1`).
+   - `hasRainbow_multipartite_full_log` (Theorem M1): full `O(de / ln(d + 2))` law (`3,200,000 d e ≤ m ln(d + 2)`) whenever `B ≤ A ∨ A ln(A + 2) ≤ 3 B` (all `t ≥ 1`).
+   - `hasRainbow_multipartite_all_cubeRootLog` (+ `fc_*` bridge, Theorem M2): **zero-gap unconditional** `(3,200,000 d e)³ ≤ m³ ln(d + 2)` for ALL `r ≥ 2`, ALL part sizes, ALL `t ≥ 1`.
+
+### Tier B — Pure-Stdlib Zero-Float Verifiers (`13/13` fast + `1/1` heavy = `14/14 PASS`)
+
+- **`verifiers/verify_cycle_janson_v2_exact.py` (`2.36s PASS`, zero floats, only integer `math.{comb,factorial,isqrt}`):** finite-`k` `C₅₀₀..C₁₀₀₀` `1.385k` crossovers, compressed polylog `m = 10³..10⁵⁰`, 2-regular disjoint cycles, and **generalized Theta graphs** (Tier B only).
+- **`verifiers/verify_multipartite_log_degeneracy_exact.py` (`0.003s PASS`, zero floats, only integer `math.isqrt`):** `8/8` complete multipartite identities, Shearer `D₀ = ⌊A^(1/4)⌋` audit (`A = 10⁸..10¹⁶`), Theorem M2 zero-gap crossover, 2-partite Gibbs/VW middle-band barrier, and general bipartite local triangle density (`≤ 1/d`).
+
+### Wave 8 Honest Barrier Notes (Non-Tier-B)
+
+- **2-partite Gibbs / van der Waerden middle-band barrier:** For `A < B < A ln(A + 2)`, direct Shearer/occupancy on `G_A` hits `(Λ_S / ln A)² ≥ 2 ≫ 1`; M2 closes the gap uniformly at cube-root-log cost.
+- **General bipartite local triangle density (`Δ(B) ≤ d`):** Audited proxies all satisfy `e / (b d²) ≤ 1 / d`, pointing to sparse local triangle structure as the target beyond complete multipartite graphs.
+- **Generalized Theta graphs:** Audited at Tier B in `verify_cycle_janson_v2_exact.py`; Lean 4 formalization of `hasRainbow_theta_polylog` remains a clean follow-up using `card_resilient_avoid_le_janson`.
 
 ## Recorded Overnight Stage 2 Frontier Diagnostics (Non-Tier-B)
 

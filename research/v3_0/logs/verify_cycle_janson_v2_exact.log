@@ -1,0 +1,26 @@
+[1/4] Auditing exact rational finite-k cycle crossovers (m_0(C_k) < 1.385k)...
+  PASS [Tier A 2m+Cheb] C_600: m=823 (ratio=13716/10000 k, b=226), E>11
+  PASS [Tier A 2m+Cheb] C_750: m=977 (ratio=13026/10000 k, b=230), E>11
+  PASS [Tier A 2m+Cheb] C_1000: m=1231 (ratio=12310/10000 k, b=234), E>12
+  PASS [Tier B ExactBin] C_500: m=688 (ratio=13760/10000 k < 1.385k, b=191)
+  PASS [Tier B ExactBin] C_550: m=740 (ratio=13454/10000 k < 1.385k, b=193)
+  PASS [Tier B ExactBin] C_600: m=792 (ratio=13200/10000 k < 1.385k, b=195)
+  PASS [Tier B ExactBin] C_1000: m=1201 (ratio=12010/10000 k < 1.385k, b=204)
+[2/4] Auditing compressed polylog law b = 12 * L^3 / (ln L)^2, ell = max(4, ceil(L/ln L)) (zero floats)...
+  PASS 10^ 3: ell= 4, b=    1081, ratio_vs_wave6=7x smaller
+  PASS 10^ 4: ell= 5, b=    1941, ratio_vs_wave6=9x smaller
+  PASS 10^ 6: ell= 6, b=    4683, ratio_vs_wave6=13x smaller
+  PASS 10^ 9: ell= 7, b=   11859, ratio_vs_wave6=18x smaller
+  PASS 10^12: ell= 9, b=   23448, ratio_vs_wave6=21x smaller
+  PASS 10^18: ell=12, b=   62844, ratio_vs_wave6=27x smaller
+  PASS 10^30: ell=17, b=  224993, ratio_vs_wave6=35x smaller
+  PASS 10^50: ell=25, b=  829474, ratio_vs_wave6=44x smaller
+[3/4] Auditing 2-regular disjoint cycles (Summed-Markov + resilient heavy sets)...
+  PASS 2*C_1000: m_tot=2520 (ratio=12600/10000 e, delta=260)
+  PASS 3*C_1000: m_tot=3840 (ratio=12800/10000 e, delta=280)
+  PASS 5*C_10000: m_tot=51700 (ratio=10340/10000 e, delta=340)
+[4/4] Auditing generalized Theta graphs Theta(a, 3, ..., 3)...
+  PASS Theta(1000, 1x3): e=1003, m_tot=1260 (ratio=12562/10000 e, b_j=260)
+  PASS Theta(1000, 2x3): e=1006, m_tot=1560 (ratio=15506/10000 e, b_j=280)
+  PASS Theta(10000, 3x3): e=10009, m_tot=11020 (ratio=11010/10000 e, b_j=340)
+ALL CHECKS PASSED (0 floats, pure stdlib int/Fraction) in 4.583s

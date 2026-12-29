@@ -1,0 +1,18 @@
+[1/4] Auditing exact multipartite identities (d = A, 2e >= A(A + B))...
+  PASS 8/8 complete multipartite families verified.
+[2/4] Auditing Shearer D_0 = floor(A^(1/4)) constant for Theorem M0 (A >= 10^8)...
+  PASS A=10^ 8: D_0=  100, 60*sc_lo >= ln(A+2) (tight C_mp <= 12)
+  PASS A=10^ 9: D_0=  177, 60*sc_lo >= ln(A+2) (tight C_mp <= 11)
+  PASS A=10^10: D_0=  316, 60*sc_lo >= ln(A+2) (tight C_mp <= 10)
+  PASS A=10^12: D_0= 1000, 60*sc_lo >= ln(A+2) (tight C_mp <= 10)
+  PASS A=10^16: D_0=10000, 60*sc_lo >= ln(A+2) (tight C_mp <= 10)
+  PASS finite range A < 10^8: ln(A+2) < 19 => 60/19 > 1.78 * 1.5 = 2.67 (ConsumptionSubtractedAbel!)
+[3/4] Auditing Theorem M2 (unconditional all-multipartite cube-root-log crossover)...
+  PASS Theorem M2 exact crossover verified (zero middle-band gap, ALL r >= 2, ALL t >= 1)!
+[4/4] Auditing (a) 2-partite Gibbs/VW middle-band barrier & (b) general bipartite triangle density...
+  PASS 2-partite Gibbs/VW barrier: at ln(A)=23000, C=100, (Lambda_S / ln A)^2 >= 2 >> 1
+  PASS K_{50, 200}                         : e/(b*d^2) = 1/50 <= 1/50
+  PASS d-reg bip (d=20, b=500)             : e/(b*d^2) = 1/20 <= 1/20
+  PASS irreg bip (d=40, b=300, e=7500)     : e/(b*d^2) = 1/64 <= 1/40
+  PASS C_4-free bip proxy (d=100, b=10000) : e/(b*d^2) = 1/100 <= 1/100
+ALL CHECKS PASSED (0 floats, pure stdlib int/Fraction) in 0.010s

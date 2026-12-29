@@ -697,3 +697,24 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.K24m9Rigidity.polygon_F32_1_exact_9_bad
 #print axioms Erdos811.K24m9Rigidity.hasRainbow_K24_m9_t1
 #print axioms Erdos811.K24m9Rigidity.fc_hasRainbow_K24_m9_t1
+
+-- v3.0 Wave 8: Compressed Janson Cycle & 2-Regular Laws (CycleJansonExtensions, 13)
+#print axioms Erdos811.CycleJansonExt.janson_ineq_weighted_sharp
+#print axioms Erdos811.CycleJansonExt.binMass_mode_ge_chebyshev
+#print axioms Erdos811.CycleJansonExt.factorial_sq_le_stirling_elem
+#print axioms Erdos811.CycleJansonExt.factorial_le_stirling_elem
+#print axioms Erdos811.CycleJansonExt.cycle_janson_master_bound_sharp
+#print axioms Erdos811.CycleJansonExt.hasRainbow_Ck_polylog_compressed
+#print axioms Erdos811.CycleJansonExt.hasRainbow_Ck_sharp_ell3
+#print axioms Erdos811.CycleJansonExt.hasRainbow_tree_extension
+#print axioms Erdos811.CycleJansonExt.hasRainbow_unicyclic_zero_slack
+#print axioms Erdos811.CycleJansonExt.card_resilient_avoid_le_janson
+#print axioms Erdos811.CycleJansonExt.hasRainbow_disjointCycles
+#print axioms Erdos811.CycleJansonExt.fc_hasRainbow_Ck_polylog_compressed
+#print axioms Erdos811.CycleJansonExt.fc_hasRainbow_disjointCycles
+
+-- v3.0 Wave 8: Complete Multipartite Log-Saving Matching Law (MultipartiteMatchingLaw, 4)
+#print axioms Erdos811.MultipartiteMatchingLaw.hasRainbow_joinCliqueIndep_of_cube_and_log
+#print axioms Erdos811.MultipartiteMatchingLaw.hasRainbow_multipartite_full_log
+#print axioms Erdos811.MultipartiteMatchingLaw.hasRainbow_multipartite_all_cubeRootLog
+#print axioms Erdos811.MultipartiteMatchingLaw.fc_hasRainbow_multipartite_all_cubeRootLog

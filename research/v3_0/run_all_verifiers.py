@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–7).
+Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–8).
 
 Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies):
   1. verifiers/verify_consumption_subtracted_abel_exact.py
@@ -29,9 +29,13 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
      (Wave 6: Non-spectral Cycle Shadow-Janson Law — cube-root & polylog O((ln k)^3) + 4/4 codegree)
   11. verifiers/verify_k24_m9_rigidity_exact.py
      (Wave 7: K_{2,4} (m=9) Tutte-Berge (3,3,3) dichotomy & exact K_{10} extremal rigidity, 14 B_4 reps)
+  12. verifiers/verify_cycle_janson_v2_exact.py
+     (Wave 8: Compressed polylog Janson cycle law, finite C_500..C_1000, 2-regular & Theta graphs)
+  13. verifiers/verify_multipartite_log_degeneracy_exact.py
+     (Wave 8: Complete multipartite identities, Shearer D_0 audit, M2 crossover & barriers)
 
 Heavy pure-stdlib zero-float verifier (enabled with --include-heavy; run as parallel CI jobs):
-  12. verifiers/verify_ck_2k_minus_7_complete_exact.py
+  14. verifiers/verify_ck_2k_minus_7_complete_exact.py
      (Waves 4–5: All 8 exact integer rank-1 PSD cycle certs in certs/ck_v3_all_exact_certs.json
       incl. C_15(23) plus exact k>=16 universal Mobius tail closure for m >= 2k - 7 ALL k >= 8)
 
@@ -103,6 +107,16 @@ STDLIB_CHECKS = [
         "Wave 7: K_{2,4} (m=9) Tutte-Berge (3,3,3) dichotomy & exact K_{10} extremal rigidity",
         os.path.join(V30_DIR, "verifiers", "verify_k24_m9_rigidity_exact.py"),
         "verify_k24_m9_rigidity_exact.log",
+    ),
+    (
+        "Wave 8: Compressed polylog Janson cycle, 2-regular & Theta exact audits",
+        os.path.join(V30_DIR, "verifiers", "verify_cycle_janson_v2_exact.py"),
+        "verify_cycle_janson_v2_exact.log",
+    ),
+    (
+        "Wave 8: Complete multipartite log-saving degeneracy & M2 crossover audits",
+        os.path.join(V30_DIR, "verifiers", "verify_multipartite_log_degeneracy_exact.py"),
+        "verify_multipartite_log_degeneracy_exact.log",
     ),
 ]
 
