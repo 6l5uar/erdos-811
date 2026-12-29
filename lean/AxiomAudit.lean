@@ -617,3 +617,38 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.CliqueMatchingLaw.hasBalancedRainbowPropertyAt_clique_cube_div_log
 #print axioms Erdos811.CliqueMatchingLaw.fc_hasRainbow_clique_cube_div_log
 #print axioms Erdos811.CliqueMatchingLaw.clique_exact_matching_law
+
+-- v3.0 Wave 4: Cycle Commuting-Diagonal Spectral Barriers (CycleSpectralBarriers, 6)
+#print axioms Erdos811.CycleSpectralBarriers.diagSpectralRatio_m_eq_k_le_twoVal
+#print axioms Erdos811.CycleSpectralBarriers.diagSpectralRatio_C8_m8_le
+#print axioms Erdos811.CycleSpectralBarriers.diagSpectralRatio_C8_m8_attained
+#print axioms Erdos811.CycleSpectralBarriers.exists_diagSpectralRatio_ge_one_m_eq_k
+#print axioms Erdos811.CycleSpectralBarriers.exists_diagSpectralRatio_eq_one_m_eq_k_add_1
+#print axioms Erdos811.CycleSpectralBarriers.exists_diagSpectralRatio_eq_one_m_eq_k_add_2
+
+-- v3.0 Wave 4: Cyclomatic Potential Law for 2-Degenerate Graphs (CyclomaticDegeneracy, 14)
+#print axioms Erdos811.CyclomaticDegeneracy.potB_add_card_eq_edges_add_roots
+#print axioms Erdos811.CyclomaticDegeneracy.potB_eq_cyclomatic_of_connected
+#print axioms Erdos811.CyclomaticDegeneracy.backDeg_mul_prevEdges_le_twoDeg
+#print axioms Erdos811.CyclomaticDegeneracy.backDeg_mul_prevEdges_le_dDeg
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_of_twoDeg_cyclomatic
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_bicyclic_twoDeg
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_tricyclic_twoDeg
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_of_twoDeg_cyclomatic_all_t
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_twoDeg_t1
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_of_dDeg_potB
+#print axioms Erdos811.CyclomaticDegeneracy.fc_hasRainbow_of_twoDeg_cyclomatic
+#print axioms Erdos811.CyclomaticDegeneracy.fc_hasRainbow_bicyclic_twoDeg
+#print axioms Erdos811.CyclomaticDegeneracy.fc_hasRainbow_tricyclic_twoDeg
+#print axioms Erdos811.CyclomaticDegeneracy.fc_hasRainbow_of_dDeg_potB
+
+-- v3.0 Wave 4: Universal Slack-+1 Zero-Density Barriers (SlackOneZeroDensityBarriers, 9)
+#print axioms Erdos811.SlackOneZeroDensityBarriers.unique_omitted_of_card_sub_one
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Z2d_slack1
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Fpd_slack1
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Domino_m8
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_K5MinusP4_m8
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_C5K3Edge_m8
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Ehf_m9
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensity_Ehew
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensity_Exf

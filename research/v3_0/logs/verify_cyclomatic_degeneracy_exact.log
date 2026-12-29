@@ -1,0 +1,15 @@
+[Zero-Float Verifier: CyclomaticDegeneracy (Erdos #811 v3.0 Wave 2)]
+[1/3] Exact Combinatorial Audit of Cyclomatic Identity on 2-Degenerate Families
+  5/5 graph families verified (potB + k == e + roots, A <= 2(e-2)) [PASS]
+
+[2/3] Exact Zero-Float Threshold Comparison vs Wave 1 (3e / 2.80e)
+  Bicyclic (c=2)            : e=20:m=58(2.9000e), e=50:m=129(2.5800e), e=100:m=240(2.4000e), e=500:m=1090(2.1800e), e=1000:m=2127(2.1270e)
+  Tricyclic / K4-sub (c=3)  : e=20:m=64(3.2000e), e=50:m=137(2.7400e), e=100:m=251(2.5100e), e=500:m=1112(2.2240e), e=1000:m=2157(2.1570e)
+  K_{3,3}-sub (c=4)         : e=50:m=145(2.9000e), e=100:m=261(2.6100e), e=500:m=1131(2.2620e), e=1000:m=2183(2.1830e)
+  K_5-sub (c=6)             : e=50:m=158(3.1600e), e=100:m=278(2.7800e), e=500:m=1164(2.3280e), e=1000:m=2228(2.2280e)
+  Verified beats Wave 1 2.80e (and drops below 2.25e at e=1000, c=2!) [PASS]
+
+[3/3] Exact Algebraic Audit of Corollaries & General d-Degenerate Bound
+  All exact algebraic equivalences verified (0 exceptions) [PASS]
+
+ALL 3 STAGES PASSED (0 floats, 0 external deps) in 0.00s!

@@ -73,15 +73,28 @@ jobs:
         run: python research/v2_5/run_all_verifiers.py
 
   python-v3_0-audit:
-    name: v3.0 Consumption Abel, Cliques & K_{a,b} Exact Audits
+    name: v3.0 Fast Zero-Float Exact Audits
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run all v3.0 zero-float verifiers
+      - name: Run all v3.0 fast zero-float verifiers
         run: python research/v3_0/run_all_verifiers.py
+
+  python-v3_0-ck-audit:
+    name: v3.0 Cycle PSD (m >= 2k - 7) Exact Certs Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify all 7 exact cycle PSD certs and k >= 16 Mobius tail
+        run: python research/v3_0/verifiers/verify_ck_2k_minus_7_complete_exact.py
 
   lean-base:
     name: Lean 4.33.1 Base & Shared Modules
@@ -800,7 +813,7 @@ jobs:
         run: >
           python .github/scripts/ci_build_lean.py
           --lean-dir lean
-          --targets ConsumptionSubtractedAbel CliqueThreeQuarters ShearerIndep KabMatchingLaw VerstraeteWilson4Uniform CliqueMatchingLaw
+          --targets ConsumptionSubtractedAbel CliqueThreeQuarters ShearerIndep KabMatchingLaw VerstraeteWilson4Uniform CliqueMatchingLaw CycleSpectralBarriers CyclomaticDegeneracy SlackOneZeroDensityBarriers
           --workers 2
           --pack-tar /tmp/lean-v3.tar
       - uses: actions/upload-artifact@v4

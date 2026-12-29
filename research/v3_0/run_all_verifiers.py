@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Master Verification Runner for Erdős #811 (v3.0-dev — Wave 1).
+Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–4).
 
-Pure-stdlib zero-float verifiers (always run, zero third-party dependencies):
+Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies):
   1. verifiers/verify_consumption_subtracted_abel_exact.py
      (Wave 1: Consumption-subtracted unused-color Abel K=200/400 certificates:
       1.76de, 2.99e [t>=2], 2.78e [t>=10], 4.48e, 6.22e, 7.96e + 5,810 graph & 200 convexity audits)
@@ -17,10 +17,21 @@ Pure-stdlib zero-float verifiers (always run, zero third-party dependencies):
   5. verifiers/verify_clique_matching_law_exact.py
      (Wave 3: Verstraete-Wilson 4-uniform constants & exact Fraction Claim 3/4 checks,
       plus zero-exception K_k matching law (1/50) k^3 / ln(k+2) <= m_0(K_k) <= 200,000 k^3 / ln(k+2))
+  6. verifiers/verify_cycle_spectral_barriers_exact.py
+     (Wave 4: Commuting-diagonal spectral barriers for C_k at m=k, k+1, k+2)
+  7. verifiers/verify_cyclomatic_degeneracy_exact.py
+     (Wave 4: Exact cyclomatic potential identity & 2e + O(sqrt(ce)) threshold audits)
+  8. verifiers/verify_slack1_zero_density_barriers_exact.py
+     (Wave 4: Slack-+1 omitted-color zero-density barriers on F_2^3 and F_3^2)
+
+Heavy pure-stdlib zero-float verifier (enabled with --include-heavy; run as its own parallel CI job):
+  9. verifiers/verify_ck_2k_minus_7_complete_exact.py
+     (Wave 4: All 7 exact integer rank-1 PSD cycle certs in certs/ck_v3_all_exact_certs.json
+      plus exact k>=16 universal Mobius tail closure for m >= 2k - 7; ~10 min pure Python)
 
 Usage:
   python research/v3_0/run_all_verifiers.py
-  python research/v3_0/run_all_verifiers.py --write-logs
+  python research/v3_0/run_all_verifiers.py --include-heavy --write-logs
 """
 import argparse
 import os
@@ -57,6 +68,29 @@ STDLIB_CHECKS = [
         os.path.join(V30_DIR, "verifiers", "verify_clique_matching_law_exact.py"),
         "verify_clique_matching_law_exact.log",
     ),
+    (
+        "Wave 4: Cycle commuting-diagonal spectral barriers (m=k, k+1, k+2)",
+        os.path.join(V30_DIR, "verifiers", "verify_cycle_spectral_barriers_exact.py"),
+        "verify_cycle_spectral_barriers_exact.log",
+    ),
+    (
+        "Wave 4: Cyclomatic potential degeneracy law (2e + O(sqrt(ce)))",
+        os.path.join(V30_DIR, "verifiers", "verify_cyclomatic_degeneracy_exact.py"),
+        "verify_cyclomatic_degeneracy_exact.log",
+    ),
+    (
+        "Wave 4: Universal slack-+1 zero-density barriers (F_2^3, F_3^2)",
+        os.path.join(V30_DIR, "verifiers", "verify_slack1_zero_density_barriers_exact.py"),
+        "verify_slack1_zero_density_barriers_exact.log",
+    ),
+]
+
+HEAVY_STDLIB_CHECKS = [
+    (
+        "Wave 4 (Heavy): Cycle PSD 7 exact certs & m >= 2k - 7 universal tail",
+        os.path.join(V30_DIR, "verifiers", "verify_ck_2k_minus_7_complete_exact.py"),
+        "verify_ck_2k_minus_7_complete_exact.log",
+    ),
 ]
 
 
@@ -91,14 +125,19 @@ def run_check(label: str, path: str, log_name: str, write_logs: bool) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Run Erdős #811 v3.0 verification suite")
     ap.add_argument("--write-logs", action="store_true", help="Write outputs to research/v3_0/logs/")
+    ap.add_argument("--include-heavy", action="store_true", help="Also run heavy cycle PSD exact certificate verifier (~10 min)")
     args = ap.parse_args()
+
+    checks = list(STDLIB_CHECKS)
+    if args.include_heavy:
+        checks.extend(HEAVY_STDLIB_CHECKS)
 
     t_start = time.time()
     passed = 0
-    for label, path, log_name in STDLIB_CHECKS:
+    for label, path, log_name in checks:
         if run_check(label, path, log_name, args.write_logs):
             passed += 1
-    total = len(STDLIB_CHECKS)
+    total = len(checks)
     print(f"\n============================================================")
     print(f"v3.0-dev pure-stdlib suite: {passed}/{total} PASS in {time.time() - t_start:.2f}s")
     print(f"============================================================")

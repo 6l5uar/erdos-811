@@ -1,12 +1,12 @@
-# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–3)
+# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–4)
 
-Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/VerstraeteWilson4Uniform.lean`](../../lean/Erdos811/VerstraeteWilson4Uniform.lean) (7 audited theorems), and [`lean/Erdos811/CliqueMatchingLaw.lean`](../../lean/Erdos811/CliqueMatchingLaw.lean) (5 audited theorems incl. 1 `fc_*` bridge), advancing the library from **474 → 521** audited theorems.
+Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/VerstraeteWilson4Uniform.lean`](../../lean/Erdos811/VerstraeteWilson4Uniform.lean) (7 audited theorems), [`lean/Erdos811/CliqueMatchingLaw.lean`](../../lean/Erdos811/CliqueMatchingLaw.lean) (5 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/CycleSpectralBarriers.lean`](../../lean/Erdos811/CycleSpectralBarriers.lean) (6 audited theorems), [`lean/Erdos811/CyclomaticDegeneracy.lean`](../../lean/Erdos811/CyclomaticDegeneracy.lean) (14 audited theorems incl. 4 `fc_*` bridges), and [`lean/Erdos811/SlackOneZeroDensityBarriers.lean`](../../lean/Erdos811/SlackOneZeroDensityBarriers.lean) (9 audited theorems), advancing the library from **474 → 550** audited theorems.
 
 ## Quick Start
 
 ```powershell
 python research/v3_0/run_all_verifiers.py
-python research/v3_0/run_all_verifiers.py --write-logs
+python research/v3_0/run_all_verifiers.py --include-heavy --write-logs
 ```
 
 ## Wave 1 Summary (`v2.5.0` → `v3.0-dev`)
@@ -59,6 +59,45 @@ python research/v3_0/run_all_verifiers.py --write-logs
 ### Tier B — Pure-Stdlib Zero-Float Verifier (`5/5 PASS`)
 
 - `verifiers/verify_clique_matching_law_exact.py` — Exact `int`/`Fraction` audit of all `VerstraeteWilson4Uniform` and `CliqueMatchingLaw` rational constants (`C_up = 200,000`, `margin = 1.12025 ≥ 1`, `c_lo = 1/50`, `k_min = 119`) plus exact `Fraction` Claim 3/4 verification on `loose_C4` (`N = 12, |I(H)| = 3,217`) and `loose_C4_plus_branch` (`N = 15, |I(H)| = 24,327`).
+
+## Wave 4 Summary (`521 → 550` Audited Theorems)
+
+### Tier A — Pure-Kernel Lean 4.33.1 (`0` `sorry`, `0` `native_decide`, `0` `maxHeartbeats`, standard axioms only)
+
+1. **`lean/Erdos811/CycleSpectralBarriers.lean` (6 audited theorems)** — Complete classification of commuting-diagonal spectral barriers for cycles `C_k` across `m = k, k + 1, k + 2`:
+   - `diagSpectralRatio_m_eq_k_le_twoVal`, `diagSpectralRatio_C8_m8_le`, `diagSpectralRatio_C8_m8_attained` (`C₈(8)` attains exact `567/625 < 1`), `exists_diagSpectralRatio_ge_one_m_eq_k` (**`C₈(8)` is the UNIQUE zero-slack cycle `k ≥ 5` escaping the commuting-diagonal barrier**), `exists_diagSpectralRatio_eq_one_m_eq_k_add_1` (new tighter `m = k + 1` exact `= 1` barrier for all `k = 4r + 2`), and `exists_diagSpectralRatio_eq_one_m_eq_k_add_2`.
+2. **`lean/Erdos811/CyclomaticDegeneracy.lean` (14 audited theorems incl. 4 `fc_*` bridges)** — Exact cyclomatic potential identity `potB H + k = e(H) + rootCount H` for 2-degenerate graphs (`potB H = c(H)` for connected 1-root orders, invariant under edge subdivisions), sharp `A = d(e - d)` bounds, bicyclic (`c ≤ 2`) and tricyclic (`c ≤ 3`, `K₄`-subdivisions) corollaries, `t ≥ 1` bounds, general `d`-degenerate bounded-potential law `m₀(H) ≤ 2e + O(√(c(H) e))`, and 4 `FormalConjectures` `TopEdgeLabeling` bridges.
+3. **`lean/Erdos811/SlackOneZeroDensityBarriers.lean` (9 audited theorems)** — Universal strict positive-slack (`m = e(H) + 1`) omitted-color zero-density barrier theorems extending `ZeroDensityBarriers.lean` and `PolygonAbelianBarriers.lean`:
+   - `unique_omitted_of_card_sub_one`, `not_hasPositiveRainbowDensityAt_Z2d_slack1` (`∀ d ≥ 2`), `not_hasPositiveRainbowDensityAt_Fpd_slack1` (`∀` odd prime `p, d ≥ 1`).
+   - Concrete `e = 7, m = 8` (slack `+1`) corollaries: `Domino`, `K₅ - P₄`, `C₅ ∪_e K₃`.
+   - Concrete `e = 8, m = 9` (slack `+1`) corollary: `Ehf_`.
+   - Bonus `e = 9, m = 9` corollaries on `PolygonBlowup(𝔽₃², s)`: `Ehew`, `Exf_`.
+
+### Tier B — Pure-Stdlib Zero-Float Verifiers (`8/8` fast + `1/1` heavy = `9/9 PASS`)
+
+- Fast suite (`python-v3_0-audit`, ~15s):
+  - `verifiers/verify_cycle_spectral_barriers_exact.py`
+  - `verifiers/verify_cyclomatic_degeneracy_exact.py`
+  - `verifiers/verify_slack1_zero_density_barriers_exact.py`
+- Heavy suite (dedicated parallel CI job `python-v3_0-ck-audit`, `timeout-minutes: 45`; run locally with `--include-heavy`):
+  - `verifiers/verify_ck_2k_minus_7_complete_exact.py` — Independent pure-`Fraction` audit of all **7** exact integer rank-1 PSD certificates in `certs/ck_v3_all_exact_certs.json` plus the exact `k ≥ 16` universal Distinct-Block Spectral Möbius tail (`16 ≤ k ≤ 30` finite `t₀` + `k ≥ 30` induction at `z = 1/2`), closing **`m ≥ 2k - 7` for ALL `k ≥ 8` except literally one finite odd cycle: `C₁₅(23)`**.
+
+| Cycle | `m` | Relation | Exact Ratio `< 1` | Exact `t₀` | Exact `n₀ = m·t₀ + 1` | Rank-1 Terms |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `C₉` | `10` | `k + 1` | `0.922489` | `4,813` | `48,131` | `216` |
+| `C₁₀` | `13` | `2k - 7` (`k + 3`) | `0.531589` | `1,255` | `16,316` | `258` |
+| `C₁₁` | `15` | `2k - 7` | `0.296567` | `1,176` | `17,641` | `306` |
+| `C₁₁` | `14` | `2k - 8` (`k + 3`) | `0.613467` | `2,004` | `28,057` | `305` |
+| `C₁₂` | `17` | `2k - 7` | `0.903064` | `11,593` | `197,082` | `467` |
+| `C₁₃` | `19` | `2k - 7` | `0.968570` | `47,198` | `896,763` | `413` |
+| `C₁₄` | `21` | `2k - 7` | `0.767107` | `8,210` | `172,411` | `48` |
+
+### Wave 4 Stage 2 Diagnostics (Non-Tier-B, Duplicate-Prevention Record)
+
+- **Remaining PDHG floors:** `C₁₅(23)` (`m = 2k - 7`, lone open case: `total = 1.4127`, best PDHG `1.192151`, `rem_ratio = 0.9039`, `1,659,719` active pats); `C₁₂(16)` (`m = 2k - 8`, best PDHG `1.470211`, `rem_ratio = 0.0000`).
+- **`Latin(G)` zero-density barrier census:** `26/37` connected 2-core graphs (`v ≤ 6, e ∈ {7, 8, 9}`) across 10 abelian groups have proper zero-density barriers (`K_{2,4}` blocked in `ℤ₈, ℤ₄×ℤ₂, ℤ₂³, ℤ₃²`; `K_{3,3}` in `ℤ₉, ℤ₃²`; 5 `e = 9` graphs blocked even non-properly in `ℤ₃²`).
+- **`𝔽_q^D / H` 2- & 3-vertex projection fiber scan (`m = 12`):** `𝔽₅²/H₂` and `𝔽₁₁²/𝔽₁₁*` both give `b₃ ≥ 4` (`K_{3,4}` present) and `b₃e ≥ 3` (`K_{3,4}/e` avoided).
+- **`W₄` repair-edge anatomy (`latinZ2d(3,1)`):** 100% of copies use 2 repair edges, forcing `Θ(n³) = O(n^{v-2})` across any repair matching.
 
 ## Recorded Overnight Stage 2 Frontier Diagnostics (Non-Tier-B)
 

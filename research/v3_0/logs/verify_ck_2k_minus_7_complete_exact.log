@@ -1,0 +1,21 @@
+[Zero-Float Exact Verifier: v3.0 Wave 2 Cycle PSD & Universal m >= 2k - 7]
+
+[1/2] Independent Zero-Float Audit of All Certificates in ck_v3_all_exact_certs.json
+  C_ 9 (m=10): exact ratio = 0.922489 < 1, exact t_0 = 4,813 (n_0 = 48,131), terms=216 [PASS] (1.25s)
+  C_10 (m=13): exact ratio = 0.531589 < 1, exact t_0 = 1,255 (n_0 = 16,316), terms=258 [PASS] (7.41s)
+  C_11 (m=15): exact ratio = 0.296567 < 1, exact t_0 = 1,176 (n_0 = 17,641), terms=306 [PASS] (19.24s)
+  C_11 (m=14): exact ratio = 0.613467 < 1, exact t_0 = 2,004 (n_0 = 28,057), terms=305 [PASS] (19.40s)
+  C_12 (m=17): exact ratio = 0.903064 < 1, exact t_0 = 11,593 (n_0 = 197,082), terms=467 [PASS] (104.50s)
+  C_13 (m=19): exact ratio = 0.968570 < 1, exact t_0 = 47,198 (n_0 = 896,763), terms=413 [PASS] (225.99s)
+  C_14 (m=21): exact ratio = 0.767107 < 1, exact t_0 = 8,210 (n_0 = 172,411), terms=48 [PASS] (754.73s)
+
+[2/2] Complete Universal Closure Checks
+
+  --- Universal Mobius Tail for m = 2k - 7 (ALL k >= 16) ---
+    C_16 (m=25, 2k-7): exact t_0 = 155,039 (n_0 = 3,875,976) [PASS]
+    C_17 (m=27, 2k-7): exact t_0 = 11,546 (n_0 = 311,743) [PASS]
+    C_30 (m=53, 2k-7): exact t_0 = 23,194 (n_0 = 1,229,283) [PASS]
+    Universal induction ALL k >= 30: R(30)=0.47497 < 1, c2=1.2357 > 0, poly'(30) > 0, poly(30) > 0 [PASS]
+  >>> m = 2k - 7 coverage: verified finite=[(10, 13), (11, 15), (12, 17), (13, 19), (14, 21)], remaining open=[(15, 23)], universal Mobius tail CLOSED for ALL k >= 16! <<<
+
+ALL STAGES PASSED (7 exact certs, 0 floats, 0 external deps) in 1135.22s!

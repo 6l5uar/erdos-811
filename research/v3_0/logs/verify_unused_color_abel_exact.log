@@ -14,4 +14,4 @@
   [PASS] d=4                    | K=400 UNUSED=8.8791e (v2.5=9.1852e)
   [PASS] d=5 (planar!)          | K=400 UNUSED=11.5977e (v2.5=11.9085e)
 
-ALL CHECKS PASSED (exact integer/rational, elapsed 3.72s)
+ALL CHECKS PASSED (exact integer/rational, elapsed 4.67s)
