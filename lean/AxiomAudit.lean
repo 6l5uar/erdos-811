@@ -558,3 +558,28 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.BowtieOneVertexRigidity.wcut_card_pos_inOut_ge_3
 #print axioms Erdos811.BowtieOneVertexRigidity.wcut_M0_sum_O_color_ge
 #print axioms Erdos811.BowtieOneVertexRigidity.wcut_M0_card_pos_inOut_ge_6
+
+-- v3.0 Wave 1: Consumption-Subtracted Unused-Color Abel (ConsumptionSubtractedAbel, 17)
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_general_189
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_2deg_301
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_3deg_471
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_4deg_646
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_planar_821
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_general_178
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_2deg_3
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_2deg_280_t10
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_3deg_450
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_4deg_625
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_planar_8
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_general_178
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_2deg_3
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_2deg_280_t10
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_3deg_450
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_4deg_625
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_planar_8
+
+-- v3.0 Wave 1: Universal Clique Theorem (3/4 k^3 & 71/100 k^3, ALL t >= 1) (CliqueThreeQuarters, 4)
+#print axioms Erdos811.CliqueThreeQuarters.hasRainbow_clique_3_4_k3
+#print axioms Erdos811.CliqueThreeQuarters.hasRainbow_clique_71_100_k3
+#print axioms Erdos811.CliqueThreeQuarters.fc_hasRainbow_clique_3_4_k3
+#print axioms Erdos811.CliqueThreeQuarters.fc_hasRainbow_clique_71_100_k3

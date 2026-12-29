@@ -1,0 +1,21 @@
+ZERO-EXCEPTION MASTER LAW: m_0(K_{a,b}) = Theta(a^2 * b / ln(a+2))
+ALL integers a >= 2, ALL integers b >= a (exact integer/rational, 0 Stirling, 0 Furedi!)
+==============================================================================
+[1] 87/87 Type-2 triangle patterns verified (C_s={2:4,3:8}, D_s={3:24,4:38,5:12,6:1}).
+[2a] Upper [2 <= a < 10,000]: a^2(b-1)+C(a,2)+1 <= a^2*b <= 10*a^2*b/ln(a+2) (ln(10002) <= 9.21054 < 10) [PASS]
+[2b] Upper [a >= 10,000]:     m_0(K_{a,b}) <= 10*a^2*b/ln(a+2) (lb=1.5048 >= 1.0000) [PASS]
+
+[2c] Sharpened Uniform Asymptotic Upper Constants (ALL b >= a):
+  [PASS] C_up =  8 for ALL a >=       20,000: lb=1.4050 >= 1.0000 (eta=3/4)
+  [PASS] C_up =  6 for ALL a >=       60,000: lb=1.2279 >= 1.0000 (eta=7/10)
+  [PASS] C_up =  5 for ALL a >=      200,000: lb=1.1481 >= 1.0000 (eta=13/20)
+  [PASS] C_up =  4 for ALL a >=    1,500,000: lb=1.0404 >= 1.0000 (eta=3/5)
+  [PASS] C_up =  3 for ALL a >= 10,000,000,000: lb=1.0022 >= 1.0000 (eta=1/2)
+
+[3a] Lower [2 <= a < 250]:    m_0(K_{a,b}) >= ab >= (1/46)*a^2*b/ln(a+2) (max a/ln(a+2) <= 45.0642 <= 46) [PASS]
+[3b] Lower [a >= 250]:        m_0(K_{a,b}) > (1/12)*a^2*b/ln(a) > (1/46)*a^2*b/ln(a+2) (net=-0.2087 < 0) [PASS]
+
+==============================================================================
+QED (ZERO-EXCEPTION): For ALL integers a >= 2 and ALL integers b >= a:
+    (1/46) * a^2 * b / ln(a+2)  <=  m_0(K_{a,b})  <=  10 * a^2 * b / ln(a+2)
+    (exact integer/rational, 0 Stirling, 0 Furedi! Elapsed 1.17s)

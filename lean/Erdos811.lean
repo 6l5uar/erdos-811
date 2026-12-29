@@ -46,6 +46,8 @@ import Erdos811.BookB3Ge8
 import Erdos811.ZeroDensityBarriers
 import Erdos811.PolygonAbelianBarriers
 import Erdos811.K2rSharp3rMinus2
+import Erdos811.ConsumptionSubtractedAbel
+import Erdos811.CliqueThreeQuarters
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -115,6 +117,10 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.ZeroDensityBarriers` (Wave 16, 12 audited theorems): Exact 2-core spectrum equivalence (`hasBalancedRainbowProperty_iff_of_same_core`), finite failure spectrum (`hasBalancedRainbowPropertyAt_of_degeneracy_27275`), exact balanced `latinZ2dColoring` on `K_{2^d * (2^d * k) + 1}` (`d ≥ 3, k ≥ 1`, `≤ 3 * s * (m - 1)` ordered repair pairs), general `Latin(Z_2^d)` zero-density barrier theorems (`not_hasPositiveRainbowDensity_of_two_odd`, `not_hasPositiveRainbowDensity_of_four_odd`), and concrete `m = 8` corollaries `W_4`, `K_5 - P_3`, `K_{3,3} - e`, and `Θ(2,2,4)`
    - `Erdos811.PolygonAbelianBarriers` (Wave 17, 17 audited theorems): Zero-repair-edge odd-abelian `polygonBlowupColoring` on `K_{p^d * s + 1}` (`∀` odd prime `p`, `d ≥ 1`, `s ≥ 1`), infinite planar/treewidth-2 counterexample family `K_{2, (3^d - 1)/2} + e` (`∀ d ≥ 2, ∀ s ≥ 1`, incl. `K_{2,4} + e` at `m = 9` + `fc_*`), second `m = 9` counterexample `G_{9,b}` (`∀ s ≥ 1` + `fc_*`), and odd-prime-power zero-density barriers (`card_rainbowEmbeddings_K2b_Fpd_le`, `not_hasPositiveRainbowDensity_of_two_mod_p`, `not_hasPositiveRainbowDensity_of_four_mod_p`, `not_hasPositiveRainbowDensity_B4`)
    - `Erdos811.K2rSharp3rMinus2` (Wave 18, 9 audited theorems incl. `Erdos811.no_lex_base_K24_m8`): Sharp universal `K_{2, r}` at `m = 3r - 2` (`∀ r ≥ 2, ∀ t ≥ 3`), concrete `m₀(K_{2, 4}) ≤ 10`, infinite `t = 2` sharpness via `AG(d, 3) = 𝔽_3^d / {±1}` (`r = (3^(d - 1) + 1) / 2, m = 3r - 2`), 2-core extension, `FormalConjectures` bridges, and `K_{2, 4} / e ≅ B_3` corollary (`hasRainbow_K24_contract_of_B3`, `no_lex_base_K24_m8`)
+
+6. **`v3.0-dev` Breakthroughs (Wave 1, 2 pure-kernel modules, 21 additional audited theorems)**:
+   - `Erdos811.ConsumptionSubtractedAbel` (17 audited: 11 theorems + 6 `fc_*` bridges): Unused-color cherry restriction + 3-line rational convexity identity eliminating double-charging of consumed cherries for **ALL `t ≥ 1`, `k ≤ e`** — general `d ≥ 2`: `1.78 d e`, `d ≤ 2`: `3 e` (and `2.80 e` for `t ≥ 10`), `d ≤ 3`: `4.50 e`, `d ≤ 4`: `6.25 e`, planar `d ≤ 5`: `8 e`
+   - `Erdos811.CliqueThreeQuarters` (4 audited: 2 theorems + 2 `fc_*` bridges): Halves `LinearDegeneracy.hasRainbow_clique_3_2_k3` and eliminates `t₀` completely — `hasRainbow_clique_3_4_k3` (`m ≥ ⌈(3/4) k³⌉` for ALL `k ≥ 2`, ALL `t ≥ 1`) and `hasRainbow_clique_71_100_k3` (`m ≥ ⌈(71/100) k³⌉` for ALL `k ≥ 100`, ALL `t ≥ 1`)
 -/
 
 namespace Erdos811
