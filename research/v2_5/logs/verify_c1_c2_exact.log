@@ -1,0 +1,40 @@
+=== [Track C1] Potential-Averaging Degeneracy Theorem (O(d*e), Delta-free) ===
+  [PASS] Exact quadratic invariant M0*(M0+k-1+A*t)+m*t*(t-1)*B <= M0*(m*t+1)
+  [PASS] General d-degenerate: 1000*m >= 3733*d*e (disc=3289/1000000 > 0)
+  [PASS] Planar (d<=5): 100*m >= 1649*e (disc=1001/10000 > 0, vs v2.0 330*e: 20.0x better)
+  [PASS] 4-degenerate (d<=4): 100*m >= 1275*e (disc=1/16 > 0, exact Lean poly verified)
+  [PASS] 3-degenerate (d<=3): m >= 9*e (exact integer bound, slack >= 45)
+  [PASS] 2-degenerate (d<=2): 1000*m >= 5237*e (disc=4169/1000000 > 0)
+
+  [Clique K_k Comparison Table]
+    k |     e |   C1(m) |  3/2*k^3 |    Union |  v2.0 16d^2e |  BFPS 9.48de |   C1/(k^3)
+  --------------------------------------------------------------------------------------
+    4 |     6 |      32 |       96 |       16 |          415 |          171 | 0.500000
+    5 |    10 |      81 |      188 |       46 |         1609 |          380 | 0.648000
+    6 |    15 |     165 |      324 |      106 |         4301 |          712 | 0.763889
+    8 |    28 |     473 |      768 |      379 |        17851 |         1859 | 0.923828
+   10 |    45 |    1026 |     1500 |      991 |        50329 |         3841 | 1.026000
+   15 |   105 |    3958 |     5063 |     5461 |       302849 |        13938 | 1.172741
+   20 |   190 |   10003 |    12000 |    17956 |      1035919 |        34229 | 1.250375
+   30 |   435 |   35930 |    40500 |    94396 |      5650709 |       119610 | 1.330741
+   40 |   780 |   87807 |    96000 |   303811 |     18508699 |       288428 | 1.371984
+   60 |  1770 |  305411 |   324000 |  1565566 |     97010279 |       990154 | 1.413940
+  [PASS] Exact identity proves K_k threshold m <= ceil(3*k^3/2) for ALL k >= 2
+
+=== [Track C2] Weighted-3-Graph Subset Reduction & End-to-End r*K_3 ===
+  [PASS] Exact subset identity: n*m0*(m0-1)*t^2 - 2*n*m0*t*(t-1) = n*t^2*m0*(m0-3) + 2*n*m0*t
+  [PASS] Heavy-triple lifting: T(a,b,c) > 9*(r-1)*t^2 guarantees vertex-disjoint rainbow K_3
+  [PASS] End-to-end Tier A Lean hasRainbow_rK3_linear exact arithmetic (r=1..40, m>=4r+8, t>=9rm+18r)
+  [PASS] Weighted-3-Graph Round-1: r*K_3 at m >= 4r for ALL r >= 9
+
+  [Weighted-3-Graph Cascade vs v2.0 Table 4 (r*K_3, exact Fraction)]
+           r |  L* |  W3 m_free | v2.0 m_free |   Saving
+  --------------------------------------------------------
+          50 |   4 |         68 |          89 |   1.309x
+         100 |   5 |        103 |         134 |   1.301x
+        1000 |   8 |        398 |         527 |   1.324x
+       10000 |  12 |       1503 |        2016 |   1.341x
+     1000000 |  20 |      19388 |       26526 |   1.368x
+  1000000000 |  33 |     778258 |     1079135 |   1.387x
+
+ALL v2.5-dev TRACK C1 & C2 ZERO-FLOAT CHECKS PASSED!

@@ -1,0 +1,6 @@
+[PASS] Tutte-Berge & singleton rigidity audit: 8670849 valid (r,s,k,n1) tuples, all n1 >= 2s+1, all lb >= t-1, exact equality uniquely forces s=0,n1=1,in_I1=1 (k=r => all bigOdd=3).
+[PASS] AG(2,3) = F_3^2/{+-1} on K_9 (m=4=3*2-2, r=2, t=2): exact balance verified at ALL 9 vertices; H_{u,v} == K_1 U 1*K_3 (nu=1 < 2, mono=1=t-1) verified across 36 pair(s).
+[PASS] AG(3,3) = F_3^3/{+-1} on K_27 (m=13=3*5-2, r=5, t=2): exact balance verified at ALL 27 vertices; H_{u,v} == K_1 U 4*K_3 (nu=4 < 5, mono=1=t-1) verified across 26 pair(s).
+[PASS] AG(4,3) = F_3^4/{+-1} on K_81 (m=40=3*14-2, r=14, t=2): exact balance verified at ALL 81 vertices; H_{u,v} == K_1 U 13*K_3 (nu=13 < 14, mono=1=t-1) verified across 1 pair(s).
+[PASS] K_{2,4} (m=10, t>=3, n>=31) exact equality & K_{2,4}/e ~= B_3 (5v, 7e) verified.
+[ALL PASS] verify_k2r_3r_minus_2_exact.py

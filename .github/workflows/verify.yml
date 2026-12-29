@@ -2,9 +2,9 @@ name: Verify Certificates and Lean 4 Build
 
 on:
   push:
-    branches: [ main, v1.5-dev, v2.0-dev ]
+    branches: [ main, v1.5-dev, v2.0-dev, v2.5-dev ]
   pull_request:
-    branches: [ main, v1.5-dev, v2.0-dev ]
+    branches: [ main, v1.5-dev, v2.0-dev, v2.5-dev ]
   workflow_dispatch:
 
 concurrency:
@@ -60,6 +60,17 @@ jobs:
         run: python -m pip install --upgrade pip && pip install sympy
       - name: Run all v2.0 zero-float & symbolic verifiers
         run: python research/v2_0/run_all_verifiers.py --include-symbolic
+
+  python-v2_5-audit:
+    name: v2.5 Linear Degeneracy & rK3 Exact Audits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run all v2.5 zero-float verifiers
+        run: python research/v2_5/run_all_verifiers.py
 
   lean-base:
     name: Lean 4.33.1 Base & Shared Modules
@@ -437,7 +448,7 @@ jobs:
     name: Lean 4.33.1 v2.0 General Theory Modules
     needs: lean-base
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
@@ -459,7 +470,7 @@ jobs:
         run: >
           python .github/scripts/ci_build_lean.py
           --lean-dir lean
-          --targets SlackTheorems SlackEndToEnd CollisionNegative TheoryOf811 TheoryOf811Extensions DegeneracyTransition
+          --targets SlackTheorems SlackEndToEnd CollisionNegative TheoryOf811 TheoryOf811Extensions DegeneracyTransition LinearDegeneracy PolygonExtensions BowtieStability BowtieWave3 BowtieOneVertexRigidity K5bAllIntegers ProjectiveBipartite PolygonCC PolygonWave6b CantelliWave78 CantelliCyclicWave78 PolygonWave8 AbelPotential TreeQuotientUniversal TreeQuotientLaw UniversalLawsTierA ZeroDensityBarriers PolygonAbelianBarriers K2rSharp3rMinus2
           --workers 2
           --pack-tar /tmp/lean-v2.tar
       - uses: actions/upload-artifact@v4
@@ -469,9 +480,286 @@ jobs:
           retention-days: 1
           compression-level: 1
 
+  lean-k4ge9:
+    name: Lean 4.33.1 K4Ge9
+    needs: [lean-base, lean-v2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v2-build
+          path: /tmp
+      - name: Unpack base and v2 artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-v2.tar -C lean
+      - name: Build K4Ge9 (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets K4Ge9
+          --workers 1
+          --pack-tar /tmp/lean-k4ge9.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-k4ge9-build
+          path: /tmp/lean-k4ge9.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-k5p4ge8:
+    name: Lean 4.33.1 K5MinusP4Ge8
+    needs: [lean-base, lean-k5p4, lean-v2, lean-k4ge9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k5p4-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v2-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k4ge9-build
+          path: /tmp
+      - name: Unpack base, k5p4, v2, and k4ge9 artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-k5p4.tar -C lean
+          tar -xf /tmp/lean-v2.tar -C lean
+          tar -xf /tmp/lean-k4ge9.tar -C lean
+      - name: Build K5MinusP4Ge8 (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets K5MinusP4Ge8
+          --workers 1
+          --pack-tar /tmp/lean-k5p4ge8.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-k5p4ge8-build
+          path: /tmp/lean-k5p4ge8.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-bookb3-base:
+    name: Lean 4.33.1 BookB3 Base & RGS Data
+    needs: [lean-base, lean-v2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v2-build
+          path: /tmp
+      - name: Unpack base and v2 artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-v2.tar -C lean
+      - name: Build BookB3 base and RGS data (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets BookB3m8TBData BookB3m8QTreeData BookB3m8RgsData_mono BookB3m8RgsData_bi BookB3m8RgsData_rain
+          --workers 2
+          --pack-tar /tmp/lean-bookb3-base.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-bookb3-base-build
+          path: /tmp/lean-bookb3-base.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-bookb3-mb:
+    name: Lean 4.33.1 BookB3 Shards (mono+bi)
+    needs: [lean-base, lean-v2, lean-bookb3-base]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v2-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-bookb3-base-build
+          path: /tmp
+      - name: Unpack base, v2, and BookB3 base artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-v2.tar -C lean
+          tar -xf /tmp/lean-bookb3-base.tar -C lean
+      - name: Build BookB3 mono+bi shards (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets BookB3m8QShardMAll BookB3m8QShardBAll
+          --workers 2
+          --pack-tar /tmp/lean-bookb3-mb.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-bookb3-mb-build
+          path: /tmp/lean-bookb3-mb.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-bookb3-r:
+    name: Lean 4.33.1 BookB3 Shards (rain)
+    needs: [lean-base, lean-v2, lean-bookb3-base]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v2-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-bookb3-base-build
+          path: /tmp
+      - name: Unpack base, v2, and BookB3 base artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-v2.tar -C lean
+          tar -xf /tmp/lean-bookb3-base.tar -C lean
+      - name: Build BookB3 rain shards (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets BookB3m8QShardRAll
+          --workers 2
+          --pack-tar /tmp/lean-bookb3-r.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-bookb3-r-build
+          path: /tmp/lean-bookb3-r.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-bookb3-checks:
+    name: Lean 4.33.1 BookB3 Orbit Checks
+    needs: [lean-base, lean-v2, lean-bookb3-base]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v2-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-bookb3-base-build
+          path: /tmp
+      - name: Unpack base, v2, and BookB3 base artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-v2.tar -C lean
+          tar -xf /tmp/lean-bookb3-base.tar -C lean
+      - name: Build BookB3 orbit checks (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets BookB3m8Check0 BookB3m8Check1 BookB3m8Check2 BookB3m8Check3
+          --workers 2
+          --pack-tar /tmp/lean-bookb3-checks.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-bookb3-checks-build
+          path: /tmp/lean-bookb3-checks.tar
+          retention-days: 1
+          compression-level: 1
+
   lean-final:
     name: Lean 4.33.1 Final Build & Axiom Audit
-    needs: [lean-base, lean-k5p4, lean-k23m6, lean-c7m10-base, lean-c7m10-stage2b, lean-c7m10-dpll-0, lean-c7m10-dpll-1, lean-c7m10-dpll-2, lean-c7m10-final, lean-v2]
+    needs: [lean-base, lean-k5p4, lean-k23m6, lean-c7m10-base, lean-c7m10-stage2b, lean-c7m10-dpll-0, lean-c7m10-dpll-1, lean-c7m10-dpll-2, lean-c7m10-final, lean-v2, lean-k4ge9, lean-k5p4ge8, lean-bookb3-base, lean-bookb3-mb, lean-bookb3-r, lean-bookb3-checks]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -525,6 +813,30 @@ jobs:
         with:
           name: lean-v2-build
           path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k4ge9-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k5p4ge8-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-bookb3-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-bookb3-mb-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-bookb3-r-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-bookb3-checks-build
+          path: /tmp
       - name: Unpack all Lean build artifacts
         run: |
           tar -xf /tmp/lean-base.tar -C lean
@@ -537,6 +849,12 @@ jobs:
           tar -xf /tmp/lean-c7m10-dpll-2.tar -C lean
           tar -xf /tmp/lean-c7m10-final.tar -C lean
           tar -xf /tmp/lean-v2.tar -C lean
+          tar -xf /tmp/lean-k4ge9.tar -C lean
+          tar -xf /tmp/lean-k5p4ge8.tar -C lean
+          tar -xf /tmp/lean-bookb3-base.tar -C lean
+          tar -xf /tmp/lean-bookb3-mb.tar -C lean
+          tar -xf /tmp/lean-bookb3-r.tar -C lean
+          tar -xf /tmp/lean-bookb3-checks.tar -C lean
       - name: Build full Erdos811 library
         working-directory: lean
         run: lake build --wfail
