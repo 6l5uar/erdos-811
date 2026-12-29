@@ -119,7 +119,7 @@ python research/v2_0/run_all_verifiers.py --include-symbolic # 7/7 with SymPy PA
 
 ## 6. Tier A — Paper III (`v2.5.0`) Pure-Kernel Lean 4.33.1 Modules
 
-Companion Paper III: [`erdos811_universal_laws_and_barriers.pdf`](erdos811_universal_laws_and_barriers.pdf) ([`.tex`](erdos811_universal_laws_and_barriers.tex), 32 pages, `0` errors, `0` warnings, `0` overfull hboxes, `172/172` Lean IDs cross-checked).
+Companion Paper III: [`erdos811_universal_laws_and_barriers.pdf`](erdos811_universal_laws_and_barriers.pdf) ([`.tex`](erdos811_universal_laws_and_barriers.tex), 34 pages, `0` errors, `0` warnings, `0` overfull hboxes, `178/178` Lean IDs cross-checked).
 
 Counts below match `wc -l` and `lean/AxiomAudit.lean` at `v2.5-dev` commit `f9c501b` (the historical Paper I + II snapshot at tag `v2.0.0` was `540` files / `102,614` lines / `201` audited theorems; after adding `v2.5.0` exports to `Erdos811.lean` and `AxiomAudit.lean`, those `540` files total `102,991` lines, so `102,991 + 58,646 = 161,637` lines across `652` files).
 

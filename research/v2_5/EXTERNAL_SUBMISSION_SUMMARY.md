@@ -9,9 +9,9 @@ Prepared from branch `v2.5-dev` (synced through Wave 19 `BowtieOneVertexRigidity
 ### Metadata
 - **Problem:** Erdős Problem #811 (Erdős–Tuza, 1993) — Balanced rainbow subgraphs in balanced $m$-colorings of $K_{mt+1}$
 - **Repository:** `https://github.com/6l5uar/erdos-811`
-- **Branch / Planned Tag:** `v2.5-dev` / `v2.5.0` *(pending final CI green & maintainer confirmation)*
+- **Branch / Tag:** `main` / `v2.5.0` (with `v2.5-dev` preserved; GitHub Actions CI `#52338201831` passed `21/21` jobs)
 - **Toolchain:** Lean `v4.33.1`, Mathlib `v4.33.1`, Python 3.12 stdlib (`int`/`fractions.Fraction`, zero floats)
-- **Companion Paper III:** `paper/erdos811_universal_laws_and_barriers.pdf` ([`.tex`](../../paper/erdos811_universal_laws_and_barriers.tex), 32 pages, 0 errors / 0 warnings / 0 overfull hboxes; audit ledger in `paper/VERIFY_BY_AI.md`)
+- **Companion Paper III:** `paper/erdos811_universal_laws_and_barriers.pdf` ([`.tex`](../../paper/erdos811_universal_laws_and_barriers.tex), 34 pages, 0 errors / 0 warnings / 0 overfull hboxes; audit ledger in `paper/VERIFY_BY_AI.md`)
 - **Verification Guarantees:**
   - `lake build --wfail`: **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms**
   - `lean/AxiomAudit.lean`: **474/474** audited theorems (`114` Paper I + `87` Paper II + `273` `v2.5`), strictly within `[propext, Classical.choice, Quot.sound]`
@@ -19,7 +19,7 @@ Prepared from branch `v2.5-dev` (synced through Wave 19 `BowtieOneVertexRigidity
   - Verbatim compatibility with Google DeepMind `FormalConjectures` `ErdosProblems/811.lean` (`hasBalancedRainbowProperty_iff_fc`, `tendsto_fc_surviving_labeled_fraction_zero`, + **51** direct `fc_*` / `not_fc*` theorems)
 
 ### Copy-Ready Summary (Orthogonal to Contemporaneous Dec 2026 Entries)
-> **Independent, pure-kernel Lean 4.33.1 structural theory & exact bounds for Erdős Problem #811 (`v2.5.0`, Companion Paper III: `paper/erdos811_universal_laws_and_barriers.pdf`, 32 pp., 474 audited theorems across 652 files / 161,637 lines, 0 `sorry`, 0 `native_decide`, standard axioms only).**
+> **Independent, pure-kernel Lean 4.33.1 structural theory & exact bounds for Erdős Problem #811 (`v2.5.0`, Companion Paper III: `paper/erdos811_universal_laws_and_barriers.pdf`, 34 pp., 474 audited theorems across 652 files / 161,637 lines, 0 `sorry`, 0 `native_decide`, standard axioms only).**
 >
 > Strictly complementary to contemporaneous entries (`PALOMAR-2026-12-19-000293` for $K_4$, `coleski/erdos811-class-a` for $2K_3$, `Javilop/erdos-811-balanced-rainbow` [`PARTIAL`], `Javilop/erdos-811-bicliques` [`PARTIAL`, `nqjvyt`, building on our `ded387a` papers], `palmentropyc/erdos-811` & `palmentropyc/erdos-811-b` [`VERIFIED`, `k8bzij`/`6ft9bi`, citing our Paper II Long-Ear bound], `Javilop/erdos-811-rainbow-packings` [`VERIFIED`, `zchxfg`, citing our Paper II Open Problem 4 and `LinearDegeneracy.lean`], `ToskElCalcetin/erdos-lean` [`VERIFIED`, `e4886h`, resolving our Paper I long-cycle $(1+o(1))k$ question], `friedman-max/math` [`PARTIAL`, `h3bawf`, $K_{2,3}$ $t \ge 6$ via `native_decide`], and `1337isnot1337/solved-conjectures` [`#1827` crediting our `v1.5.0` $K_{2,3}$ proof; `#1809` Bowtie partial notes]), `v2.5.0` establishes:
 >

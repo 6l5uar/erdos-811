@@ -1,10 +1,10 @@
-# Release Notes Draft — `v2.5.0` (Erdős Problem #811)
+# Release Notes — `v2.5.0` (Erdős Problem #811)
 
-> **Status:** Release candidate `v2.5.0` prepared on branch `v2.5-dev` (synced through Wave 19 `BowtieOneVertexRigidity` Section 7, Dec 27–28 external updates, & `v2.0.0` Paper II labels). **Do not merge, tag, or publish `v2.5.0` until GitHub Actions CI passes and release approval is confirmed.**
+> **Status:** Released as `v2.5.0` on `main` (dev branch `v2.5-dev` preserved). GitHub Actions CI run `#52338201831` on `70939a0` passed all `21/21` jobs (all 4 Python suites + all 17 Lean 4.33.1 build and `AxiomAudit` jobs).
 
 ## Release `v2.5.0` — Linear Degeneracy, Universal Tree-Quotient & Zero-One Laws, $K_4$/$K_5-(P_3\sqcup K_2)$/$B_3$ Extensions, Sharp $K_{2,r}$ ($m=3r-2$), Projective Bipartite Families, Bowtie Stability & 1-Vertex Rigidity, `Latin(Z_2^d)` & `PolygonBlowup(𝔽_p^d, s)` Barriers, and 474 Pure-Kernel Lean 4.33.1 Theorems
 
-Major milestone building on `v2.0.0` (`201` audited theorems) with **Companion Paper III** ([`paper/erdos811_universal_laws_and_barriers.pdf`](../../paper/erdos811_universal_laws_and_barriers.pdf), 32 pages, 0 errors / 0 warnings / 0 overfull hboxes), **30 logical pure-kernel Lean 4.33.1 modules / 112 files** (**273** newly audited theorems, **474 total**), **23/23 pure-stdlib zero-float exact Python verifiers** (`research/v2_5/`), and **51 direct `FormalConjectures` `TopEdgeLabeling` bridge theorems** (`50` `fc_*` + `not_fcHasRainbowProperty_K666`, plus `hasBalancedRainbowProperty_iff_fc` and `tendsto_fc_surviving_labeled_fraction_zero`).
+Major milestone building on `v2.0.0` (`201` audited theorems) with **Companion Paper III** ([`paper/erdos811_universal_laws_and_barriers.pdf`](../../paper/erdos811_universal_laws_and_barriers.pdf), 34 pages, 0 errors / 0 warnings / 0 overfull hboxes), **30 logical pure-kernel Lean 4.33.1 modules / 112 files** (**273** newly audited theorems, **474 total**), **23/23 pure-stdlib zero-float exact Python verifiers** (`research/v2_5/`), and **51 direct `FormalConjectures` `TopEdgeLabeling` bridge theorems** (`50` `fc_*` + `not_fcHasRainbowProperty_K666`, plus `hasBalancedRainbowProperty_iff_fc` and `tendsto_fc_surviving_labeled_fraction_zero`).
 
 ---
 
@@ -20,7 +20,7 @@ Major milestone building on `v2.0.0` (`201` audited theorems) with **Companion P
   - `research/v2_0/run_all_verifiers.py`: **4/4 pure-stdlib PASS** (**7/7 PASS** with `--include-symbolic`).
   - `research/v1_5/run_all_verifiers.py`: **15/15 PASS** (auditing all 11 rational/integer certificates in `research/v1_5/certs/`).
   - `research/` base suite: all **18 JSON certificates** (14 core + 4 Class A reduction) passing.
-- **Preserved Artifacts & Manuscripts:** Paper I (`paper/erdos811.pdf`), Paper II (`paper/erdos811_general_theory.pdf`), `v1.5-dev`, `v2.0-dev`, and tag `v2.0.0` are preserved untouched. **Companion Paper III** (`paper/erdos811_universal_laws_and_barriers.{tex,pdf}`, 32 pages, 0 errors / 0 warnings / 0 overfull hboxes, `172/172` Lean IDs cross-checked) documents all `v2.5.0` breakthroughs alongside the updated audit ledger in `paper/VERIFY_BY_AI.md`.
+- **Preserved Artifacts & Manuscripts:** Paper I (`paper/erdos811.pdf`), Paper II (`paper/erdos811_general_theory.pdf`), `v1.5-dev`, `v2.0-dev`, and tag `v2.0.0` are preserved untouched. **Companion Paper III** (`paper/erdos811_universal_laws_and_barriers.{tex,pdf}`, 34 pages, 0 errors / 0 warnings / 0 overfull hboxes, `178/178` Lean IDs cross-checked) documents all `v2.5.0` breakthroughs alongside the updated audit ledger in `paper/VERIFY_BY_AI.md`.
 
 ---
 
@@ -122,4 +122,4 @@ python research/audit_classA_reduction_certs.py
 ```
 
 ### CI Status Note
-- `.github/workflows/verify.yml` shards `lean-c7m10` into 6 parallel/staged jobs (`lean-c7m10-base`, `lean-c7m10-stage2b`, `lean-c7m10-dpll-0..2`, `lean-c7m10-final`) and increases `lean-v2` timeout to `90m` to fix the 120-minute `C7m10` timeout seen on `main` (`ded387a`) and earlier `v2.5-dev` runs. Do not tag `v2.5.0` until the full workflow (`Verify Certificates and Lean 4 Build`) reports `success`.
+- `.github/workflows/verify.yml` shards `lean-c7m10` into 6 parallel/staged jobs (`lean-c7m10-base`, `lean-c7m10-stage2b`, `lean-c7m10-dpll-0..2`, `lean-c7m10-final`) and increases `lean-v2` timeout to `90m` to fix the 120-minute `C7m10` timeout seen on `main` (`ded387a`) and earlier `v2.5-dev` runs. Verified green: GitHub Actions run `#52338201831` on `v2.5-dev` (`70939a0`) completed `21/21` jobs with `success`.

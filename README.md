@@ -12,7 +12,7 @@ A complete, self-contained mathematical, computational, and machine-checked inve
 > - **Companion Manuscripts (`paper/`):**
 >   - **Paper I (`v1.5` classification & certificates):** [`paper/erdos811.pdf`](paper/erdos811.pdf) (preserved untouched; 0 errors, 0 warnings, 0 overfull hboxes).
 >   - **Paper II (`v2.0` general structural theory):** [`paper/erdos811_general_theory.pdf`](paper/erdos811_general_theory.pdf) (companion monograph covering the 6 `v2.0` Lean 4.33.1 modules and `research/v2_0/` suite; 0 errors, 0 warnings, 0 overfull hboxes).
->   - **Paper III (`v2.5.0` universal laws, sharp thresholds & algebraic barriers):** [`paper/erdos811_universal_laws_and_barriers.pdf`](paper/erdos811_universal_laws_and_barriers.pdf) ([`.tex`](paper/erdos811_universal_laws_and_barriers.tex); 32 pages covering all 30 logical `v2.5.0` Lean 4.33.1 modules / 273 audited theorems and the 23/23 `research/v2_5/` suite; 0 errors, 0 warnings, 0 overfull hboxes).
+>   - **Paper III (`v2.5.0` universal laws, sharp thresholds & algebraic barriers):** [`paper/erdos811_universal_laws_and_barriers.pdf`](paper/erdos811_universal_laws_and_barriers.pdf) ([`.tex`](paper/erdos811_universal_laws_and_barriers.tex); 34 pages covering all 30 logical `v2.5.0` Lean 4.33.1 modules / 273 audited theorems and the 23/23 `research/v2_5/` suite; 0 errors, 0 warnings, 0 overfull hboxes).
 >   - **Audit Ledger:** [`paper/VERIFY_BY_AI.md`](paper/VERIFY_BY_AI.md) records the complete claim-by-claim Tier A / Tier B audit ledger across all three papers. Remaining Lean formalization targets are tracked in [`research/v1_5/LEAN_ROADMAP.md`](research/v1_5/LEAN_ROADMAP.md).
 
 ---
@@ -200,7 +200,7 @@ erdos-811/
 │   ├── erdos811_general_theory.tex # Paper II: General Structural Theory (v2.0)
 │   ├── erdos811_general_theory.pdf # Compiled Paper II PDF (0 errors, 0 warnings, 0 overfull hboxes)
 │   ├── erdos811_universal_laws_and_barriers.tex # Paper III: Universal Laws & Barriers (v2.5.0)
-│   ├── erdos811_universal_laws_and_barriers.pdf # Compiled Paper III PDF (32 pages, 0 errors/warnings/overfulls)
+│   ├── erdos811_universal_laws_and_barriers.pdf # Compiled Paper III PDF (34 pages, 0 errors/warnings/overfulls)
 │   └── VERIFY_BY_AI.md           # Claim-by-claim Tier A / Tier B audit ledger (Papers I, II & III)
 ├── lean/
 │   ├── lakefile.toml             # Lean 4.33.1 project config (Mathlib v4.33.1)
@@ -270,7 +270,7 @@ erdos-811/
     │   └── logs/                 # Audited verifier logs
     └── v2_5/                     # v2.5.0 Track C1/C2 & Wave 2–19 verifiers & Stage 2 diagnostics
         ├── README.md
-        ├── RELEASE_NOTES_v2.5.0.md       # Draft GitHub release notes for v2.5.0
+        ├── RELEASE_NOTES_v2.5.0.md       # GitHub release notes for v2.5.0
         ├── EXTERNAL_SUBMISSION_SUMMARY.md # erdosproblemaday.com & Palomar Registry summary
         ├── run_all_verifiers.py  # Master runner (23/23 stdlib; optional --include-diagnostics)
         ├── builders/             # build_bowtie_nonW33_cert, build_bowtie_wave3_certs, build_bowtie_wave3_rain_certs
