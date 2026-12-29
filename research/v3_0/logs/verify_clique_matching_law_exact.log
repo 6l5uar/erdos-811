@@ -3,4 +3,4 @@
 [PASS] [2] CliqueMatchingLaw constants exact: C_up=200000 (margin=1.12025>=1), err_tot=0.25000<=0.3, k_min=119, c_lo=1/50
 [PASS] [3] Exact Fraction VW Claim 3/4 on loose_C4: N=12, |E|=4, |I(H)|=3217
 [PASS] [3] Exact Fraction VW Claim 3/4 on loose_C4_plus_branch: N=15, |E|=5, |I(H)|=24327
-ALL CHECKS PASSED (exact integer/rational, elapsed 3.53s)
+ALL CHECKS PASSED (exact integer/rational, elapsed 12.27s)

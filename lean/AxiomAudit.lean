@@ -669,3 +669,20 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.GeneralOddAbelianBarriers.fc_not_hasBalancedRainbowProperty_graphBook_F7d
 #print axioms Erdos811.GeneralOddAbelianBarriers.not_hasBalancedRainbowProperty_B24
 #print axioms Erdos811.GeneralOddAbelianBarriers.not_hasBalancedRainbowPropertyAt_B23_m49
+
+-- v3.0 Wave 6: Self-Contained Harris/FKG & Weighted Janson Inequality (JansonInequality, 4)
+#print axioms Erdos811.Janson.harris_fkg_increasing
+#print axioms Erdos811.Janson.harris_fkg_decreasing
+#print axioms Erdos811.Janson.janson_ineq_I
+#print axioms Erdos811.Janson.janson_ineq_weighted
+
+-- v3.0 Wave 6: Non-Spectral ell-Path Shadow-Janson Law for Rainbow Cycles (CycleJansonLaw, 9)
+#print axioms Erdos811.CycleJanson.binMass_mode_ge_inv_succ
+#print axioms Erdos811.CycleJanson.codegree_ell_path_le
+#print axioms Erdos811.CycleJanson.card_rainbowPathsUV_lb
+#print axioms Erdos811.CycleJanson.exists_heavy_pair_rainbow_paths
+#print axioms Erdos811.CycleJanson.cycle_janson_master_bound
+#print axioms Erdos811.CycleJanson.hasRainbow_Ck_cubeRoot_slack
+#print axioms Erdos811.CycleJanson.hasRainbow_Ck_polylog_slack
+#print axioms Erdos811.CycleJanson.fc_hasRainbow_Ck_cubeRoot_slack
+#print axioms Erdos811.CycleJanson.fc_hasRainbow_Ck_polylog_slack

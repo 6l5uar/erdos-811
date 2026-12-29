@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–5).
+Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–6).
 
 Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies):
   1. verifiers/verify_consumption_subtracted_abel_exact.py
@@ -25,9 +25,11 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
      (Wave 4: Slack-+1 omitted-color zero-density barriers on F_2^3 and F_3^2)
   9. verifiers/verify_general_odd_abelian_barriers_exact.py
      (Wave 5: General odd-order abelian PolygonBlowup(G, s) barriers & Book B_b disproofs)
+  10. verifiers/verify_cycle_janson_exact.py
+     (Wave 6: Non-spectral Cycle Shadow-Janson Law — cube-root & polylog O((ln k)^3) + 4/4 codegree)
 
 Heavy pure-stdlib zero-float verifier (enabled with --include-heavy; run as parallel CI jobs):
-  10. verifiers/verify_ck_2k_minus_7_complete_exact.py
+  11. verifiers/verify_ck_2k_minus_7_complete_exact.py
      (Waves 4–5: All 8 exact integer rank-1 PSD cycle certs in certs/ck_v3_all_exact_certs.json
       incl. C_15(23) plus exact k>=16 universal Mobius tail closure for m >= 2k - 7 ALL k >= 8)
 
@@ -89,6 +91,11 @@ STDLIB_CHECKS = [
         "Wave 5: General odd-order abelian PolygonBlowup(G, s) barriers & Book B_b disproofs",
         os.path.join(V30_DIR, "verifiers", "verify_general_odd_abelian_barriers_exact.py"),
         "verify_general_odd_abelian_barriers_exact.log",
+    ),
+    (
+        "Wave 6: Non-spectral Cycle Shadow-Janson Law (cube-root & polylog O((ln k)^3))",
+        os.path.join(V30_DIR, "verifiers", "verify_cycle_janson_exact.py"),
+        "verify_cycle_janson_exact.log",
     ),
 ]
 

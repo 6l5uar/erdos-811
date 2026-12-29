@@ -21,4 +21,4 @@
   [PASS] p=7, d=1, m=7, e=6: 2e = -2 = deg(u)+deg(w) (mod 7) exact!
   [PASS] p=7, d=2, m=49, e=48: 2e = -2 = deg(u)+deg(w) (mod 7) exact!
 
-ALL 3 STAGES PASSED (0 floats, 0 external deps) in 0.03s!
+ALL 3 STAGES PASSED (0 floats, 0 external deps) in 0.11s!

@@ -24,4 +24,4 @@
   [PASS] K_20: m = 4,605 (m-1 fails; exact tight!)
   [PASS] K_50: m = 81,261 (m-1 fails; exact tight!)
 
-ALL CHECKS PASSED (exact integer/rational, elapsed 4.65s)
+ALL CHECKS PASSED (exact integer/rational, elapsed 19.84s)

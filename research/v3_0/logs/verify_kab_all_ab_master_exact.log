@@ -18,4 +18,4 @@ ALL integers a >= 2, ALL integers b >= a (exact integer/rational, 0 Stirling, 0 
 ==============================================================================
 QED (ZERO-EXCEPTION): For ALL integers a >= 2 and ALL integers b >= a:
     (1/46) * a^2 * b / ln(a+2)  <=  m_0(K_{a,b})  <=  10 * a^2 * b / ln(a+2)
-    (exact integer/rational, 0 Stirling, 0 Furedi! Elapsed 1.04s)
+    (exact integer/rational, 0 Stirling, 0 Furedi! Elapsed 3.25s)

@@ -22,4 +22,4 @@
 [4/4] Non-Squarefree Zero-Slack Book Coverage
   [PASS] Non-squarefree odd m <= 200: 19 zero-slack Books B_b (first 10: [4, 12, 13, 22, 24, 31, 37, 40, 49, 58])
 
-ALL CHECKS PASSED (0 floats, 0 external deps) in 0.01s!
+ALL CHECKS PASSED (0 floats, 0 external deps) in 0.03s!

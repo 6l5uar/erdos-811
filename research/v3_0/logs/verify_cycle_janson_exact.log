@@ -1,0 +1,39 @@
+[Zero-Float Exact Verifier: Track A — Cycle Shadow-Janson Law]
+
+[1/4] Exact Delete-One-Unfixed-Edge Codegree Audits on Small Balanced Colorings
+  [PASS] Polygon(Z_7,1)   ell=3: max codeg/bound=1.0000 <= 1, total paths=1344 >= LB=840
+  [PASS] Polygon(Z_7,1)   ell=4: max codeg/bound=0.3333 <= 1
+  [PASS] Polygon(Z_9,1)   ell=3: max codeg/bound=1.0000 <= 1, total paths=4320 >= LB=3150
+  [PASS] Polygon(F_3^2,1) ell=3: max codeg/bound=1.0000 <= 1, total paths=4320 >= LB=3150
+
+[2/4] Exact Fraction Audit: ell=3 Cube-Root Law (b >= 4*(m*ln m)^(1/3))
+    m=     30: b_cube=  19 (slack=  16, k=     14), E=0.81 vs need=7.53, D/mu=19.950 [FAIL]
+    m=     50: b_cube=  24 (slack=  21, k=     29), E=1.09 vs need=8.54, D/mu=18.720 [FAIL]
+    m=    100: b_cube=  31 (slack=  28, k=     72), E=1.46 vs need=9.91, D/mu=15.345 [FAIL]
+    m=    200: b_cube=  41 (slack=  38, k=    162), E=1.97 vs need=11.29, D/mu=13.223 [FAIL]
+    m=    300: b_cube=  48 (slack=  45, k=    255), E=2.32 vs need=12.10, D/mu=12.000 [FAIL]
+    m=    500: b_cube=  59 (slack=  56, k=    444), E=2.86 vs need=13.12, D/mu=10.797 [FAIL]
+    m=   1000: b_cube=  77 (slack=  74, k=    926), E=3.71 vs need=14.51, D/mu=9.125 [FAIL]
+    m=   1200: b_cube=  82 (slack=  79, k=   1121), E=3.93 vs need=14.87, D/mu=8.610 [FAIL]
+    m=  10000: b_cube= 181 (slack= 178, k=   9822), E=8.19 vs need=19.11, D/mu=4.968 [FAIL]
+    m=1000000: b_cube= 960 (slack= 957, k= 999043), E=30.60 vs need=28.32, D/mu=1.385 [PASS]
+
+[3/4] Exact Fraction Audit: Best ell in [3..10] vs Spectral 1.385k Crossover
+    k=   50: no ell in [3..11] beats m=2k
+    k=  100: no ell in [3..11] beats m=2k
+    k=  200: no ell in [3..11] beats m=2k
+    k=  300: best ell=3, slack=244 (m=544), ratio=1.813 vs 1.385 
+    k=  500: best ell=3, slack=256 (m=756), ratio=1.512 vs 1.385 
+    k= 1000: best ell=3, slack=276 (m=1276), ratio=1.276 vs 1.385 BEATS 1.385k!
+    k= 1200: best ell=3, slack=282 (m=1482), ratio=1.235 vs 1.385 BEATS 1.385k!
+    k= 5000: best ell=3, slack=334 (m=5334), ratio=1.067 vs 1.385 BEATS 1.385k!
+
+[4/4] Exact Fraction Audit: Polylog Law ell=ceil(ln m), b=24*ell^2*ln m
+    m=      1000: ell= 7, b=  8124 (>= m, vacuous regime), asymp D/mu^2 <= 0.02413
+    m=      5000: ell= 9, b= 16558 (>= m, vacuous regime), asymp D/mu^2 <= 0.01957
+    m=     20000: ell=10, b= 23769 (>= m, vacuous regime), asymp D/mu^2 <= 0.01683
+    m=    100000: ell=12, b= 39789, k=     60223, E=136.48 > need=23.72 [PASS]
+    m=   1000000: ell=14, b= 64989, k=    935025, E=163.90 > need=28.32 [PASS]
+    m=1000000000: ell=21, b=219336, k= 999780685, E=245.97 > need=42.14 [PASS]
+
+ALL TRACK A ZERO-FLOAT CHECKS PASSED in 0.28s!

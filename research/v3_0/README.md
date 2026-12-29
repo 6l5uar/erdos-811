@@ -1,6 +1,6 @@
-# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–5)
+# `research/v3_0/` — `v3.0-dev` Breakthroughs (Waves 1–6)
 
-Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/VerstraeteWilson4Uniform.lean`](../../lean/Erdos811/VerstraeteWilson4Uniform.lean) (7 audited theorems), [`lean/Erdos811/CliqueMatchingLaw.lean`](../../lean/Erdos811/CliqueMatchingLaw.lean) (5 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/CycleSpectralBarriers.lean`](../../lean/Erdos811/CycleSpectralBarriers.lean) (6 audited theorems), [`lean/Erdos811/CyclomaticDegeneracy.lean`](../../lean/Erdos811/CyclomaticDegeneracy.lean) (14 audited theorems incl. 4 `fc_*` bridges), [`lean/Erdos811/SlackOneZeroDensityBarriers.lean`](../../lean/Erdos811/SlackOneZeroDensityBarriers.lean) (9 audited theorems), and [`lean/Erdos811/GeneralOddAbelianBarriers.lean`](../../lean/Erdos811/GeneralOddAbelianBarriers.lean) (15 audited theorems incl. 1 `fc_*` bridge), advancing the library from **474 → 565** audited theorems.
+Independent, zero-float pure-stdlib verification suite accompanying the `v3.0-dev` pure-kernel Lean 4.33.1 modules [`lean/Erdos811/ConsumptionSubtractedAbel.lean`](../../lean/Erdos811/ConsumptionSubtractedAbel.lean) (17 audited theorems incl. 6 `fc_*` bridges), [`lean/Erdos811/CliqueThreeQuarters.lean`](../../lean/Erdos811/CliqueThreeQuarters.lean) (4 audited theorems incl. 2 `fc_*` bridges), [`lean/Erdos811/ShearerIndep.lean`](../../lean/Erdos811/ShearerIndep.lean) (5 audited theorems), [`lean/Erdos811/KabMatchingLaw.lean`](../../lean/Erdos811/KabMatchingLaw.lean) (9 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/VerstraeteWilson4Uniform.lean`](../../lean/Erdos811/VerstraeteWilson4Uniform.lean) (7 audited theorems), [`lean/Erdos811/CliqueMatchingLaw.lean`](../../lean/Erdos811/CliqueMatchingLaw.lean) (5 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/CycleSpectralBarriers.lean`](../../lean/Erdos811/CycleSpectralBarriers.lean) (6 audited theorems), [`lean/Erdos811/CyclomaticDegeneracy.lean`](../../lean/Erdos811/CyclomaticDegeneracy.lean) (14 audited theorems incl. 4 `fc_*` bridges), [`lean/Erdos811/SlackOneZeroDensityBarriers.lean`](../../lean/Erdos811/SlackOneZeroDensityBarriers.lean) (9 audited theorems), [`lean/Erdos811/GeneralOddAbelianBarriers.lean`](../../lean/Erdos811/GeneralOddAbelianBarriers.lean) (15 audited theorems incl. 1 `fc_*` bridge), [`lean/Erdos811/JansonInequality.lean`](../../lean/Erdos811/JansonInequality.lean) (4 audited theorems), and [`lean/Erdos811/CycleJansonLaw.lean`](../../lean/Erdos811/CycleJansonLaw.lean) (9 audited theorems incl. 2 `fc_*` bridges), advancing the library from **474 → 578** audited theorems.
 
 ## Quick Start
 
@@ -118,6 +118,25 @@ python research/v3_0/run_all_verifiers.py --include-heavy --write-logs
   - Appended `(15, 23)` to `certs/ck_v3_all_exact_certs.json` (exact ratio `11289770483209521827 / 11313718416000000000 ≈ 0.997883 < 1`, exact `t₀ = 1,141,389`, `n₀ = 26,251,948`, `156` rank-1 terms).
   - Independent pure-`Fraction` audit sharded across two parallel CI jobs (`python-v3_0-ck-audit-c9-c14` via `--exclude 15,23` and `python-v3_0-ck-audit-c15` via `--only 15,23`); local `C₁₅(23)` log saved in `logs/verify_ck_c15_23_exact.log`.
 - **`verifiers/verify_general_odd_abelian_barriers_exact.py` (`4/4 PASS`):** Exhaustive balance, coset-shift matching, `𝔽₇²` 3-orbit, and non-squarefree `Book B_b` (`m ≤ 200`) audits.
+
+## Wave 6 Summary (`565 → 578` Audited Theorems)
+
+### Tier A — Pure-Kernel Lean 4.33.1 (`0` `sorry`, `0` `native_decide`, `0` `maxHeartbeats`, standard axioms only)
+
+1. **`lean/Erdos811/JansonInequality.lean` (4 audited theorems)** — Self-contained finite product-Bernoulli Harris/FKG + Weighted Janson inequality (zero `MeasureTheory`):
+   - `harris_fkg_increasing`, `harris_fkg_decreasing`, `janson_ineq_I`, `janson_ineq_weighted`.
+2. **`lean/Erdos811/CycleJansonLaw.lean` (9 audited theorems incl. 2 `fc_*` bridges)** — Non-spectral `ℓ`-path Shadow–Janson theorem for rainbow cycles (zero spectral theory, zero Stirling, zero external citations):
+   - `binMass_mode_ge_inv_succ`, `codegree_ell_path_le`, `card_rainbowPathsUV_lb`, `exists_heavy_pair_rainbow_paths`, `cycle_janson_master_bound`.
+   - **Cube-Root Cycle Slack Law** (`hasRainbow_Ck_cubeRoot_slack`, + `fc_*` bridge): `m₀(C_k) ≤ k + 4 (k ln k)^(1/3)` (`ℓ = 3`, `m ≥ 10⁶`, `t ≥ 18 m²`).
+   - **Polylogarithmic Cycle Slack Law** (`hasRainbow_Ck_polylog_slack`, + `fc_*` bridge): **`m₀(C_k) ≤ k + O((ln k)³)`** (`ℓ = ⌈ln m⌉`, `m ≥ 60`, `24 ℓ² ln m ≤ m - k + ℓ`, `t ≥ 6 ℓ m²`), overtaking all spectral bounds (`1.385k`, `2k - 7`, etc.).
+
+### Tier B — Pure-Stdlib Zero-Float Verifier (`10/10` fast + `1/1` heavy = `11/11 PASS`)
+
+- **`verifiers/verify_cycle_janson_exact.py` (`PASS`, pure stdlib `int`/`Fraction`, zero floats):** 4/4 sharp delete-one-unfixed-edge codegree audits (`Polygon(ℤ₇, 1)` `ℓ = 3, 4`; `Polygon(ℤ₉, 1)` `ℓ = 3`; `Polygon(𝔽₃², 1)` `ℓ = 3`), cube-root `ℓ = 3` (`m ≥ 10⁶`), optimal `ℓ ∈ [3..11]` beating `1.385k` already at `k = 1,000` (`1.276k`), and polylog `ℓ = ⌈ln m⌉` at `m = 10⁵, 10⁶, 10⁹`.
+
+### Wave 6 Stage 2 Diagnostic (Track B — Non-Tier-B)
+
+- **Universal log-saving degeneracy `O(de / ln d)` probe:** For complete multipartite `K_{a₁, …, aᵣ}` (`A = ∑_{i<r} aᵢ`), `aᵣ ≤ A` is already closed via `CliqueMatchingLaw` (`≤ 3,200,000 de / ln(d+2)`), and `aᵣ ≥ A ln(A+2)` yields `m₀ ≤ O(de / ln d)` via union bound + `KabMatchingLaw` Shearer; the middle band `A < aᵣ < A ln(A+2)` and general bipartite graphs (`Δ(B) ≤ d`) require local triangle-freeness/Shearer on the color-tuple conflict graph.
 
 ## Recorded Overnight Stage 2 Frontier Diagnostics (Non-Tier-B)
 
