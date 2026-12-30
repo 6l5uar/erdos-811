@@ -35,9 +35,12 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
      (Wave 8: Complete multipartite identities, Shearer D_0 audit, M2 crossover & barriers)
   14. verifiers/verify_slack2_zero_density_barriers_exact.py
      (Wave 9: Slack-+2 Eulerian zero-density barriers, Z_2^d XOR census, sharpness of m >= k + 3)
+  15. verifiers/verify_domino_m7_exact.py
+     (Wave 10: UNCONDITIONAL Flag6 + Flag5-v3-PSD exact int/Fraction proof of Domino m=7,
+      64 raw G-avg SOS terms [bi+rain], ALL 6,457,636 exts 0 violators, t_0=4,664, 4/4 graph audits)
 
 Heavy pure-stdlib zero-float verifier (enabled with --include-heavy; run as parallel CI jobs):
-  15. verifiers/verify_ck_2k_minus_7_complete_exact.py
+  16. verifiers/verify_ck_2k_minus_7_complete_exact.py
      (Waves 4–5: All 8 exact integer rank-1 PSD cycle certs in certs/ck_v3_all_exact_certs.json
       incl. C_15(23) plus exact k>=16 universal Mobius tail closure for m >= 2k - 7 ALL k >= 8)
 
@@ -124,6 +127,11 @@ STDLIB_CHECKS = [
         "Wave 9: Slack-+2 Eulerian zero-density barriers & m >= k + 3 sharpness",
         os.path.join(V30_DIR, "verifiers", "verify_slack2_zero_density_barriers_exact.py"),
         "verify_slack2_zero_density_barriers_exact.log",
+    ),
+    (
+        "Wave 10: Domino (m=7, e=7) unconditional Flag6 + Flag5-v3-PSD (6,457,636 exts, t_0=4,664)",
+        os.path.join(V30_DIR, "verifiers", "verify_domino_m7_exact.py"),
+        "verify_domino_m7_exact.log",
     ),
 ]
 

@@ -62,6 +62,7 @@ import Erdos811.K24m9Rigidity
 import Erdos811.CycleJansonExtensions
 import Erdos811.MultipartiteMatchingLaw
 import Erdos811.SlackTwoZeroDensityBarriers
+import Erdos811.Flag6V3PsdCore
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -148,6 +149,8 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.K24m9Rigidity` (`K24m9DfsCore`, `K24m9DfsPart1`, `K24m9DfsPart2`; 9 audited theorems incl. 2 `fc_*` bridges): Exact Tutte–Berge `(3, 3, ..., 3)` dichotomy at `m = 3r - 3` (`K_{2,4}` at `m = 9`, `K_{2,3}` at `m = 6`, `K_{2,5}` at `m = 12`), exact `K_{10}` (`m = 9, t = 1`) extremal rigidity (`polygon_F32_1_exact_9_bad`: uniquely `9` non-rainbow pairs), zero-exception `hasRainbow_K24_m9_t1` via pure-kernel `S_9 × B_4` symmetry reduction + 14-rep DFS refutation, and `FormalConjectures` bridges
    - `Erdos811.CycleJansonExtensions` (`Erdos811.CycleJansonExt`; 13 audited theorems incl. 2 `fc_*` bridges): Compressed polylog cycle law `m₀(C_k) ≤ k + 12 (ln m)³ / (ln ln m)²` (`m ≥ 1000, 6 ℓ m² ≤ t`), sharpened `ℓ = 3` finite-`k` bound (`hasRainbow_Ck_sharp_ell3`, beating `1.385k` at `C₆₀₀` with `m = 823`), greedy tree attachment and exact unicyclic zero-slack `m₀(H) = e(H)`, ALL 2-regular graphs `C_{k₀} ⊔ ... ⊔ C_{k_{s-1}}` (`hasRainbow_disjointCycles` via resilient heavy color sets + `Equiv.Perm` color-bucketing + Summed-Markov), and `FormalConjectures` bridges
    - `Erdos811.MultipartiteMatchingLaw` (4 audited theorems incl. 1 `fc_*` bridge): Join `K_A ∨ I_B` (`16 A³ ≤ m ∧ 60 A² B ≤ m ln(A + 2)`, all `t ≥ 1`), full `O(de / ln(d+2))` complete multipartite law when `B ≤ A ∨ A ln(A+2) ≤ 3B`, zero-gap unconditional cube-root-log law `(3,200,000 d e)³ ≤ m³ ln(d+2)` for ALL `r ≥ 2`, ALL part sizes, ALL `t ≥ 1`, and `FormalConjectures` bridge
+   - `Erdos811.SlackTwoZeroDensityBarriers` (13 audited theorems): Slack-`+2` Eulerian zero-density barriers over `ℤ₂^d`, sharpness of `m ≥ k + 3` for all positive-density cycle proofs (`C_{2^d - 2}` at `m = 2^d`), strict non-monotonicity of `C_6` (`m = 8` zero vs `m = 7` pos), and exact 2-pendant sharpness outside Eulerian 2-cores
+   - `Erdos811.Flag6V3PsdCore` (12 audited theorems incl. 1 `fc_*` bridge): Exact finite-`n` Flag6 balance identity (`flag6_balance_sum_eq`, `flag6_balance_avg_le`), exact finite-`n` Flag5 `v3`-PSD diagonal inequality (`v3_flag5_offDiag_add_diag_nonneg`, `v3_sos_combo_avg_ge`), master combined positive-density & existence theorems (`flag6_v3_psd_rainbow_subset_density`, `flag6_v3_psd_hasRainbow`, `flag6_v3_psd_hasPositiveRainbowDensityAt`), Domino `m = 7` exact certified threshold (`t₀ = 4,664, n₀ = 32,649`, sharp fail at `t = 4,663`), `FormalConjectures` bridge, and strict non-monotonicity `domino_strict_nonmonotone_of_m7` (`m = 7` pos vs `SlackOneZeroDensityBarriers` `m = 8` zero)
 -/
 
 namespace Erdos811

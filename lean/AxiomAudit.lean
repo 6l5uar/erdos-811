@@ -733,3 +733,17 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_eulerian_plus_two_pendants
 #print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_cycle_plus_two_pendants
 #print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_C6_plus_two_pendants
+
+-- v3.0 Wave 10: Exact Finite-n Flag6 Balance + Flag5 v3-PSD Core & Domino m=7 (Flag6V3PsdCore, 12)
+#print axioms Erdos811.Flag6V3PsdCore.flag6_balance_sum_eq
+#print axioms Erdos811.Flag6V3PsdCore.flag6_balance_avg_le
+#print axioms Erdos811.Flag6V3PsdCore.v3_flag5_offDiag_add_diag_nonneg
+#print axioms Erdos811.Flag6V3PsdCore.v3_sos_combo_avg_ge
+#print axioms Erdos811.Flag6V3PsdCore.flag6_v3_psd_rainbow_subset_density
+#print axioms Erdos811.Flag6V3PsdCore.flag6_v3_psd_hasRainbow
+#print axioms Erdos811.Flag6V3PsdCore.flag6_v3_psd_hasPositiveRainbowDensityAt
+#print axioms Erdos811.Flag6V3PsdCore.domino_m7_threshold_pass
+#print axioms Erdos811.Flag6V3PsdCore.domino_m7_threshold_sharp_fail
+#print axioms Erdos811.Flag6V3PsdCore.domino_m7_of_cert_bound
+#print axioms Erdos811.Flag6V3PsdCore.fc_hasRainbow_domino_m7_of_cert
+#print axioms Erdos811.Flag6V3PsdCore.domino_strict_nonmonotone_of_m7
