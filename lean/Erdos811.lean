@@ -61,6 +61,7 @@ import Erdos811.CycleJansonLaw
 import Erdos811.K24m9Rigidity
 import Erdos811.CycleJansonExtensions
 import Erdos811.MultipartiteMatchingLaw
+import Erdos811.SlackTwoZeroDensityBarriers
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization

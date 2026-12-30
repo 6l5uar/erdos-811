@@ -718,3 +718,18 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.MultipartiteMatchingLaw.hasRainbow_multipartite_full_log
 #print axioms Erdos811.MultipartiteMatchingLaw.hasRainbow_multipartite_all_cubeRootLog
 #print axioms Erdos811.MultipartiteMatchingLaw.fc_hasRainbow_multipartite_all_cubeRootLog
+
+-- v3.0 Wave 9: Slack-+2 Eulerian Zero-Density Barriers & Exact Sharpness of m >= k + 3 (SlackTwoZeroDensityBarriers, 13)
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.two_omitted_sum_ne_zero_Z2Vec
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Z2d_slack2_eulerian
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_2regular_slack2
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_cycle_slack2
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_C14_m16
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_C6_m8
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_2K3_m8
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Bowtie_m8
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.bowtie_m8_property_without_positive_density
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.twoK3_m8_property_without_positive_density
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_eulerian_plus_two_pendants
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_cycle_plus_two_pendants
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_C6_plus_two_pendants
