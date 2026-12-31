@@ -1,6 +1,6 @@
 # Erdős Problem #811 — Release `v3.0.0`
 
-**Companion Paper IV:** [`paper/erdos811_asymptotic_laws_and_phase_transitions.pdf`](paper/erdos811_asymptotic_laws_and_phase_transitions.pdf) (21 pages, `0` errors, `0` warnings, `0` overfull hboxes, `112/112` Lean IDs & `18/18` bibliography entries verified)
+**Companion Paper IV:** [`paper/erdos811_asymptotic_laws_and_phase_transitions.pdf`](paper/erdos811_asymptotic_laws_and_phase_transitions.pdf) (25 pages, `0` errors, `0` warnings, `0` overfull hboxes, `180/180` Lean IDs & `18/18` bibliography entries verified)
 **Audit Ledger:** [`paper/VERIFY_BY_AI.md`](paper/VERIFY_BY_AI.md)
 
 ## Headline Metrics (`v2.5.0` → `v3.0.0`)
@@ -30,12 +30,12 @@ Zero `sorry`, zero `native_decide`, zero custom `axiom`, and zero warnings under
 ### Part II — Cycles, Constant-Slack Subdivisions, and Packing Laws
 - **Cycle Spectral Barriers & $m \ge 2k - 7$ Closure:** `CycleSpectralBarriers.lean` proves $C_8(8)$ is the unique zero-slack cycle ($k \ge 5$) escaping the commuting-diagonal barrier. Tier B (`verify_ck_2k_minus_7_complete_exact.py`) audits 8 exact PSD certificates including $C_{15}(23)$ plus the $k \ge 16$ Möbius tail, closing $m \ge 2k - 7$ for all $k \ge 8$.
 - **Shadow–Janson Cycle Laws (Tier A, `JansonInequality`, `CycleJansonLaw`, `CycleJansonExtensions`):** Non-spectral $m_0(C_k) \le k + 12(\ln m)^3/(\ln\ln m)^2$, finite $C_{600}$ ($m=823$), unicyclic zero-slack, and all 2-regular disjoint cycles.
-- **Constant-Slack Cycles & Exact Phase Transition (Tier A, `ConstantSlackCycles.lean`):** Hypergeometric trace moments prove $m_0(C_k) \le k + 3$ for all $k \ge 4{,}094$ ($t \ge 8k^2 m$), establishing the exact single-integer phase transition $m_0^+(C_{2^d-2}) = 2^d + 1$ for all $d \ge 12$.
+- **Constant-Slack Cycles & Exact Positive-Density Jump (Tier A, `ConstantSlackCycles.lean`):** Hypergeometric trace moments prove $m_0(C_k) \le k + 3$ for all $k \ge 4{,}094$ ($t \ge 8k^2 m$), establishing the exact single-integer positive-density jump between $m = 2^d$ (zero density) and $m \in [2^d+1, 3(2^d-2)]$ (positive density, with `HasRainbow` for all $m \ge 2^d+1$) for all $d \ge 12$.
 - **Constant-Slack Subdivisions (Tier A, `ConstantSlackSubdivisions.lean`):** $m_0(H) \le qL + 2q$ for loopless connected base graphs with $L \ge 120q^2 + 12{,}000$; concretely $\Theta_{L,L,L}$ at $3L + 6$ ($L \ge 13{,}080$) and $K_4$-subdivision at $6L + 12$ ($L \ge 16{,}320$). *(Exploratory $m = E + 5$ does not clear `< 1/8`.)*
 - **Universal & 2-for-1 Augmenting Packings (Tier A):** Bipartite slope $1$ (`UniversalPackingLaw.lean`), universal $rC_k$ ($m \ge (k+1)r + k^3$), $rK_4^-$ ($8r+100$), $rB_3$ ($13r+200$), and universal $rK_k$ slope $(k-2)\binom{k}{2}+1$ (`rK_4`: $13r+641$, `rK_5`: $31r+9{,}559$, `rK_6`: $61r+97{,}590$).
 
 ### Part III — Zero-Density Separations, `Domino` ($m=7$), and Sharp Rigidity
-- **Slack `+1/+2`, Odd-Abelian Barriers & Constructive $m_0 < m_0^+$ Separation (Tier A):** `SlackOneZeroDensityBarriers`, `SlackTwoZeroDensityBarriers`, `GeneralOddAbelianBarriers`, and `RepairEdgeSeparation` prove sharpness of $m \ge k + 3$, block all non-squarefree odd Books $B_{(m-1)/2}$ and $\mathbb{F}_7^d$ Books, and construct 1-repair-edge witnesses separating $m_0$ from $m_0^+$ for all $C_{2^d-2}$ ($d \ge 3$) and $\mathrm{Domino}$ ($m=8$).
+- **Slack `+1/+2`, Odd-Abelian Barriers & Constructive $m_0 < m_0^+$ Separation (Tier A):** `SlackOneZeroDensityBarriers` (incl. fan $K_5 - P_4 \cong K_1 \vee P_4$ at $m=8$, distinct from $K_5 - (P_3 \sqcup K_2)$), `SlackTwoZeroDensityBarriers`, `GeneralOddAbelianBarriers`, and `RepairEdgeSeparation` prove sharpness of $m \ge k + 3$, block all non-squarefree odd Books $B_{(m-1)/2}$ and $\mathbb{F}_7^d$ Books, and construct 1-repair-edge witnesses separating $m_0$ from $m_0^+$ for all $C_{2^d-2}$ ($d \ge 3$) and $\mathrm{Domino}$ ($m=8$).
 - **Unconditional `Domino` at $m = 7$ (Tier A\*/B, `Flag6V3PsdCore.lean` + `verify_domino_m7_exact.py`):** Exact $\mathrm{Flag}_6 + \mathrm{Flag}_5\text{-}v_3\text{-PSD}$ certificate over 64 raw $G$-averaged `bi+rain` SOS terms checking all 6,457,636 $\mathrm{Aut}(K_5)$-deduped extensions with 0 violators, sharp $t_0 = 4{,}664$ ($n_0 = 32{,}649$), advancing $e(G)=7$ to **170/177** and establishing the second strict non-monotonicity of positive rainbow density in $m$.
 - **Sharp Rigidity on Open Finite Frontiers (Tier A):**
   - `K_{2,4}` ($m=9$, `K24m9Rigidity` + `SharpRigidityReinforcement`): $t=1$ resolution, $K_{10}$ 9-bad extremality, and zero-exception all-$t \ge 1$ Type-T $(3,3,3)$ forcing.
