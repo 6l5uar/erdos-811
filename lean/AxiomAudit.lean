@@ -862,3 +862,13 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.ConstantSlackSubdivisions.fc_hasRainbow_theta_add_6
 #print axioms Erdos811.ConstantSlackSubdivisions.hasBalancedRainbowPropertyAt_K4Subdiv_add_12
 #print axioms Erdos811.ConstantSlackSubdivisions.fc_hasRainbow_K4Subdiv_add_12
+
+-- v3.0 Wave 15: Sharp Rigidity Reinforcement (SharpRigidityReinforcement, 8)
+#print axioms Erdos811.SharpRigidityReinforcement.hasRainbow_K24_m9_of_no_333_all_t
+#print axioms Erdos811.SharpRigidityReinforcement.exists_triplePartition_of_no_K24_m9
+#print axioms Erdos811.SharpRigidityReinforcement.fc_hasRainbow_K24_m9_of_no_333_all_t
+#print axioms Erdos811.SharpRigidityReinforcement.exists_pair_monoCount_le_pred
+#print axioms Erdos811.SharpRigidityReinforcement.book_3r_minus_1_low_mono_K1_triples
+#print axioms Erdos811.SharpRigidityReinforcement.book_3r_minus_1_exists_K1_triples_pair
+#print axioms Erdos811.SharpRigidityReinforcement.wcut_sum_triCount_single_inColor_le
+#print axioms Erdos811.SharpRigidityReinforcement.wcut_uncond_defect_explosion_no_kill_two_inColors

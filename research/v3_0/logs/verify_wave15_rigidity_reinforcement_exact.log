@@ -1,0 +1,5 @@
+[PASS] K_{2,4} (m=9) Type-T forcing: t=1 (Lean), t=3 (15>9), t=7 (K_8), Polygon(F_3^2,t)+apex 4K_2 (t=1,2,3)
+[PASS] Book B_r (m=3r-1) K_1 + (r-1) K_3 rigidity: r=2..50, t=1..10 + K_9 (t=4) local witness
+[PASS] Bowtie W_cut(3,3) unconditional defect gap: 2 * tri(a) <= 9 t^2 vs total 9 t^2 (gap 9/2 t^2) + W_6 6/6
+AST ZERO-FLOAT AUDIT: 0 hits
+WAVE 15 RIGIDITY REINFORCEMENT: ALL CHECKS PASS
