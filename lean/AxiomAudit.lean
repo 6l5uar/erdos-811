@@ -810,3 +810,30 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.BookSharpRigidity.isTwoPercolating_graphBook
 #print axioms Erdos811.BookSharpRigidity.hasRainbow_K2r_of_Book
 #print axioms Erdos811.BookSharpRigidity.not_hasBalancedRainbowPropertyAt_Book_3r_minus_2_AGd3
+
+-- v3.0 Wave 13: Repair-Edge Separation on Latin(Z_2^d, k) (RepairEdgeSeparation, 4)
+#print axioms Erdos811.RepairEdgeSeparation.latinZ2d_hasRainbow_cycle_sub_two
+#print axioms Erdos811.RepairEdgeSeparation.latinZ2d_cycle_zero_density_yet_exists
+#print axioms Erdos811.RepairEdgeSeparation.latinZ2d_hasRainbow_domino
+#print axioms Erdos811.RepairEdgeSeparation.latinZ2d_domino_m8_zero_density_yet_exists
+
+-- v3.0 Wave 13: 2-for-1 Augmenting Packing Law — r K_4 & r C_k (AugmentingPackingLaw, 10)
+#print axioms Erdos811.AugmentingPackingLaw.not_two_disjoint_completions_in_same_block
+#print axioms Erdos811.AugmentingPackingLaw.sum_completions_le_of_no_two_heavy
+#print axioms Erdos811.AugmentingPackingLaw.card_hom_diamond_regular_ge
+#print axioms Erdos811.AugmentingPackingLaw.hasRainbow_r_K4_of_margin
+#print axioms Erdos811.AugmentingPackingLaw.hasBalancedRainbowPropertyAt_r_K4_16r
+#print axioms Erdos811.AugmentingPackingLaw.fc_hasRainbow_r_K4_16r
+#print axioms Erdos811.AugmentingPackingLaw.hasBalancedRainbowPropertyAt_r_K4_asymptotic_15
+#print axioms Erdos811.AugmentingPackingLaw.hasRainbow_r_Ck_linear
+#print axioms Erdos811.AugmentingPackingLaw.hasBalancedRainbowPropertyAt_r_Ck_linear
+#print axioms Erdos811.AugmentingPackingLaw.fc_hasRainbow_r_Ck_linear
+
+-- v3.0 Wave 13: Extended 2-for-1 Augmenting Packing Laws — r K_5, r K_4^-, r B_3 (AugmentingPackingExt, 7)
+#print axioms Erdos811.AugmentingPackingExt.card_hom_K5MinusEdge_regular_ge
+#print axioms Erdos811.AugmentingPackingExt.hasBalancedRainbowPropertyAt_r_K5_39r
+#print axioms Erdos811.AugmentingPackingExt.fc_hasRainbow_r_K5_39r
+#print axioms Erdos811.AugmentingPackingExt.hasBalancedRainbowPropertyAt_r_K4Minus_8r
+#print axioms Erdos811.AugmentingPackingExt.fc_hasRainbow_r_K4Minus_8r
+#print axioms Erdos811.AugmentingPackingExt.hasBalancedRainbowPropertyAt_r_B3_13r
+#print axioms Erdos811.AugmentingPackingExt.fc_hasRainbow_r_B3_13r

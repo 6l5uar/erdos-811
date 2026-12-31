@@ -1,0 +1,19 @@
+AST ZERO-FLOAT AUDIT: 0 hits
+[1/5] Exact pure-N audit: r C_k (m >= (k+1)*r + k^3, ALL k >= 3, r >= 1)...
+  PASS r C_k (m >= (k+1)r + k^3, t_0 = k^3 * m) for ALL k in {3,4,5,6,7,9,11,21,101} (and symbolically ALL k>=3)!
+[2/5] Exact pure-N/Fraction audit: r K_4 (m >= 16r + 800, slope 8/3 < 3; asymp 5/2)...
+  PASS r K_4: m >= 16r + 800 (ALL r >= 1; beats 18r+50 for r>=376), asymp (5d-3)(5d-2)>0 => slope 5/2 = 2.5 < 3!
+[3/5] Exact pure-N/Fraction audit: r K_5 (m >= 39r + C_5, slope 3.9 < 4)...
+  PASS r K_5: m >= 39r + 1000 (ALL r >= 1; asymp LHS=0.03074 > RHS=0.02564, slope 3.9 < 4)!
+[4/5] Exact pure-N/Fraction audit: r K_4^- (m >= 8r + C) & r B_3 (m >= 13r + C)...
+  PASS r K_4^-: m >= 8r + 100 (ALL r >= 1; slope 1.60 < 2; asymp 0.14063 > 0.12500)!
+  PASS r B_3:   m >= 13r + 200 (ALL r >= 1; slope 1.857 < 2; asymp 0.09832 > 0.07692)!
+[5/5] Exact constructive 1-repair-edge witness audit in Latin(Z_2^d, k)...
+  PASS Latin(Z_2^3, k=1): C_6 rainbow, injective, repair_edges=1 (0 bulk copies)!
+  PASS Latin(Z_2^3, k=2): C_6 rainbow, injective, repair_edges=1 (0 bulk copies)!
+  PASS Latin(Z_2^4, k=1): C_14 rainbow, injective, repair_edges=1 (0 bulk copies)!
+  PASS Latin(Z_2^5, k=1): C_30 rainbow, injective, repair_edges=1 (0 bulk copies)!
+  PASS Latin(Z_2^6, k=1): C_62 rainbow, injective, repair_edges=1 (0 bulk copies)!
+  PASS Latin(Z_2^3, k=1): Domino rainbow, injective, repair_edges=1 (0 bulk copies)!
+  PASS Latin(Z_2^3, k=2): Domino rainbow, injective, repair_edges=1 (0 bulk copies)!
+ALL WAVE 13 CHECKS PASSED in 5.1 ms (0 floats, pure stdlib)!

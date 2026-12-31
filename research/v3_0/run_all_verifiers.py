@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–12).
+Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–13).
 
 Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies):
   1. verifiers/verify_consumption_subtracted_abel_exact.py
@@ -50,9 +50,12 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
       bipartite slope-1 convergence & chi-chromatic packing bounds)
   19. verifiers/verify_book_sharp_rigidity_exact.py
      (Wave 12: Tutte-Berge partitions at m = 3r - 1, t=1/t=2 rigidity, AG(d,3) m = 3r - 2 audits)
+  20. verifiers/verify_augmenting_packing_and_repair_exact.py
+     (Wave 13: 2-for-1 augmenting packing laws for rC_k, rK_4, rK_5, rK_4^-, rB_3 and
+      exact Latin(Z_2^d, k) repair-edge separation audits)
 
 Heavy pure-stdlib zero-float verifier (enabled with --include-heavy; run as parallel CI jobs):
-  20. verifiers/verify_ck_2k_minus_7_complete_exact.py
+  21. verifiers/verify_ck_2k_minus_7_complete_exact.py
      (Waves 4–5: All 8 exact integer rank-1 PSD cycle certs in certs/ck_v3_all_exact_certs.json
       incl. C_15(23) plus exact k>=16 universal Mobius tail closure for m >= 2k - 7 ALL k >= 8)
 
@@ -164,6 +167,11 @@ STDLIB_CHECKS = [
         "Wave 12: Book sharp rigidity at m = 3r - 1 & AG(d, 3) disproofs at m = 3r - 2",
         os.path.join(V30_DIR, "verifiers", "verify_book_sharp_rigidity_exact.py"),
         "verify_book_sharp_rigidity_exact.log",
+    ),
+    (
+        "Wave 13: 2-for-1 augmenting packing laws & Latin(Z_2^d) repair-edge separation",
+        os.path.join(V30_DIR, "verifiers", "verify_augmenting_packing_and_repair_exact.py"),
+        "verify_augmenting_packing_and_repair_exact.log",
     ),
 ]
 
