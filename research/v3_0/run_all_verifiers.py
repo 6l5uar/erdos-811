@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–13).
+Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–14).
 
 Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies):
   1. verifiers/verify_consumption_subtracted_abel_exact.py
@@ -172,6 +172,11 @@ STDLIB_CHECKS = [
         "Wave 13: 2-for-1 augmenting packing laws & Latin(Z_2^d) repair-edge separation",
         os.path.join(V30_DIR, "verifiers", "verify_augmenting_packing_and_repair_exact.py"),
         "verify_augmenting_packing_and_repair_exact.log",
+    ),
+    (
+        "Wave 14: Universal unification (constant-slack subdivisions, critical-vertex packing, Track 2 diagnosis)",
+        os.path.join(V30_DIR, "verifiers", "verify_wave14_universal_unification_exact.py"),
+        "verify_wave14_universal_unification_exact.log",
     ),
 ]
 

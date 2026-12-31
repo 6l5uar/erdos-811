@@ -76,6 +76,8 @@ import Erdos811.BookSharpRigidity
 import Erdos811.RepairEdgeSeparation
 import Erdos811.AugmentingPackingLaw
 import Erdos811.AugmentingPackingExt
+import Erdos811.UniversalAugmentingPacking
+import Erdos811.ConstantSlackSubdivisions
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -175,6 +177,8 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.RepairEdgeSeparation` (Wave 13, 4 audited theorems): Exact `m₀` vs `m₀⁺` witness separation on `Latin(ℤ₂ᵈ, k)` — explicit 1-repair-edge rainbow `C_{2^d - 2}` (`∀ d ≥ 3, k ≥ 1`, zero positive density yet always exists) and `Domino` at `m = 8` (`∀ k ≥ 1`)
    - `Erdos811.AugmentingPackingLaw` (Wave 13, 10 audited theorems incl. 2 `fc_*` bridges): Elementary 1-color-in-`W` 2-for-1 block-swap principle breaking Turán slopes — `r K₄` (`16r + 800`, asymptotic `15r + O(√r)`, slope `5/2 < 3`, beating Wave 12 `18r + 50`) and universal `r C_k` (`(k + 1) r + k³` for ALL `k ≥ 3`, odd AND even, slope `1 + 1/k < 2`)
    - `Erdos811.AugmentingPackingExt` (Wave 13, 7 audited theorems incl. 3 `fc_*` bridges): Extended 2-for-1 augmenting packing laws — `r K₅` (`39r + 1000`, slope `3.9 < 4`, beating Wave 12 `40r + 441`), `r K₄⁻` (`8r + 100`, slope `1.60 < 2`), and `r B₃` (`13r + 200`, slope `1.857 < 2`)
+   - `Erdos811.UniversalAugmentingPacking` (Wave 14, 12 audited theorems incl. 5 `fc_*` bridges): Universal critical-vertex 2-for-1 augmenting packing law (`card_hom_deleteEdge_ge`, `hasRainbow_r_critical_vertex_of_hom_lb`, `hasBalancedRainbowPropertyAt_r_Kk_augmenting`, `hasBalancedRainbowPropertyAt_r_critical_chromatic`) — breaking Turán slope `(k - 1) C(k, 2)` down to `(k - 2) C(k, 2) + 1` for ALL `k ≥ 3` (`r K₄`: `13r + 641`, `r K₅`: `31r + 9559`, `r K₆`: `61r + 97590`) and ALL critical-chromatic graphs (`χ₁ - 1 ≤ b`)
+   - `Erdos811.ConstantSlackSubdivisions` (Wave 14, 9 audited theorems incl. 3 `fc_*` bridges): Universal constant-slack uniform subdivisions (`q_mul_ubF2_lt_eighth`, `hasPositiveRainbowDensityAt_subdiv`, `hasRainbow_subdiv_constant_slack`) — `m₀(F(L)) ≤ qL + 2q` for ALL connected loopless multigraphs `F` (`2 ≤ v₀ ≤ q`, `L ≥ 120 q² + 12000`), yielding balanced `Θ_{L,L,L}` (`m₀ ≤ 3L + 6`, `L ≥ 13,080`) and `K₄`-subdivision (`m₀ ≤ 6L + 12`, `L ≥ 16,320`)
 -/
 
 namespace Erdos811

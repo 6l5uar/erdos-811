@@ -837,3 +837,28 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.AugmentingPackingExt.fc_hasRainbow_r_K4Minus_8r
 #print axioms Erdos811.AugmentingPackingExt.hasBalancedRainbowPropertyAt_r_B3_13r
 #print axioms Erdos811.AugmentingPackingExt.fc_hasRainbow_r_B3_13r
+
+-- v3.0 Wave 14: Universal Critical-Vertex 2-for-1 Augmenting Packing Law (UniversalAugmentingPacking, 12)
+#print axioms Erdos811.UniversalAugmentingPacking.card_hom_deleteEdge_ge
+#print axioms Erdos811.UniversalAugmentingPacking.hasRainbow_r_critical_vertex_of_hom_lb
+#print axioms Erdos811.UniversalAugmentingPacking.hasBalancedRainbowPropertyAt_r_Kk_augmenting
+#print axioms Erdos811.UniversalAugmentingPacking.fc_hasRainbow_r_Kk_augmenting
+#print axioms Erdos811.UniversalAugmentingPacking.hasBalancedRainbowPropertyAt_r_K4_13r
+#print axioms Erdos811.UniversalAugmentingPacking.fc_hasRainbow_r_K4_13r
+#print axioms Erdos811.UniversalAugmentingPacking.hasBalancedRainbowPropertyAt_r_K5_31r
+#print axioms Erdos811.UniversalAugmentingPacking.fc_hasRainbow_r_K5_31r
+#print axioms Erdos811.UniversalAugmentingPacking.hasBalancedRainbowPropertyAt_r_K6_61r
+#print axioms Erdos811.UniversalAugmentingPacking.fc_hasRainbow_r_K6_61r
+#print axioms Erdos811.UniversalAugmentingPacking.hasBalancedRainbowPropertyAt_r_critical_chromatic
+#print axioms Erdos811.UniversalAugmentingPacking.fc_hasRainbow_r_critical_chromatic
+
+-- v3.0 Wave 14: Universal Constant-Slack Subdivisions (ConstantSlackSubdivisions, 9)
+#print axioms Erdos811.ConstantSlackSubdivisions.q_mul_ubF2_lt_eighth
+#print axioms Erdos811.ConstantSlackSubdivisions.hasPositiveRainbowDensityAt_subdiv
+#print axioms Erdos811.ConstantSlackSubdivisions.hasRainbow_subdiv_constant_slack
+#print axioms Erdos811.ConstantSlackSubdivisions.hasBalancedRainbowPropertyAt_subdiv_constant_slack
+#print axioms Erdos811.ConstantSlackSubdivisions.fc_hasRainbow_subdiv_constant_slack
+#print axioms Erdos811.ConstantSlackSubdivisions.hasBalancedRainbowPropertyAt_theta_add_6
+#print axioms Erdos811.ConstantSlackSubdivisions.fc_hasRainbow_theta_add_6
+#print axioms Erdos811.ConstantSlackSubdivisions.hasBalancedRainbowPropertyAt_K4Subdiv_add_12
+#print axioms Erdos811.ConstantSlackSubdivisions.fc_hasRainbow_K4Subdiv_add_12
