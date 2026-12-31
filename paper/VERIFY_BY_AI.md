@@ -191,7 +191,7 @@ python research/v2_5/run_all_verifiers.py --include-diagnostics # + Stage 2 prob
 
 ## 8. Tier A — Paper IV (`v3.0.0`) Pure-Kernel Lean 4.33.1 Modules
 
-Companion Paper IV: [`erdos811_asymptotic_laws_and_phase_transitions.pdf`](erdos811_asymptotic_laws_and_phase_transitions.pdf) ([`.tex`](erdos811_asymptotic_laws_and_phase_transitions.tex), 25 pages, `0` errors, `0` warnings, `0` overfull hboxes, `198/198` Lean IDs and `18/18` bibliography entries verified).
+Companion Paper IV: [`erdos811_asymptotic_laws_and_phase_transitions.pdf`](erdos811_asymptotic_laws_and_phase_transitions.pdf) ([`.tex`](erdos811_asymptotic_laws_and_phase_transitions.tex), 26 pages, `0` errors, `0` warnings, `0` overfull hboxes, `202/202` Lean IDs and `18/18` bibliography entries verified).
 
 Counts below match exact LF-delimited (`wc -l`) file line counts and `lean/AxiomAudit.lean` at the `v3.0.0` release head (`Erdos811.lean` and `AxiomAudit.lean` grew by `382` lines from Paper III's `161,637` to `162,019` to register the `v3.0.0` modules, so `162,019 + 60,311 = 222,330` lines across `688` `.lean` files).
 
@@ -204,12 +204,12 @@ Counts below match exact LF-delimited (`wc -l`) file line counts and `lean/Axiom
 | `VerstraeteWilson4Uniform.lean` | 1 | 2,087 | 7 | 0 | First Lean 4 VW 4-uniform (`(1/18) N (ln d / d)^(1/3)`) |
 | `CliqueMatchingLaw.lean` | 1 | 1,693 | 5 | 1 | Zero-exc. `m_0(K_k) = Theta(k^3 / ln(k+2))` (`1/50`, `200,000`) |
 | `CycleSpectralBarriers.lean` | 1 | 967 | 6 | 0 | `C_8(8)` unique diagonal escape; `m=k+1, k+2` barriers |
-| `CyclomaticDegeneracy.lean` | 1 | 392 | 14 | 4 | `B + k = e + r_0`; bi/tricyclic; `2e + O(sqrt(ce))` |
+| `CyclomaticDegeneracy.lean` | 1 | 392 | 14 | 4 | `B + k = e + r_0`; bi/tricyclic; `2`-deg `2e + O(sqrt(ce))`, `d`-deg `de + 2B + O(sqrt(dBe))` |
 | `SlackOneZeroDensityBarriers.lean` | 1 | 534 | 9 | 0 | Slack `+1` `Z_2^d`, `F_p^d` barriers (`Domino`, fan `K_5-P_4 = K_1 v P_4`, `C_5 u_e K_3`) |
 | `GeneralOddAbelianBarriers.lean` | 1 | 954 | 15 | 1 | Odd abelian `PolygonBlowup(G,s)`, non-sqfree `B_b`, `F_7^d` |
 | `JansonInequality.lean` | 1 | 911 | 4 | 0 | Finite product-Bernoulli Harris/FKG & weighted Janson |
 | `CycleJansonLaw.lean` | 1 | 2,810 | 9 | 2 | Non-spectral cube-root & `O((ln k)^3)` cycle laws |
-| `K24m9Rigidity.lean` (+ 3 DFS) | 4 | 5,207 | 9 | 2 | `K_{2,4}` (`m=9`): `t=1`, `K_10` 9-bad extremality, `(3,3,3)` |
+| `K24m9Rigidity.lean` (+ 3 DFS) | 4 | 5,207 | 9 | 2 | `K_{2,4}` (`m=9`): `t=1`, `K_10` 9-bad witness (Tier A; `<=8`-bad extremality Tier B), `(3,3,3)` |
 | `CycleJansonExtensions.lean` | 1 | 3,059 | 13 | 2 | `12(ln m)^3/(ln ln m)^2`, `C_600`, unicyclic, all 2-regular |
 | `MultipartiteMatchingLaw.lean` | 1 | 3,189 | 4 | 1 | `K_A v I_B`, full log, zero-gap `(3.2e6 de)^3 <= m^3 ln(d+2)` |
 | `SlackTwoZeroDensityBarriers.lean` | 1 | 770 | 15 | 0 | Slack `+2` Eulerian barriers; universal `m_0 = 8 < 9 <= m_0^+` (`Bowtie`, `2K_3`) |
