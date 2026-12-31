@@ -747,3 +747,14 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.Flag6V3PsdCore.domino_m7_of_cert_bound
 #print axioms Erdos811.Flag6V3PsdCore.fc_hasRainbow_domino_m7_of_cert
 #print axioms Erdos811.Flag6V3PsdCore.domino_strict_nonmonotone_of_m7
+
+-- v3.0 Wave 11: Zero-Exception General Bipartite Log-Saving Degeneracy Law O(de / ln(d+2)) (9)
+#print axioms Erdos811.FiniteConcentration.hoeffding_lemma
+#print axioms Erdos811.FiniteConcentration.mcdiarmid_lower_tail
+#print axioms Erdos811.HaxellTransversal.haxell_independent_transversal
+#print axioms Erdos811.LocallySparseNibble.locally_sparse_it_nibble
+#print axioms Erdos811.BipartiteSeqEmbed.hasRainbow_of_backDeg_6de
+#print axioms Erdos811.BipartiteSeqEmbed.expVal_sum_c4Count_le
+#print axioms Erdos811.BipartiteLogDegeneracy.hasRainbow_bipartite_log_degeneracy
+#print axioms Erdos811.BipartiteLogDegeneracy.hasBalancedRainbowPropertyAt_bipartite_log_degeneracy
+#print axioms Erdos811.BipartiteLogDegeneracy.fc_hasRainbow_bipartite_log_degeneracy

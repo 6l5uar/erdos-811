@@ -63,6 +63,13 @@ import Erdos811.CycleJansonExtensions
 import Erdos811.MultipartiteMatchingLaw
 import Erdos811.SlackTwoZeroDensityBarriers
 import Erdos811.Flag6V3PsdCore
+import Erdos811.FiniteConcentration
+import Erdos811.HaxellTransversal
+import Erdos811.NibbleProb
+import Erdos811.NibbleMoments
+import Erdos811.BipartiteSeqEmbed
+import Erdos811.LocallySparseNibble
+import Erdos811.BipartiteLogDegeneracy
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -133,7 +140,7 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.PolygonAbelianBarriers` (Wave 17, 17 audited theorems): Zero-repair-edge odd-abelian `polygonBlowupColoring` on `K_{p^d * s + 1}` (`∀` odd prime `p`, `d ≥ 1`, `s ≥ 1`), infinite planar/treewidth-2 counterexample family `K_{2, (3^d - 1)/2} + e` (`∀ d ≥ 2, ∀ s ≥ 1`, incl. `K_{2,4} + e` at `m = 9` + `fc_*`), second `m = 9` counterexample `G_{9,b}` (`∀ s ≥ 1` + `fc_*`), and odd-prime-power zero-density barriers (`card_rainbowEmbeddings_K2b_Fpd_le`, `not_hasPositiveRainbowDensity_of_two_mod_p`, `not_hasPositiveRainbowDensity_of_four_mod_p`, `not_hasPositiveRainbowDensity_B4`)
    - `Erdos811.K2rSharp3rMinus2` (Wave 18, 9 audited theorems incl. `Erdos811.no_lex_base_K24_m8`): Sharp universal `K_{2, r}` at `m = 3r - 2` (`∀ r ≥ 2, ∀ t ≥ 3`), concrete `m₀(K_{2, 4}) ≤ 10`, infinite `t = 2` sharpness via `AG(d, 3) = 𝔽_3^d / {±1}` (`r = (3^(d - 1) + 1) / 2, m = 3r - 2`), 2-core extension, `FormalConjectures` bridges, and `K_{2, 4} / e ≅ B_3` corollary (`hasRainbow_K24_contract_of_B3`, `no_lex_base_K24_m8`)
 
-6. **`v3.0-dev` Breakthroughs (Waves 1–8, 15 logical / 18 pure-kernel modules, 130 additional audited theorems)**:
+6. **`v3.0-dev` Breakthroughs (Waves 1–11, 22 logical / 27 pure-kernel modules, 164 additional audited theorems)**:
    - `Erdos811.ConsumptionSubtractedAbel` (17 audited: 11 theorems + 6 `fc_*` bridges): Unused-color cherry restriction + 3-line rational convexity identity eliminating double-charging of consumed cherries for **ALL `t ≥ 1`, `k ≤ e`** — general `d ≥ 2`: `1.78 d e`, `d ≤ 2`: `3 e` (and `2.80 e` for `t ≥ 10`), `d ≤ 3`: `4.50 e`, `d ≤ 4`: `6.25 e`, planar `d ≤ 5`: `8 e`
    - `Erdos811.CliqueThreeQuarters` (4 audited: 2 theorems + 2 `fc_*` bridges): Halves `LinearDegeneracy.hasRainbow_clique_3_2_k3` and eliminates `t₀` completely — `hasRainbow_clique_3_4_k3` (`m ≥ ⌈(3/4) k³⌉` for ALL `k ≥ 2`, ALL `t ≥ 1`) and `hasRainbow_clique_71_100_k3` (`m ≥ ⌈(71/100) k³⌉` for ALL `k ≥ 100`, ALL `t ≥ 1`)
    - `Erdos811.ShearerIndep` (5 audited theorems): Self-contained singularity-free Shearer independence-number bound via `shearerF x = log(x+5)/(2(x+5))` (`shearerF_ode_le_one`, `shearerF_tangent_le`, `shearer_triangle_free_indepSet_lb`, `shearer_linearized_indepSet_lb`, `shearer_subsample_indepSet_lb`)
@@ -151,6 +158,11 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.MultipartiteMatchingLaw` (4 audited theorems incl. 1 `fc_*` bridge): Join `K_A ∨ I_B` (`16 A³ ≤ m ∧ 60 A² B ≤ m ln(A + 2)`, all `t ≥ 1`), full `O(de / ln(d+2))` complete multipartite law when `B ≤ A ∨ A ln(A+2) ≤ 3B`, zero-gap unconditional cube-root-log law `(3,200,000 d e)³ ≤ m³ ln(d+2)` for ALL `r ≥ 2`, ALL part sizes, ALL `t ≥ 1`, and `FormalConjectures` bridge
    - `Erdos811.SlackTwoZeroDensityBarriers` (13 audited theorems): Slack-`+2` Eulerian zero-density barriers over `ℤ₂^d`, sharpness of `m ≥ k + 3` for all positive-density cycle proofs (`C_{2^d - 2}` at `m = 2^d`), strict non-monotonicity of `C_6` (`m = 8` zero vs `m = 7` pos), and exact 2-pendant sharpness outside Eulerian 2-cores
    - `Erdos811.Flag6V3PsdCore` (12 audited theorems incl. 1 `fc_*` bridge): Exact finite-`n` Flag6 balance identity (`flag6_balance_sum_eq`, `flag6_balance_avg_le`), exact finite-`n` Flag5 `v3`-PSD diagonal inequality (`v3_flag5_offDiag_add_diag_nonneg`, `v3_sos_combo_avg_ge`), master combined positive-density & existence theorems (`flag6_v3_psd_rainbow_subset_density`, `flag6_v3_psd_hasRainbow`, `flag6_v3_psd_hasPositiveRainbowDensityAt`), Domino `m = 7` exact certified threshold (`t₀ = 4,664, n₀ = 32,649`, sharp fail at `t = 4,663`), `FormalConjectures` bridge, and strict non-monotonicity `domino_strict_nonmonotone_of_m7` (`m = 7` pos vs `SlackOneZeroDensityBarriers` `m = 8` zero)
+   - `Erdos811.FiniteConcentration` (2 audited theorems): Self-contained finite-product Hoeffding lemma (`hoeffding_lemma`) and McDiarmid lower-tail inequality (`mcdiarmid_lower_tail`, zero `MeasureTheory`)
+   - `Erdos811.HaxellTransversal` (1 audited theorem): Pure-kernel Haxell independent transversal theorem (`haxell_independent_transversal`, list size `≥ max 1 (2 * Δ)`)
+   - `Erdos811.LocallySparseNibble` (`NibbleProb`, `NibbleMoments`, `LocallySparseNibble`; 1 audited theorem): Pure-kernel locally sparse Rödl/iterated nibble (`locally_sparse_it_nibble`, `C_4`-count concentration, zero `MeasureTheory`, zero `Real.rpow`)
+   - `Erdos811.BipartiteSeqEmbed` (2 audited theorems): Greedy backward-degree `6 d e` theorem (`hasRainbow_of_backDeg_6de`, all `t ≥ 1`) and sequential embedding expected `C_4`-count upper bound (`expVal_sum_c4Count_le`)
+   - `Erdos811.BipartiteLogDegeneracy` (3 audited theorems incl. 1 `fc_*` bridge): **Zero-exception, citation-free General Bipartite Log-Saving Degeneracy Law** (`hasRainbow_bipartite_log_degeneracy`, `hasBalancedRainbowPropertyAt_bipartite_log_degeneracy`, `fc_hasRainbow_bipartite_log_degeneracy`) — `1500 * d * e ≤ m * ln(d + 2) → HasRainbow c H` for ALL finite bipartite graphs `H = (A ∪ B, E)` without isolated vertices, `Δ(B) ≤ d` (`d ≥ 2`), `e ≥ 1`, and ALL `t ≥ 1` (zero `t₀`, zero `k ≤ e`, zero `Real.rpow`, zero LLL, zero RGS tables)
 -/
 
 namespace Erdos811

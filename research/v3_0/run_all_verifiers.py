@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–9).
+Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–11).
 
 Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies):
   1. verifiers/verify_consumption_subtracted_abel_exact.py
@@ -38,9 +38,12 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
   15. verifiers/verify_domino_m7_exact.py
      (Wave 10: UNCONDITIONAL Flag6 + Flag5-v3-PSD exact int/Fraction proof of Domino m=7,
       64 raw G-avg SOS terms [bi+rain], ALL 6,457,636 exts 0 violators, t_0=4,664, 4/4 graph audits)
+  16. verifiers/verify_bipartite_log_degeneracy_exact.py
+     (Wave 11: Exact Fraction/int verification of all numerical & logarithmic inequalities for
+      the zero-exception General Bipartite Log-Saving Degeneracy Law m_0(H) <= 1500 de / ln(d+2))
 
 Heavy pure-stdlib zero-float verifier (enabled with --include-heavy; run as parallel CI jobs):
-  16. verifiers/verify_ck_2k_minus_7_complete_exact.py
+  17. verifiers/verify_ck_2k_minus_7_complete_exact.py
      (Waves 4–5: All 8 exact integer rank-1 PSD cycle certs in certs/ck_v3_all_exact_certs.json
       incl. C_15(23) plus exact k>=16 universal Mobius tail closure for m >= 2k - 7 ALL k >= 8)
 
@@ -132,6 +135,11 @@ STDLIB_CHECKS = [
         "Wave 10: Domino (m=7, e=7) unconditional Flag6 + Flag5-v3-PSD (6,457,636 exts, t_0=4,664)",
         os.path.join(V30_DIR, "verifiers", "verify_domino_m7_exact.py"),
         "verify_domino_m7_exact.log",
+    ),
+    (
+        "Wave 11: General bipartite log-saving degeneracy law (1500 de / ln(d+2), all t>=1)",
+        os.path.join(V30_DIR, "verifiers", "verify_bipartite_log_degeneracy_exact.py"),
+        "verify_bipartite_log_degeneracy_exact.log",
     ),
 ]
 
