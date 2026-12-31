@@ -1,0 +1,668 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=ForestGreen,urlcolor=NavyBlue]{hyperref}
+\emergencystretch=6em
+\tolerance=2000
+\urlstyle{tt}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\-\do\.\do\/}
+\makeatother
+\DeclareRobustCommand{\idb}[1]{\ifmmode\text{\ttfamily\footnotesize #1}\else{\ttfamily\footnotesize #1}\fi}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Bowtie}{\mathrm{Bowtie}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\Cay}{\mathrm{Cay}}
+\newcommand{\Domino}{\mathrm{Domino}}
+
+\title{\textbf{Asymptotic Matching Laws, Constant-Slack Phase Transitions,\\
+Zero-Density Separations, and Sharp Rigidity\\
+for Erd\H{o}s Problem~\#811}}
+\author{\texttt{6l5uar}\thanks{Code, exact verifiers, certificates, and Lean~4.33.1 formalization: \url{https://github.com/6l5uar/erdos-811} (release \texttt{v3.0.0}; claim-by-claim audit ledger in \texttt{paper/VERIFY\_BY\_AI.md}).}\\[2pt]
+\small Companion Paper~IV to \emph{Sharp Thresholds, Exact Finite-Graph Certificates,}\\
+\small \emph{and Structural Obstructions for Erd\H{o}s Problem~\#811} (Paper~I, \texttt{v1.5}),\\
+\small \emph{A General Structural Theory of Erd\H{o}s Problem~\#811} (Paper~II, \texttt{v2.0.0}),\\
+\small and \emph{Universal Laws, Linear Degeneracy, Zero-Density Barriers,}\\
+\small \emph{and Sharp Thresholds for Erd\H{o}s Problem~\#811} (Paper~III, \texttt{v2.5.0})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s and Tuza~\cite{ErTu93} (Erd\H{o}s Problem~\#811) asked which finite simple graphs $G$ with $m = e(G)$ edges satisfy the \emph{balanced rainbow property}: for all sufficiently large admissible $t \ge t_0(G)$, every balanced $m$-coloring of $K_{mt+1}$ (each color class is $t$-regular) contains a rainbow copy of $G$.
+Building on Companion Papers~I--III~\cite{P1,P2,P3}, this monograph presents the \texttt{v3.0.0} corpus of \emph{exact asymptotic matching laws, zero-exception bipartite logarithmic-saving bounds, constant-slack cycle and subdivision thresholds, augmenting packing theorems, exact $m_0$ versus $m_0^+$ separations, the unconditional resolution of $\Domino$ at $m = 7$, and sharp rigidity laws on the remaining finite frontiers}.
+
+Every result carries an explicit verification tier:
+\textbf{Tier~A} denotes end-to-end pure-kernel Lean~4.33.1 verification audited in \path{lean/AxiomAudit.lean} (\textbf{$36$ new \texttt{.lean} files across $31$ logical modules, $59{,}689$ lines, and $260$ newly audited theorems}, bringing the full \texttt{Erdos811} library to \textbf{$688$ files, $221{,}703$ lines, and $734$ audited theorems} depending solely on \texttt{[propext, Classical.choice, Quot.sound]} with $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, $0$ custom axioms, and $0$ warnings under \texttt{lake build --wfail}, including \textbf{$98$ direct \texttt{FormalConjectures} bridge theorems}, $47$ new in \texttt{v3.0.0}, plus $2$ structural/limit bridges);
+\textbf{Tier~A*} denotes hybrid proofs whose core analytic, algebraic, or conic-density theorems are verified in pure-kernel Lean~4.33.1 while an accompanying Tier~B finite exact certificate or verification script supplies the remaining link (specifically Theorem~\ref{thm:domino_m7}, where \idb{domino\_\allowbreak m7\_\allowbreak of\_\allowbreak cert\_\allowbreak bound} takes the certified extension bound supplied by \path{verify_domino_m7_exact.py});
+\textbf{Tier~B} denotes standalone zero-float pure-stdlib Python (\texttt{int}/\texttt{fractions.Fraction}) exact audits (\textbf{$22/22$ fast verifiers PASS} in \path{research/v3_0/run_all_verifiers.py} plus \textbf{$1/1$ heavy cycle PSD verifier PASS} in \path{verify_ck_2k_minus_7_complete_exact.py}, i.e., $23/23$ total); and
+\textbf{Tier~B*} combines exact finite Tier~B audits with analytic derivations or non-formalized Stage~2 diagnostic notes explicitly flagged as outside Tiers~A and~B.
+
+On the \textbf{degeneracy and matching-law front (Part~I)}, we prove:
+(i)~consumption-subtracted unused-color Abel potentials (for all $t \ge 1, k \le e$, zero exceptions) lowering general $d \ge 2$ from $2.7275de$ to $1.78de$, $d \le 2$ to exact $3e$ (and $2.80e$ for $t \ge 10$), $d \le 3$ to $4.50e$, $d \le 4$ to $6.25e$, and planar $d \le 5$ to exact $8e$ ($41.3\times$ below Paper~II's $330e$), alongside universal cliques $m_0(K_k) \le \lceil \frac{3}{4}k^3 \rceil$ (all $k \ge 2, t \ge 1$) and cyclomatic potential bounds $m_0(H) \le 2e + O(\sqrt{c(H)e})$;
+(ii)~citation-free, Stirling-free, zero-exception \textbf{exact two-parameter matching laws} for all complete bipartite graphs $\frac{1}{46}\frac{a^2 b}{\ln(a+2)} \le m_0(K_{a,b}) \le 22\frac{a^2 b}{\ln(a+2)}$ (all integers $2 \le a \le b$, via a self-contained Shearer bound; Tier~B tightens $C_{\mathrm{up}}$ to $10$) and all cliques $\frac{1}{50}\frac{k^3}{\ln(k+2)} \le m_0(K_k) \le 200{,}000\frac{k^3}{\ln(k+2)}$ (all $k \ge 2, t \ge 1$, via the first pure-kernel Lean~4 formalization of the Verstra\"ete--Wilson $4$-uniform independence theorem), plus zero-gap complete multipartite bounds $(3{,}200{,}000\,de)^3 \le m^3 \ln(d+2)$; and
+(iii)~a \textbf{zero-exception general bipartite log-saving degeneracy law} $m_0(H) \le 1500\,\frac{de}{\ln(d+2)}$ for all isolated-free bipartite graphs with $\Delta(B) \le d$ ($d \ge 2$) and all $t \ge 1$ (bridging $d < d_0 = 2^{360}$ via greedy $6de$ and $d \ge 2^{360}$ via an iterated locally sparse nibble, finite McDiarmid concentration, and Haxell independent transversals).
+
+On the \textbf{cycles, subdivisions, and packing front (Part~II)}, we prove:
+(iv)~complete classification of commuting-diagonal spectral barriers for cycles across $m \in \{k, k+1, k+2\}$, closure of \textbf{$m \ge 2k - 7$ for all $k \ge 8$} (Tier~B: $8$ exact PSD certificates including $C_{15}(23)$ plus the $k \ge 16$ M\"obius tail), and non-spectral Shadow--Janson cycle laws yielding compressed polylogarithmic slack $m_0(C_k) \le k + 12(\ln m)^3/(\ln\ln m)^2$ and all $2$-regular disjoint cycles;
+(v)~non-commutative $2$nd and $4$th hypergeometric trace moments proving $m_0(C_k) \le k + 3$ for all $k \ge 4{,}094$ ($t \ge 8k^2 m$), which combines with our slack-$+2$ barrier to establish the \textbf{exact single-integer positive-density phase transition $m_0^+(C_{2^d - 2}) = 2^d + 1$} for all $d \ge 12$, plus universal constant-slack subdivisions ($120q^2 + 12{,}000 \le L$, loopless connected base graph; concrete $\Theta_{L,L,L}$ at $m \le 3L+6$ for $L \ge 13{,}080$ and $K_4$-subdivision at $m \le 6L+12$ for $L \ge 16{,}320$); and
+(vi)~universal regularity-free packing laws (bipartite slope $1$, $\lim_{r\to\infty} m_0(rF)/e(rF) = 1$) and a $2$-for-$1$ augmenting block-swap engine lowering $rK_k$ from Tur\'an slope $(k-1)\binom{k}{2}$ to $(k-2)\binom{k}{2}+1$ for all $k \ge 3$ ($rK_4$: $13r+641$; $rK_5$: $31r+9{,}559$; $rK_6$: $61r+97{,}590$), universal $rC_k$ ($m \ge (k+1)r + k^3$), $rK_4^-$ ($8r+100$), $rB_3$ ($13r+200$), and critical-chromatic packings such as odd wheels $rW_{2\ell+1}$.
+
+On the \textbf{barriers, finite breakthroughs, and rigidity front (Part~III)}, we prove:
+(vii)~slack-$+1$ and slack-$+2$ zero-density barriers, odd-order abelian $\mathrm{PolygonBlowup}(G, s)$ barriers (all non-squarefree odd Books $B_{(m-1)/2}$ and $\F_7^d$ $B_{(7^d-1)/2}$), and constructive $1$-repair-edge witnesses separating $m_0$ from $m_0^+$ for all $C_{2^d-2}$ ($d \ge 3$) and $\Domino$ ($m = 8$);
+(viii)~the \textbf{unconditional resolution of $\Domino$ at $m = 7$} (Tier~A*/B: $\mathrm{Flag}_6 + \mathrm{Flag}_5\text{-}v_3\text{-PSD}$ over $64$ raw $G$-averaged \texttt{bi+rain} SOS terms checking all $6{,}457{,}636$ $\Aut(K_5)$-deduped extensions with $0$ violators, sharp $t_0 = 4{,}664$, $n_0 = 32{,}649$, advancing the $e(G) = 7$ census to \textbf{$170/177$}, and giving the second strict non-monotonicity of positive rainbow density in $m$); and
+(ix)~sharp rigidity on the three headline open finite frontiers: zero-exception all-$t \ge 1$ Type-T $(3,3,3)$ forcing for $K_{2,4}$ ($m = 9$) and exact $K_{10}$ extremality; $t = 1$, $t = 2$ ($r \not\equiv 1 \pmod{10}$), and universal $K_1 \sqcup (r-1)K_3$ pair rigidity plus $\AG(d,3)$ disproofs for Book $B_r$ ($m = 3r-1$ vs.\ $3r-2$); and an unconditional $(9/2)t^2$ $W_{\mathrm{cut}}(3,3)$ defect-explosion gap for $\Bowtie$ ($m = 6$).
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\section{Introduction, Formal Specification, and Master Overview}
+
+This monograph records the \texttt{v3.0.0} phase of our systematic investigation of Erd\H{o}s--Tuza~\cite{ErTu93} (Erd\H{o}s Problem~\#811), continuing Companion Papers~I--III~\cite{P1,P2,P3}. Let $K_n$ be the complete graph on $n$ vertices. For integers $m, t \ge 1$ with $n = mt + 1$, a \emph{balanced $m$-coloring} of $K_n$ is a symmetric edge-coloring $c : E(K_n) \to [m]$ such that every vertex sees each color on exactly $t$ incident edges. A subgraph copy of $H$ in $K_n$ is \emph{rainbow} if all $e(H)$ of its edges receive distinct colors.
+
+We retain the core predicates from Papers~I--III: \idb{HasBalancedRainbowProperty} ($m = e(H)$ for all sufficiently large admissible $t$), \idb{HasBalancedRainbowPropertyAt} (fixed $m \ge e(H)$ for all sufficiently large admissible $t$), \idb{HasPositiveRainbowDensityAt} (at least $c_0 n^{v(H)}$ injective rainbow embeddings for some $c_0 > 0$ and all sufficiently large admissible $t$), and the slack threshold $m_0(H)$ (the least $m \ge e(H)$ forcing rainbow copies at all $m' \ge m$). We also write $m_0^+(H)$ for the least $m \ge e(H)$ at which $H$ has positive rainbow density for all $m' \ge m$. Note that $m_0(H) \le m_0^+(H)$ always, and Section~\ref{sec:barriers_repair} exhibits infinite strict separations $m_0(H) < m_0^+(H)$ on both cycles and $\Domino$.
+
+\subsection{Exact \texttt{FormalConjectures} Specification and Bridge Architecture}\label{sec:fc_spec}
+
+To make our machine-checked compatibility with Google DeepMind's \texttt{formal-conjectures} benchmark (\path{FormalConjectures/ErdosProblems/811.lean}) completely transparent from the text alone, we record the exact mirrored definitions from \path{lean/Erdos811/SlackEndToEnd.lean}:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \idb{FCIsRainbow}: Given a graph homomorphism $f : H \to_g G$ and an edge labeling $C : G.\mathrm{EdgeLabeling}\ K$, $f$ is rainbow if \idb{EdgeLabeling.pullback} $C\ f$ is injective.
+\item \idb{FCIsBalanced}: Given $C : \idb{TopEdgeLabeling}\ (\mathrm{Fin}\ n)\ (\mathrm{Fin}\ m)$, every color class $i \in \mathrm{Fin}\ m$ and vertex $v \in \mathrm{Fin}\ n$ satisfy $|N_{C.\mathrm{labelGraph}\ i}(v)| = \lfloor (n - 1)/m \rfloor$.
+\item \idb{FCHasRainbowProperty}: For a finite simple graph $H$ on a \texttt{Fintype} $\alpha$,
+\begin{align*}
+  \forall^\infty n,\quad & n \equiv 1 \pmod{|E(H)|} \implies \forall C : \idb{TopEdgeLabeling}\ (\mathrm{Fin}\ n)\ (\mathrm{Fin}\ |E(H)|), \\
+  & \idb{FCIsBalanced}\ C \implies \exists f : H.\mathrm{Copy}\ \top,\ \idb{FCIsRainbow}\ f.\mathrm{toHom}\ C.
+\end{align*}
+\end{itemize}
+Because $n \equiv 1 \pmod{m}$ implies $(n-1)/m = t$ exactly (with $t$ automatically even whenever $m$ is even, by the handshaking lemma on each color class), \idb{balancedColoringOfFC} and \idb{fcLabelingOfBalanced} form a lossless bijection for every $m \ge 1$ and $n = mt + 1$. The theorem \idb{hasBalancedRainbowProperty\_\allowbreak iff\_\allowbreak fc} proves $\idb{HasBalancedRainbowProperty}\ H \iff \idb{FCHasRainbowProperty}\ H$ for every finite graph $H$ on $\mathrm{Fin}\ k$ with $e(H) \ge 1$. Across the full \texttt{Erdos811} library, \path{lean/AxiomAudit.lean} audits \textbf{$98$ direct \texttt{fc\_*}/\texttt{not\_fc*} bridge theorems} ($51$ through \texttt{v2.5.0} plus $47$ new in \texttt{v3.0.0}), alongside \idb{hasBalancedRainbowProperty\_\allowbreak iff\_\allowbreak fc} and \idb{tendsto\_\allowbreak fc\_\allowbreak surviving\_\allowbreak labeled\_\allowbreak fraction\_\allowbreak zero} ($100$ total \texttt{FormalConjectures}-linked audited entries).
+
+\subsection{Master Overview of \texttt{v3.0.0} Results and Prior-Work Credit}
+
+Table~\ref{tab:master_v30} catalogs every headline result in this monograph, its verification tier, and its Lean~4.33.1 module or pure-stdlib Python verifier. Where our results overlap or strengthen earlier work---such as Axenovich--Clemen~\cite{AxCl24}, Alon--Jiang--Miller--Pritikin~\cite{AJMP03}, Bissacot--Fern\'andez--Procacci--Scoppola~\cite{BFPS11}, Verstra\"ete--Wilson~\cite{VeWi24}, Lopez~\cite{Jav26a,Jav26b,Jav26c}, \texttt{ToskElCalcetin}~\cite{Tos26}, Seijo~\cite{Sei26a,Sei26b}, \texttt{QingCaiA}~\cite{Qin26a,Qin26b}, and \texttt{friedman-max}~\cite{Fri26}---we explicitly note both the relationship and our distinct self-contained contributions.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}l p{5.5cm} l p{4.15cm}@{}}
+\toprule
+Ref. & Main Result (\texttt{v3.0.0}, Waves~1--15) & Tier & Lean~4 Module / Verifier \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Part I --- Degeneracy, Exact Two-Parameter Matching Laws, and Bipartite Log-Saving}} \\
+Thm.~\ref{thm:cons_abel} & Consumption-subtr.\ Abel ($1.78de$, planar $8e$, $d\le 2$: $3e$, $2.80e\,[t\ge 10]$) & A & \path{ConsumptionSubtractedAbel.lean} \\
+Thm.~\ref{thm:k34_cyclo} & Cliques $\lceil\frac{3}{4}k^3\rceil$ ($\forall t\ge 1$), $0.71k^3$ ($k\ge 100$); cyclomatic $2e+O(\sqrt{ce})$ & A & \path{CliqueThreeQuarters}, \path{CyclomaticDegeneracy} \\
+Thm.~\ref{thm:kab_law} & Zero-exc.\ $m_0(K_{a,b}) = \Theta(a^2 b / \ln(a+2))$ ($c_{\mathrm{lo}}=\frac{1}{46}, C_{\mathrm{up}}=22$) & A & \path{ShearerIndep}, \path{KabMatchingLaw} \\
+Thm.~\ref{thm:clique_law} & VW $4$-uniform ($\frac{1}{18}$); zero-exc.\ $m_0(K_k) = \Theta(k^3/\ln(k+2))$ ($\frac{1}{50}, 2\cdot 10^5$) & A & \path{VerstraeteWilson4Uniform}, \path{CliqueMatchingLaw} \\
+Thm.~\ref{thm:multi_law} & Complete multipartite $K_A \vee I_B$, full log, zero-gap $(3.2\cdot 10^6 de)^3 \le m^3\ln(d+2)$ & A & \path{MultipartiteMatchingLaw.lean} \\
+Thm.~\ref{thm:bip_log} & General bipartite $m_0(H) \le 1500\,\frac{de}{\ln(d+2)}$ ($\forall t\ge 1, d\ge 2$) & A & \path{BipartiteLogDegeneracy.lean} (+6 files) \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Part II --- Cycles, Constant-Slack Subdivisions, and Universal / Augmenting Packings}} \\
+Thm.~\ref{thm:spec_bar} & Commuting-diagonal barrier classif.\ ($C_8(8)$ unique at $m=k$) & A & \path{CycleSpectralBarriers.lean} \\
+Tab.~\ref{tab:ck_2k7} & $m \ge 2k - 7$ closed $\forall k \ge 8$ ($8$ PSD certs incl.\ $C_{15}(23)$ + tail) & B & \path{verify_ck_2k_minus_7_complete_exact.py} \\
+Thm.~\ref{thm:janson_cyc} & Non-spectral Shadow--Janson: $k + 12(\ln m)^3/(\ln\ln m)^2$, $2$-regular & A & \path{JansonInequality}, \path{CycleJanson*} \\
+Thm.~\ref{thm:csc_cycles} & $m_0(C_k) \le k+3$ ($k \ge 4094$); exact $m_0^+(C_{2^d-2}) = 2^d+1$ ($d \ge 12$) & A & \path{ConstantSlackCycles.lean} \\
+Thm.~\ref{thm:csc_subdiv} & Constant-slack subdiv.\ ($L \ge 120q^2+12000$); $\Theta_{L,L,L}$ ($+6$), $K_4$-subdiv.\ ($+12$) & A & \path{ConstantSlackSubdivisions.lean} \\
+Thm.~\ref{thm:pack_univ} & Bipartite slope~$1$, additive $rK_k$, $\chi$-chromatic packing & A & \path{UniversalPackingLaw.lean} \\
+Thm.~\ref{thm:pack_aug} & $2$-for-$1$ swap: $rC_k$, $rK_k$ slope $(k-2)\binom{k}{2}+1$, $rK_4^-, rB_3, rW_{2\ell+1}$ & A & \path{AugmentingPacking*}, \path{UniversalAugmentingPacking} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Part III --- Zero-Density Separations, $\Domino$ ($m=7$), and Sharp Rigidity}} \\
+Thm.~\ref{thm:s12_bar} & Slack-$+1/+2$ $\Z_2^d,\F_p^d$ \& odd-abelian $\mathrm{PolygonBlowup}(G,s)$ barriers & A & \path{SlackOne/Two*}, \path{GeneralOddAbelianBarriers} \\
+Thm.~\ref{thm:repair_sep} & Constructive $1$-repair separation $m_0 < m_0^+$ ($C_{2^d-2}, \Domino$) & A & \path{RepairEdgeSeparation.lean} \\
+Thm.~\ref{thm:domino_m7} & \textbf{Unconditional $\Domino$ ($m=7$)}: $t_0=4{,}664$, $e=7$: $170/177$, non-monotone & A*/B & \path{Flag6V3PsdCore}, \path{verify_domino_m7_exact.py} \\
+Thm.~\ref{thm:k24_rig} & $K_{2,4}$ ($m=9$): all-$t\ge 1$ Type-T $(3,3,3)$ forcing \& $K_{10}$ extremality & A & \path{K24m9Rigidity*}, \path{SharpRigidityReinforcement} \\
+Thm.~\ref{thm:book_rig} & $B_r$ ($3r-1$): $t=1$, $t=2$ ($r\not\equiv 1\bmod 10$), $K_1\sqcup(r-1)K_3$, $\AG(d,3)$ & A & \path{BookSharpRigidity}, \path{SharpRigidityReinforcement} \\
+Thm.~\ref{thm:bowtie_gap} & $\Bowtie$ ($m=6$): uncond.\ $W_{\mathrm{cut}}(3,3)$ gap $(9/2)t^2$ ($\forall t\ge 1$) & A & \path{SharpRigidityReinforcement.lean} \\
+\bottomrule
+\end{tabular}
+\caption{Master index of Companion Paper~IV (\texttt{v3.0.0}). \textbf{A}: end-to-end pure-kernel Lean~4.33.1 verification in \texttt{lean/AxiomAudit.lean} ($734$ total audited theorems, $260$ new in \texttt{v3.0.0}); \textbf{A*}: hybrid proof with Lean~4.33.1 core plus an exact Tier~B certificate/script (Thm.~\ref{thm:domino_m7}: \idb{domino\_m7\_of\_cert\_bound} takes the certified extension bound audited in \texttt{verify\_domino\_m7\_exact.py}); \textbf{B}: standalone zero-float pure-stdlib Python exact audits ($22/22$ fast + $1/1$ heavy = $23/23$ PASS).}
+\label{tab:master_v30}
+\end{table}
+
+\newpage
+\part{Degeneracy, Exact Matching Laws, and Bipartite Log-Saving}
+
+\section{Consumption-Subtracted Abel Potentials, Cliques, and Cyclomatic Bounds}\label{sec:cons_abel}
+
+In Paper~III~\cite{P3}, discrete Abel summation on a non-uniform budget profile lowered the zero-exception ($\forall t \ge 1, k \le e$) degeneracy bound from Paper~II's $(16d^2-14d)e$ down to $2.7275de$ (planar $d \le 5$: $11.9085e$). However, that argument charged all $mt$ incident edges of each candidate vertex $x$ against unused colors without subtracting the \emph{consumed} co-parent potential already expended when placing earlier vertices.
+
+\subsection{Consumption-Subtracted Unused-Color Abel (\texttt{ConsumptionSubtractedAbel.lean})}
+
+Track both the set $U_i$ of colors already used by the partial rainbow embedding $\phi_i$ on $\{0,\dots,i-1\}$ (so $\overline{U}_i := [m] \setminus U_i$ has size $m - e_i$) and the cumulative consumed potential $C_i := \sum_{a<b<i,\, \mathrm{wit}(a,b)<i} \mathrm{same}_c(\phi_i(a),\phi_i(b))$. Restricting monochromatic cherry counting strictly to $\overline{U}_i$ eliminates double-charging of consumed cherries, and the three-line rational convexity identity
+\begin{equation}\label{eq:conv_id}
+  (P - y) + \frac{A}{S - y} \le P + \frac{A}{S}
+  \qquad \bigl(0 \le y < S,\ A \le S(S - y)\bigr)
+\end{equation}
+shows that every consumed unit $y$ shrinks the remaining potential denominator strictly less than it shrinks the numerator budget.
+
+\begin{theorem}[Consumption-Subtracted Abel Degeneracy Laws --- Tier~A, \path{ConsumptionSubtractedAbel.lean}]\label{thm:cons_abel}
+Let $H$ be a simple graph on $k$ vertices with $1 \le e = e(H)$, $k \le e$, and degeneracy ordering $\mathrm{backDeg}_H(i) \le d$ for all $i$. Then for \textbf{every $t \ge 1$ (zero exceptions, except $t \ge 10$ where explicitly stated)}, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow copy of $H$ whenever:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item General $d \ge 2$ (\idb{hasRainbow\_\allowbreak consumption\_\allowbreak general\_\allowbreak 178}, + \idb{fc\_\allowbreak *}): $100m \ge 178\,de$ ($m \ge 1.78\,de$);
+\item $d \le 2$ (\idb{hasRainbow\_\allowbreak consumption\_\allowbreak 2deg\_\allowbreak 3}, + \idb{fc\_\allowbreak *}): $m \ge 3e$ (exact integer constant);
+\item $d \le 2$ and $t \ge 10$ (\idb{hasRainbow\_\allowbreak consumption\_\allowbreak 2deg\_\allowbreak 280\_\allowbreak t10}, + \idb{fc\_\allowbreak *}): $100m \ge 280\,e$ ($m \ge 2.80\,e$, breaking $3e$ in pure-kernel Lean~4);
+\item $d \le 3$ (\idb{hasRainbow\_\allowbreak consumption\_\allowbreak 3deg\_\allowbreak 450}, + \idb{fc\_\allowbreak *}): $100m \ge 450\,e$ ($m \ge 4.50\,e$);
+\item $d \le 4$ (\idb{hasRainbow\_\allowbreak consumption\_\allowbreak 4deg\_\allowbreak 625}, + \idb{fc\_\allowbreak *}): $100m \ge 625\,e$ ($m \ge 6.25\,e$);
+\item Planar $d \le 5$ (\idb{hasRainbow\_\allowbreak consumption\_\allowbreak planar\_\allowbreak 8}, + \idb{fc\_\allowbreak *}): $m \ge 8e$ (exact integer constant).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The proof tracks the unused-color pool $\overline{U}_i$ and the active future-pair potential via structural \texttt{fuel} recursion (\idb{consBinLoop}) chunked across $\tau$-intervals, applying~\eqref{eq:conv_id} at each step to deduct consumed cherries from the available denominator $S$ without inflating the future ratio $A/S$. All six thresholds are certified by pure-rational bin profiles in \path{ConsumptionSubtractedAbel.lean} with zero \texttt{native\_decide} and zero external axioms. As in Paper~III Theorem~2.4, graphs with $k > e$ (forests or excess tree-like components) are handled by peeling degree-$\le 1$ vertices and restoring them via Paper~I's greedy forest-extension lemma~\cite{P1}.
+\end{proof}
+
+Table~\ref{tab:deg_v30} records the three-generation progression from Paper~II~\cite{P2} through Paper~III~\cite{P3} to Theorem~\ref{thm:cons_abel} and the Tier~B $K = 400$ refinements (\path{verify_consumption_subtracted_abel_exact.py}, which also passes $5{,}810$ graph-boundary and $200$ convexity audits).
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Graph Class ($k \le e$) & Paper~II~\cite{P2} & Paper~III~\cite{P3} & Tier~A Thm.~\ref{thm:cons_abel} & Tier~B ($K{=}400$) & Gain vs.\ II \\
+\midrule
+General $d \ge 2$ ($\Delta$-free) & $(16d^2-14d)e$ & $2.7275\,de$ & $\mathbf{1.78\,de}$ & $1.76\,de$ & $8.99d\times$ \\
+$d \le 2$ (all $t \ge 1$) & $36\,e$ & $3.8052\,e$ & $\mathbf{3\,e}$ & $2.99\,e\,[t\ge 2]$ & $\mathbf{12.0\times}$ \\
+$d \le 2$ ($t \ge 10$) & $36\,e$ & $3.8052\,e$ & $\mathbf{2.80\,e}$ & $2.78\,e$ & $\mathbf{12.9\times}$ \\
+$d \le 3$ (all $t \ge 1$) & $102\,e$ & $6.4650\,e$ & $\mathbf{4.50\,e}$ & $4.48\,e$ & $22.7\times$ \\
+$d \le 4$ (all $t \ge 1$) & $200\,e$ & $9.1852\,e$ & $\mathbf{6.25\,e}$ & $6.22\,e$ & $32.0\times$ \\
+Planar $d \le 5$ (all $t \ge 1$) & $330\,e$ & $11.9085\,e$ & $\mathbf{8\,e}$ & $7.96\,e$ & $\mathbf{41.3\times}$ \\
+\bottomrule
+\end{tabular}
+\caption{Three-generation progression of zero-exception $\Delta$-free linear degeneracy bounds (all $t \ge 1$ when $k \le e$, except where $t \ge 2$ or $t \ge 10$ is noted). Notice that the planar bound dropped by a factor of $41.3\times$ over Paper~II (and $d\le 2$ dropped below $3e$ for $t \ge 10$ inside pure-kernel Lean~4.33.1).}
+\label{tab:deg_v30}
+\end{table}
+
+\subsection{Halved Zero-Exception Cliques and Cyclomatic Potential Law}
+
+\begin{theorem}[Halved Cliques \& Cyclomatic Degeneracy --- Tier~A]\label{thm:k34_cyclo}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Zero-exception cliques (\path{CliqueThreeQuarters.lean}):} For \textbf{all $t \ge 1$}, every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow $K_k$ whenever $k \ge 2$ and $4m \ge 3k^3$ (\idb{hasRainbow\_\allowbreak clique\_\allowbreak 3\_\allowbreak 4\_\allowbreak k3}, + \idb{fc\_\allowbreak *}), or $k \ge 100$ and $100m \ge 71k^3$ (\idb{hasRainbow\_\allowbreak clique\_\allowbreak 71\_\allowbreak 100\_\allowbreak k3}, + \idb{fc\_\allowbreak *}). This halves Paper~III's $\lceil\frac{3}{2}k^3\rceil$ and eliminates its large-$t_0$ requirement entirely.
+\item \emph{Cyclomatic potential identity (\path{CyclomaticDegeneracy.lean}):} For any $2$-degenerate graph $H$ on $k$ vertices with $e$ edges and root count $r_0$, the uniform-potential parameter $B$ satisfies the exact identity $B + k = e + r_0$ (so $B = c(H) = e - k + 1$, the cyclomatic number, for every connected $1$-root order, and $B$ is invariant under edge subdivisions). Consequently, bicyclic graphs ($c \le 2$, \idb{hasRainbow\_\allowbreak bicyclic\_\allowbreak twoDeg}) and tricyclic graphs ($c \le 3$, including $K_4$-subdivisions, \idb{hasRainbow\_\allowbreak tricyclic\_\allowbreak twoDeg}) satisfy sharp $2e + O(1)$ bounds, and any $d$-degenerate graph with bounded potential satisfies $m_0(H) \le 2e + O(\sqrt{c(H)e})$ (with $4$ direct \texttt{FormalConjectures} bridges).
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Two-Parameter Matching Laws (Zero Exceptions, Zero Citations)}\label{sec:matching_laws}
+
+Paper~III left two notable gaps in the asymptotic theory of balanced rainbow colorings: (a)~its $K_{a,b}$ upper bound (\idb{hasRainbow\_\allowbreak Kab\_\allowbreak of\_\allowbreak furedi\_\allowbreak ratio}) relied on an unformalized external hypothesis from F\"uredi~\cite{Fur81}, and (b)~no general uniform proof of $m_0(K_{a,b}) = \Theta(a^2 b / \ln a)$ or pure-kernel $o(k^3)$ clique upper bound had been formalized. Here we close \emph{both} completely inside pure-kernel Lean~4.33.1 with zero Stirling approximations and zero external citations.
+
+\subsection{Self-Contained Shearer Bound and \texorpdfstring{$m_0(K_{a,b}) = \Theta(a^2 b / \ln(a+2))$}{m0(Kab) = Theta(a^2 b / ln(a+2))}}
+
+In \path{ShearerIndep.lean}, we formalize a singularity-free proof of Shearer's triangle-free independence-number theorem using the explicit potential $f(x) = \frac{\ln(x+5)}{2(x+5)}$ (\idb{shearerF\_\allowbreak ode\_\allowbreak le\_\allowbreak one}, \idb{shearerF\_\allowbreak tangent\_\allowbreak le}), yielding \idb{shearer\_\allowbreak triangle\_\allowbreak free\_\allowbreak indepSet\_\allowbreak lb} and its subsampling corollary \idb{shearer\_\allowbreak subsample\_\allowbreak indepSet\_\allowbreak lb}. Applying this to the color-tuple conflict graph of an $a$-set (with $87/87$ canonical RGS Type-2 triangle patterns checked directly by \texttt{decide} in the kernel) for $a \ge a_0 = 100{,}000$, and combining with the elementary bound below $a_0$ and the cyclic $r = 4$ lower bound (\idb{not\_\allowbreak hasBalancedRainbowPropertyAt\_\allowbreak Kab\_\allowbreak lower\_\allowbreak all}), yields the first zero-exception two-parameter matching law.
+
+\begin{theorem}[Zero-Exception $K_{a,b}$ Two-Parameter Matching Law --- Tier~A, \path{KabMatchingLaw.lean}]\label{thm:kab_law}
+For \textbf{every pair of integers $a \ge 2$ and $b \ge a$} (zero exceptions, zero Stirling, zero external citations):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Lower bound (\idb{not\_\allowbreak hasBalancedRainbowPropertyAt\_\allowbreak Kab\_\allowbreak lower\_\allowbreak all}):} Whenever $1 \le m$ and $46\,m\ln(a+2) \le a^2 b$, $K_{a,b}$ fails the balanced rainbow property at $m$ colors.
+\item \emph{Upper bound (\idb{hasRainbow\_\allowbreak Kab\_\allowbreak upper\_\allowbreak all}, + \idb{fc\_\allowbreak *}):} Whenever $m \ln(a+2) \ge 22\,a^2 b$ and $t \ge 1$ (\textbf{all $t \ge 1$}), every balanced $m$-coloring of $K_{mt+1}$ contains a rainbow copy of $K_{a,b}$.
+\end{enumerate}
+Hence (\idb{kab\_\allowbreak two\_\allowbreak parameter\_\allowbreak matching\_\allowbreak law}):
+\[
+  \frac{1}{46}\,\frac{a^2 b}{\ln(a+2)} \le m_0(K_{a,b}) \le 22\,\frac{a^2 b}{\ln(a+2)}
+  \qquad (\forall\, 2 \le a \le b).
+\]
+\end{theorem}
+
+The companion Tier~B verifier \path{verify_kab_all_ab_master_exact.py} further tightens the upper constant to $C_{\mathrm{up}} = 10$ globally (and asymptotically $C_{\mathrm{up}} \in \{8,6,5,4,3\}$, $c_{\mathrm{lo}} = 1/12$ for $a \ge 250$), with all $87/87$ Type-2 triangle patterns verified in pure integer arithmetic.
+
+\subsection{Verstra\"ete--Wilson $4$-Uniform Hypergraphs and \texorpdfstring{$m_0(K_k) = \Theta(k^3 / \ln(k+2))$}{m0(Kk) = Theta(k^3 / ln(k+2))}}
+
+Alon--Jiang--Miller--Pritikin~\cite{AJMP03} proved $m_0(K_k) = O(k^3 / \ln k)$ using locally sparse hypergraph independence bounds. To formalize a fully self-contained, citation-free version inside Lean~4.33.1, \path{VerstraeteWilson4Uniform.lean} delivers the first pure-kernel formalization of the Verstra\"ete--Wilson~\cite{VeWi24} locally sparse $4$-uniform hypergraph independence theorem, including explicit rational constants, a corrected $f_s^+$ term, and a one-line finite Gibbs-entropy proof of Claim~2 (\idb{gibbs\_\allowbreak entropy\_\allowbreak le}, \idb{claim1\_\allowbreak Xtot\_\allowbreak le}, \idb{claim2\_\allowbreak EX\_\allowbreak le}).
+
+\begin{theorem}[Verstra\"ete--Wilson $4$-Uniform Theorem \& Exact Clique Law --- Tier~A]\label{thm:clique_law}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Locally sparse $4$-uniform hypergraphs (\path{VerstraeteWilson4Uniform.lean}):} For every locally sparse $4$-uniform hypergraph $\mathcal{H}$ on $N$ vertices with average/maximum degree threshold $d \ge 10^9$ (see \idb{verstraete\_\allowbreak wilson\_\allowbreak 4uniform} and \idb{verstraete\_\allowbreak wilson\_\allowbreak 4uniform\_\allowbreak cube} for exact hypotheses),
+\[
+  \alpha(\mathcal{H}) \ge \frac{1}{18}\,N\left(\frac{\ln d}{d}\right)^{1/3},
+  \qquad\text{equivalently}\qquad
+  \frac{1}{5832}\,N^3 \ln d \le \alpha(\mathcal{H})^3 d.
+\]
+\item \emph{Zero-exception clique matching law (\path{CliqueMatchingLaw.lean}):} For \textbf{every integer $k \ge 2$} (combining \path{CliqueThreeQuarters.lean} for $2 \le k < 10^{36}$ with $5$-structure probabilistic subsampling and part~(1) for $k \ge 10^{36}$ on the upper bound, and cyclic pigeonhole plus Paper~III's \path{UniversalLawsTierA.lean} for $k \ge 119$ on the lower bound):
+\[
+  \frac{1}{50}\,\frac{k^3}{\ln(k+2)} \le m_0(K_k) \le 200{,}000\,\frac{k^3}{\ln(k+2)}
+  \qquad (\forall\, k \ge 2,\ \forall\, t \ge 1\text{ on upper bound}),
+\]
+formalized as \idb{clique\_\allowbreak exact\_\allowbreak matching\_\allowbreak law} with direct bridge \idb{fc\_\allowbreak hasRainbow\_\allowbreak clique\_\allowbreak cube\_\allowbreak div\_\allowbreak log}.
+\end{enumerate}
+\end{theorem}
+
+The Tier~B verifier \path{verify_clique_matching_law_exact.py} independently audits every rational constant (margin $1.12025 \ge 1$ at $C_{\mathrm{up}} = 200{,}000$, $k_{\min} = 119$ at $c_{\mathrm{lo}} = 1/50$) and tests Claims~3--4 in exact \texttt{Fraction} arithmetic on $\mathrm{loose\_}C_4$ ($N = 12, |\mathcal{I}(\mathcal{H})| = 3{,}217$) and $\mathrm{loose\_}C_4\mathrm{\_plus\_branch}$ ($N = 15, |\mathcal{I}(\mathcal{H})| = 24{,}327$).
+
+\subsection{Complete Multipartite Matching Laws (\texttt{MultipartiteMatchingLaw.lean})}
+
+\begin{theorem}[Complete Multipartite Log-Saving --- Tier~A, \path{MultipartiteMatchingLaw.lean}]\label{thm:multi_law}
+Let $K_{a_1, \dots, a_r}$ ($r \ge 2$) be a complete multipartite graph with maximum part size $B = \max_i a_i$, remaining size $A = (\sum_i a_i) - B$, degeneracy $d$, and edge count $e$. Then for \textbf{all $t \ge 1$}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Join $K_A \vee I_B$ (\idb{hasRainbow\_\allowbreak joinCliqueIndep\_\allowbreak of\_\allowbreak cube\_\allowbreak and\_\allowbreak log}):} $16A^3 \le m$ and $60A^2 B \le m\ln(A+2)$ suffice.
+\item \emph{Full logarithmic law outside the middle band (\idb{hasRainbow\_\allowbreak multipartite\_\allowbreak full\_\allowbreak log}):} Whenever $B \le A$ or $A\ln(A+2) \le 3B$, $3{,}200{,}000\,de \le m\ln(d+2)$ suffices.
+\item \emph{Zero-gap unconditional law (\idb{hasRainbow\_\allowbreak multipartite\_\allowbreak all\_\allowbreak cubeRootLog}, + \idb{fc\_\allowbreak *}):} For \textbf{all} $r \ge 2$ and \textbf{all} part sizes (including the middle band $A < B < A\ln(A+2)$), $(3{,}200{,}000\,de)^3 \le m^3 \ln(d+2)$ suffices.
+\end{enumerate}
+\end{theorem}
+
+As audited in \path{verify_multipartite_log_degeneracy_exact.py}, direct Shearer/occupancy on $G_A$ inside the $2$-partite middle band $A < B < A\ln(A+2)$ encounters a Gibbs/van der Waerden barrier $(\Lambda_S/\ln A)^2 \ge 2 > 1$; Theorem~\ref{thm:multi_law}(3) closes the entire parameter space uniformly at cube-root-log cost.
+
+\section{General Bipartite Log-Saving Degeneracy Law}\label{sec:bip_log}
+
+We now pass from complete bicliques and multipartite graphs to \emph{arbitrary} bipartite graphs with bounded right-side maximum degree $\Delta(B) \le d$. The proof is completely self-contained in pure-kernel Lean~4.33.1 across seven dedicated modules (\path{FiniteConcentration.lean}, \path{HaxellTransversal.lean}, \path{NibbleProb.lean}, \path{NibbleMoments.lean}, \path{BipartiteSeqEmbed.lean}, \path{LocallySparseNibble.lean}, and \path{BipartiteLogDegeneracy.lean}), using \emph{zero} \texttt{MeasureTheory}, \emph{zero} \texttt{Real.rpow}, \emph{zero} LLL, \emph{zero} RGS tables, and \emph{zero} external citations.
+
+\begin{theorem}[Zero-Exception General Bipartite Log-Saving Law --- Tier~A, \path{BipartiteLogDegeneracy.lean}]\label{thm:bip_log}
+Let $H = (A \cup B, E)$ be any finite bipartite graph on $\mathrm{Fin}\ k$ with no isolated vertices, $e = |E| \ge 1$, and $\Delta(B) \le d$ for an integer $d \ge 2$. Then for \textbf{every $t \ge 1$ (zero exceptions)}, every balanced $m$-coloring of $K_{mt+1}$ with
+\[
+  1500\,d e \le m \ln(d + 2)
+\]
+contains a rainbow copy of $H$ (\idb{hasRainbow\_\allowbreak bipartite\_\allowbreak log\_\allowbreak degeneracy}, \idb{hasBalancedRainbowPropertyAt\_\allowbreak bipartite\_\allowbreak log\_\allowbreak degeneracy}, and \idb{fc\_\allowbreak hasRainbow\_\allowbreak bipartite\_\allowbreak log\_\allowbreak degeneracy}).
+\end{theorem}
+\begin{proof}[Proof architecture]
+The proof splits cleanly at the explicit crossover $d_0 = 2^{360}$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Small degree ($2 \le d < 2^{360}$):} Since $\ln(d+2) \le \ln(2^{360}+2) < 250$, the hypothesis $1500\,de \le m\ln(d+2)$ implies $m \ge 6de$. The deterministic greedy embedding lemma \idb{hasRainbow\_\allowbreak of\_\allowbreak backDeg\_\allowbreak 6de} (\path{BipartiteSeqEmbed.lean}) places all vertices of $A$ first (using zero edges) and then embeds $B$ sequentially for all $t \ge 1$.
+\item \emph{Large degree ($d \ge 2^{360}$):} Embed $A$ uniformly at random and control the total $C_4$-count across pairs in $B$ via \idb{expVal\_\allowbreak sum\_\allowbreak c4Count\_\allowbreak le}, which feeds into the finite product-space Hoeffding and McDiarmid inequalities (\idb{hoeffding\_\allowbreak lemma}, \idb{mcdiarmid\_\allowbreak lower\_\allowbreak tail} in \path{FiniteConcentration.lean}). For each vertex $b \in B$, its candidate list of unused vertices inducing a rainbow star to $N_H(b) \subseteq A$ forms a locally sparse system (with small codegree controlled by the $C_4$-count). Applying the iterated locally sparse nibble (\idb{locally\_\allowbreak sparse\_\allowbreak it\_\allowbreak nibble} in \path{LocallySparseNibble.lean}, backed by \path{NibbleProb.lean} and \path{NibbleMoments.lean}) retains a residual candidate list of size at least $\max(1, 2\Delta)$ per vertex of $B$ while keeping pairwise color collisions bounded. Finally, Haxell's independent transversal theorem (\idb{haxell\_\allowbreak independent\_\allowbreak transversal} in \path{HaxellTransversal.lean}, list size $\ge \max(1, 2\Delta)$) extracts a vertex-disjoint, color-disjoint transversal embedding all of $B$ simultaneously.
+\end{enumerate}
+\end{proof}
+
+All six analytic regimes (direct-Haxell at $k \in \{360, 460, 1000\}$ and full wasteful $p=3$ nibble at $k \in \{1100, 1500, 2500\}$) together with $35/35$ adversarial Haxell augmenting-sequence audits at exact $|V_i| = 2\Delta$ are independently verified with zero floats ($\mathrm{PREC} = 10^{1000}$) in \path{verify_bipartite_log_degeneracy_exact.py}.
+
+\begin{remark}[Why General $\chi \ge 3$ / $d$-Degenerate $O(de / \ln d)$ Remains Open for \texttt{v4.0}]\label{rem:track2_obs}
+Our Track~2 feasibility audit (\path{verify_wave14_universal_unification_exact.py}) isolates two structural obstructions preventing a direct lift of Theorem~\ref{thm:bip_log} to arbitrary $d$-degenerate graphs:
+(1)~within-layer bad-pair concentration scales as $d^2(m/d) = dm > de$ whenever $m > e$, breaking the naive union bound available on independent bipartite layers; and
+(2)~balanced colorings such as $\mathrm{Polygon}(\Z_5, t=2)$ saturate $\sum_{v_2 \neq v_1} \mathrm{same}_c(v_1, v_2) = mt(t-1)$ uniformly on all $11/11$ vertices. Closing $O(de/\ln d)$ for general $\chi \ge 3$ therefore requires either multi-layer nibble coupling or explicit triangle-sparsity control, which we defer to \texttt{v4.0}.
+\end{remark}
+
+\newpage
+\part{Cycles, Constant-Slack Subdivisions, and Universal / Augmenting Packings}
+
+\section{Cycle Spectral Barriers, \texorpdfstring{$m \ge 2k - 7$}{m >= 2k - 7} Closure, and Shadow--Janson Laws}\label{sec:cycles}
+
+\subsection{Complete Classification of Commuting-Diagonal Spectral Barriers}
+
+Paper~I~\cite{P1} observed numerically that pure commuting-diagonal spectral proofs break down at $C_5(5), C_6(8), C_7(7), C_9(9), C_{11}(11), C_{12}(12)$ while succeeding at $C_8(8)$. We now formalize the complete classification across $m \in \{k, k+1, k+2\}$.
+
+\begin{theorem}[Commuting-Diagonal Spectral Barrier Classification --- Tier~A, \path{CycleSpectralBarriers.lean}]\label{thm:spec_bar}
+Let $\rho_{\mathrm{diag}}(k, m)$ denote the commuting-diagonal spectral ratio for balanced $m$-colorings avoiding rainbow $C_k$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Zero slack ($m = k$):} For $k = 8$, $\rho_{\mathrm{diag}}(8, 8) \le 567/625 < 1$ with equality attained (\idb{diagSpectralRatio\_\allowbreak C8\_\allowbreak m8\_\allowbreak le}, \idb{diagSpectralRatio\_\allowbreak C8\_\allowbreak m8\_\allowbreak attained}), whereas for \textbf{every other $k \ge 5$}, $\rho_{\mathrm{diag}}(k, k) \ge 1$ (\idb{exists\_\allowbreak diagSpectralRatio\_\allowbreak ge\_\allowbreak one\_\allowbreak m\_\allowbreak eq\_\allowbreak k}). Thus \textbf{$C_8(8)$ is the unique zero-slack cycle ($k \ge 5$) escaping the commuting-diagonal barrier}.
+\item \emph{Slack $+1$ and $+2$:} For every $k = 4r + 2$ at $m = k + 1$ (\idb{exists\_\allowbreak diagSpectralRatio\_\allowbreak eq\_\allowbreak one\_\allowbreak m\_\allowbreak eq\_\allowbreak k\_\allowbreak add\_\allowbreak 1}) and the corresponding families at $m = k + 2$ (\idb{exists\_\allowbreak diagSpectralRatio\_\allowbreak eq\_\allowbreak one\_\allowbreak m\_\allowbreak eq\_\allowbreak k\_\allowbreak add\_\allowbreak 2}), there exists a commuting-diagonal profile attaining exact ratio $1$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Complete Tier~B Closure of \texorpdfstring{$m \ge 2k - 7$}{m >= 2k - 7} for All \texorpdfstring{$k \ge 8$}{k >= 8}}
+
+Combining Paper~I's $C_8(9)$ and $C_9(11)$ certificates~\cite{P1} with $8$ new exact integer rank-$1$ PSD certificates in \path{research/v3_0/certs/ck_v3_all_exact_certs.json} (including $C_{15}(23)$) and the exact $k \ge 16$ Distinct-Block Spectral M\"obius tail, the heavy pure-\texttt{Fraction} verifier \path{verify_ck_2k_minus_7_complete_exact.py} closes \textbf{$m \ge 2k - 7$ for every $k \ge 8$ with zero exceptions}. (CI shards the audit into two parallel jobs: \texttt{--exclude 15,23} [$1{,}135$s] and \texttt{--only 15,23} [$1{,}819$s].)
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l r l r r r r@{}}
+\toprule
+Cycle & $m$ & Relation & Exact Ratio $< 1$ & Exact $t_0$ & Exact $n_0 = mt_0 + 1$ & Rank-$1$ Terms \\
+\midrule
+$C_9$ & $10$ & $k + 1$ & $0.922489$ & $4{,}813$ & $48{,}131$ & $216$ \\
+$C_{10}$ & $13$ & $2k - 7$ ($k+3$) & $0.531589$ & $1{,}255$ & $16{,}316$ & $258$ \\
+$C_{11}$ & $15$ & $2k - 7$ & $0.296567$ & $1{,}176$ & $17{,}641$ & $306$ \\
+$C_{11}$ & $14$ & $2k - 8$ ($k+3$) & $0.613467$ & $2{,}004$ & $28{,}057$ & $305$ \\
+$C_{12}$ & $17$ & $2k - 7$ & $0.903064$ & $11{,}593$ & $197{,}082$ & $467$ \\
+$C_{13}$ & $19$ & $2k - 7$ & $0.968570$ & $47{,}198$ & $896{,}763$ & $413$ \\
+$C_{14}$ & $21$ & $2k - 7$ & $0.767107$ & $8{,}210$ & $172{,}411$ & $48$ \\
+$C_{15}$ & $23$ & $2k - 7$ & $0.997883$ & $1{,}141{,}389$ & $26{,}251{,}948$ & $156$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact pure-\texttt{Fraction} integer rank-$1$ PSD certificates audited in \texttt{verify\_ck\_2k\_minus\_7\_complete\_exact.py} (Tier~B). Together with the universal M\"obius tail for all $k \ge 16$ ($C_{16}(25)$: $t_0=155{,}039$; $C_{17}(27)$: $t_0=11{,}546$; $C_{30}(53)$: $t_0=23{,}194$; induction $k \ge 30$ with $R(30)=0.47497 < 1$), $m \ge 2k - 7$ holds for all $k \ge 8$. The exact ratio for $C_{15}(23)$ is $11289770483209521827 / 11313718416000000000$.}
+\label{tab:ck_2k7}
+\end{table}
+
+\subsection{Non-Spectral Shadow--Janson Cycle Laws}
+
+To bypass the spectral barriers completely, \path{JansonInequality.lean} formalizes the finite product-Bernoulli Harris/FKG and weighted Janson inequalities (\idb{harris\_\allowbreak fkg\_\allowbreak increasing}, \idb{janson\_\allowbreak ineq\_\allowbreak I}, \idb{janson\_\allowbreak ineq\_\allowbreak weighted}) with zero \texttt{MeasureTheory}. Combining Janson with a delete-one-unfixed-edge $\ell$-path codegree bound yields both cube-root and compressed polylogarithmic cycle laws, as well as \emph{all} $2$-regular graphs.
+
+\begin{theorem}[Shadow--Janson Cycle \& $2$-Regular Laws --- Tier~A]\label{thm:janson_cyc}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Cube-root and polylog (\path{CycleJansonLaw.lean}):} $m_0(C_k) \le k + 4(k\ln k)^{1/3}$ for $m \ge 10^6, t \ge 18m^2$ (\idb{hasRainbow\_\allowbreak Ck\_\allowbreak cubeRoot\_\allowbreak slack}, + \idb{fc\_\allowbreak *}) and $m_0(C_k) \le k + O((\ln k)^3)$ for $m \ge 60, \ell = \lceil \ln m \rceil, 24\ell^2 \ln m \le m - k + \ell, t \ge 6\ell m^2$ (\idb{hasRainbow\_\allowbreak Ck\_\allowbreak polylog\_\allowbreak compressed}'s predecessor \idb{hasRainbow\_\allowbreak Ck\_\allowbreak polylog\_\allowbreak slack}).
+\item \emph{Compressed polylog, finite $C_{600}$, unicyclic, and all $2$-regular graphs (\path{CycleJansonExtensions.lean}):} Replacing the binomial mode bound with a Stirling-free Chebyshev bound $3/(16\sqrt{b}+4)$ (\idb{binMass\_\allowbreak mode\_\allowbreak ge\_\allowbreak chebyshev}) yields:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \idb{hasRainbow\_\allowbreak Ck\_\allowbreak polylog\_\allowbreak compressed} (+ \idb{fc\_\allowbreak *}): $m_0(C_k) \le k + 12(\ln m)^3/(\ln\ln m)^2$ ($m \ge 1{,}000$, $\ell = \max(4, \lceil \ln m / \ln\ln m \rceil)$, $\ell + 1 < k \le m + \ell$, $6\ell m^2 \le t$);
+\item \idb{hasRainbow\_\allowbreak Ck\_\allowbreak sharp\_\allowbreak ell3}: finite-$\ell{=}3$ bound beating Paper~I's $1.385k$ already at $C_{600}$ ($m = 823$);
+\item \idb{hasRainbow\_\allowbreak unicyclic\_\allowbreak zero\_\allowbreak slack}: exact zero-slack $m_0(H) = e(H)$ for unicyclic graphs above the polylog threshold;
+\item \idb{hasRainbow\_\allowbreak disjointCycles} (+ \idb{fc\_\allowbreak *}): \textbf{all $2$-regular graphs} $C_{k_0} \sqcup \dots \sqcup C_{k_{s-1}}$ via resilient heavy color sets (\idb{card\_\allowbreak resilient\_\allowbreak avoid\_\allowbreak le\_\allowbreak janson}), random color-bucketing (\texttt{Equiv.Perm}), and summed Markov.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\section{Constant-Slack Cycles, Exact Phase Transition, and Subdivisions}\label{sec:constant_slack}
+
+Using non-commutative exact $2$nd and $4$th hypergeometric trace moments of zero-sum centered color matrices (zero spectral theory, zero Janson, zero Stirling, zero external citations), we sharpen $m_0(C_k)$ all the way down to the \emph{optimal constant slack} $k + 3$ (matching \texttt{ToskElCalcetin}~\cite{Tos26} independently via a completely different trace-moment method that also delivers \emph{positive rainbow density} and generalizes directly to subdivisions).
+
+\begin{theorem}[Constant-Slack Cycles \& Exact Positive-Density Phase Transition --- Tier~A, \path{ConstantSlackCycles.lean}]\label{thm:csc_cycles}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Positive density on $[k+3, 3k]$ (\idb{hasPositiveRainbowDensityAt\_\allowbreak Ck\_\allowbreak add\_\allowbreak 3\_\allowbreak to\_\allowbreak 3k}):} For every $k \ge 4{,}094$ and every $m$ with $k + 3 \le m \le 3k$, $\mathrm{HasPositiveRainbowDensityAt}(C_k, m)$ holds (proved via Young's inequality with $q = 16$ across $8$ exact rational subintervals).
+\item \emph{All $m \ge k + 3$ (\idb{hasRainbow\_\allowbreak Ck\_\allowbreak ge\_\allowbreak add\_\allowbreak 3}, + \idb{fc\_\allowbreak *}):} Bridging $m \ge 3k$ via \path{ConsumptionSubtractedAbel.lean}, every balanced $m$-coloring of $K_{mt+1}$ with $k \ge 4{,}094$, $m \ge k + 3$, and $t \ge 8k^2 m$ contains a rainbow copy of $C_k$.
+\item \emph{Exact single-integer phase transition (\idb{cycle\_\allowbreak exact\_\allowbreak positive\_\allowbreak density\_\allowbreak threshold}):} Combining part~(1) with the slack-$+2$ zero-density barrier of Theorem~\ref{thm:s12_bar} (\path{SlackTwoZeroDensityBarriers.lean}), for \textbf{every $d \ge 12$},
+\[
+  m_0^+(C_{2^d - 2}) = 2^d + 1.
+\]
+\end{enumerate}
+\end{theorem}
+
+The Tier~B verifier \path{verify_constant_slack_k_plus_3_exact.py} audits $45$ exact moment equalities, $45$ upper-bound checks, brute-force $F(B,1)/F(A,2)$ decompositions on $\mathrm{Latin}(\Z_2^3, 1)$ and $\mathrm{Polygon}(\Z_7, t \in \{1,2\})$, and the Lean $q = 16$ polynomial bound (max product $0.235288 < 1/4$ over $[k+3, 3k]$ at $k = 4{,}094$).
+
+\begin{theorem}[Universal Constant-Slack Subdivisions --- Tier~A, \path{ConstantSlackSubdivisions.lean}]\label{thm:csc_subdiv}
+Let $H$ be the uniform $L$-subdivision of a finite loopless connected base multigraph on $v_0 \ge 2$ vertices and $q \ge v_0$ edges (\idb{BaseConnected}, \texttt{hloopless}). If $L \ge 120q^2 + 12{,}000$, then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \idb{hasPositiveRainbowDensityAt\_\allowbreak subdiv}: $\mathrm{HasPositiveRainbowDensityAt}(H, m)$ holds for all $m \in [qL + 2q, 3qL]$ (via the single-shot rational bound $q \cdot \mathrm{ub}_{F_2} \cdot mL < 1/8$, max $0.107346$);
+\item \idb{hasRainbow\_\allowbreak subdiv\_\allowbreak constant\_\allowbreak slack} (+ \idb{fc\_\allowbreak *}): bridging $m > 3qL$ via \idb{hasRainbow\_\allowbreak consumption\_\allowbreak 2deg\_\allowbreak 3}, $m_0(H) \le qL + 2q$.
+\end{enumerate}
+In particular, the balanced theta graph $\Theta_{L,L,L}$ satisfies $m_0(\Theta_{L,L,L}) \le 3L + 6$ for all $L \ge 13{,}080$ (\idb{hasBalancedRainbowPropertyAt\_\allowbreak theta\_\allowbreak add\_\allowbreak 6}), and the uniform $K_4$-subdivision satisfies $m_0(\mathrm{subdiv}_L(K_4)) \le 6L + 12$ for all $L \ge 16{,}320$ (\idb{hasBalancedRainbowPropertyAt\_\allowbreak K4Subdiv\_\allowbreak add\_\allowbreak 12}).
+\end{theorem}
+
+\begin{remark}
+In \path{verify_constant_slack_k_plus_3_exact.py}, the Tier~B exact thresholds for $\Theta_{L,L,L}$ at $m = 3L + 6$ and $K_4$-subdivision at $m = 6L + 12$ clear even earlier ($L_0 = 663$ and $L_0 = 772$ respectively), whereas the exploratory slack-$5$ line $\Theta_{L,L,L}$ at $m = 3L + 5$ gives $\mathrm{ub}_{F_1} + 2\,\mathrm{ub}_{F_2} = 3.500000 \ge 1/8$ and does \emph{not} clear under this method.
+\end{remark}
+
+\section{Universal and $2$-for-$1$ Augmenting Packing Laws}\label{sec:packing}
+
+For disjoint unions $rF$, Lopez~\cite{Jav26c} obtained constant-slack bounds $m_0(rK_3) \le 3r + 36$ and $m_0(rK_{2,q}) \le (2r+35)q$ for large $r$. Here we develop two completely regularity-free, citation-free pure-kernel Lean~4 packing frameworks: first, a universal heavy-color-set matching lifting engine (\path{UniversalPackingLaw.lean}); and second, a \emph{$2$-for-$1$ augmenting block-swap engine} (\path{AugmentingPackingLaw.lean}, \path{AugmentingPackingExt.lean}, and \path{UniversalAugmentingPacking.lean}) that strictly breaks the Tur\'an slope $(k-1)\binom{k}{2}$ down to $(k-2)\binom{k}{2} + 1$ for \emph{every} clique $rK_k$ ($k \ge 3$) and handles all critical-chromatic graphs.
+
+\begin{theorem}[Universal Regularity-Free Packing Laws --- Tier~A, \path{UniversalPackingLaw.lean}]\label{thm:pack_univ}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Bipartite slope~$1$ (\idb{bipartite\_\allowbreak packing\_\allowbreak ratio\_\allowbreak limit\_\allowbreak one}):} For every nonempty finite bipartite graph $F$ (including $K_{a,b}$ and $C_{2k}$), $\lim_{r\to\infty} m_0(rF)/e(rF) = 1$.
+\item \emph{Additive-constant clique packing} (\idb{hasBalancedRainbowPropertyAt\_\allowbreak r\_\allowbreak Kk\_\allowbreak additive\_\allowbreak const}): Every clique $rK_k$ achieves slope $(k-1)\binom{k}{2}$ plus an explicit constant (e.g., $rK_4$: $m \ge 18r + 50$; $rK_5$: $m \ge 40r + 441$, all $r \ge 1$).
+\item \emph{General $\chi$-chromatic packing} (\idb{hasBalancedRainbowPropertyAt\_\allowbreak r\_\allowbreak general\_\allowbreak chromatic}): Every finite graph $F$ with $\chi(F) \ge 3$ satisfies $m_0(rF) \le (\chi(F) - 1 + o(1))\,e(F)\,r$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$2$-for-$1$ Augmenting Packing Laws --- Tier~A]\label{thm:pack_aug}
+By ruling out two vertex- and color-disjoint completions inside a single heavy color block (\idb{not\_\allowbreak two\_\allowbreak disjoint\_\allowbreak completions\_\allowbreak in\_\allowbreak same\_\allowbreak block}) and combining with the vertex-deletion homomorphism lower bound (\idb{card\_\allowbreak hom\_\allowbreak deleteEdge\_\allowbreak ge}), we obtain for all $r \ge 1$ (with $10$ direct \texttt{FormalConjectures} bridges across the three modules):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Universal cycles (\path{AugmentingPackingLaw.lean}, \idb{hasBalancedRainbowPropertyAt\_\allowbreak r\_\allowbreak Ck\_\allowbreak linear}):} For \textbf{every $k \ge 3$} (both odd and even), $m \ge (k + 1)r + k^3$ ($t_0 = k^3 m$) forces rainbow $rC_k$, breaking slope $2 \to 1 + 1/k$.
+\item \emph{Universal cliques (\path{UniversalAugmentingPacking.lean}, \idb{hasBalancedRainbowPropertyAt\_\allowbreak r\_\allowbreak Kk\_\allowbreak augmenting}):} For \textbf{every $k \ge 3$}, the slope drops from $(k-1)\binom{k}{2}$ to \textbf{$(k-2)\binom{k}{2} + 1$} (concrete bounds listed in Table~\ref{tab:pack_aug}).
+\item \emph{Critical-chromatic graphs (\idb{hasBalancedRainbowPropertyAt\_\allowbreak r\_\allowbreak critical\_\allowbreak chromatic}):} Any graph $F$ possessing a critical edge $u_0 w_0$ with $\chi_1 - 1 \le |N_F(w_0) \setminus \{u_0\}|$ (such as all odd wheels $W_{2\ell+1}$) satisfies an analogous improved linear slope.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l r l l l@{}}
+\toprule
+Packing Family & $e(F)$ & Wave~12 Slope & Waves~13--14 Bound (All $r \ge 1$) & Normalized Slope ($m/re$) \\
+\midrule
+$rC_k$ (all $k \ge 3$) & $k$ & $2k\,r$ (odd) & $(k+1)r + k^3$ (Tier~A) & $1 + 1/k < 2$ \\
+$rK_4^-$ & $5$ & $10r + O(1)$ & $8r + 100$ (Tier~A, \path{AugmentingPackingExt}) & $1.600 < 2$ \\
+$rB_3$ & $7$ & $14r + O(1)$ & $13r + 200$ (Tier~A, \path{AugmentingPackingExt}) & $1.857 < 2$ \\
+$rK_4$ & $6$ & $18r + 50$ & $\mathbf{13r + 641}$ (Tier~A; W13: $16r+800$) & $2.167 < 3$ \\
+$rK_5$ & $10$ & $40r + 441$ & $\mathbf{31r + 9{,}559}$ (Tier~A; W13: $39r+1000$) & $3.100 < 4$ \\
+$rK_6$ & $15$ & $75r + O(1)$ & $\mathbf{61r + 97{,}590}$ (Tier~A) & $4.067 < 5$ \\
+$rW_5, rW_7, rW_9$ & $8,12,16$ & $2e, 2e, 2e$ & $25r, 61r, 113r + O_W(1)$ (Tier~B) & $3.125, 5.083, 7.063$ \\
+\bottomrule
+\end{tabular}
+\caption{Summary of \texttt{v3.0.0} linear packing bounds (all Tier~A bounds verified in \texttt{UniversalPackingLaw.lean}, \texttt{AugmentingPackingLaw.lean}, \texttt{AugmentingPackingExt.lean}, and \texttt{UniversalAugmentingPacking.lean}; odd wheel instantiations audited in \texttt{verify\_wave14\_universal\_unification\_exact.py}). Note that for $rK_4$, the asymptotic $2$-for-$1$ ratio in \texttt{AugmentingPackingLaw.lean} reaches slope $5/2 = 2.5$ before \texttt{UniversalAugmentingPacking.lean} lowers it to $13/6 \approx 2.167$.}
+\label{tab:pack_aug}
+\end{table}
+
+\newpage
+\part{Zero-Density Separations, \texorpdfstring{$\Domino$ ($m=7$)}{Domino (m=7)}, and Sharp Rigidity}
+
+\section{Zero-Density Barriers and Constructive \texorpdfstring{$m_0 < m_0^+$}{m0 < m0+} Separation}\label{sec:barriers_repair}
+
+Building on Paper~III's $\mathrm{Latin}(\Z_2^d)$ and $\mathrm{PolygonBlowup}(\F_p^d, s)$ zero-density barriers~\cite{P3}, we extend the obstruction framework to positive slack ($m = e + 1$ and $m = e + 2$), to \emph{arbitrary odd-order finite abelian groups} (including composite non-prime-power orders $m = 15, 21, 25, 45, 63, 75, \dots$), and prove that $m_0(H)$ and $m_0^+(H)$ separate constructively via single-repair-edge rainbow witnesses.
+
+\begin{theorem}[Slack-$+1$, Slack-$+2$, and General Odd-Abelian Barriers --- Tier~A]\label{thm:s12_bar}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Slack $+1$ (\path{SlackOneZeroDensityBarriers.lean}):} For all $d \ge 2$ on $\Z_2^d$ (\idb{not\_\allowbreak hasPositiveRainbowDensityAt\_\allowbreak Z2d\_\allowbreak slack1}) and all odd primes $p, d \ge 1$ on $\F_p^d$ (\idb{not\_\allowbreak hasPositiveRainbowDensityAt\_\allowbreak Fpd\_\allowbreak slack1}), omitting a single color yields universal zero-density barriers, concretely blocking $\Domino$, $K_5 - P_4$, and $C_5 \cup_e K_3$ at $m = 8$ ($e = 7$), $\mathrm{Ehf\_}$ at $m = 9$ ($e = 8$), and $\mathrm{Ehew}, \mathrm{Exf\_}$ at $m = 9$ on $\mathrm{PolygonBlowup}(\F_3^2, s)$.
+\item \emph{Slack $+2$ Eulerian barrier (\path{SlackTwoZeroDensityBarriers.lean}):} Since removing any two distinct elements from $\Z_2^d$ ($d \ge 2$) leaves a nonzero sum (\idb{two\_\allowbreak omitted\_\allowbreak sum\_\allowbreak ne\_\allowbreak zero\_\allowbreak Z2Vec}), every Eulerian graph $H$ with $e(H) = 2^d - 2$ satisfies $\neg \mathrm{HasPositiveRainbowDensityAt}(H, 2^d)$. In particular, $\neg \mathrm{HasPositiveRainbowDensityAt}(C_{2^d-2}, 2^d)$ (\idb{not\_\allowbreak hasPositiveRainbowDensityAt\_\allowbreak cycle\_\allowbreak slack2}), proving \textbf{$m \ge k + 3$ is sharp for every positive-density cycle theorem}, while $\Bowtie$ ($t \ge 1$) and $2K_3$ ($t \ge 28$) at $m = 8$ satisfy the balanced rainbow property \emph{without} positive rainbow density. Moreover, attaching two pendants to an Eulerian $2$-core of $2^d$ edges preserves zero density, proving sharpness of requiring $\ge 3$ spare edges~\cite{Sei26a,Sei26b}.
+\item \emph{General odd-order abelian groups (\path{GeneralOddAbelianBarriers.lean}):} For \emph{every} odd-order finite \texttt{AddCommGroup} $G$ and every $s \ge 1$, \idb{polygonBlowupColoring} defines a balanced zero-repair-edge coloring on $K_{|G|s+1}$. The $5$-line coset-shift matching lemma (\idb{card\_\allowbreak disjoint\_\allowbreak add\_\allowbreak shift\_\allowbreak le}) proves zero positive rainbow density for \emph{all} non-squarefree odd Books $B_{(m-1)/2}$ ($m = p^2 r$, e.g., $B_{22}$ [$m=45$], $B_{31}$ [$m=63$], $B_{37}$ [$m=75$]), and for every $d \ge 2$ over $\F_7^d$ rules out balanced rainbow forcing entirely for $B_{(7^d-1)/2}$ (\idb{not\_\allowbreak hasBalancedRainbowProperty\_\allowbreak graphBook\_\allowbreak F7d}, + \idb{fc\_\allowbreak *}; concretely $B_{24}$ at $m=49$ and slack-$+2$ $B_{23}$ at $m=49$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Constructive $1$-Repair-Edge $m_0 < m_0^+$ Separation --- Tier~A, \path{RepairEdgeSeparation.lean}]\label{thm:repair_sep}
+On $\mathrm{Latin}(\Z_2^d, k)$ ($m = 2^d$, $n = 2^d(2^d k) + 1$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item For \textbf{all $d \ge 3$ and $k \ge 1$}, $C_{2^d - 2}$ has zero bulk copies and zero positive rainbow density at $m = 2^d$, yet always contains an explicit $1$-repair-edge rainbow copy (\idb{latinZ2d\_\allowbreak cycle\_\allowbreak zero\_\allowbreak density\_\allowbreak yet\_\allowbreak exists}).
+\item For \textbf{all $k \ge 1$}, $\Domino$ has zero positive rainbow density at $m = 8$, yet always contains an explicit $1$-repair-edge rainbow copy (\idb{latinZ2d\_\allowbreak domino\_\allowbreak m8\_\allowbreak zero\_\allowbreak density\_\allowbreak yet\_\allowbreak exists}).
+\end{enumerate}
+\end{theorem}
+
+\section{Unconditional Resolution of \texorpdfstring{$\Domino$ ($m = 7, e = 7$)}{Domino (m = 7, e = 7)}}\label{sec:domino}
+
+Using a single-thread C++20 full-cone conic LSE-SPG solver over all $43$ Wedderburn blocks at $m = 7$, we found a strictly positive $\mathrm{Flag}_6 + \mathrm{Flag}_5\text{-}v_3\text{-PSD}$ separating functional for $\Domino$ (\texttt{Core6\_222233b}) using \emph{only} the \texttt{bi} and \texttt{rain} PSD blocks (zero \texttt{mono}, zero \texttt{v1}), rounded it to exact integers in \path{research/v3_0/certs/domino_m7_exact_cert.json}, and verified it end-to-end in pure Python \texttt{int}/\texttt{Fraction} linked to a pure-kernel Lean~4.33.1 master theorem.
+
+\begin{theorem}[Unconditional $\Domino$ at $m = 7$ --- Tier~A*/B, \path{Flag6V3PsdCore.lean} \& \path{verify_domino_m7_exact.py}]\label{thm:domino_m7}
+For every integer $t \ge 4{,}664$ (i.e., $n = 7t + 1 \ge 32{,}649$), every balanced $7$-coloring of $K_{7t+1}$ contains a rainbow copy of $\Domino$ with asymptotic $6$-subset rainbow density
+\[
+  \rho_\infty(\Domino) \ge \frac{31{,}797}{3{,}081{,}446{,}837} \approx 0.001032\%.
+\]
+The Lean~4.33.1 module \path{Flag6V3PsdCore.lean} proves the exact finite-$n$ $\mathrm{Flag}_6$ balance average (\idb{flag6\_\allowbreak balance\_\allowbreak avg\_\allowbreak le}), the finite-$n$ $v_3$-PSD diagonal correction (\idb{v3\_\allowbreak flag5\_\allowbreak offDiag\_\allowbreak add\_\allowbreak diag\_\allowbreak nonneg}), the sharp threshold arithmetic $t_0 = 4{,}664$ (strictly failing at $t = 4{,}663$, \idb{domino\_\allowbreak m7\_\allowbreak threshold\_\allowbreak pass}, \idb{domino\_\allowbreak m7\_\allowbreak threshold\_\allowbreak sharp\_\allowbreak fail}), the end-to-end theorem \idb{domino\_\allowbreak m7\_\allowbreak of\_\allowbreak cert\_\allowbreak bound} (and \idb{fc\_\allowbreak hasRainbow\_\allowbreak domino\_\allowbreak m7\_\allowbreak of\_\allowbreak cert}), and the \textbf{second strict non-monotonicity of positive rainbow density in $m$} (\idb{domino\_\allowbreak strict\_\allowbreak nonmonotone\_\allowbreak of\_\allowbreak m7}: positive at $m = 7$, zero at $m = 8$ by Theorem~\ref{thm:s12_bar}(1)).
+
+The Tier~B script \path{verify_domino_m7_exact.py} ($40.94$s, $0$ floats, $0$ third-party dependencies) supplies the certified hypothesis by reconstructing from scratch all $1{,}281$ $K_5$ orbits, $30{,}408$ $\Aut(K_5)$-compressed rows, $931$ \texttt{bi} and $981$ \texttt{rain} pair orbits, and all \textbf{$64$ raw $G$-averaged integer SOS weights} ($29$ \texttt{bi} $+$ $35$ \texttt{rain}, vectors in $\Z^{343}$), verifying \textbf{all $6{,}457{,}636$ $\Aut(K_5)$-deduped ($8{,}291{,}384$ unused-color-broken) $\Domino$-free $K_6$ extensions} with $g_{\min}^{\mathrm{int}} = +6{,}868{,}152 > 0$ (\textbf{$0$ violators}, $197$ uncached $120$-perm direct audits, $0$ mismatches), exact rational constants $\mu = 31797/560000000$, $\beta_{\max} = 285177/175000$, $d_{4,\max} = 26835253/60000000$, $c_{\mathrm{bad}} = 4814711/875000$, and $4/4$ adversarial finite-graph exact audits ($K_8(\F_2^3)$, $K_8(\mathrm{Poly}\,\Z_7)$, $K_{15}(\mathrm{Cyclic})$, $K_{22}(\mathrm{Poly}\,\Z_{21})$: \texttt{bal diff = 0, PSD diff = 0}).
+\end{theorem}
+
+Theorem~\ref{thm:domino_m7} settles the entire infinite $2$-core family of $\Domino$ plus greedy tree extensions and advances the $e(G) = 7$ zero-slack census from $169/177$ to \textbf{$170/177$ ($163$ POSITIVE, $7$ NEGATIVE, $7$ OPEN)}.
+
+\section{Sharp Rigidity on the Three Open Finite Frontiers}\label{sec:rigidity}
+
+Finally, we isolate the exact structural bottlenecks of the three flagship finite frontiers---$K_{2,4}$ ($m=9$), Book $B_r$ ($m=3r-1$), and $\Bowtie$ ($m=6$)---all in pure-kernel Lean~4.33.1 with zero exceptions.
+
+\begin{theorem}[$K_{2,4}$ at $m = 9$: All-$t$ Type-T $(3,3,3)$ Rigidity \& $K_{10}$ Extremality --- Tier~A]\label{thm:k24_rig}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Exact $t = 1$ resolution and extremality (\path{K24m9Rigidity.lean}):} Every $1$-factorization of $K_{10}$ contains a rainbow copy of $K_{2,4}$ (\idb{hasRainbow\_\allowbreak K24\_\allowbreak m9\_\allowbreak t1}, + \idb{fc\_\allowbreak *}, proved via $S_9 \times B_4$ reduction to $14$ canonical representatives and $19{,}822$ DFS nodes across $99$ depth-split leaves with zero \texttt{native\_decide}). Moreover, $\mathrm{Polygon}(\F_3^2, 1)$ has exactly $9$ non-rainbow pairs uniquely incident to its apex (\idb{polygon\_\allowbreak F32\_\allowbreak 1\_\allowbreak exact\_\allowbreak 9\_\allowbreak bad}; Tier~B confirms zero solutions with $\le 8$ bad pairs across $565{,}373$ nodes).
+\item \emph{Zero-exception all-$t \ge 1$ Type-T $(3,3,3)$ forcing (\path{SharpRigidityReinforcement.lean}):} Closing the last two divisibility exceptions $t = 3$ ($K_{28}$, resolvable $S(2,4,28)$, unique surviving Tutte--Berge partition $(s=3, 1^5)$ giving $15 > 9$) and $t = 7$ ($K_{64}$, resolvable $S(2,8,64)$, forcing $H_{u,v} = K_8, \nu = 4$), \emph{every} $K_{2,4}$-free balanced $9$-coloring of $K_{9t+1}$ for \textbf{every $t \ge 1$} must contain a pair of Type-T $(3,3,3)$ (\idb{exists\_\allowbreak triplePartition\_\allowbreak of\_\allowbreak no\_\allowbreak K24\_\allowbreak m9}, \idb{hasRainbow\_\allowbreak K24\_\allowbreak m9\_\allowbreak of\_\allowbreak no\_\allowbreak 333\_\allowbreak all\_\allowbreak t}, + \idb{fc\_\allowbreak *}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Book $B_r$ at $m = 3r-1$ Rigidity \& $\AG(d,3)$ Disproofs at $m = 3r-2$ --- Tier~A]\label{thm:book_rig}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{$t = 1$, $t = 2$, and $\AG(d,3)$ (\path{BookSharpRigidity.lean}):} Using the Tutte--Berge dichotomy \idb{book\_\allowbreak 3r\_\allowbreak minus\_\allowbreak 1\_\allowbreak tutte\_\allowbreak dichotomy} ($k_1 \ge 2s+1, \mathrm{mono}_I \ge st+1$), Book $B_r$ satisfies $m = 3r-1$ for all $r \ge 2$ at $t = 1$ (\idb{hasRainbow\_\allowbreak Book\_\allowbreak 3r\_\allowbreak minus\_\allowbreak 1\_\allowbreak t1}, + \idb{fc\_\allowbreak *}) and for all $r \not\equiv 1 \pmod{10}$ at $t = 2$ (\idb{hasRainbow\_\allowbreak Book\_\allowbreak 3r\_\allowbreak minus\_\allowbreak 1\_\allowbreak t2}, + \idb{fc\_\allowbreak *}). At $m = 3r - 2$, $\AG(d,3)$ disproves $B_r$ for every $d \ge 2$, $r = (3^{d-1}+1)/2$ (\idb{not\_\allowbreak hasBalancedRainbowPropertyAt\_\allowbreak Book\_\allowbreak 3r\_\allowbreak minus\_\allowbreak 2\_\allowbreak AGd3}).
+\item \emph{Universal $K_1(\{a_0\}) \sqcup (r-1)K_3$ pair rigidity (\path{SharpRigidityReinforcement.lean}):} For \textbf{all $r \ge 2$ and all $t \ge 1$}, every $B_r$-free balanced $(3r-1)$-coloring of $K_{(3r-1)t+1}$ contains a pair $(u,v)$ with $\mathrm{monoCount}(u,v) \le t-1$ whose Tutte--Berge structure is forced to $S = \emptyset$, one unique isolated color $a_0$, and $r-1$ disjoint $K_3$ color triples on $[m] \setminus \{c(u,v), a_0\}$ (\idb{exists\_\allowbreak pair\_\allowbreak monoCount\_\allowbreak le\_\allowbreak pred}, \idb{book\_\allowbreak 3r\_\allowbreak minus\_\allowbreak 1\_\allowbreak low\_\allowbreak mono\_\allowbreak K1\_\allowbreak triples}, \idb{book\_\allowbreak 3r\_\allowbreak minus\_\allowbreak 1\_\allowbreak exists\_\allowbreak K1\_\allowbreak triples\_\allowbreak pair}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$\Bowtie$ at $m = 6$: Unconditional $W_{\mathrm{cut}}(3,3)$ Defect-Explosion Gap --- Tier~A, \path{SharpRigidityReinforcement.lean}]\label{thm:bowtie_gap}
+On any clean $W_{\mathrm{cut}}(3,3)$ vertex $v$ ($C_{\mathrm{in}} = \{0,1,2\}, C_{\mathrm{out}} = \{3,4,5\}$) in \textbf{any} balanced $6$-coloring of $K_{6t+1}$ (\textbf{all $t \ge 1$}, zero $M = 0$ assumption), every $a \in \{0,1,2\}$ obeys
+\[
+  2 \sum_{3 \le e < f \le 5} \mathrm{tri}_v(a, e, f) \le 9t^2
+  \qquad (\idb{wcut\_\allowbreak sum\_\allowbreak triCount\_\allowbreak single\_\allowbreak inColor\_\allowbreak le}),
+\]
+leaving an unconditional gap of $(9/2)t^2$ below the total $9t^2$. Consequently, no two colors in $\{0,1,2\}$ can simultaneously lose all three $(1\text{-in}, 2\text{-out})$ triples on $v$ (\idb{wcut\_\allowbreak uncond\_\allowbreak defect\_\allowbreak explosion\_\allowbreak no\_\allowbreak kill\_\allowbreak two\_\allowbreak inColors}).
+\end{theorem}
+
+\section{Reproducibility, Complete \texttt{v3.0.0} Inventory, and \texttt{v4.0} Open Frontiers}\label{sec:audit_v30}
+
+Every Tier~A and Tier~B result in this paper reproduces locally under single-threaded execution (\texttt{OMP\_NUM\_THREADS=1}):
+\begin{verbatim}
+cd lean && lake build --wfail && lake env lean AxiomAudit.lean
+python research/v3_0/run_all_verifiers.py                 # 22/22 PASS (~62s)
+python research/v3_0/run_all_verifiers.py --include-heavy # + C_9..C_15 PSD
+\end{verbatim}
+
+Table~\ref{tab:modules_v30} documents the exact \texttt{v3.0.0} Lean~4.33.1 inventory (verified line-by-line and against \path{lean/AxiomAudit.lean} at commit \texttt{317ef2a}): \textbf{$36$ new \texttt{.lean} files ($31$ logical modules), $59{,}689$ lines, and $260$ newly audited theorems ($47$ direct \texttt{fc\_*} bridges)}, bringing the full library to \textbf{$688$ files, $221{,}703$ lines, and $734$ audited theorems ($98$ direct \texttt{fc\_*}/\texttt{not\_fc*} bridges plus $2$ structural/limit bridges)}.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}l r r r r p{4.65cm}@{}}
+\toprule
+Logical Module (\path{lean/Erdos811/}) & Files & Lines & Aud. & FC & Primary Role (\texttt{v3.0.0}, Waves~1--15) \\
+\midrule
+\path{ConsumptionSubtractedAbel.lean} & $1$ & $2{,}404$ & $17$ & $6$ & $1.78de, 3e, 2.80e$ ($t{\ge}10$), $4.50\text{--}8e$ \\
+\path{CliqueThreeQuarters.lean} & $1$ & $1{,}000$ & $4$ & $2$ & $K_k$: $\lceil\frac{3}{4}k^3\rceil$ ($\forall t{\ge}1$), $0.71k^3$ \\
+\path{ShearerIndep.lean} & $1$ & $852$ & $5$ & $0$ & Self-contained Shearer bound \\
+\path{KabMatchingLaw.lean} & $1$ & $2{,}566$ & $9$ & $1$ & Zero-exc.\ $m_0(K_{a,b})=\Theta(a^2 b/\ln(a+2))$ \\
+\path{VerstraeteWilson4Uniform.lean} & $1$ & $2{,}087$ & $7$ & $0$ & VW $4$-uniform ($\frac{1}{18}N(\ln d/d)^{1/3}$) \\
+\path{CliqueMatchingLaw.lean} & $1$ & $1{,}693$ & $5$ & $1$ & Zero-exc.\ $m_0(K_k)=\Theta(k^3/\ln(k+2))$ \\
+\path{CycleSpectralBarriers.lean} & $1$ & $967$ & $6$ & $0$ & $C_8(8)$ unique diagonal; $m=k{+}1,k{+}2$ \\
+\path{CyclomaticDegeneracy.lean} & $1$ & $392$ & $14$ & $4$ & $B+k=e+r_0$; bi/tricyclic; $2e+O(\sqrt{ce})$ \\
+\path{SlackOneZeroDensityBarriers.lean} & $1$ & $534$ & $9$ & $0$ & Slack-$+1$ $\Z_2^d,\F_p^d$ ($\Domino, K_5{-}P_4$) \\
+\path{GeneralOddAbelianBarriers.lean} & $1$ & $954$ & $15$ & $1$ & Odd abelian $\mathrm{PolygonBlowup}$, $B_b, \F_7^d$ \\
+\path{JansonInequality.lean} & $1$ & $911$ & $4$ & $0$ & Finite Harris/FKG \& weighted Janson \\
+\path{CycleJansonLaw.lean} & $1$ & $2{,}810$ & $9$ & $2$ & Cube-root \& $O((\ln k)^3)$ cycles \\
+\path{K24m9Rigidity.lean} (+3 DFS) & $4$ & $5{,}207$ & $9$ & $2$ & $K_{2,4}(9)$: $t=1$, $K_{10}$ $9$-bad, $(3,3,3)$ \\
+\path{CycleJansonExtensions.lean} & $1$ & $3{,}059$ & $13$ & $2$ & $12(\ln m)^3/(\ln\ln m)^2$, $C_{600}$, $2$-regular \\
+\path{MultipartiteMatchingLaw.lean} & $1$ & $3{,}189$ & $4$ & $1$ & $K_A\vee I_B$, full log, zero-gap M2 \\
+\path{SlackTwoZeroDensityBarriers.lean} & $1$ & $726$ & $13$ & $0$ & Slack-$+2$ Eulerian; $m\ge k+3$ sharp \\
+\path{Flag6V3PsdCore.lean} & $1$ & $774$ & $12$ & $1$ & $\mathrm{Flag}_6+v_3$-PSD; $\Domino(7)$ core \\
+\path{FiniteConcentration.lean} & $1$ & $654$ & $2$ & $0$ & Finite Hoeffding \& McDiarmid \\
+\path{HaxellTransversal.lean} & $1$ & $828$ & $1$ & $0$ & Haxell transversal ($|V_i|\ge 2\Delta$) \\
+\path{LocallySparseNibble.lean} (+2) & $3$ & $3{,}850$ & $1$ & $0$ & Iterated locally sparse nibble \\
+\path{BipartiteSeqEmbed.lean} & $1$ & $1{,}655$ & $2$ & $0$ & Greedy $6de$ \& $C_4$-count bound \\
+\path{BipartiteLogDegeneracy.lean} & $1$ & $2{,}847$ & $3$ & $1$ & $m_0(H)\le 1500\,de/\ln(d+2)$ ($\forall t\ge 1$) \\
+\path{ConstantSlackCycles.lean} & $1$ & $5{,}879$ & $17$ & $1$ & $m_0(C_k)\le k+3$; $m_0^+(C_{2^d-2})=2^d+1$ \\
+\path{UniversalPackingLaw.lean} & $1$ & $2{,}532$ & $20$ & $6$ & Slope-$1$ bip., additive $rK_k$, $\chi$-pack. \\
+\path{BookSharpRigidity.lean} & $1$ & $1{,}346$ & $9$ & $2$ & $B_r(3r{-}1)$ $t=1,2$; $\AG(d,3)$ $3r{-}2$ \\
+\path{RepairEdgeSeparation.lean} & $1$ & $411$ & $4$ & $0$ & $1$-repair $m_0 < m_0^+$ ($C_{2^d-2}, \Domino$) \\
+\path{AugmentingPackingLaw.lean} & $1$ & $2{,}746$ & $10$ & $2$ & $rC_k$ $(k+1)r+k^3$; $rK_4$ $16r+800$ \\
+\path{AugmentingPackingExt.lean} & $1$ & $2{,}363$ & $7$ & $3$ & $rK_5$ $39r+1000$, $rK_4^-$ $8r$, $rB_3$ $13r$ \\
+\path{UniversalAugmentingPacking.lean} & $1$ & $1{,}521$ & $12$ & $5$ & $rK_k$ slope $(k{-}2)\binom{k}{2}{+}1$; $rK_{4,5,6}$ \\
+\path{ConstantSlackSubdivisions.lean} & $1$ & $1{,}729$ & $9$ & $3$ & Subdiv.\ $qL+2q$; $\Theta_{L,L,L}, K_4$-subdiv. \\
+\path{SharpRigidityReinforcement.lean} & $1$ & $1{,}203$ & $8$ & $1$ & $K_{2,4}$ all-$t$, $B_r$ $K_1\sqcup(r{-}1)K_3$, $W_{33}$ \\
+\midrule
+\textbf{\texttt{v3.0.0} New Total} & $\mathbf{36}$ & $\mathbf{59{,}689}$ & $\mathbf{260}$ & $\mathbf{47}$ & \textbf{31 logical modules (Waves~1--15)} \\
+Prior Library (Papers~I--III) & $652$ & $162{,}014$ & $474$ & $51$ & Incl.\ \path{Erdos811.lean} / \path{AxiomAudit.lean} \\
+\midrule
+\textbf{Full \texttt{Erdos811} Library} & $\mathbf{688}$ & $\mathbf{221{,}703}$ & $\mathbf{734}$ & $\mathbf{98}$ & \textbf{$+2$ struct./limit FC $=100$; $0$ \texttt{sorry}} \\
+\bottomrule
+\end{tabular}
+\caption{Complete \texttt{v3.0.0} Tier~A Lean~4.33.1 inventory at commit \texttt{317ef2a}. Bundle groupings: \texttt{K24m9Rigidity.lean} includes \texttt{K24m9DfsCore}/\texttt{Part1}/\texttt{Part2} ($198+388+1{,}110+3{,}511=5{,}207$ lines); \texttt{LocallySparseNibble.lean} includes \texttt{NibbleProb} and \texttt{NibbleMoments} ($1{,}098+1{,}620+1{,}132=3{,}850$ lines). Note that \texttt{Erdos811.lean} and \texttt{AxiomAudit.lean} grew by $377$ lines from Paper~III's $161{,}637$ to $162{,}014$ to register the \texttt{v3.0.0} modules.}
+\label{tab:modules_v30}
+\end{table}
+
+\subsection{Honest \texttt{v4.0} Open Frontiers (Non-Tier-B Diagnostic Handoff)}
+
+Closing \texttt{v3.0.0} cleanly leaves seven clearly delineated open frontiers for \texttt{v4.0}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{$\Bowtie$ ($m = 6$):} The sole remaining open $6$-edge graph globally. Our Stage~2 diagnostics confirm that the $c = 0$ Gilbert ghost ($W_{33} \approx 0.772, K_{4,5} \approx 0.124$) survives $\mathrm{Flag}_6 \cap \mathrm{Flag}_5\text{-PSD} \cap K_2\text{-Flag}_6\text{-PSD}$, while $W_6$ itself achieves \texttt{bow=0, bal=0, M=1/36, K\_4=1/9} and minimum bad $O(a,b,k)$ mass $6.5t^2$ to kill $6$ triples. Across the $13$ $S_6$ palette classes, only $F_{11}$ is unconditionally infeasible ($F_{07}, F_{11}, F_{12}$ under $M = 0$).
+\item \emph{$K_{2,4}$ ($m = 8, 9$):} At $m = 9$, Theorem~\ref{thm:k24_rig} forces a Type-T $(3,3,3)$ pair for all $t \ge 1$; full resolution awaits a global stability proof from Type-T pairs to $\mathrm{Polygon}(\F_3^2, t)$ (where adding a balanced apex forces $H_{x,v} = 4K_2 \sqcup K_1$).
+\item \emph{$K_4$ ($m = 7, 8$):} Both $m = 7$ and $m = 8$ survive our full-cone LSE-SPG $\mathrm{Flag}_6 + \mathrm{Flag}_5\text{-}v_3\text{-PSD}$ runs ($m = 8$: $g_{\min} = -0.06457$, $688{,}842$ violators).
+\item \emph{Zero-slack cycles $m_0(C_k) = k$ and $C_{12}(16)$:} Closing the constant gap from $k + 3$ to $k$ (and $m_0^+(C_{2^d-2}) = 2^d + 1$ vs.\ $m_0(C_{2^d-2}) \le 2^d$) remains open.
+\item \emph{General $\chi \ge 3$ / $d$-degenerate $O(de / \ln d)$:} Overcoming the two Track~2 obstructions noted in Remark~\ref{rem:track2_obs}.
+\item \emph{Book $B_r$ ($m = 3r-1, t \ge 3$):} Coupling multiple $K_1(\{a_0\}) \sqcup (r-1)K_3$ pairs globally (local $2$-color survival holds on $K_9, t=4$, and $r = 11, t = 2$ fits $S(2,5,65)$).
+\item \emph{Remaining $7$ open $e(G) = 7$ graphs:} $K_4 + \mathrm{pendant}$, $K_4 \sqcup K_2$, $K_5 - (P_3 \sqcup K_2)$, $B_3 = K_2 + \overline{K_3}$, \texttt{Core6\_222224}, $\Theta(2,2,3)$, and $C_7$ at $m = 7$.
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{AJMP03}
+N.~Alon, T.~Jiang, Z.~Miller, and D.~Pritikin,
+\emph{Properly colored subgraphs and rainbow subgraphs in edge-colorings with local constraints},
+Random Structures \& Algorithms \textbf{23} (2003), 409--433.
+
+\bibitem{AxCl24}
+M.~Axenovich and F.~C.~Clemen,
+\emph{Rainbow subgraphs in edge-colored complete graphs: Answering two questions by Erd\H{o}s and Tuza},
+J.\ Graph Theory (2024), \texttt{arXiv:2209.13867}.
+
+\bibitem{BFPS11}
+R.~Bissacot, R.~Fern\'andez, A.~Procacci, and B.~Scoppola,
+\emph{An improvement of the Lov\'asz local lemma via cluster expansion},
+Combin.\ Probab.\ Comput.\ \textbf{20} (2011), 709--719.
+
+\bibitem{ErTu93}
+P.~Erd\H{o}s and Zs.~Tuza,
+\emph{Rainbow subgraphs in edge-colorings of complete graphs},
+Ann.\ Discrete Math.\ \textbf{55} (1993), 81--88.
+
+\bibitem{Fri26}
+M.~Friedman,
+\emph{Sharp threshold for rainbow $K_{2,3}$ in balanced $6$-colourings ($t \ge 6$)},
+GitHub \texttt{friedman-max/math} (\texttt{erdosproblemaday.com/submission/h3bawf}), Dec.\ 2026.
+
+\bibitem{Fur81}
+Z.~F\"uredi,
+\emph{Maximum degree and fractional matchings in uniform hypergraphs},
+Combinatorica \textbf{1} (1981), 155--162.
+
+\bibitem{Jav26a}
+J.~Lopez,
+\emph{Rainbow subgraphs in balanced colourings (multipartite stars, $K_{5,b}$)},
+GitHub \texttt{Javilop/erdos-811-balanced-rainbow} (\texttt{submission/v7aby8}), Dec.\ 2026.
+
+\bibitem{Jav26b}
+J.~Lopez,
+\emph{Bicliques in balanced edge colourings and the octahedron $K_{2,2,2}$},
+GitHub \texttt{Javilop/erdos-811-bicliques} (\texttt{submission/nqjvyt}), Dec.\ 2026.
+
+\bibitem{Jav26c}
+J.~Lopez,
+\emph{Disjoint rainbow triangles and bicliques in balanced colourings ($rK_3, rK_{2,q}$)},
+GitHub \texttt{Javilop/erdos-811-rainbow-packings} (\texttt{submission/zchxfg}), Dec.\ 2026.
+
+\bibitem{P1}
+\texttt{6l5uar},
+\emph{Sharp thresholds, exact finite-graph certificates, and structural obstructions for Erd\H{o}s Problem~\#811} (Companion Paper~I, \texttt{v1.5.0}, Zenodo \texttt{25455766}),
+GitHub \path{6l5uar/erdos-811}, Dec.\ 2026.
+
+\bibitem{P2}
+\texttt{6l5uar},
+\emph{A general structural theory of Erd\H{o}s Problem~\#811} (Companion Paper~II, \texttt{v2.0.0}, Zenodo \texttt{25585806}),
+GitHub \path{6l5uar/erdos-811}, Dec.\ 2026.
+
+\bibitem{P3}
+\texttt{6l5uar},
+\emph{Universal laws, linear degeneracy, zero-density barriers, and sharp thresholds for Erd\H{o}s Problem~\#811} (Companion Paper~III, \texttt{v2.5.0}),
+GitHub \path{6l5uar/erdos-811}, Dec.\ 2026.
+
+\bibitem{Qin26a}
+\texttt{QingCaiA},
+\emph{Completely balanced rainbow books and bicliques},
+GitHub \texttt{QingCaiA/balanced-rainbow-books}, Dec.\ 2026.
+
+\bibitem{Qin26b}
+\texttt{QingCaiA},
+\emph{Rainbow $K_{2,3}$ in transitive balanced six-colourings},
+GitHub \texttt{QingCaiA/balanced-six}, Dec.\ 2026.
+
+\bibitem{Sei26a}
+D.~Seijo,
+\emph{Sparse graphs with three edges outside the $2$-core have the rainbow property},
+GitHub \texttt{palmentropyc/erdos-811} (\texttt{submission/k8bzij}), Dec.\ 2026.
+
+\bibitem{Sei26b}
+D.~Seijo,
+\emph{Rainbow copies of graphs with order $m/\log m$ cycles and three spare edges},
+GitHub \texttt{palmentropyc/erdos-811-b} (\texttt{submission/6ft9bi}), Dec.\ 2026.
+
+\bibitem{Tos26}
+\texttt{ToskElCalcetin},
+\emph{Long unicyclic graphs with constant slack in Erd\H{o}s \#811 ($m \ge k+3, k \ge 1200$)},
+GitHub \texttt{ToskElCalcetin/erdos-lean} (\texttt{submission/e4886h}), Dec.\ 2026.
+
+\bibitem{VeWi24}
+J.~Verstra\"ete and T.~Wilson,
+\emph{Independence numbers of locally sparse hypergraphs},
+Random Structures \& Algorithms (2024/2026), \texttt{arXiv:2409.19908}.
+
+\end{thebibliography}
+
+\end{document}

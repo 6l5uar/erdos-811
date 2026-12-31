@@ -1,6 +1,6 @@
 # Erdős Problem #811 — Verification & Audit Ledger (`VERIFY_BY_AI.md`)
 
-This ledger provides an exact, auditable map between every mathematical claim in [`erdos811.tex`](erdos811.tex) (Paper I) / [`erdos811_general_theory.tex`](erdos811_general_theory.tex) (Paper II) / [`erdos811_universal_laws_and_barriers.tex`](erdos811_universal_laws_and_barriers.tex) (Paper III) / [`README.md`](../README.md) and its machine-checked or zero-float computational witness, cleanly separating **Tier A** (pure-kernel Lean 4.33.1) from **Tier B** (zero-float pure-`int`/`fractions.Fraction` & `SymPy` Python verifiers).
+This ledger provides an exact, auditable map between every mathematical claim in [`erdos811.tex`](erdos811.tex) (Paper I) / [`erdos811_general_theory.tex`](erdos811_general_theory.tex) (Paper II) / [`erdos811_universal_laws_and_barriers.tex`](erdos811_universal_laws_and_barriers.tex) (Paper III) / [`erdos811_asymptotic_laws_and_phase_transitions.tex`](erdos811_asymptotic_laws_and_phase_transitions.tex) (Paper IV) / [`README.md`](../README.md) and its machine-checked or zero-float computational witness, cleanly separating **Tier A** (pure-kernel Lean 4.33.1) from **Tier B** (zero-float pure-`int`/`fractions.Fraction` & `SymPy` Python verifiers).
 
 ---
 
@@ -8,8 +8,8 @@ This ledger provides an exact, auditable map between every mathematical claim in
 
 | Tier | Technology & Trust Base | Strict Rules | Current Audited Scope |
 |---|---|---|---|
-| **Tier A** | **Lean 4.33.1 + Mathlib v4.33.1** (`lean/`) | `0 sorry`, `0 native_decide`, `0 custom axiom`, `0 warnings` (`lake build --wfail`); `AxiomAudit.lean` verifies `#print axioms` $\subseteq$ `[propext, Classical.choice, Quot.sound]` | **652 `.lean` files** (**650** files under `lean/Erdos811/` + `Erdos811.lean` + `AxiomAudit.lean`; **161,637 lines**), **474 audited theorems** (**114** Paper I + **87** Paper II + **273** Paper III / `v2.5.0`, incl. **51** direct `FormalConjectures` `fc_*`/`not_fc*` bridges) |
-| **Tier B** | **Pure Python Stdlib** (`int`, `fractions.Fraction`, bitmasks; `SymPy` optional for `v2_0/symbolic/`) | Zero `float` literals or `float()` assertions; independent re-enumeration and identity audits on finite balanced colorings | **23/23 pure-stdlib PASS** in `research/v2_5/run_all_verifiers.py` + **4/4 stdlib + 7/7 `--include-symbolic` PASS** in `research/v2_0/run_all_verifiers.py` + **15/15 PASS** in `research/v1_5/run_all_verifiers.py` (11 certs) + **18** JSON certs in `research/` |
+| **Tier A** | **Lean 4.33.1 + Mathlib v4.33.1** (`lean/`) | `0 sorry`, `0 native_decide`, `0 custom axiom`, `0 warnings` (`lake build --wfail`); `AxiomAudit.lean` verifies `#print axioms` $\subseteq$ `[propext, Classical.choice, Quot.sound]` | **688 `.lean` files** (**686** files under `lean/Erdos811/` + `Erdos811.lean` + `AxiomAudit.lean`; **221,703 lines**), **734 audited theorems** (**114** Paper I + **87** Paper II + **273** Paper III / `v2.5.0` + **260** Paper IV / `v3.0.0`, incl. **98** direct `FormalConjectures` `fc_*`/`not_fc*` bridges + 2 structural/limit bridges) |
+| **Tier B** | **Pure Python Stdlib** (`int`, `fractions.Fraction`, bitmasks; `SymPy` optional for `v2_0/symbolic/`) | Zero `float` literals or `float()` assertions; independent re-enumeration and identity audits on finite balanced colorings | **22/22 fast + 1/1 heavy PASS** (`23/23` total) in `research/v3_0/run_all_verifiers.py` + **23/23 pure-stdlib PASS** in `research/v2_5/run_all_verifiers.py` + **4/4 stdlib + 7/7 `--include-symbolic` PASS** in `research/v2_0/run_all_verifiers.py` + **15/15 PASS** in `research/v1_5/run_all_verifiers.py` (11 certs) + **18** JSON certs in `research/` |
 
 > **Label Clarification (`K5_minus_P4`):** Throughout `research/`, `research/v1_5/`, and `lean/Erdos811/K5MinusP4*`, the identifier `K5_minus_P4` (and `k5p4_*` / `graphK5MinusP4`) refers to the $5$-vertex $7$-edge graph with edge list `[(0,1),(0,2),(0,3),(1,2),(1,3),(2,4),(3,4)]` and degree sequence `(2,3,3,3,3)`, whose edge-complement in $K_5$ is $P_3 \sqcup K_2$ (`(0,4),(1,4),(2,3)`), i.e. **$K_5 - (P_3 \sqcup K_2)$**. (By contrast, deleting a $4$-vertex path $P_4$ from $K_5$ yields the fan graph $K_5 - P_4 \cong K_1 \vee P_4$ of degree sequence `(2,2,3,3,4)`, which fails the balanced rainbow property via iterated Fano powers in `TwoK3Bowtie.lean`.)
 
@@ -186,3 +186,84 @@ python research/v2_5/run_all_verifiers.py --include-diagnostics # + Stage 2 prob
 | 21 | `verify_polygon_abelian_barriers_exact.py` | Wave 17: zero-repair-edge `PolygonBlowup(𝔽_p^d, s)`, $K_{2,(3^d-1)/2}+e$, $G_{9,b}$, Book $B_4$ | `verify_polygon_abelian_barriers_exact.log` |
 | 22 | `verify_k2r_3r_minus_2_exact.py` | Wave 18: sharp $K_{2,r}$ at $m=3r-2, t \ge 3$, `AG(d,3)` $t=2$ sharpness, $K_{2,4}$ ($m=10$) & $K_{2,4}/e \cong B_3$ | `verify_k2r_3r_minus_2_exact.log` |
 | 23 | `verify_bowtie_wcut_3of9_exact.py` | Wave 19: $\mathrm{Bowtie}$ ($m=6$) $W_{\mathrm{cut}}(3,3)$ 1-vertex `6/9 -> 3/9` rigidity (all $t \ge 1$) | `verify_bowtie_wcut_3of9_exact.log` |
+
+---
+
+## 8. Tier A — Paper IV (`v3.0.0`) Pure-Kernel Lean 4.33.1 Modules
+
+Companion Paper IV: [`erdos811_asymptotic_laws_and_phase_transitions.pdf`](erdos811_asymptotic_laws_and_phase_transitions.pdf) ([`.tex`](erdos811_asymptotic_laws_and_phase_transitions.tex), 21 pages, `0` errors, `0` warnings, `0` overfull hboxes, `112/112` Lean IDs and `18/18` bibliography entries verified).
+
+Counts below match exact file line counts and `lean/AxiomAudit.lean` at `v3.0-dev` commit `317ef2a` (`Erdos811.lean` and `AxiomAudit.lean` grew by `377` lines from Paper III's `161,637` to `162,014` to register the `v3.0.0` modules, so `162,014 + 59,689 = 221,703` lines across `688` `.lean` files).
+
+| Logical Module (`lean/Erdos811/`) | Files | Lines | Audited | FC | Primary Role (`v3.0.0`, Waves 1–15) |
+|---|---:|---:|---:|---:|---|
+| `ConsumptionSubtractedAbel.lean` | 1 | 2,404 | 17 | 6 | `1.78de`, `3e`, `2.80e (t>=10)`, `4.50e`, `6.25e`, planar `8e` |
+| `CliqueThreeQuarters.lean` | 1 | 1,000 | 4 | 2 | Cliques `ceil((3/4)k^3)` (all `t>=1`), `0.71k^3` (`k>=100`) |
+| `ShearerIndep.lean` | 1 | 852 | 5 | 0 | Self-contained singularity-free Shearer bound |
+| `KabMatchingLaw.lean` | 1 | 2,566 | 9 | 1 | Zero-exc. `m_0(K_{a,b}) = Theta(a^2 b / ln(a+2))` (`1/46`, `22`) |
+| `VerstraeteWilson4Uniform.lean` | 1 | 2,087 | 7 | 0 | First Lean 4 VW 4-uniform (`(1/18) N (ln d / d)^(1/3)`) |
+| `CliqueMatchingLaw.lean` | 1 | 1,693 | 5 | 1 | Zero-exc. `m_0(K_k) = Theta(k^3 / ln(k+2))` (`1/50`, `200,000`) |
+| `CycleSpectralBarriers.lean` | 1 | 967 | 6 | 0 | `C_8(8)` unique diagonal escape; `m=k+1, k+2` barriers |
+| `CyclomaticDegeneracy.lean` | 1 | 392 | 14 | 4 | `B + k = e + r_0`; bi/tricyclic; `2e + O(sqrt(ce))` |
+| `SlackOneZeroDensityBarriers.lean` | 1 | 534 | 9 | 0 | Slack `+1` `Z_2^d`, `F_p^d` barriers (`Domino`, `K_5-P_4`, `C_5 u_e K_3`) |
+| `GeneralOddAbelianBarriers.lean` | 1 | 954 | 15 | 1 | Odd abelian `PolygonBlowup(G,s)`, non-sqfree `B_b`, `F_7^d` |
+| `JansonInequality.lean` | 1 | 911 | 4 | 0 | Finite product-Bernoulli Harris/FKG & weighted Janson |
+| `CycleJansonLaw.lean` | 1 | 2,810 | 9 | 2 | Non-spectral cube-root & `O((ln k)^3)` cycle laws |
+| `K24m9Rigidity.lean` (+ 3 DFS) | 4 | 5,207 | 9 | 2 | `K_{2,4}` (`m=9`): `t=1`, `K_10` 9-bad extremality, `(3,3,3)` |
+| `CycleJansonExtensions.lean` | 1 | 3,059 | 13 | 2 | `12(ln m)^3/(ln ln m)^2`, `C_600`, unicyclic, all 2-regular |
+| `MultipartiteMatchingLaw.lean` | 1 | 3,189 | 4 | 1 | `K_A v I_B`, full log, zero-gap `(3.2e6 de)^3 <= m^3 ln(d+2)` |
+| `SlackTwoZeroDensityBarriers.lean` | 1 | 726 | 13 | 0 | Slack `+2` Eulerian barriers; sharpness of `m >= k + 3` |
+| `Flag6V3PsdCore.lean` | 1 | 774 | 12 | 1 | `Flag6 + Flag5-v3-PSD` core; `Domino` `m=7` (`t_0=4,664`) |
+| `FiniteConcentration.lean` | 1 | 654 | 2 | 0 | Finite product-space Hoeffding & McDiarmid |
+| `HaxellTransversal.lean` | 1 | 828 | 1 | 0 | Haxell independent transversal (`|V_i| >= max(1, 2*Delta)`) |
+| `LocallySparseNibble.lean` (+ 2) | 3 | 3,850 | 1 | 0 | Iterated locally sparse nibble (`NibbleProb`, `NibbleMoments`) |
+| `BipartiteSeqEmbed.lean` | 1 | 1,655 | 2 | 0 | Greedy `6de` (`t>=1`) & `C_4`-count expectation bound |
+| `BipartiteLogDegeneracy.lean` | 1 | 2,847 | 3 | 1 | Zero-exc. bipartite `m_0(H) <= 1500 de / ln(d+2)` (`d_0=2^360`) |
+| `ConstantSlackCycles.lean` | 1 | 5,879 | 17 | 1 | `m_0(C_k) <= k+3` (`k>=4094`); exact `m_0^+(C_{2^d-2}) = 2^d+1` |
+| `UniversalPackingLaw.lean` | 1 | 2,532 | 20 | 6 | Slope-1 bipartite, additive `rK_k`, `chi`-chromatic packing |
+| `BookSharpRigidity.lean` | 1 | 1,346 | 9 | 2 | `Book B_r` (`3r-1`) `t=1, t=2 (r!=1 mod 10)`; `AG(d,3)` `3r-2` |
+| `RepairEdgeSeparation.lean` | 1 | 411 | 4 | 0 | Constructive 1-repair `m_0 < m_0^+` (`C_{2^d-2}`, `Domino`) |
+| `AugmentingPackingLaw.lean` | 1 | 2,746 | 10 | 2 | `rC_k` (`(k+1)r+k^3`), `rK_4` (`16r+800`, asymp `5/2`) |
+| `AugmentingPackingExt.lean` | 1 | 2,363 | 7 | 3 | `rK_5` (`39r+1000`), `rK_4^-` (`8r+100`), `rB_3` (`13r+200`) |
+| `UniversalAugmentingPacking.lean` | 1 | 1,521 | 12 | 5 | `rK_k` slope `(k-2)C(k,2)+1` (`rK_4: 13r`, `rK_5: 31r`, `rK_6: 61r`) |
+| `ConstantSlackSubdivisions.lean` | 1 | 1,729 | 9 | 3 | Subdiv. `qL+2q` (`L>=120q^2+12000`); `Theta_{L,L,L}`, `K_4`-subdiv. |
+| `SharpRigidityReinforcement.lean` | 1 | 1,203 | 8 | 1 | `K_{2,4}(9)` all-`t`, `B_r` `K_1+(r-1)K_3`, `Bowtie` `(9/2)t^2` gap |
+| **`v3.0.0` New Total** | **36** | **59,689** | **260** | **47** | **31 logical modules (Waves 1–15)** |
+| Prior Library (Papers I–III) | 652 | 162,014 | 474 | 51 | Incl. `Erdos811.lean` / `AxiomAudit.lean` |
+| **Full `Erdos811` Library** | **688** | **221,703** | **734** | **98** | **+2 structural/limit FC = 100; `0 sorry`, `0 native_decide`** |
+
+---
+
+## 9. Tier B — Paper IV (`v3.0.0`) Pure-Stdlib Zero-Float Suite (`research/v3_0/`, `22/22` fast + `1/1` heavy = `23/23 PASS`)
+
+Run from repo root:
+```powershell
+python research/v3_0/run_all_verifiers.py                 # 22/22 fast pure-stdlib PASS (~62s)
+python research/v3_0/run_all_verifiers.py --include-heavy # + C_9..C_15 exact PSD (~10-30 min)
+```
+
+| # | Script (`research/v3_0/verifiers/`) | Verified Claims & Exact Audited Constants | Log (`research/v3_0/logs/`) |
+|---:|---|---|---|
+| 1 | `verify_consumption_subtracted_abel_exact.py` | Wave 1: `K=200/400` certs (`1.76de`, `2.99e`, `2.78e [t>=10]`, `4.48e`, `6.22e`, `7.96e`) + `5,810` graph & `200` convexity audits | `verify_consumption_subtracted_abel_exact.log` |
+| 2 | `verify_unused_color_abel_exact.py` | Wave 1: independent unused-color Abel baseline & `75/75` cherry identity audits | `verify_unused_color_abel_exact.log` |
+| 3 | `verify_clique_3_4_k3_exact.py` | Wave 1: universal cliques `m_0(K_k) <= ceil((3/4)k^3)` (all `t>=1`) & `0.71k^3` (`k>=100`) | `verify_clique_3_4_k3_exact.log` |
+| 4 | `verify_kab_all_ab_master_exact.py` | Wave 1: zero-exc. `(1/46)a^2b/ln(a+2) <= m_0(K_{a,b}) <= 10 a^2b/ln(a+2)`, `87/87` Type-2 patterns | `verify_kab_all_ab_master_exact.log` |
+| 5 | `verify_clique_matching_law_exact.py` | Wave 3: VW 4-uniform constants, `CliqueMatchingLaw` (`1/50`, `200,000`), `loose_C4` & branch Claim 3/4 | `verify_clique_matching_law_exact.log` |
+| 6 | `verify_cycle_spectral_barriers_exact.py` | Wave 4: commuting-diagonal spectral barriers for `C_k` at `m=k, k+1, k+2` | `verify_cycle_spectral_barriers_exact.log` |
+| 7 | `verify_cyclomatic_degeneracy_exact.py` | Wave 4: exact cyclomatic potential identity & `2e + O(sqrt(ce))` audits | `verify_cyclomatic_degeneracy_exact.log` |
+| 8 | `verify_slack1_zero_density_barriers_exact.py` | Wave 4: slack `+1` omitted-color zero-density barriers (`F_2^3`, `F_3^2`) | `verify_slack1_zero_density_barriers_exact.log` |
+| 9 | `verify_general_odd_abelian_barriers_exact.py` | Wave 5: odd-order abelian `PolygonBlowup(G,s)` barriers & Book `B_b` disproofs | `verify_general_odd_abelian_barriers_exact.log` |
+| 10 | `verify_cycle_janson_exact.py` | Wave 6: non-spectral Shadow–Janson cycles (cube-root & polylog `O((ln k)^3)`) | `verify_cycle_janson_exact.log` |
+| 11 | `verify_k24_m9_rigidity_exact.py` | Wave 7: `K_{2,4}` (`m=9`) `(3,3,3)` dichotomy, `14` `B_4`-orbit reps, `K_10` 9-bad extremality | `verify_k24_m9_rigidity_exact.log` |
+| 12 | `verify_cycle_janson_v2_exact.py` | Wave 8: compressed polylog Janson, finite `C_500..C_1000`, 2-regular & Theta graphs | `verify_cycle_janson_v2_exact.log` |
+| 13 | `verify_multipartite_log_degeneracy_exact.py` | Wave 8: complete multipartite identities, Shearer `D_0`, M2 crossover & barriers | `verify_multipartite_log_degeneracy_exact.log` |
+| 14 | `verify_slack2_zero_density_barriers_exact.py` | Wave 9: slack `+2` Eulerian barriers, `Z_2^d` XOR census & `m >= k+3` sharpness | `verify_slack2_zero_density_barriers_exact.log` |
+| 15 | `verify_domino_m7_exact.py` | Wave 10: UNCONDITIONAL `Domino` (`m=7`) `Flag6+v3-PSD` (`64` `bi+rain` SOS, `6,457,636` exts, `0` violators, `t_0=4,664`, `4/4` graph audits) | `verify_domino_m7_exact.log` |
+| 16 | `verify_bipartite_log_degeneracy_exact.py` | Wave 11: exact `PREC=10^1000` audit of `1500 de/ln(d+2)` (`d_0=2^360`) & `35/35` Haxell audits | `verify_bipartite_log_degeneracy_exact.log` |
+| 17 | `verify_constant_slack_k_plus_3_exact.py` | Wave 12: hypergeometric trace moments, Young `q=16` (`k>=4094`), `Theta_{L,L,L}` (`+6`), `K_4`-subdiv. (`+12`) | `verify_constant_slack_k_plus_3_exact.log` |
+| 18 | `verify_universal_packing_law_exact.py` | Wave 12: Moon–Moser/Jensen/CS, collision bound, `rK_k`, bipartite slope-1, `chi`-packing | `verify_universal_packing_law_exact.log` |
+| 19 | `verify_book_sharp_rigidity_exact.py` | Wave 12: `Book B_r` (`3r-1`) Tutte–Berge (`1,067` checks), `t=1/t=2`, `AG(d,3)` (`3r-2`) | `verify_book_sharp_rigidity_exact.log` |
+| 20 | `verify_augmenting_packing_and_repair_exact.py` | Wave 13: 2-for-1 augmenting packings (`rC_k, rK_4, rK_5, rK_4^-, rB_3`) & `Latin(Z_2^d)` 1-repair audits | `verify_augmenting_packing_and_repair_exact.log` |
+| 21 | `verify_wave14_universal_unification_exact.py` | Wave 14: subdiv. `q*ubF2<=0.107346`, `rK_3..rK_10`, `rW_5..rW_13`, `8/8` brute-force `hom`, Track 2 diagnosis | `verify_wave14_universal_unification_exact.log` |
+| 22 | `verify_wave15_rigidity_reinforcement_exact.py` | Wave 15: `K_{2,4}(9)` `t=3,7` closure, `Book B_r` `K_1+(r-1)K_3`, `Bowtie` `W_cut(3,3)` `(9/2)t^2` gap & `W_6` | `verify_wave15_rigidity_reinforcement_exact.log` |
+| 23* | `verify_ck_2k_minus_7_complete_exact.py` *(heavy)* | Waves 4–5: all `8` exact PSD cycle certs (`C_9(10)..C_15(23)`) + `k>=16` Möbius tail closing `m>=2k-7` for ALL `k>=8` | `verify_ck_2k_minus_7_complete_exact.log`, `verify_ck_c15_23_exact.log` |
