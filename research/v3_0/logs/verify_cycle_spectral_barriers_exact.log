@@ -1,0 +1,7 @@
+=== ZERO-FLOAT VERIFIER: Cycle Commuting-Diagonal Spectral Barrier Classification ===
+  [PASS] Zero-slack m=k (k=3..60): ONLY k=4 (1/3) and k=8 (567/625 = 0.907200) < 1!
+  [PASS] k=4r closed form R_0(4r) = (4r-1)((2r-1)/(2r+1))^{2r}: strictly increasing, >=1 for r=3..30!
+  [PASS] NEW m=k+1 exact barrier = 1 for ALL k == 2 (mod 4), k=6..78!
+  [PASS] m=k+2 exact barrier = 1 for ALL k == 2 (mod 4), k=6..58!
+  [PASS] m=k+1 closed forms: odd -> 4e^-2 < 0.541453, 4r -> 6e^-3 < 0.298815 (ALL < 1)!
+Elapsed: 0.16s

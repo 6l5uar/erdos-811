@@ -558,3 +558,322 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.BowtieOneVertexRigidity.wcut_card_pos_inOut_ge_3
 #print axioms Erdos811.BowtieOneVertexRigidity.wcut_M0_sum_O_color_ge
 #print axioms Erdos811.BowtieOneVertexRigidity.wcut_M0_card_pos_inOut_ge_6
+
+-- v3.0 Wave 1: Consumption-Subtracted Unused-Color Abel (ConsumptionSubtractedAbel, 17)
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_general_189
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_2deg_301
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_3deg_471
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_4deg_646
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_planar_821
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_general_178
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_2deg_3
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_2deg_280_t10
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_3deg_450
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_4deg_625
+#print axioms Erdos811.ConsumptionSubtractedAbel.hasRainbow_consumption_planar_8
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_general_178
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_2deg_3
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_2deg_280_t10
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_3deg_450
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_4deg_625
+#print axioms Erdos811.ConsumptionSubtractedAbel.fc_hasRainbow_consumption_planar_8
+
+-- v3.0 Wave 1: Universal Clique Theorem (3/4 k^3 & 71/100 k^3, ALL t >= 1) (CliqueThreeQuarters, 4)
+#print axioms Erdos811.CliqueThreeQuarters.hasRainbow_clique_3_4_k3
+#print axioms Erdos811.CliqueThreeQuarters.hasRainbow_clique_71_100_k3
+#print axioms Erdos811.CliqueThreeQuarters.fc_hasRainbow_clique_3_4_k3
+#print axioms Erdos811.CliqueThreeQuarters.fc_hasRainbow_clique_71_100_k3
+
+-- v3.0 Wave 2: Self-Contained Shearer Independence Lower Bound (ShearerIndep, 5)
+#print axioms Erdos811.ShearerIndep.shearerF_ode_le_one
+#print axioms Erdos811.ShearerIndep.shearerF_tangent_le
+#print axioms Erdos811.ShearerIndep.shearer_triangle_free_indepSet_lb
+#print axioms Erdos811.ShearerIndep.shearer_linearized_indepSet_lb
+#print axioms Erdos811.ShearerIndep.shearer_subsample_indepSet_lb
+
+-- v3.0 Wave 2: Zero-Exception Citation-Free K_{a,b} Two-Parameter Matching Law (KabMatchingLaw, 9)
+#print axioms Erdos811.KabMatchingLaw.not_hasBalancedRainbowPropertyAt_of_Kab_base
+#print axioms Erdos811.KabMatchingLaw.exists_aut_graphKab
+#print axioms Erdos811.KabMatchingLaw.exists_aut_graphKabContract
+#print axioms Erdos811.KabMatchingLaw.not_hasBalancedRainbowPropertyAt_Kab_lower_ge250
+#print axioms Erdos811.KabMatchingLaw.not_hasBalancedRainbowPropertyAt_Kab_lower_all
+#print axioms Erdos811.KabMatchingLaw.hasRainbow_Kab_upper_all
+#print axioms Erdos811.KabMatchingLaw.hasBalancedRainbowPropertyAt_Kab_upper_all
+#print axioms Erdos811.KabMatchingLaw.fc_hasRainbow_Kab_upper_all
+#print axioms Erdos811.KabMatchingLaw.kab_two_parameter_matching_law
+
+-- v3.0 Wave 3: Verstraete-Wilson Locally Sparse 4-Uniform Hypergraph Theorem (VerstraeteWilson4Uniform, 7)
+#print axioms Erdos811.VerstraeteWilson4Uniform.caro_tuza_4uniform
+#print axioms Erdos811.VerstraeteWilson4Uniform.card_indepSets_le
+#print axioms Erdos811.VerstraeteWilson4Uniform.gibbs_entropy_le
+#print axioms Erdos811.VerstraeteWilson4Uniform.claim1_Xtot_le
+#print axioms Erdos811.VerstraeteWilson4Uniform.claim2_EX_le
+#print axioms Erdos811.VerstraeteWilson4Uniform.verstraete_wilson_4uniform
+#print axioms Erdos811.VerstraeteWilson4Uniform.verstraete_wilson_4uniform_cube
+
+-- v3.0 Wave 3: Zero-Exception Exact Clique Matching Law Theta(k^3 / ln(k+2)) (CliqueMatchingLaw, 5)
+#print axioms Erdos811.CliqueMatchingLaw.not_hasBalancedRainbowPropertyAt_clique_lower_all
+#print axioms Erdos811.CliqueMatchingLaw.hasRainbow_clique_cube_div_log
+#print axioms Erdos811.CliqueMatchingLaw.hasBalancedRainbowPropertyAt_clique_cube_div_log
+#print axioms Erdos811.CliqueMatchingLaw.fc_hasRainbow_clique_cube_div_log
+#print axioms Erdos811.CliqueMatchingLaw.clique_exact_matching_law
+
+-- v3.0 Wave 4: Cycle Commuting-Diagonal Spectral Barriers (CycleSpectralBarriers, 6)
+#print axioms Erdos811.CycleSpectralBarriers.diagSpectralRatio_m_eq_k_le_twoVal
+#print axioms Erdos811.CycleSpectralBarriers.diagSpectralRatio_C8_m8_le
+#print axioms Erdos811.CycleSpectralBarriers.diagSpectralRatio_C8_m8_attained
+#print axioms Erdos811.CycleSpectralBarriers.exists_diagSpectralRatio_ge_one_m_eq_k
+#print axioms Erdos811.CycleSpectralBarriers.exists_diagSpectralRatio_eq_one_m_eq_k_add_1
+#print axioms Erdos811.CycleSpectralBarriers.exists_diagSpectralRatio_eq_one_m_eq_k_add_2
+
+-- v3.0 Wave 4: Cyclomatic Potential Law for 2-Degenerate Graphs (CyclomaticDegeneracy, 14)
+#print axioms Erdos811.CyclomaticDegeneracy.potB_add_card_eq_edges_add_roots
+#print axioms Erdos811.CyclomaticDegeneracy.potB_eq_cyclomatic_of_connected
+#print axioms Erdos811.CyclomaticDegeneracy.backDeg_mul_prevEdges_le_twoDeg
+#print axioms Erdos811.CyclomaticDegeneracy.backDeg_mul_prevEdges_le_dDeg
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_of_twoDeg_cyclomatic
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_bicyclic_twoDeg
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_tricyclic_twoDeg
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_of_twoDeg_cyclomatic_all_t
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_twoDeg_t1
+#print axioms Erdos811.CyclomaticDegeneracy.hasRainbow_of_dDeg_potB
+#print axioms Erdos811.CyclomaticDegeneracy.fc_hasRainbow_of_twoDeg_cyclomatic
+#print axioms Erdos811.CyclomaticDegeneracy.fc_hasRainbow_bicyclic_twoDeg
+#print axioms Erdos811.CyclomaticDegeneracy.fc_hasRainbow_tricyclic_twoDeg
+#print axioms Erdos811.CyclomaticDegeneracy.fc_hasRainbow_of_dDeg_potB
+
+-- v3.0 Wave 4: Universal Slack-+1 Zero-Density Barriers (SlackOneZeroDensityBarriers, 9)
+#print axioms Erdos811.SlackOneZeroDensityBarriers.unique_omitted_of_card_sub_one
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Z2d_slack1
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Fpd_slack1
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Domino_m8
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_K5MinusP4_m8
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_C5K3Edge_m8
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Ehf_m9
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensity_Ehew
+#print axioms Erdos811.SlackOneZeroDensityBarriers.not_hasPositiveRainbowDensity_Exf
+
+-- v3.0 Wave 5: General Odd-Order Abelian PolygonBlowup(G, s) Barriers & Book Disproofs (GeneralOddAbelianBarriers, 15)
+#print axioms Erdos811.GeneralOddAbelianBarriers.polygonBlowupColoring
+#print axioms Erdos811.GeneralOddAbelianBarriers.card_disjoint_add_shift_le
+#print axioms Erdos811.GeneralOddAbelianBarriers.polygonBlowup_hits_apex_of_K2b
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasPositiveRainbowDensityAt_of_K2b_oddAbelian
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasPositiveRainbowDensity_graphBook_nonSquarefree
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasPositiveRainbowDensity_B22
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasPositiveRainbowDensity_B31
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasPositiveRainbowDensity_B37
+#print axioms Erdos811.GeneralOddAbelianBarriers.card_disjoint_four_smul_F7d_le
+#print axioms Erdos811.GeneralOddAbelianBarriers.polygonBlowup_F7d_no_graphBook
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasBalancedRainbowPropertyAt_graphBook_F7d
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasBalancedRainbowProperty_graphBook_F7d
+#print axioms Erdos811.GeneralOddAbelianBarriers.fc_not_hasBalancedRainbowProperty_graphBook_F7d
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasBalancedRainbowProperty_B24
+#print axioms Erdos811.GeneralOddAbelianBarriers.not_hasBalancedRainbowPropertyAt_B23_m49
+
+-- v3.0 Wave 6: Self-Contained Harris/FKG & Weighted Janson Inequality (JansonInequality, 4)
+#print axioms Erdos811.Janson.harris_fkg_increasing
+#print axioms Erdos811.Janson.harris_fkg_decreasing
+#print axioms Erdos811.Janson.janson_ineq_I
+#print axioms Erdos811.Janson.janson_ineq_weighted
+
+-- v3.0 Wave 6: Non-Spectral ell-Path Shadow-Janson Law for Rainbow Cycles (CycleJansonLaw, 9)
+#print axioms Erdos811.CycleJanson.binMass_mode_ge_inv_succ
+#print axioms Erdos811.CycleJanson.codegree_ell_path_le
+#print axioms Erdos811.CycleJanson.card_rainbowPathsUV_lb
+#print axioms Erdos811.CycleJanson.exists_heavy_pair_rainbow_paths
+#print axioms Erdos811.CycleJanson.cycle_janson_master_bound
+#print axioms Erdos811.CycleJanson.hasRainbow_Ck_cubeRoot_slack
+#print axioms Erdos811.CycleJanson.hasRainbow_Ck_polylog_slack
+#print axioms Erdos811.CycleJanson.fc_hasRainbow_Ck_cubeRoot_slack
+#print axioms Erdos811.CycleJanson.fc_hasRainbow_Ck_polylog_slack
+
+-- v3.0 Wave 7: K_{2,4} (m=9) Tutte-Berge (3,3,3) Dichotomy & Exact K_{10} Extremal Rigidity (K24m9Rigidity, 9)
+#print axioms Erdos811.K24m9Rigidity.tutte_berge_3r_minus_3_dichotomy
+#print axioms Erdos811.K24m9Rigidity.hasRainbow_K2r_3r_minus_3_of_no_triplePartition
+#print axioms Erdos811.K24m9Rigidity.hasRainbow_K24_m9_of_no_333
+#print axioms Erdos811.K24m9Rigidity.fc_hasRainbow_K24_m9_of_no_333
+#print axioms Erdos811.K24m9Rigidity.hasRainbow_K23_m6_of_no_33
+#print axioms Erdos811.K24m9Rigidity.hasRainbow_K25_m12_of_no_3333
+#print axioms Erdos811.K24m9Rigidity.polygon_F32_1_exact_9_bad
+#print axioms Erdos811.K24m9Rigidity.hasRainbow_K24_m9_t1
+#print axioms Erdos811.K24m9Rigidity.fc_hasRainbow_K24_m9_t1
+
+-- v3.0 Wave 8: Compressed Janson Cycle & 2-Regular Laws (CycleJansonExtensions, 13)
+#print axioms Erdos811.CycleJansonExt.janson_ineq_weighted_sharp
+#print axioms Erdos811.CycleJansonExt.binMass_mode_ge_chebyshev
+#print axioms Erdos811.CycleJansonExt.factorial_sq_le_stirling_elem
+#print axioms Erdos811.CycleJansonExt.factorial_le_stirling_elem
+#print axioms Erdos811.CycleJansonExt.cycle_janson_master_bound_sharp
+#print axioms Erdos811.CycleJansonExt.hasRainbow_Ck_polylog_compressed
+#print axioms Erdos811.CycleJansonExt.hasRainbow_Ck_sharp_ell3
+#print axioms Erdos811.CycleJansonExt.hasRainbow_tree_extension
+#print axioms Erdos811.CycleJansonExt.hasRainbow_unicyclic_zero_slack
+#print axioms Erdos811.CycleJansonExt.card_resilient_avoid_le_janson
+#print axioms Erdos811.CycleJansonExt.hasRainbow_disjointCycles
+#print axioms Erdos811.CycleJansonExt.fc_hasRainbow_Ck_polylog_compressed
+#print axioms Erdos811.CycleJansonExt.fc_hasRainbow_disjointCycles
+
+-- v3.0 Wave 8: Complete Multipartite Log-Saving Matching Law (MultipartiteMatchingLaw, 4)
+#print axioms Erdos811.MultipartiteMatchingLaw.hasRainbow_joinCliqueIndep_of_cube_and_log
+#print axioms Erdos811.MultipartiteMatchingLaw.hasRainbow_multipartite_full_log
+#print axioms Erdos811.MultipartiteMatchingLaw.hasRainbow_multipartite_all_cubeRootLog
+#print axioms Erdos811.MultipartiteMatchingLaw.fc_hasRainbow_multipartite_all_cubeRootLog
+
+-- v3.0 Wave 9: Slack-+2 Eulerian Zero-Density Barriers & Exact Sharpness of m >= k + 3 (SlackTwoZeroDensityBarriers, 15)
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.two_omitted_sum_ne_zero_Z2Vec
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Z2d_slack2_eulerian
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_2regular_slack2
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_cycle_slack2
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_C14_m16
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_C6_m8
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_2K3_m8
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Bowtie_m8
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.bowtie_m8_property_without_positive_density
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.twoK3_m8_property_without_positive_density
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_eulerian_plus_two_pendants
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_cycle_plus_two_pendants
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_C6_plus_two_pendants
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.bowtie_strict_m0_lt_m0plus
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.twoK3_strict_m0_lt_m0plus
+
+-- v3.0 Wave 10: Exact Finite-n Flag6 Balance + Flag5 v3-PSD Core & Domino m=7 (Flag6V3PsdCore, 12)
+#print axioms Erdos811.Flag6V3PsdCore.flag6_balance_sum_eq
+#print axioms Erdos811.Flag6V3PsdCore.flag6_balance_avg_le
+#print axioms Erdos811.Flag6V3PsdCore.v3_flag5_offDiag_add_diag_nonneg
+#print axioms Erdos811.Flag6V3PsdCore.v3_sos_combo_avg_ge
+#print axioms Erdos811.Flag6V3PsdCore.flag6_v3_psd_rainbow_subset_density
+#print axioms Erdos811.Flag6V3PsdCore.flag6_v3_psd_hasRainbow
+#print axioms Erdos811.Flag6V3PsdCore.flag6_v3_psd_hasPositiveRainbowDensityAt
+#print axioms Erdos811.Flag6V3PsdCore.domino_m7_threshold_pass
+#print axioms Erdos811.Flag6V3PsdCore.domino_m7_threshold_sharp_fail
+#print axioms Erdos811.Flag6V3PsdCore.domino_m7_of_cert_bound
+#print axioms Erdos811.Flag6V3PsdCore.fc_hasRainbow_domino_m7_of_cert
+#print axioms Erdos811.Flag6V3PsdCore.domino_strict_nonmonotone_of_m7
+
+-- v3.0 Wave 11: Zero-Exception General Bipartite Log-Saving Degeneracy Law O(de / ln(d+2)) (9)
+#print axioms Erdos811.FiniteConcentration.hoeffding_lemma
+#print axioms Erdos811.FiniteConcentration.mcdiarmid_lower_tail
+#print axioms Erdos811.HaxellTransversal.haxell_independent_transversal
+#print axioms Erdos811.LocallySparseNibble.locally_sparse_it_nibble
+#print axioms Erdos811.BipartiteSeqEmbed.hasRainbow_of_backDeg_6de
+#print axioms Erdos811.BipartiteSeqEmbed.expVal_sum_c4Count_le
+#print axioms Erdos811.BipartiteLogDegeneracy.hasRainbow_bipartite_log_degeneracy
+#print axioms Erdos811.BipartiteLogDegeneracy.hasBalancedRainbowPropertyAt_bipartite_log_degeneracy
+#print axioms Erdos811.BipartiteLogDegeneracy.fc_hasRainbow_bipartite_log_degeneracy
+
+-- v3.0 Wave 12: Constant-Slack Rainbow Cycles m_0(C_k) <= k + 3 & Exact Phase Transition (ConstantSlackCycles, 20)
+#print axioms Erdos811.ConstantSlackCycles.avg_moments_le
+#print axioms Erdos811.ConstantSlackCycles.avg_F1_le
+#print axioms Erdos811.ConstantSlackCycles.avg_F2_le
+#print axioms Erdos811.ConstantSlackCycles.avg_F_le_of_subset
+#print axioms Erdos811.ConstantSlackCycles.mTr_S_mul_S_ge
+#print axioms Erdos811.ConstantSlackCycles.exists_partition_tr_gt_half
+#print axioms Erdos811.ConstantSlackCycles.walkProd_eq_openWalks
+#print axioms Erdos811.ConstantSlackCycles.mTr_walkProd_eq_closedWalks
+#print axioms Erdos811.ConstantSlackCycles.card_nonSimple_closedWalks_le
+#print axioms Erdos811.ConstantSlackCycles.S_mat_eq_sum_ordTuples
+#print axioms Erdos811.ConstantSlackCycles.card_rainbowEmbeddings_cycle_lb
+#print axioms Erdos811.ConstantSlackCycles.prod_ub_lt_quarter_of_ge_4094
+#print axioms Erdos811.ConstantSlackCycles.hasPositiveRainbowDensityAt_Ck_add_3_to_3k
+#print axioms Erdos811.ConstantSlackCycles.hasRainbow_Ck_ge_add_3
+#print axioms Erdos811.ConstantSlackCycles.hasBalancedRainbowPropertyAt_Ck_ge_add_3
+#print axioms Erdos811.ConstantSlackCycles.fc_hasRainbow_Ck_ge_add_3
+#print axioms Erdos811.ConstantSlackCycles.cycle_exact_positive_density_threshold
+#print axioms Erdos811.ConstantSlackCycles.hasPositiveRainbowDensityAt_Ck_ge_3k
+#print axioms Erdos811.ConstantSlackCycles.hasPositiveRainbowDensityAt_Ck_ge_add_3
+#print axioms Erdos811.ConstantSlackCycles.cycle_exact_positive_density_threshold_all_m
+
+-- v3.0 Wave 12: Regularity-Lemma-Free Universal Packing Law (UniversalPackingLaw, 20)
+#print axioms Erdos811.UniversalPackingLaw.hasRainbow_disjointCopies_of_heavy_matching
+#print axioms Erdos811.UniversalPackingLaw.exists_colorSubset_no_heavy_of_no_disjointCopies
+#print axioms Erdos811.UniversalPackingLaw.card_hom_Kab_regular_ge
+#print axioms Erdos811.UniversalPackingLaw.card_hom_evenCycle_regular_ge
+#print axioms Erdos811.UniversalPackingLaw.card_labeledCliques_regular_ge
+#print axioms Erdos811.UniversalPackingLaw.depMultipartite_density_ge
+#print axioms Erdos811.UniversalPackingLaw.hasRainbow_r_bipartite_exact_asymptotic
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_Kab
+#print axioms Erdos811.UniversalPackingLaw.bipartite_packing_ratio_limit_one
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_C2k
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_Kk_additive_const
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_K4_18r_add_50
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_K5_40r_add_441
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_general_chromatic
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_Kab
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_C2k
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_Kk_additive_const
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_K4_18r_add_50
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_K5_40r_add_441
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_general_chromatic
+
+-- v3.0 Wave 12: Book Sharp Rigidity at m = 3r - 1 & AG(d, 3) Disproofs at m = 3r - 2 (BookSharpRigidity, 9)
+#print axioms Erdos811.BookSharpRigidity.book_3r_minus_1_tutte_dichotomy
+#print axioms Erdos811.BookSharpRigidity.hasRainbow_Book_3r_minus_1_t1
+#print axioms Erdos811.BookSharpRigidity.fc_hasRainbow_Book_3r_minus_1_t1
+#print axioms Erdos811.BookSharpRigidity.book_3r_minus_1_t2_r_mod_10
+#print axioms Erdos811.BookSharpRigidity.hasRainbow_Book_3r_minus_1_t2
+#print axioms Erdos811.BookSharpRigidity.fc_hasRainbow_Book_3r_minus_1_t2
+#print axioms Erdos811.BookSharpRigidity.isTwoPercolating_graphBook
+#print axioms Erdos811.BookSharpRigidity.hasRainbow_K2r_of_Book
+#print axioms Erdos811.BookSharpRigidity.not_hasBalancedRainbowPropertyAt_Book_3r_minus_2_AGd3
+
+-- v3.0 Wave 13: Repair-Edge Separation on Latin(Z_2^d, k) (RepairEdgeSeparation, 4)
+#print axioms Erdos811.RepairEdgeSeparation.latinZ2d_hasRainbow_cycle_sub_two
+#print axioms Erdos811.RepairEdgeSeparation.latinZ2d_cycle_zero_density_yet_exists
+#print axioms Erdos811.RepairEdgeSeparation.latinZ2d_hasRainbow_domino
+#print axioms Erdos811.RepairEdgeSeparation.latinZ2d_domino_m8_zero_density_yet_exists
+
+-- v3.0 Wave 13: 2-for-1 Augmenting Packing Law — r K_4 & r C_k (AugmentingPackingLaw, 10)
+#print axioms Erdos811.AugmentingPackingLaw.not_two_disjoint_completions_in_same_block
+#print axioms Erdos811.AugmentingPackingLaw.sum_completions_le_of_no_two_heavy
+#print axioms Erdos811.AugmentingPackingLaw.card_hom_diamond_regular_ge
+#print axioms Erdos811.AugmentingPackingLaw.hasRainbow_r_K4_of_margin
+#print axioms Erdos811.AugmentingPackingLaw.hasBalancedRainbowPropertyAt_r_K4_16r
+#print axioms Erdos811.AugmentingPackingLaw.fc_hasRainbow_r_K4_16r
+#print axioms Erdos811.AugmentingPackingLaw.hasBalancedRainbowPropertyAt_r_K4_asymptotic_15
+#print axioms Erdos811.AugmentingPackingLaw.hasRainbow_r_Ck_linear
+#print axioms Erdos811.AugmentingPackingLaw.hasBalancedRainbowPropertyAt_r_Ck_linear
+#print axioms Erdos811.AugmentingPackingLaw.fc_hasRainbow_r_Ck_linear
+
+-- v3.0 Wave 13: Extended 2-for-1 Augmenting Packing Laws — r K_5, r K_4^-, r B_3 (AugmentingPackingExt, 7)
+#print axioms Erdos811.AugmentingPackingExt.card_hom_K5MinusEdge_regular_ge
+#print axioms Erdos811.AugmentingPackingExt.hasBalancedRainbowPropertyAt_r_K5_39r
+#print axioms Erdos811.AugmentingPackingExt.fc_hasRainbow_r_K5_39r
+#print axioms Erdos811.AugmentingPackingExt.hasBalancedRainbowPropertyAt_r_K4Minus_8r
+#print axioms Erdos811.AugmentingPackingExt.fc_hasRainbow_r_K4Minus_8r
+#print axioms Erdos811.AugmentingPackingExt.hasBalancedRainbowPropertyAt_r_B3_13r
+#print axioms Erdos811.AugmentingPackingExt.fc_hasRainbow_r_B3_13r
+
+-- v3.0 Wave 14: Universal Critical-Vertex 2-for-1 Augmenting Packing Law (UniversalAugmentingPacking, 12)
+#print axioms Erdos811.UniversalAugmentingPacking.card_hom_deleteEdge_ge
+#print axioms Erdos811.UniversalAugmentingPacking.hasRainbow_r_critical_vertex_of_hom_lb
+#print axioms Erdos811.UniversalAugmentingPacking.hasBalancedRainbowPropertyAt_r_Kk_augmenting
+#print axioms Erdos811.UniversalAugmentingPacking.fc_hasRainbow_r_Kk_augmenting
+#print axioms Erdos811.UniversalAugmentingPacking.hasBalancedRainbowPropertyAt_r_K4_13r
+#print axioms Erdos811.UniversalAugmentingPacking.fc_hasRainbow_r_K4_13r
+#print axioms Erdos811.UniversalAugmentingPacking.hasBalancedRainbowPropertyAt_r_K5_31r
+#print axioms Erdos811.UniversalAugmentingPacking.fc_hasRainbow_r_K5_31r
+#print axioms Erdos811.UniversalAugmentingPacking.hasBalancedRainbowPropertyAt_r_K6_61r
+#print axioms Erdos811.UniversalAugmentingPacking.fc_hasRainbow_r_K6_61r
+#print axioms Erdos811.UniversalAugmentingPacking.hasBalancedRainbowPropertyAt_r_critical_chromatic
+#print axioms Erdos811.UniversalAugmentingPacking.fc_hasRainbow_r_critical_chromatic
+
+-- v3.0 Wave 14: Universal Constant-Slack Subdivisions (ConstantSlackSubdivisions, 9)
+#print axioms Erdos811.ConstantSlackSubdivisions.q_mul_ubF2_lt_eighth
+#print axioms Erdos811.ConstantSlackSubdivisions.hasPositiveRainbowDensityAt_subdiv
+#print axioms Erdos811.ConstantSlackSubdivisions.hasRainbow_subdiv_constant_slack
+#print axioms Erdos811.ConstantSlackSubdivisions.hasBalancedRainbowPropertyAt_subdiv_constant_slack
+#print axioms Erdos811.ConstantSlackSubdivisions.fc_hasRainbow_subdiv_constant_slack
+#print axioms Erdos811.ConstantSlackSubdivisions.hasBalancedRainbowPropertyAt_theta_add_6
+#print axioms Erdos811.ConstantSlackSubdivisions.fc_hasRainbow_theta_add_6
+#print axioms Erdos811.ConstantSlackSubdivisions.hasBalancedRainbowPropertyAt_K4Subdiv_add_12
+#print axioms Erdos811.ConstantSlackSubdivisions.fc_hasRainbow_K4Subdiv_add_12
+
+-- v3.0 Wave 15: Sharp Rigidity Reinforcement (SharpRigidityReinforcement, 8)
+#print axioms Erdos811.SharpRigidityReinforcement.hasRainbow_K24_m9_of_no_333_all_t
+#print axioms Erdos811.SharpRigidityReinforcement.exists_triplePartition_of_no_K24_m9
+#print axioms Erdos811.SharpRigidityReinforcement.fc_hasRainbow_K24_m9_of_no_333_all_t
+#print axioms Erdos811.SharpRigidityReinforcement.exists_pair_monoCount_le_pred
+#print axioms Erdos811.SharpRigidityReinforcement.book_3r_minus_1_low_mono_K1_triples
+#print axioms Erdos811.SharpRigidityReinforcement.book_3r_minus_1_exists_K1_triples_pair
+#print axioms Erdos811.SharpRigidityReinforcement.wcut_sum_triCount_single_inColor_le
+#print axioms Erdos811.SharpRigidityReinforcement.wcut_uncond_defect_explosion_no_kill_two_inColors

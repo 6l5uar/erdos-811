@@ -1,0 +1,25 @@
+[Zero-Float Exact Verifier: GeneralOddAbelianBarriers]
+
+[1/4] Exact Balance Audit of PolygonBlowup(G, s)
+  [PASS] Z_9            (m= 9, s=(1, 2)): exact balance 100% verified
+  [PASS] F_3^2          (m= 9, s=(1, 2)): exact balance 100% verified
+  [PASS] Z_15           (m=15, s=(1, 2)): exact balance 100% verified
+  [PASS] Z_3^2 x Z_5    (m=45, s=(1,)): exact balance 100% verified
+  [PASS] F_7^2          (m=49, s=(1,)): exact balance 100% verified
+
+[2/4] Exact Coset-Shift Matching Lemma Audit (all Delta != 0)
+  [PASS] Z_9            (m= 9, e= 9): max 2|Y|= 8 <=  8 | zero-slack B_4 apex-forced=False
+  [PASS] F_3^2          (m= 9, e= 3): max 2|Y|= 6 <=  6 | zero-slack B_4 apex-forced=True
+  [PASS] Z_15           (m=15, e=15): max 2|Y|=14 <= 14 | zero-slack B_7 apex-forced=False
+  [PASS] Z_3^2 x Z_5    (m=45, e=15): max 2|Y|=42 <= 42 | zero-slack B_22 apex-forced=True
+  [PASS] Z_3^2 x Z_7    (m=63, e=21): max 2|Y|=60 <= 60 | zero-slack B_31 apex-forced=True
+  [PASS] Z_5^2 x Z_3    (m=75, e=15): max 2|Y|=70 <= 70 | zero-slack B_37 apex-forced=True
+  [PASS] F_7^2          (m=49, e= 7): max 2|Y|=42 <= 42 | zero-slack B_24 apex-forced=True
+
+[3/4] Exact F_7^2 Infinity-Spine 3-Orbit Audit
+  [PASS] F_7^2 (m=49): 16 disjoint 3-orbits in F_7^2\{0}, max leaves inf-free=22, inf-spine=16 => B_23 (m=49, slack+2) & B_24 (m=49, zero-slack) ZERO copies!
+
+[4/4] Non-Squarefree Zero-Slack Book Coverage
+  [PASS] Non-squarefree odd m <= 200: 19 zero-slack Books B_b (first 10: [4, 12, 13, 22, 24, 31, 37, 40, 49, 58])
+
+ALL CHECKS PASSED (0 floats, 0 external deps) in 0.03s!

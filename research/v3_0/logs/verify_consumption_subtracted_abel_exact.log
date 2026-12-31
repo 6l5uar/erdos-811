@@ -1,0 +1,27 @@
+=== ZERO-FLOAT VERIFIER: Consumption-Subtracted Unused-Color Potential Law ===
+[1] Graph bounds (W_single_le & abel_W_weighted_le): 5810 checks PASS
+    Pure-rational convexity identity:                200 checks PASS
+
+[2] ALL t >= 1 (k <= e, ZERO EXCEPTIONS) Exact Rational Certificates:
+  [PASS] t = 1 base check: m >= (d+1)e (d=2..5) & m >= (3/2)de (all d>=2)
+  [PASS] General d>=2: 1.77 d e       | t in [2..59] & ALL t>=60 (K=200)
+  [PASS] d=2 (TW2/out): 3.00 e        | t in [2..59] & ALL t>=60 (K=200)
+  [PASS] d=2 (t>=2 only!): 2.99 e     | t in [2..59] & ALL t>=60 (K=200)
+  [PASS] d=2 (t>=10 only!): 2.78 e    | t in [10..59] & ALL t>=60 (K=200)
+  [PASS] d=3: 4.49 e                  | t in [2..59] & ALL t>=60 (K=200)
+  [PASS] d=4: 6.23 e                  | t in [2..59] & ALL t>=60 (K=200)
+  [PASS] d=5 (planar!): 7.97 e        | t in [2..59] & ALL t>=60 (K=200)
+  [PASS] d=5 (planar round): 8 e      | t in [2..59] & ALL t>=60 (K=200)
+
+[3] K=400 Tighter Uniform Certificates (ALL t >= 1, k <= e):
+  [PASS] General d>=2 (K=400): 1.76de | t in [2..99] & ALL t>=100 (K=400)
+  [PASS] d=3 (K=400): 4.48 e          | t in [2..99] & ALL t>=100 (K=400)
+  [PASS] d=4 (K=400): 6.22 e          | t in [2..99] & ALL t>=100 (K=400)
+  [PASS] d=5 (K=400): 7.96 e          | t in [2..99] & ALL t>=100 (K=400)
+
+[4] Exact Clique K_k Bounds (t -> inf, pure Fraction):
+  [PASS] K_10: m = 463 (m-1 fails; exact tight!)
+  [PASS] K_20: m = 4,605 (m-1 fails; exact tight!)
+  [PASS] K_50: m = 81,261 (m-1 fails; exact tight!)
+
+ALL CHECKS PASSED (exact integer/rational, elapsed 19.84s)

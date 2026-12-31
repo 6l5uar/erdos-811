@@ -1,0 +1,20 @@
+=== Audit 1: Exact Z_2^d sum & zero-XOR omitted s-sets (d = 3, 4, 5, 6) ===
+  d=3 m= 8: sum=0 | s=1: 1/8 | s=2: 0/28 | s=3: 7/56
+  d=4 m=16: sum=0 | s=1: 1/16 | s=2: 0/120 | s=3: 35/560
+  d=5 m=32: sum=0 | s=1: 1/32 | s=2: 0/496 | s=3: 155/4960
+  d=6 m=64: sum=0 | s=1: 1/64 | s=2: 0/2016 | s=3: 651/41664
+
+=== Audit 2: Exhaustive Non-Repair Rainbow Counts in Latin(Z_2^3) (m = 8) ===
+  C_6 (e=6, slack=+2)     : non-repair rainbow copies = 0 (EXACT ZERO!)
+  2K_3 (e=6, slack=+2)    : non-repair rainbow copies = 0 (EXACT ZERO!)
+  Bowtie (e=6, slack=+2)  : non-repair rainbow copies = 0 (EXACT ZERO!)
+  C_6 + 2p (e=8, slack=0) : non-repair rainbow copies = 0 (EXACT ZERO!)
+  C_5 (e=5, slack=+3)     : non-repair rainbow copies = 6,720 (7/56 zero-XOR omitted 3-sets!)
+  C_7 (e=7, slack=+1)     : non-repair rainbow copies = 40,320 (100% omit color 0!)
+
+=== Audit 3: Exact Finite Balanced Latin(Z_2^3, k=1) on K_65 (m = 8, t = 8) ===
+  EXACT balance verified on all 65 vertices (deg = 8 per color 0..7)
+  Ordered cross-fiber repair pairs = 56 <= 3*s*(m-1) = 168
+  Every non-repair cross-fiber edge satisfies col(u, v) = g(u) ^ g(v)!
+
+ALL SLACK-+2 ZERO-DENSITY BARRIER AUDITS PASS in 0.01s (ZERO FLOAT)

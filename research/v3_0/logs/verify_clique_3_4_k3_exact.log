@@ -1,0 +1,12 @@
+=== ZERO-FLOAT VERIFIER: Universal Cliques m_0(K_k) <= ceil((3/4) * k^3) ===
+    (ALL integers k >= 2, ALL t >= 1, pure stdlib int/Fraction)
+  [PASS] ALL finite k in [2..80], ALL t >= 1: m = ceil((3/4) k^3) PASS!
+  [PASS] c = 3/4, k >= 81, ALL t >= 1      : OK
+  [PASS] c = 3/4, k >= 20, ALL t >= 1      : OK
+  [PASS] c = 3/4, k >= 10, ALL t >= 1      : OK
+  [PASS] c = 71/100, k >= 100, ALL t >= 1  : OK
+
+[3] Comparison vs v2.5 LinearDegeneracy.lean:
+    v2.5: m >= (3/2) k^3, requires t >= 2*(m - (k-1)*C(k-1,2))*(k-2) + 1
+    NEW:  m >= (3/4) k^3, ZERO t_0 (ALL t >= 1!!), ALL k >= 2!!
+    Elapsed 0.73s (exact integer/rational)

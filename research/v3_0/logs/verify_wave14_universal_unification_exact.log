@@ -1,0 +1,32 @@
+AST ZERO-FLOAT AUDIT: 0 hits
+[1/3] Auditing Track 1A: Universal Constant-Slack Subdivisions...
+  PASS closed-form single-shot bound: q * ubF2 <= 0.107346 < 0.125000
+  PASS q=  2, L=  12,480: max q*ubF2 = 0.052891 < 0.125000
+  PASS q=  3, L=  13,080: max q*ubF2 = 0.018719 < 0.125000
+  PASS q=  4, L=  13,920: max q*ubF2 = 0.011882 < 0.125000
+  PASS q=  6, L=  16,320: max q*ubF2 = 0.013892 < 0.125000
+  PASS q= 10, L=  24,000: max q*ubF2 = 0.025387 < 0.125000
+  PASS q= 20, L=  60,000: max q*ubF2 = 0.040141 < 0.125000
+  PASS q= 50, L= 312,000: max q*ubF2 = 0.048103 < 0.125000
+  PASS q=100, L=1,212,000: max q*ubF2 = 0.049511 < 0.125000
+  PASS Theta_{5,5,5} : V=14, E=15 == q*L, max_backDeg <= 2
+  PASS K4_subdiv(4)  : V=22, E=24 == q*L, max_backDeg <= 2
+[2/3] Auditing Track 1B: Universal Critical-Vertex 2-for-1 Augmenting Law...
+  PASS r*K_ 3 (e= 3): m >=   4r + 21 (slope 1.333 < 2)
+  PASS r*K_ 4 (e= 6): m >=  13r + 641 (slope 2.167 < 3)
+  PASS r*K_ 5 (e=10): m >=  31r + 9,559 (slope 3.100 < 4)
+  PASS r*K_ 6 (e=15): m >=  61r + 97,590 (slope 4.067 < 5)
+  PASS r*K_ 7 (e=21): m >= 106r + 788,021 (slope 5.048 < 6)
+  PASS r*K_ 8 (e=28): m >= 169r + 5,415,013 (slope 6.036 < 7)
+  PASS r*K_ 9 (e=36): m >= 253r + 33,050,382 (slope 7.028 < 8)
+  PASS r*K_10 (e=45): m >= 361r + 184,155,744 (slope 8.022 < 9)
+  PASS r*W_ 5 (e= 8, b= 3, P= 4): slope=25r + O_W(1) (ratio 3.125)
+  PASS r*W_ 7 (e=12, b= 5, P= 9): slope=61r + O_W(1) (ratio 5.083)
+  PASS r*W_ 9 (e=16, b= 7, P=16): slope=113r + O_W(1) (ratio 7.063)
+  PASS r*W_11 (e=20, b= 9, P=25): slope=181r + O_W(1) (ratio 9.050)
+  PASS r*W_13 (e=24, b=11, P=36): slope=265r + O_W(1) (ratio 11.042)
+  PASS brute-force card_hom_deleteEdge_ge: 8/8 (G, F) pairs exact
+[3/3] Auditing Track 2 Diagnosis (chi >= 3 / general d-degenerate O(de/ln d))...
+  PASS exact sum_same_c = m*t*(t-1) on Polygon(Z_5, t=2) (11/11 vertices)
+  PASS Track 2 within-layer bad-pair bound verified (chi>=3 / general d-deg deferred to v4.0)
+ALL WAVE 14 CHECKS PASSED in 7 ms (0 floats, pure stdlib)!

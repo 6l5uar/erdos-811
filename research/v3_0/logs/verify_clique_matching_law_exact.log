@@ -1,0 +1,6 @@
+=== ZERO-FLOAT VERIFIER: Verstraete-Wilson 4-Uniform & Clique Matching Law ===
+[PASS] [1] Verstraete-Wilson constants exact: factor=2.29715<=100/43, A2=0.56111<=3/5, case_hi=0.10350, case_lo=0.12031, c_vw=1/18
+[PASS] [2] CliqueMatchingLaw constants exact: C_up=200000 (margin=1.12025>=1), err_tot=0.25000<=0.3, k_min=119, c_lo=1/50
+[PASS] [3] Exact Fraction VW Claim 3/4 on loose_C4: N=12, |E|=4, |I(H)|=3217
+[PASS] [3] Exact Fraction VW Claim 3/4 on loose_C4_plus_branch: N=15, |E|=5, |I(H)|=24327
+ALL CHECKS PASSED (exact integer/rational, elapsed 12.27s)
