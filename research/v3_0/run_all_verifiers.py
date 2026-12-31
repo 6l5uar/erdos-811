@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–11).
+Master Verification Runner for Erdős #811 (v3.0-dev — Waves 1–12).
 
 Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies):
   1. verifiers/verify_consumption_subtracted_abel_exact.py
@@ -41,9 +41,18 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
   16. verifiers/verify_bipartite_log_degeneracy_exact.py
      (Wave 11: Exact Fraction/int verification of all numerical & logarithmic inequalities for
       the zero-exception General Bipartite Log-Saving Degeneracy Law m_0(H) <= 1500 de / ln(d+2))
+  17. verifiers/verify_constant_slack_k_plus_3_exact.py
+     (Wave 12: Exact hypergeometric 2nd/4th trace moments, m_0(C_k) <= k + 3 thresholds incl.
+      Lean Young q=16 at k >= 4094, Theta_{L,L,L} PASS at m = E + 6 and K_4-subdiv PASS at
+      m = E + 12 [exploratory m = E + 5 does not clear < 1/8])
+  18. verifiers/verify_universal_packing_law_exact.py
+     (Wave 12: Exact Moon-Moser/Jensen/CS, collision bound, rK_k additive constants,
+      bipartite slope-1 convergence & chi-chromatic packing bounds)
+  19. verifiers/verify_book_sharp_rigidity_exact.py
+     (Wave 12: Tutte-Berge partitions at m = 3r - 1, t=1/t=2 rigidity, AG(d,3) m = 3r - 2 audits)
 
 Heavy pure-stdlib zero-float verifier (enabled with --include-heavy; run as parallel CI jobs):
-  17. verifiers/verify_ck_2k_minus_7_complete_exact.py
+  20. verifiers/verify_ck_2k_minus_7_complete_exact.py
      (Waves 4–5: All 8 exact integer rank-1 PSD cycle certs in certs/ck_v3_all_exact_certs.json
       incl. C_15(23) plus exact k>=16 universal Mobius tail closure for m >= 2k - 7 ALL k >= 8)
 
@@ -140,6 +149,21 @@ STDLIB_CHECKS = [
         "Wave 11: General bipartite log-saving degeneracy law (1500 de / ln(d+2), all t>=1)",
         os.path.join(V30_DIR, "verifiers", "verify_bipartite_log_degeneracy_exact.py"),
         "verify_bipartite_log_degeneracy_exact.log",
+    ),
+    (
+        "Wave 12: Constant-slack cycles m_0(C_k) <= k + 3 (hypergeometric trace moments, Young q=16)",
+        os.path.join(V30_DIR, "verifiers", "verify_constant_slack_k_plus_3_exact.py"),
+        "verify_constant_slack_k_plus_3_exact.log",
+    ),
+    (
+        "Wave 12: Universal packing law (slope-1 bipartite, additive rK_k, chi-chromatic)",
+        os.path.join(V30_DIR, "verifiers", "verify_universal_packing_law_exact.py"),
+        "verify_universal_packing_law_exact.log",
+    ),
+    (
+        "Wave 12: Book sharp rigidity at m = 3r - 1 & AG(d, 3) disproofs at m = 3r - 2",
+        os.path.join(V30_DIR, "verifiers", "verify_book_sharp_rigidity_exact.py"),
+        "verify_book_sharp_rigidity_exact.log",
     ),
 ]
 

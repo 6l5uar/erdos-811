@@ -70,6 +70,9 @@ import Erdos811.NibbleMoments
 import Erdos811.BipartiteSeqEmbed
 import Erdos811.LocallySparseNibble
 import Erdos811.BipartiteLogDegeneracy
+import Erdos811.ConstantSlackCycles
+import Erdos811.UniversalPackingLaw
+import Erdos811.BookSharpRigidity
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -140,7 +143,7 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.PolygonAbelianBarriers` (Wave 17, 17 audited theorems): Zero-repair-edge odd-abelian `polygonBlowupColoring` on `K_{p^d * s + 1}` (`∀` odd prime `p`, `d ≥ 1`, `s ≥ 1`), infinite planar/treewidth-2 counterexample family `K_{2, (3^d - 1)/2} + e` (`∀ d ≥ 2, ∀ s ≥ 1`, incl. `K_{2,4} + e` at `m = 9` + `fc_*`), second `m = 9` counterexample `G_{9,b}` (`∀ s ≥ 1` + `fc_*`), and odd-prime-power zero-density barriers (`card_rainbowEmbeddings_K2b_Fpd_le`, `not_hasPositiveRainbowDensity_of_two_mod_p`, `not_hasPositiveRainbowDensity_of_four_mod_p`, `not_hasPositiveRainbowDensity_B4`)
    - `Erdos811.K2rSharp3rMinus2` (Wave 18, 9 audited theorems incl. `Erdos811.no_lex_base_K24_m8`): Sharp universal `K_{2, r}` at `m = 3r - 2` (`∀ r ≥ 2, ∀ t ≥ 3`), concrete `m₀(K_{2, 4}) ≤ 10`, infinite `t = 2` sharpness via `AG(d, 3) = 𝔽_3^d / {±1}` (`r = (3^(d - 1) + 1) / 2, m = 3r - 2`), 2-core extension, `FormalConjectures` bridges, and `K_{2, 4} / e ≅ B_3` corollary (`hasRainbow_K24_contract_of_B3`, `no_lex_base_K24_m8`)
 
-6. **`v3.0-dev` Breakthroughs (Waves 1–11, 22 logical / 27 pure-kernel modules, 164 additional audited theorems)**:
+6. **`v3.0-dev` Breakthroughs (Waves 1–12, 25 logical / 30 pure-kernel modules, 210 additional audited theorems)**:
    - `Erdos811.ConsumptionSubtractedAbel` (17 audited: 11 theorems + 6 `fc_*` bridges): Unused-color cherry restriction + 3-line rational convexity identity eliminating double-charging of consumed cherries for **ALL `t ≥ 1`, `k ≤ e`** — general `d ≥ 2`: `1.78 d e`, `d ≤ 2`: `3 e` (and `2.80 e` for `t ≥ 10`), `d ≤ 3`: `4.50 e`, `d ≤ 4`: `6.25 e`, planar `d ≤ 5`: `8 e`
    - `Erdos811.CliqueThreeQuarters` (4 audited: 2 theorems + 2 `fc_*` bridges): Halves `LinearDegeneracy.hasRainbow_clique_3_2_k3` and eliminates `t₀` completely — `hasRainbow_clique_3_4_k3` (`m ≥ ⌈(3/4) k³⌉` for ALL `k ≥ 2`, ALL `t ≥ 1`) and `hasRainbow_clique_71_100_k3` (`m ≥ ⌈(71/100) k³⌉` for ALL `k ≥ 100`, ALL `t ≥ 1`)
    - `Erdos811.ShearerIndep` (5 audited theorems): Self-contained singularity-free Shearer independence-number bound via `shearerF x = log(x+5)/(2(x+5))` (`shearerF_ode_le_one`, `shearerF_tangent_le`, `shearer_triangle_free_indepSet_lb`, `shearer_linearized_indepSet_lb`, `shearer_subsample_indepSet_lb`)
@@ -163,6 +166,9 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.LocallySparseNibble` (`NibbleProb`, `NibbleMoments`, `LocallySparseNibble`; 1 audited theorem): Pure-kernel locally sparse Rödl/iterated nibble (`locally_sparse_it_nibble`, `C_4`-count concentration, zero `MeasureTheory`, zero `Real.rpow`)
    - `Erdos811.BipartiteSeqEmbed` (2 audited theorems): Greedy backward-degree `6 d e` theorem (`hasRainbow_of_backDeg_6de`, all `t ≥ 1`) and sequential embedding expected `C_4`-count upper bound (`expVal_sum_c4Count_le`)
    - `Erdos811.BipartiteLogDegeneracy` (3 audited theorems incl. 1 `fc_*` bridge): **Zero-exception, citation-free General Bipartite Log-Saving Degeneracy Law** (`hasRainbow_bipartite_log_degeneracy`, `hasBalancedRainbowPropertyAt_bipartite_log_degeneracy`, `fc_hasRainbow_bipartite_log_degeneracy`) — `1500 * d * e ≤ m * ln(d + 2) → HasRainbow c H` for ALL finite bipartite graphs `H = (A ∪ B, E)` without isolated vertices, `Δ(B) ≤ d` (`d ≥ 2`), `e ≥ 1`, and ALL `t ≥ 1` (zero `t₀`, zero `k ≤ e`, zero `Real.rpow`, zero LLL, zero RGS tables)
+   - `Erdos811.ConstantSlackCycles` (17 audited theorems incl. 1 `fc_*` bridge): Non-commutative 2nd & 4th hypergeometric trace moments yielding constant-slack rainbow cycles `m₀(C_k) ≤ k + 3` for ALL `k ≥ 4094`, ALL `m ≥ k + 3` (`t ≥ 8 k² m`), and the exact single-integer positive-density phase transition `m₀^+(C_{2^d - 2}) = 2^d + 1` for ALL `d ≥ 12` (`cycle_exact_positive_density_threshold`, joining `SlackTwoZeroDensityBarriers` and `ConsumptionSubtractedAbel`)
+   - `Erdos811.UniversalPackingLaw` (20 audited theorems incl. 6 `fc_*` bridges): Regularity-lemma-free, citation-free universal packing laws — bipartite slope `1` (`lim m₀(rF)/e(rF) = 1` for `r K_{a,b}`, `r C_{2k}`, and general bipartite `r F`), additive-constant clique packing (`r K_k`, `r K_4: 18r + 50`, `r K_5: 40r + 441`), and general `χ`-chromatic `(χ - 1 + o(1)) e r`
+   - `Erdos811.BookSharpRigidity` (9 audited theorems incl. 2 `fc_*` bridges): Tutte–Berge dichotomy for Book `B_r` at `m = 3r - 1`, zero-exception `t = 1` (`∀ r ≥ 2`), `t = 2` settling all `r ≢ 1 (mod 10)` via `C_5`-pair involution rigidity, and `AG(d, 3)` negative family at `m = 3r - 2` (`∀ d ≥ 2`, `r = (3^(d-1) + 1)/2`)
 -/
 
 namespace Erdos811

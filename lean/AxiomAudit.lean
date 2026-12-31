@@ -758,3 +758,55 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.BipartiteLogDegeneracy.hasRainbow_bipartite_log_degeneracy
 #print axioms Erdos811.BipartiteLogDegeneracy.hasBalancedRainbowPropertyAt_bipartite_log_degeneracy
 #print axioms Erdos811.BipartiteLogDegeneracy.fc_hasRainbow_bipartite_log_degeneracy
+
+-- v3.0 Wave 12: Constant-Slack Rainbow Cycles m_0(C_k) <= k + 3 & Exact Phase Transition (ConstantSlackCycles, 17)
+#print axioms Erdos811.ConstantSlackCycles.avg_moments_le
+#print axioms Erdos811.ConstantSlackCycles.avg_F1_le
+#print axioms Erdos811.ConstantSlackCycles.avg_F2_le
+#print axioms Erdos811.ConstantSlackCycles.avg_F_le_of_subset
+#print axioms Erdos811.ConstantSlackCycles.mTr_S_mul_S_ge
+#print axioms Erdos811.ConstantSlackCycles.exists_partition_tr_gt_half
+#print axioms Erdos811.ConstantSlackCycles.walkProd_eq_openWalks
+#print axioms Erdos811.ConstantSlackCycles.mTr_walkProd_eq_closedWalks
+#print axioms Erdos811.ConstantSlackCycles.card_nonSimple_closedWalks_le
+#print axioms Erdos811.ConstantSlackCycles.S_mat_eq_sum_ordTuples
+#print axioms Erdos811.ConstantSlackCycles.card_rainbowEmbeddings_cycle_lb
+#print axioms Erdos811.ConstantSlackCycles.prod_ub_lt_quarter_of_ge_4094
+#print axioms Erdos811.ConstantSlackCycles.hasPositiveRainbowDensityAt_Ck_add_3_to_3k
+#print axioms Erdos811.ConstantSlackCycles.hasRainbow_Ck_ge_add_3
+#print axioms Erdos811.ConstantSlackCycles.hasBalancedRainbowPropertyAt_Ck_ge_add_3
+#print axioms Erdos811.ConstantSlackCycles.fc_hasRainbow_Ck_ge_add_3
+#print axioms Erdos811.ConstantSlackCycles.cycle_exact_positive_density_threshold
+
+-- v3.0 Wave 12: Regularity-Lemma-Free Universal Packing Law (UniversalPackingLaw, 20)
+#print axioms Erdos811.UniversalPackingLaw.hasRainbow_disjointCopies_of_heavy_matching
+#print axioms Erdos811.UniversalPackingLaw.exists_colorSubset_no_heavy_of_no_disjointCopies
+#print axioms Erdos811.UniversalPackingLaw.card_hom_Kab_regular_ge
+#print axioms Erdos811.UniversalPackingLaw.card_hom_evenCycle_regular_ge
+#print axioms Erdos811.UniversalPackingLaw.card_labeledCliques_regular_ge
+#print axioms Erdos811.UniversalPackingLaw.depMultipartite_density_ge
+#print axioms Erdos811.UniversalPackingLaw.hasRainbow_r_bipartite_exact_asymptotic
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_Kab
+#print axioms Erdos811.UniversalPackingLaw.bipartite_packing_ratio_limit_one
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_C2k
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_Kk_additive_const
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_K4_18r_add_50
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_K5_40r_add_441
+#print axioms Erdos811.UniversalPackingLaw.hasBalancedRainbowPropertyAt_r_general_chromatic
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_Kab
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_C2k
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_Kk_additive_const
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_K4_18r_add_50
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_K5_40r_add_441
+#print axioms Erdos811.UniversalPackingLaw.fc_hasRainbow_r_general_chromatic
+
+-- v3.0 Wave 12: Book Sharp Rigidity at m = 3r - 1 & AG(d, 3) Disproofs at m = 3r - 2 (BookSharpRigidity, 9)
+#print axioms Erdos811.BookSharpRigidity.book_3r_minus_1_tutte_dichotomy
+#print axioms Erdos811.BookSharpRigidity.hasRainbow_Book_3r_minus_1_t1
+#print axioms Erdos811.BookSharpRigidity.fc_hasRainbow_Book_3r_minus_1_t1
+#print axioms Erdos811.BookSharpRigidity.book_3r_minus_1_t2_r_mod_10
+#print axioms Erdos811.BookSharpRigidity.hasRainbow_Book_3r_minus_1_t2
+#print axioms Erdos811.BookSharpRigidity.fc_hasRainbow_Book_3r_minus_1_t2
+#print axioms Erdos811.BookSharpRigidity.isTwoPercolating_graphBook
+#print axioms Erdos811.BookSharpRigidity.hasRainbow_K2r_of_Book
+#print axioms Erdos811.BookSharpRigidity.not_hasBalancedRainbowPropertyAt_Book_3r_minus_2_AGd3
