@@ -8,7 +8,7 @@ This ledger provides an exact, auditable map between every mathematical claim in
 
 | Tier | Technology & Trust Base | Strict Rules | Current Audited Scope |
 |---|---|---|---|
-| **Tier A** | **Lean 4.33.1 + Mathlib v4.33.1** (`lean/`) | `0 sorry`, `0 native_decide`, `0 custom axiom`, `0 warnings` (`lake build --wfail`); `AxiomAudit.lean` verifies `#print axioms` $\subseteq$ `[propext, Classical.choice, Quot.sound]` | **688 `.lean` files** (**686** files under `lean/Erdos811/` + `Erdos811.lean` + `AxiomAudit.lean`; **221,703 lines**), **734 audited theorems** (**114** Paper I + **87** Paper II + **273** Paper III / `v2.5.0` + **260** Paper IV / `v3.0.0`, incl. **98** direct `FormalConjectures` `fc_*`/`not_fc*` bridges + 2 structural/limit bridges) |
+| **Tier A** | **Lean 4.33.1 + Mathlib v4.33.1** (`lean/`) | `0 sorry`, `0 native_decide`, `0 custom axiom`, `0 warnings` (`lake build --wfail`); `AxiomAudit.lean` verifies `#print axioms` $\subseteq$ `[propext, Classical.choice, Quot.sound]` | **688 `.lean` files** (**686** files under `lean/Erdos811/` + `Erdos811.lean` + `AxiomAudit.lean`; **222,330 LF lines**), **739 audited theorems** (**114** Paper I + **87** Paper II + **273** Paper III / `v2.5.0` + **265** Paper IV / `v3.0.0`, incl. **98** direct `FormalConjectures` `fc_*`/`not_fc*` bridges + 2 structural/limit bridges) |
 | **Tier B** | **Pure Python Stdlib** (`int`, `fractions.Fraction`, bitmasks; `SymPy` optional for `v2_0/symbolic/`) | Zero `float` literals or `float()` assertions; independent re-enumeration and identity audits on finite balanced colorings | **22/22 fast + 1/1 heavy PASS** (`23/23` total) in `research/v3_0/run_all_verifiers.py` + **23/23 pure-stdlib PASS** in `research/v2_5/run_all_verifiers.py` + **4/4 stdlib + 7/7 `--include-symbolic` PASS** in `research/v2_0/run_all_verifiers.py` + **15/15 PASS** in `research/v1_5/run_all_verifiers.py` (11 certs) + **18** JSON certs in `research/` |
 
 > **Label Clarification (`K5_minus_P4`):** Throughout `research/`, `research/v1_5/`, and `lean/Erdos811/K5MinusP4*`, the identifier `K5_minus_P4` (and `k5p4_*` / `graphK5MinusP4`) refers to the $5$-vertex $7$-edge graph with edge list `[(0,1),(0,2),(0,3),(1,2),(1,3),(2,4),(3,4)]` and degree sequence `(2,3,3,3,3)`, whose edge-complement in $K_5$ is $P_3 \sqcup K_2$ (`(0,4),(1,4),(2,3)`), i.e. **$K_5 - (P_3 \sqcup K_2)$**. (By contrast, deleting a $4$-vertex path $P_4$ from $K_5$ yields the fan graph $K_5 - P_4 \cong K_1 \vee P_4$ of degree sequence `(2,2,3,3,4)`, which fails the balanced rainbow property via iterated Fano powers in `TwoK3Bowtie.lean`.)
@@ -191,9 +191,9 @@ python research/v2_5/run_all_verifiers.py --include-diagnostics # + Stage 2 prob
 
 ## 8. Tier A — Paper IV (`v3.0.0`) Pure-Kernel Lean 4.33.1 Modules
 
-Companion Paper IV: [`erdos811_asymptotic_laws_and_phase_transitions.pdf`](erdos811_asymptotic_laws_and_phase_transitions.pdf) ([`.tex`](erdos811_asymptotic_laws_and_phase_transitions.tex), 25 pages, `0` errors, `0` warnings, `0` overfull hboxes, `180/180` Lean IDs and `18/18` bibliography entries verified).
+Companion Paper IV: [`erdos811_asymptotic_laws_and_phase_transitions.pdf`](erdos811_asymptotic_laws_and_phase_transitions.pdf) ([`.tex`](erdos811_asymptotic_laws_and_phase_transitions.tex), 25 pages, `0` errors, `0` warnings, `0` overfull hboxes, `198/198` Lean IDs and `18/18` bibliography entries verified).
 
-Counts below match exact file line counts and `lean/AxiomAudit.lean` at `v3.0-dev` commit `317ef2a` (`Erdos811.lean` and `AxiomAudit.lean` grew by `377` lines from Paper III's `161,637` to `162,014` to register the `v3.0.0` modules, so `162,014 + 59,689 = 221,703` lines across `688` `.lean` files).
+Counts below match exact LF-delimited (`wc -l`) file line counts and `lean/AxiomAudit.lean` at the `v3.0.0` release head (`Erdos811.lean` and `AxiomAudit.lean` grew by `382` lines from Paper III's `161,637` to `162,019` to register the `v3.0.0` modules, so `162,019 + 60,311 = 222,330` lines across `688` `.lean` files).
 
 | Logical Module (`lean/Erdos811/`) | Files | Lines | Audited | FC | Primary Role (`v3.0.0`, Waves 1–15) |
 |---|---:|---:|---:|---:|---|
@@ -212,25 +212,25 @@ Counts below match exact file line counts and `lean/AxiomAudit.lean` at `v3.0-de
 | `K24m9Rigidity.lean` (+ 3 DFS) | 4 | 5,207 | 9 | 2 | `K_{2,4}` (`m=9`): `t=1`, `K_10` 9-bad extremality, `(3,3,3)` |
 | `CycleJansonExtensions.lean` | 1 | 3,059 | 13 | 2 | `12(ln m)^3/(ln ln m)^2`, `C_600`, unicyclic, all 2-regular |
 | `MultipartiteMatchingLaw.lean` | 1 | 3,189 | 4 | 1 | `K_A v I_B`, full log, zero-gap `(3.2e6 de)^3 <= m^3 ln(d+2)` |
-| `SlackTwoZeroDensityBarriers.lean` | 1 | 726 | 13 | 0 | Slack `+2` Eulerian barriers; sharpness of `m >= k + 3` |
+| `SlackTwoZeroDensityBarriers.lean` | 1 | 770 | 15 | 0 | Slack `+2` Eulerian barriers; universal `m_0 = 8 < 9 <= m_0^+` (`Bowtie`, `2K_3`) |
 | `Flag6V3PsdCore.lean` | 1 | 774 | 12 | 1 | `Flag6 + Flag5-v3-PSD` core; `Domino` `m=7` (`t_0=4,664`) |
 | `FiniteConcentration.lean` | 1 | 654 | 2 | 0 | Finite product-space Hoeffding & McDiarmid |
 | `HaxellTransversal.lean` | 1 | 828 | 1 | 0 | Haxell independent transversal (`|V_i| >= max(1, 2*Delta)`) |
 | `LocallySparseNibble.lean` (+ 2) | 3 | 3,850 | 1 | 0 | Iterated locally sparse nibble (`NibbleProb`, `NibbleMoments`) |
 | `BipartiteSeqEmbed.lean` | 1 | 1,655 | 2 | 0 | Greedy `6de` (`t>=1`) & `C_4`-count expectation bound |
 | `BipartiteLogDegeneracy.lean` | 1 | 2,847 | 3 | 1 | Zero-exc. bipartite `m_0(H) <= 1500 de / ln(d+2)` (`d_0=2^360`) |
-| `ConstantSlackCycles.lean` | 1 | 5,879 | 17 | 1 | `m_0(C_k) <= k+3` (`k>=4094`); exact `m_0^+(C_{2^d-2}) = 2^d+1` |
+| `ConstantSlackCycles.lean` | 1 | 6,457 | 20 | 1 | `m_0(C_k) <= k+3` (`k>=4094`); exact `m_0^+(C_{2^d-2}) = 2^d+1` (all `m >= 2^d+1`) |
 | `UniversalPackingLaw.lean` | 1 | 2,532 | 20 | 6 | Slope-1 bipartite, additive `rK_k`, `chi`-chromatic packing |
 | `BookSharpRigidity.lean` | 1 | 1,346 | 9 | 2 | `Book B_r` (`3r-1`) `t=1, t=2 (r!=1 mod 10)`; `AG(d,3)` `3r-2` |
-| `RepairEdgeSeparation.lean` | 1 | 411 | 4 | 0 | Constructive 1-repair `m_0 < m_0^+` (`C_{2^d-2}`, `Domino`) |
+| `RepairEdgeSeparation.lean` | 1 | 411 | 4 | 0 | Constructive 1-repair witness on `Latin(Z_2^d, k)` (`C_{2^d-2}`, `Domino`) |
 | `AugmentingPackingLaw.lean` | 1 | 2,746 | 10 | 2 | `rC_k` (`(k+1)r+k^3`), `rK_4` (`16r+800`, asymp `5/2`) |
 | `AugmentingPackingExt.lean` | 1 | 2,363 | 7 | 3 | `rK_5` (`39r+1000`), `rK_4^-` (`8r+100`), `rB_3` (`13r+200`) |
 | `UniversalAugmentingPacking.lean` | 1 | 1,521 | 12 | 5 | `rK_k` slope `(k-2)C(k,2)+1` (`rK_4: 13r`, `rK_5: 31r`, `rK_6: 61r`) |
 | `ConstantSlackSubdivisions.lean` | 1 | 1,729 | 9 | 3 | Subdiv. `qL+2q` (`L>=120q^2+12000`); `Theta_{L,L,L}`, `K_4`-subdiv. |
 | `SharpRigidityReinforcement.lean` | 1 | 1,203 | 8 | 1 | `K_{2,4}(9)` all-`t`, `B_r` `K_1+(r-1)K_3`, `Bowtie` `(9/2)t^2` gap |
-| **`v3.0.0` New Total** | **36** | **59,689** | **260** | **47** | **31 logical modules (Waves 1–15)** |
-| Prior Library (Papers I–III) | 652 | 162,014 | 474 | 51 | Incl. `Erdos811.lean` / `AxiomAudit.lean` |
-| **Full `Erdos811` Library** | **688** | **221,703** | **734** | **98** | **+2 structural/limit FC = 100; `0 sorry`, `0 native_decide`** |
+| **`v3.0.0` New Total** | **36** | **60,311** | **265** | **47** | **31 logical modules (Waves 1–15)** |
+| Prior Library (Papers I–III) | 652 | 162,019 | 474 | 51 | Incl. `Erdos811.lean` / `AxiomAudit.lean` |
+| **Full `Erdos811` Library** | **688** | **222,330** | **739** | **98** | **+2 structural/limit FC = 100; `0 sorry`, `0 native_decide`** |
 
 ---
 

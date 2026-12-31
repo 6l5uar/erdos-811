@@ -719,7 +719,7 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.MultipartiteMatchingLaw.hasRainbow_multipartite_all_cubeRootLog
 #print axioms Erdos811.MultipartiteMatchingLaw.fc_hasRainbow_multipartite_all_cubeRootLog
 
--- v3.0 Wave 9: Slack-+2 Eulerian Zero-Density Barriers & Exact Sharpness of m >= k + 3 (SlackTwoZeroDensityBarriers, 13)
+-- v3.0 Wave 9: Slack-+2 Eulerian Zero-Density Barriers & Exact Sharpness of m >= k + 3 (SlackTwoZeroDensityBarriers, 15)
 #print axioms Erdos811.SlackTwoZeroDensityBarriers.two_omitted_sum_ne_zero_Z2Vec
 #print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_Z2d_slack2_eulerian
 #print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensityAt_2regular_slack2
@@ -733,6 +733,8 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_eulerian_plus_two_pendants
 #print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_cycle_plus_two_pendants
 #print axioms Erdos811.SlackTwoZeroDensityBarriers.not_hasPositiveRainbowDensity_C6_plus_two_pendants
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.bowtie_strict_m0_lt_m0plus
+#print axioms Erdos811.SlackTwoZeroDensityBarriers.twoK3_strict_m0_lt_m0plus
 
 -- v3.0 Wave 10: Exact Finite-n Flag6 Balance + Flag5 v3-PSD Core & Domino m=7 (Flag6V3PsdCore, 12)
 #print axioms Erdos811.Flag6V3PsdCore.flag6_balance_sum_eq
@@ -759,7 +761,7 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.BipartiteLogDegeneracy.hasBalancedRainbowPropertyAt_bipartite_log_degeneracy
 #print axioms Erdos811.BipartiteLogDegeneracy.fc_hasRainbow_bipartite_log_degeneracy
 
--- v3.0 Wave 12: Constant-Slack Rainbow Cycles m_0(C_k) <= k + 3 & Exact Phase Transition (ConstantSlackCycles, 17)
+-- v3.0 Wave 12: Constant-Slack Rainbow Cycles m_0(C_k) <= k + 3 & Exact Phase Transition (ConstantSlackCycles, 20)
 #print axioms Erdos811.ConstantSlackCycles.avg_moments_le
 #print axioms Erdos811.ConstantSlackCycles.avg_F1_le
 #print axioms Erdos811.ConstantSlackCycles.avg_F2_le
@@ -777,6 +779,9 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.ConstantSlackCycles.hasBalancedRainbowPropertyAt_Ck_ge_add_3
 #print axioms Erdos811.ConstantSlackCycles.fc_hasRainbow_Ck_ge_add_3
 #print axioms Erdos811.ConstantSlackCycles.cycle_exact_positive_density_threshold
+#print axioms Erdos811.ConstantSlackCycles.hasPositiveRainbowDensityAt_Ck_ge_3k
+#print axioms Erdos811.ConstantSlackCycles.hasPositiveRainbowDensityAt_Ck_ge_add_3
+#print axioms Erdos811.ConstantSlackCycles.cycle_exact_positive_density_threshold_all_m
 
 -- v3.0 Wave 12: Regularity-Lemma-Free Universal Packing Law (UniversalPackingLaw, 20)
 #print axioms Erdos811.UniversalPackingLaw.hasRainbow_disjointCopies_of_heavy_matching

@@ -36,14 +36,20 @@ elementary doubly-stochastic Frobenius contraction, we prove:
 4. **Headline Constant-Slack Theorems (`k ≥ 4094`, ALL `t ≥ 8 * k² * m`):**
    - `hasPositiveRainbowDensityAt_Ck_add_3_to_3k`: `HasPositiveRainbowDensityAt (graphCycle k) m`
      for ALL `k ≥ 4094` and ALL `k + 3 ≤ m ≤ 3k`.
+   - `hasPositiveRainbowDensityAt_Ck_ge_3k`: elementary cherry-sum proof of
+     `HasPositiveRainbowDensityAt (graphCycle k) m` for ALL `k ≥ 3` and ALL `m ≥ 3 * k`.
+   - `hasPositiveRainbowDensityAt_Ck_ge_add_3`: `HasPositiveRainbowDensityAt (graphCycle k) m`
+     for ALL `k ≥ 4094` and ALL `m ≥ k + 3`.
    - `hasRainbow_Ck_ge_add_3`: `HasRainbow c (graphCycle k)` for ALL `k ≥ 4094`,
      ALL `m ≥ k + 3`, and ALL `t ≥ 8 * k² * m` (combining with
      `ConsumptionSubtractedAbel.hasRainbow_consumption_2deg_3` for `m ≥ 3k`).
    - `hasBalancedRainbowPropertyAt_Ck_ge_add_3` & `fc_hasRainbow_Ck_ge_add_3`.
-5. **Exact Sharp Positive-Density Phase Transition (`cycle_exact_positive_density_threshold`):**
+5. **Exact Sharp Positive-Density Phase Transition (`cycle_exact_positive_density_threshold`,
+   `cycle_exact_positive_density_threshold_all_m`):**
    For ALL `d ≥ 12` (starting at `C_{4094}`):
-   `¬ HasPositiveRainbowDensityAt (graphCycle (2^d - 2)) (2^d) ∧
-      HasPositiveRainbowDensityAt (graphCycle (2^d - 2)) (2^d + 1)`.
+   - At `m = 2^d = k + 2`: ZERO rainbow density (`SlackTwoZeroDensityBarriers`).
+   - For ALL `m ≥ 2^d + 1 = k + 3`: POSITIVE rainbow density (this module).
+   Hence `m₀^+(C_{2^d - 2}) = 2^d + 1` unconditionally in Tier A!
 -/
 
 namespace Erdos811.ConstantSlackCycles
@@ -5875,5 +5881,577 @@ theorem cycle_exact_positive_density_threshold {d : ℕ} (hd : 12 ≤ d) :
       _ ≤ 2 ^ d := Nat.pow_le_pow_right (by decide) hd
   exact ⟨not_hasPositiveRainbowDensityAt_cycle_slack2 (by omega),
     hasPositiveRainbowDensityAt_Ck_add_3_to_3k (by omega) (by omega) (by omega)⟩
+
+/-! ### Elementary Cherry-Sum Positive Rainbow Density for ALL `m ≥ 3k` -/
+
+private def validRainPaths {n m t : ℕ} (c : BalancedColoring n m t) (r : ℕ) :
+    Finset (Fin r → Fin n) :=
+  Finset.univ.filter (fun p =>
+    Function.Injective p ∧
+    ∀ i j : Fin r, (hi : i.val + 1 < r) → (hj : j.val + 1 < r) →
+      c.color (p i) (p ⟨i.val + 1, hi⟩) = c.color (p j) (p ⟨j.val + 1, hj⟩) → i = j)
+
+private def pathColors {n m t r : ℕ} (c : BalancedColoring n m t) (p : Fin r → Fin n) :
+    Finset (Fin m) :=
+  (Finset.univ.filter (fun i : Fin r => i.val + 1 < r)).image (fun i =>
+    if hi : i.val + 1 < r then c.color (p i) (p ⟨i.val + 1, hi⟩)
+    else c.color (p i) (p i))
+
+private lemma card_pathColors_le {n m t r : ℕ} (c : BalancedColoring n m t) (hr : 1 ≤ r)
+    (p : Fin r → Fin n) : (pathColors c p).card ≤ r - 1 := by
+  refine (Finset.card_image_le).trans ?_
+  have hsub : Finset.univ.filter (fun i : Fin r => i.val + 1 < r) ⊆
+      Finset.univ.erase ⟨r - 1, by omega⟩ := by
+    intro i hi
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase, ne_eq, and_true] at hi ⊢
+    intro heq
+    have := congrArg Fin.val heq
+    dsimp at this
+    omega
+  calc (Finset.univ.filter (fun i : Fin r => i.val + 1 < r)).card
+      ≤ (Finset.univ.erase (⟨r - 1, by omega⟩ : Fin r)).card := Finset.card_le_card hsub
+    _ = r - 1 := by simp [Finset.card_erase_of_mem]
+
+private def extPath {n r : ℕ} (p : Fin r → Fin n) (x : Fin n) : Fin (r + 1) → Fin n :=
+  fun i => if h : i.val < r then p ⟨i.val, h⟩ else x
+
+private lemma extPath_mem_validRainPaths {n m t r : ℕ} (c : BalancedColoring n m t) (hr : 1 ≤ r)
+    {p : Fin r → Fin n} (hp : p ∈ validRainPaths c r) {x : Fin n}
+    (hxV : x ∉ Finset.univ.image p)
+    (hxC : c.color (p ⟨r - 1, by omega⟩) x ∉ pathColors c p) :
+    extPath p x ∈ validRainPaths c (r + 1) := by
+  have hp_inj : Function.Injective p := (Finset.mem_filter.mp hp).2.1
+  have hp_col := (Finset.mem_filter.mp hp).2.2
+  have hmem_col : ∀ i : Fin r, (hi : i.val + 1 < r) →
+      c.color (p i) (p ⟨i.val + 1, hi⟩) ∈ pathColors c p := by
+    intro i hi
+    refine Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, hi⟩, ?_⟩
+    simp [hi]
+  refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, ?_⟩
+  · intro a b hab
+    by_cases ha : a.val < r <;> by_cases hb : b.val < r
+    · simp only [extPath, dif_pos ha, dif_pos hb] at hab
+      have hidx := hp_inj hab
+      exact Fin.ext (by simpa using congrArg Fin.val hidx)
+    · simp only [extPath, dif_pos ha, dif_neg hb] at hab
+      exact (hxV (Finset.mem_image.mpr ⟨⟨a.val, ha⟩, Finset.mem_univ _, hab⟩)).elim
+    · simp only [extPath, dif_neg ha, dif_pos hb] at hab
+      exact (hxV (Finset.mem_image.mpr ⟨⟨b.val, hb⟩, Finset.mem_univ _, hab.symm⟩)).elim
+    · exact Fin.ext (by omega)
+  · intro i j hi hj hcol
+    by_cases hi1 : i.val + 1 < r <;> by_cases hj1 : j.val + 1 < r
+    · have hc : c.color (p ⟨i.val, by omega⟩) (p ⟨i.val + 1, hi1⟩) =
+          c.color (p ⟨j.val, by omega⟩) (p ⟨j.val + 1, hj1⟩) := by
+        simpa [extPath, (by omega : i.val < r), hi1, (by omega : j.val < r), hj1] using hcol
+      have hidx := hp_col ⟨i.val, by omega⟩ ⟨j.val, by omega⟩ hi1 hj1 hc
+      exact Fin.ext (by simpa using congrArg Fin.val hidx)
+    · exfalso
+      have hj_eq : j.val = r - 1 := by omega
+      have h1 : extPath p x i = p ⟨i.val, by omega⟩ := by simp [extPath, (by omega : i.val < r)]
+      have h2 : extPath p x ⟨i.val + 1, hi⟩ = p ⟨i.val + 1, hi1⟩ := by simp [extPath, hi1]
+      have h3 : extPath p x j = p ⟨r - 1, by omega⟩ := by
+        simp [extPath, hj_eq, (by omega : r - 1 < r)]
+      have h4 : extPath p x ⟨j.val + 1, hj⟩ = x := by
+        simp [extPath, (by omega : ¬ j.val + 1 < r)]
+      rw [h1, h2, h3, h4] at hcol
+      exact hxC (hcol ▸ hmem_col ⟨i.val, by omega⟩ hi1)
+    · exfalso
+      have hi_eq : i.val = r - 1 := by omega
+      have h1 : extPath p x i = p ⟨r - 1, by omega⟩ := by
+        simp [extPath, hi_eq, (by omega : r - 1 < r)]
+      have h2 : extPath p x ⟨i.val + 1, hi⟩ = x := by
+        simp [extPath, (by omega : ¬ i.val + 1 < r)]
+      have h3 : extPath p x j = p ⟨j.val, by omega⟩ := by simp [extPath, (by omega : j.val < r)]
+      have h4 : extPath p x ⟨j.val + 1, hj⟩ = p ⟨j.val + 1, hj1⟩ := by simp [extPath, hj1]
+      rw [h1, h2, h3, h4] at hcol
+      exact hxC (hcol.symm ▸ hmem_col ⟨j.val, by omega⟩ hj1)
+    · exact Fin.ext (by omega)
+
+private lemma card_validRainPaths_step {n m t k r : ℕ} (c : BalancedColoring n m t)
+    (hn : n = m * t + 1) (hr : 1 ≤ r) (hrk : r ≤ k - 3) (hm : 3 * k ≤ m) (ht : k ≤ t) :
+    2 * m * t * (validRainPaths c r).card ≤ 3 * (validRainPaths c (r + 1)).card := by
+  let extSet : (Fin r → Fin n) → Finset (Fin n) := fun p =>
+    Finset.univ.filter (fun x =>
+      x ∉ Finset.univ.image p ∧ c.color (p ⟨r - 1, by omega⟩) x ∉ pathColors c p)
+  have hext_lb : ∀ p ∈ validRainPaths c r, 2 * m * t ≤ 3 * (extSet p).card := by
+    intro p _
+    let usedV : Finset (Fin n) := Finset.univ.image p
+    let usedC : Finset (Fin m) := pathColors c p
+    let last : Fin n := p ⟨r - 1, by omega⟩
+    have hcov : (Finset.univ : Finset (Fin n)) ⊆
+        extSet p ∪ usedV ∪ usedC.biUnion (c.colorNeighbors last) := by
+      intro x _
+      by_cases hxV : x ∈ usedV
+      · exact Finset.mem_union_left _ (Finset.mem_union_right _ hxV)
+      · by_cases hxC : c.color last x ∈ usedC
+        · refine Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨c.color last x, hxC, ?_⟩)
+          have hne : x ≠ last := fun h =>
+            hxV (h ▸ Finset.mem_image.mpr ⟨⟨r - 1, by omega⟩, Finset.mem_univ _, rfl⟩)
+          simp [BalancedColoring.mem_colorNeighbors, hne]
+        · exact Finset.mem_union_left _ (Finset.mem_union_left _
+            (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hxV, hxC⟩))
+    have hcard_cov : n ≤ (extSet p).card + usedV.card +
+        (usedC.biUnion (c.colorNeighbors last)).card := by
+      calc n = (Finset.univ : Finset (Fin n)).card := by simp
+        _ ≤ (extSet p ∪ usedV ∪ usedC.biUnion (c.colorNeighbors last)).card :=
+            Finset.card_le_card hcov
+        _ ≤ (extSet p ∪ usedV).card + (usedC.biUnion (c.colorNeighbors last)).card :=
+            Finset.card_union_le _ _
+        _ ≤ (extSet p).card + usedV.card + (usedC.biUnion (c.colorNeighbors last)).card := by
+            have := Finset.card_union_le (extSet p) usedV; omega
+    have husedV : usedV.card ≤ r := by
+      calc usedV.card ≤ (Finset.univ : Finset (Fin r)).card := Finset.card_image_le
+        _ = r := by simp
+    have husedC_bi : (usedC.biUnion (c.colorNeighbors last)).card ≤ (r - 1) * t := by
+      calc (usedC.biUnion (c.colorNeighbors last)).card
+          ≤ ∑ col ∈ usedC, (c.colorNeighbors last col).card := Finset.card_biUnion_le
+        _ = ∑ _col ∈ usedC, t := Finset.sum_congr rfl fun col _ => c.card_colorNeighbors last col
+        _ = usedC.card * t := by simp [Finset.sum_const, smul_eq_mul]
+        _ ≤ (r - 1) * t := Nat.mul_le_mul_right t (card_pathColors_le c hr p)
+    have hrt : r ≤ t := by omega
+    have hrb : 3 * r ≤ m := by omega
+    have hr1 : (r - 1) * t + t = r * t := by
+      calc (r - 1) * t + t = ((r - 1) + 1) * t := by ring
+        _ = r * t := by rw [Nat.sub_add_cancel hr]
+    nlinarith
+  have hmap_card : ((validRainPaths c r).sigma extSet).card ≤ (validRainPaths c (r + 1)).card := by
+    refine Finset.card_le_card_of_injOn (fun q => extPath q.1 q.2) ?_ ?_
+    · intro q hq
+      rcases Finset.mem_sigma.mp hq with ⟨hp, hx⟩
+      have hx' := (Finset.mem_filter.mp hx).2
+      exact extPath_mem_validRainPaths c hr hp hx'.1 hx'.2
+    · intro q1 _ q2 _ heq
+      have h1 : q1.1 = q2.1 := by
+        funext i
+        have := congrFun heq ⟨i.val, by omega⟩
+        simpa [extPath, i.isLt] using this
+      have h2 : q1.2 = q2.2 := by
+        have := congrFun heq ⟨r, by omega⟩
+        simpa [extPath] using this
+      exact Sigma.ext h1 (by simpa [h1] using h2)
+  calc 2 * m * t * (validRainPaths c r).card
+      = ∑ _p ∈ validRainPaths c r, 2 * m * t := by simp [Finset.sum_const, smul_eq_mul, mul_comm]
+    _ ≤ ∑ p ∈ validRainPaths c r, 3 * (extSet p).card := Finset.sum_le_sum hext_lb
+    _ = 3 * ∑ p ∈ validRainPaths c r, (extSet p).card := (Finset.mul_sum _ _ _).symm
+    _ = 3 * ((validRainPaths c r).sigma extSet).card := by rw [Finset.card_sigma]
+    _ ≤ 3 * (validRainPaths c (r + 1)).card := Nat.mul_le_mul_left 3 hmap_card
+
+private lemma card_validRainPaths_prefix {n m t k : ℕ} (c : BalancedColoring n m t)
+    (hn : n = m * t + 1) (_hk : 3 ≤ k) (hm : 3 * k ≤ m) (ht : k ≤ t) :
+    ∀ j : ℕ, j ≤ k - 3 →
+      (2 * m * t) ^ j * (m * t) ≤ 3 ^ j * (validRainPaths c (j + 1)).card := by
+  intro j
+  induction j with
+  | zero =>
+    intro _
+    simp only [pow_zero, one_mul]
+    have h1 : validRainPaths c 1 = Finset.univ := by
+      ext p
+      simp only [validRainPaths, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
+      refine ⟨fun a b _ => Fin.ext (by omega), fun i j hi _ _ => by omega⟩
+    rw [h1, Finset.card_univ, Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, pow_one, hn]
+    omega
+  | succ j ih =>
+    intro hj
+    have hprev := ih (by omega)
+    have hstep := card_validRainPaths_step c hn (by omega : 1 ≤ j + 1) (by omega : j + 1 ≤ k - 3)
+      hm ht
+    calc (2 * m * t) ^ (j + 1) * (m * t)
+        = (2 * m * t) * ((2 * m * t) ^ j * (m * t)) := by ring
+      _ ≤ (2 * m * t) * (3 ^ j * (validRainPaths c (j + 1)).card) := Nat.mul_le_mul_left _ hprev
+      _ = 3 ^ j * (2 * m * t * (validRainPaths c (j + 1)).card) := by ring
+      _ ≤ 3 ^ j * (3 * (validRainPaths c (j + 2)).card) := Nat.mul_le_mul_left _ hstep
+      _ = 3 ^ (j + 1) * (validRainPaths c (j + 2)).card := by ring
+
+private lemma card_rainbowEmbeddings_Ck_ge_3k_nat {n m t k : ℕ} (c : BalancedColoring n m t)
+    (hn : n = m * t + 1) (hk : 3 ≤ k) (hm : 3 * k ≤ m) (ht : k ≤ t) :
+    2 ^ (k - 2) * (m * t) ^ k ≤ 9 * 3 ^ (k - 3) * (rainbowEmbeddings c (graphCycle k)).card := by
+  let S : (Fin (k - 2) → Fin n) → Finset (Fin n) := fun p =>
+    Finset.univ.filter (fun x =>
+      x ∉ Finset.univ.image p ∧ c.color (p ⟨k - 3, by omega⟩) x ∉ pathColors c p)
+  let T : (Fin (k - 2) → Fin n) → Fin n → Finset (Fin n) := fun p x =>
+    let usedV := insert x (Finset.univ.image p)
+    let Ux := insert (c.color (p ⟨k - 3, by omega⟩) x) (pathColors c p)
+    let v0 := p ⟨0, by omega⟩
+    Finset.univ.filter (fun y =>
+      y ∉ usedV ∧ c.color x y ∉ Ux ∧ c.color v0 y ∉ Ux ∧ c.color x y ≠ c.color v0 y)
+  have hclose_p : ∀ p ∈ validRainPaths c (k - 2),
+      2 * m ^ 2 * t ^ 2 ≤ 9 * ∑ x ∈ S p, (T p x).card := by
+    intro p _
+    let v0 : Fin n := p ⟨0, by omega⟩
+    let vlast : Fin n := p ⟨k - 3, by omega⟩
+    let usedV : Finset (Fin n) := Finset.univ.image p
+    let usedC : Finset (Fin m) := pathColors c p
+    have husedV_le : usedV.card ≤ k - 2 := by
+      calc usedV.card ≤ (Finset.univ : Finset (Fin (k - 2))).card := Finset.card_image_le
+        _ = k - 2 := by simp
+    have husedC_le : usedC.card ≤ k - 3 := card_pathColors_le c (by omega) p
+    have hv0_mem : v0 ∈ usedV := Finset.mem_image.mpr ⟨⟨0, by omega⟩, Finset.mem_univ _, rfl⟩
+    have hvlast_mem : vlast ∈ usedV :=
+      Finset.mem_image.mpr ⟨⟨k - 3, by omega⟩, Finset.mem_univ _, rfl⟩
+    have hS_sub : S p ⊆ Finset.univ.erase v0 := by
+      intro x hx
+      have hxV := (Finset.mem_filter.mp hx).2.1
+      exact Finset.mem_erase.mpr ⟨fun h => hxV (h ▸ hv0_mem), Finset.mem_univ x⟩
+    have hS_lb : (2 * m + 6) * t ≤ 3 * (S p).card := by
+      have hcov : (Finset.univ : Finset (Fin n)) ⊆
+          S p ∪ usedV ∪ usedC.biUnion (c.colorNeighbors vlast) := by
+        intro x _
+        by_cases hxV : x ∈ usedV
+        · exact Finset.mem_union_left _ (Finset.mem_union_right _ hxV)
+        · by_cases hxC : c.color vlast x ∈ usedC
+          · refine Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨c.color vlast x, hxC, ?_⟩)
+            have hne : x ≠ vlast := fun h => hxV (h ▸ hvlast_mem)
+            simp [BalancedColoring.mem_colorNeighbors, hne]
+          · exact Finset.mem_union_left _ (Finset.mem_union_left _
+              (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hxV, hxC⟩))
+      have hcc : n ≤ (S p).card + usedV.card + (usedC.biUnion (c.colorNeighbors vlast)).card := by
+        calc n = (Finset.univ : Finset (Fin n)).card := by simp
+          _ ≤ (S p ∪ usedV ∪ usedC.biUnion (c.colorNeighbors vlast)).card := Finset.card_le_card hcov
+          _ ≤ (S p ∪ usedV).card + (usedC.biUnion (c.colorNeighbors vlast)).card :=
+              Finset.card_union_le _ _
+          _ ≤ (S p).card + usedV.card + (usedC.biUnion (c.colorNeighbors vlast)).card := by
+              have := Finset.card_union_le (S p) usedV; omega
+      have hbi : (usedC.biUnion (c.colorNeighbors vlast)).card ≤ (k - 3) * t := by
+        calc (usedC.biUnion (c.colorNeighbors vlast)).card
+            ≤ ∑ col ∈ usedC, (c.colorNeighbors vlast col).card := Finset.card_biUnion_le
+          _ = usedC.card * t := by
+              simp [c.card_colorNeighbors, Finset.sum_const, smul_eq_mul]
+          _ ≤ (k - 3) * t := Nat.mul_le_mul_right t husedC_le
+      have hkt1 : (k - 3) * t + 3 * t = k * t := by
+        calc (k - 3) * t + 3 * t = ((k - 3) + 3) * t := by ring
+          _ = k * t := by rw [Nat.sub_add_cancel hk]
+      have hkm : k - 2 ≤ t := by omega
+      nlinarith
+    have hT_lb : ∀ x ∈ S p,
+        (m + 9) * t ≤ 3 * (T p x).card + 3 * Erdos811.Slack.same c v0 x := by
+      intro x hx
+      let Ux : Finset (Fin m) := insert (c.color vlast x) usedC
+      let V' : Finset (Fin n) := insert x usedV
+      let sameSet : Finset (Fin n) :=
+        Finset.univ.filter (fun w => w ≠ v0 ∧ w ≠ x ∧ c.color v0 w = c.color x w)
+      have hcov : (Finset.univ : Finset (Fin n)) ⊆
+          (T p x ∪ V') ∪ (Ux.biUnion (c.colorNeighbors x) ∪
+            (Ux.biUnion (c.colorNeighbors v0) ∪ sameSet)) := by
+        intro y _
+        by_cases hyV : y ∈ V'
+        · exact Finset.mem_union_left _ (Finset.mem_union_right _ hyV)
+        · have hyx : y ≠ x := fun h => hyV (h ▸ Finset.mem_insert_self x usedV)
+          have hyv0 : y ≠ v0 := fun h =>
+            hyV (Finset.mem_insert_of_mem (h ▸ hv0_mem))
+          by_cases h1 : c.color x y ∈ Ux
+          · refine Finset.mem_union_right _ (Finset.mem_union_left _
+              (Finset.mem_biUnion.mpr ⟨c.color x y, h1, ?_⟩))
+            simp [BalancedColoring.mem_colorNeighbors, hyx]
+          · by_cases h2 : c.color v0 y ∈ Ux
+            · refine Finset.mem_union_right _ (Finset.mem_union_right _
+                (Finset.mem_union_left _ (Finset.mem_biUnion.mpr ⟨c.color v0 y, h2, ?_⟩)))
+              simp [BalancedColoring.mem_colorNeighbors, hyv0]
+            · by_cases h3 : c.color x y = c.color v0 y
+              · exact Finset.mem_union_right _ (Finset.mem_union_right _
+                  (Finset.mem_union_right _ (Finset.mem_filter.mpr
+                    ⟨Finset.mem_univ _, hyv0, hyx, h3.symm⟩)))
+              · exact Finset.mem_union_left _ (Finset.mem_union_left _
+                  (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hyV, h1, h2, h3⟩))
+      have hcc : n ≤ (T p x).card + V'.card +
+          (Ux.biUnion (c.colorNeighbors x)).card +
+          (Ux.biUnion (c.colorNeighbors v0)).card + sameSet.card := by
+        have hu1 := Finset.card_le_card hcov
+        have hu2 := Finset.card_union_le (T p x ∪ V')
+          (Ux.biUnion (c.colorNeighbors x) ∪ (Ux.biUnion (c.colorNeighbors v0) ∪ sameSet))
+        have hu3 := Finset.card_union_le (T p x) V'
+        have hu4 := Finset.card_union_le (Ux.biUnion (c.colorNeighbors x))
+          (Ux.biUnion (c.colorNeighbors v0) ∪ sameSet)
+        have hu5 := Finset.card_union_le (Ux.biUnion (c.colorNeighbors v0)) sameSet
+        have hnc : (Finset.univ : Finset (Fin n)).card = n := by simp
+        omega
+      have hV'_le : V'.card ≤ k - 1 := by
+        have := Finset.card_insert_le x usedV
+        change (insert x usedV).card ≤ k - 1
+        omega
+      have hUx_le : Ux.card ≤ k - 2 := by
+        have := Finset.card_insert_le (c.color vlast x) usedC
+        change (insert (c.color vlast x) usedC).card ≤ k - 2
+        omega
+      have hbi_x : (Ux.biUnion (c.colorNeighbors x)).card ≤ (k - 2) * t := by
+        calc (Ux.biUnion (c.colorNeighbors x)).card
+            ≤ ∑ col ∈ Ux, (c.colorNeighbors x col).card := Finset.card_biUnion_le
+          _ = Ux.card * t := by simp [c.card_colorNeighbors, Finset.sum_const, smul_eq_mul]
+          _ ≤ (k - 2) * t := Nat.mul_le_mul_right t hUx_le
+      have hbi_v0 : (Ux.biUnion (c.colorNeighbors v0)).card ≤ (k - 2) * t := by
+        calc (Ux.biUnion (c.colorNeighbors v0)).card
+            ≤ ∑ col ∈ Ux, (c.colorNeighbors v0 col).card := Finset.card_biUnion_le
+          _ = Ux.card * t := by simp [c.card_colorNeighbors, Finset.sum_const, smul_eq_mul]
+          _ ≤ (k - 2) * t := Nat.mul_le_mul_right t hUx_le
+      have hsame_eq : sameSet.card = Erdos811.Slack.same c v0 x := by
+        unfold Erdos811.Slack.same sameSet
+        rfl
+      have hkt2 : (k - 2) * t + 2 * t = k * t := by
+        calc (k - 2) * t + 2 * t = ((k - 2) + 2) * t := by ring
+          _ = k * t := by rw [Nat.sub_add_cancel (by omega : 2 ≤ k)]
+      have hkm1 : k - 1 ≤ t := by omega
+      nlinarith
+    have hsum_T := Finset.sum_le_sum hT_lb
+    rw [Finset.sum_const, smul_eq_mul, Finset.sum_add_distrib,
+        ← Finset.mul_sum, ← Finset.mul_sum] at hsum_T
+    have hsame_sum : ∑ x ∈ S p, Erdos811.Slack.same c v0 x ≤ m * t * t := by
+      calc ∑ x ∈ S p, Erdos811.Slack.same c v0 x
+          ≤ ∑ x ∈ Finset.univ.erase v0, Erdos811.Slack.same c v0 x :=
+            Finset.sum_le_sum_of_subset hS_sub
+        _ = m * t * (t - 1) := Erdos811.LinearDegeneracy.sum_same_ne_eq c hn v0
+        _ ≤ m * t * t := Nat.mul_le_mul_left _ (Nat.sub_le t 1)
+    nlinarith
+  let mkCyc : (Σ p : Fin (k - 2) → Fin n, Σ _x : Fin n, Fin n) → (Fin k → Fin n) :=
+    fun ⟨p, x, y⟩ i =>
+      if h1 : i.val < k - 2 then p ⟨i.val, h1⟩
+      else if i.val = k - 2 then x
+      else y
+  have hmap_card :
+      ((validRainPaths c (k - 2)).sigma (fun p => (S p).sigma (T p))).card ≤
+        (rainbowEmbeddings c (graphCycle k)).card := by
+    refine Finset.card_le_card_of_injOn mkCyc ?_ ?_
+    · intro ⟨p, x, y⟩ hq
+      rcases Finset.mem_sigma.mp hq with ⟨hp, hxy⟩
+      rcases Finset.mem_sigma.mp hxy with ⟨hx, hy⟩
+      have hp_inj : Function.Injective p := (Finset.mem_filter.mp hp).2.1
+      have hp_col := (Finset.mem_filter.mp hp).2.2
+      have hx' := (Finset.mem_filter.mp hx).2
+      have hy' := (Finset.mem_filter.mp hy).2
+      have hy_ne_x : y ≠ x := fun h => by
+        have hmem : x ∈ insert x (Finset.univ.image p) := Finset.mem_insert_self x _
+        exact hy'.1 (h.symm ▸ hmem)
+      have hy_not_p : y ∉ Finset.univ.image p := fun h =>
+        hy'.1 (Finset.mem_insert_of_mem h)
+      have hmem_col : ∀ i : Fin (k - 2), (hi : i.val + 1 < k - 2) →
+          c.color (p i) (p ⟨i.val + 1, hi⟩) ∈ pathColors c p := by
+        intro i hi
+        refine Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, hi⟩, ?_⟩
+        simp [hi]
+      have hf_inj : Function.Injective (mkCyc ⟨p, x, y⟩) := by
+        intro a b hab
+        by_cases ha1 : a.val < k - 2 <;> by_cases hb1 : b.val < k - 2
+        · simp only [mkCyc, dif_pos ha1, dif_pos hb1] at hab
+          exact Fin.ext (by simpa using congrArg Fin.val (hp_inj hab))
+        · by_cases hb2 : b.val = k - 2
+          · simp only [mkCyc, dif_pos ha1, dif_neg hb1, if_pos hb2] at hab
+            exact (hx'.1 (Finset.mem_image.mpr ⟨⟨a.val, ha1⟩, Finset.mem_univ _, hab⟩)).elim
+          · simp only [mkCyc, dif_pos ha1, dif_neg hb1, if_neg hb2] at hab
+            exact (hy_not_p (Finset.mem_image.mpr ⟨⟨a.val, ha1⟩, Finset.mem_univ _, hab⟩)).elim
+        · by_cases ha2 : a.val = k - 2
+          · simp only [mkCyc, dif_neg ha1, if_pos ha2, dif_pos hb1] at hab
+            exact (hx'.1 (Finset.mem_image.mpr ⟨⟨b.val, hb1⟩, Finset.mem_univ _, hab.symm⟩)).elim
+          · simp only [mkCyc, dif_neg ha1, if_neg ha2, dif_pos hb1] at hab
+            exact (hy_not_p (Finset.mem_image.mpr ⟨⟨b.val, hb1⟩, Finset.mem_univ _, hab.symm⟩)).elim
+        · by_cases ha2 : a.val = k - 2 <;> by_cases hb2 : b.val = k - 2
+          · exact Fin.ext (by omega)
+          · simp only [mkCyc, dif_neg ha1, if_pos ha2, dif_neg hb1, if_neg hb2] at hab
+            exact (hy_ne_x hab.symm).elim
+          · simp only [mkCyc, dif_neg ha1, if_neg ha2, dif_neg hb1, if_pos hb2] at hab
+            exact (hy_ne_x hab).elim
+          · exact Fin.ext (by omega)
+      have hcyc_step : ∀ j : Fin k, ∀ u v : Fin k,
+          (graphCycle k).Adj u v →
+          ∃ j0 : Fin k, s(u, v) = s(j0, ⟨(j0.val + 1) % k, Nat.mod_lt _ (by omega)⟩) := by
+        intro _ u v ⟨_, hor⟩
+        rcases hor with h | h
+        · exact ⟨u, by rw [show v = ⟨(u.val + 1) % k, Nat.mod_lt _ (by omega)⟩ from Fin.ext h.symm]⟩
+        · exact ⟨v, by rw [show u = ⟨(v.val + 1) % k, Nat.mod_lt _ (by omega)⟩ from Fin.ext h.symm,
+            Sym2.eq_swap]⟩
+      have hcol_symm_eq : ∀ a b c' d' : Fin k, s(a, b) = s(c', d') →
+          c.color (mkCyc ⟨p, x, y⟩ a) (mkCyc ⟨p, x, y⟩ b) =
+            c.color (mkCyc ⟨p, x, y⟩ c') (mkCyc ⟨p, x, y⟩ d') := by
+        intro a b c' d' hs
+        rcases Sym2.eq_iff.mp hs with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · rfl
+        · exact c.symm _ _
+      have hstep_inj : ∀ j1 j2 : Fin k,
+          c.color (mkCyc ⟨p, x, y⟩ j1)
+              (mkCyc ⟨p, x, y⟩ ⟨(j1.val + 1) % k, Nat.mod_lt _ (by omega)⟩) =
+            c.color (mkCyc ⟨p, x, y⟩ j2)
+              (mkCyc ⟨p, x, y⟩ ⟨(j2.val + 1) % k, Nat.mod_lt _ (by omega)⟩) →
+          j1 = j2 := by
+        intro j1 j2 hc
+        let colStep : Fin k → Fin m := fun j =>
+          c.color (mkCyc ⟨p, x, y⟩ j)
+            (mkCyc ⟨p, x, y⟩ ⟨(j.val + 1) % k, Nat.mod_lt _ (by omega)⟩)
+        change colStep j1 = colStep j2 at hc
+        have hcol_eval : ∀ j : Fin k,
+            (j.val < k - 3 → ∃ hj1 : j.val + 1 < k - 2,
+              colStep j = c.color (p ⟨j.val, by omega⟩) (p ⟨j.val + 1, hj1⟩)) ∧
+            (j.val = k - 3 → colStep j = c.color (p ⟨k - 3, by omega⟩) x) ∧
+            (j.val = k - 2 → colStep j = c.color x y) ∧
+            (j.val = k - 1 → colStep j = c.color (p ⟨0, by omega⟩) y) := by
+          intro j
+          refine ⟨?_, ?_, ?_, ?_⟩
+          · intro hlt
+            refine ⟨by omega, ?_⟩
+            dsimp [colStep, mkCyc]
+            simp only [Nat.mod_eq_of_lt (by omega : j.val + 1 < k),
+                dif_pos (by omega : j.val < k - 2), dif_pos (by omega : j.val + 1 < k - 2)]
+          · intro heq
+            dsimp [colStep, mkCyc]
+            simp only [heq, Nat.mod_eq_of_lt (by omega : k - 3 + 1 < k),
+                dif_pos (by omega : k - 3 < k - 2), dif_neg (by omega : ¬ k - 3 + 1 < k - 2),
+                if_pos (by omega : k - 3 + 1 = k - 2)]
+          · intro heq
+            dsimp [colStep, mkCyc]
+            simp only [Nat.mod_eq_of_lt (by omega : j.val + 1 < k),
+                dif_neg (by omega : ¬ j.val < k - 2), if_pos heq,
+                dif_neg (by omega : ¬ j.val + 1 < k - 2), if_neg (by omega : j.val + 1 ≠ k - 2)]
+          · intro heq
+            have hmod : (j.val + 1) % k = 0 := by
+              rw [heq, show k - 1 + 1 = k by omega, Nat.mod_self]
+            dsimp [colStep, mkCyc]
+            simp only [hmod, dif_neg (by omega : ¬ j.val < k - 2), if_neg (by omega : j.val ≠ k - 2),
+                dif_pos (by omega : 0 < k - 2)]
+            exact c.symm _ _
+        have hnot_in_U : ∀ j : Fin k, j.val < k - 3 → colStep j ∈ pathColors c p := by
+          intro j hlt
+          rcases (hcol_eval j).1 hlt with ⟨hj1, hce⟩
+          rw [hce]; exact hmem_col ⟨j.val, by omega⟩ hj1
+        have hUx_xy_not : c.color x y ∉ insert (c.color (p ⟨k - 3, by omega⟩) x) (pathColors c p) :=
+          hy'.2.1
+        have hUx_v0y_not :
+            c.color (p ⟨0, by omega⟩) y ∉ insert (c.color (p ⟨k - 3, by omega⟩) x) (pathColors c p) :=
+          hy'.2.2.1
+        have hne_xy_v0y : c.color x y ≠ c.color (p ⟨0, by omega⟩) y := hy'.2.2.2
+        have hcls : ∀ j : Fin k, j.val < k - 3 ∨ j.val = k - 3 ∨ j.val = k - 2 ∨ j.val = k - 1 := by
+          intro j; omega
+        rcases hcls j1 with h1 | h1 | h1 | h1 <;> rcases hcls j2 with h2 | h2 | h2 | h2
+        · rcases (hcol_eval j1).1 h1 with ⟨hj1, hc1⟩
+          rcases (hcol_eval j2).1 h2 with ⟨hj2, hc2⟩
+          rw [hc1, hc2] at hc
+          exact Fin.ext (by simpa using congrArg Fin.val (hp_col ⟨j1.val, by omega⟩ ⟨j2.val, by omega⟩ hj1 hj2 hc))
+        · exfalso; rw [(hcol_eval j2).2.1 h2] at hc; exact hx'.2 (hc ▸ hnot_in_U j1 h1)
+        · exfalso; rw [(hcol_eval j2).2.2.1 h2] at hc
+          exact hUx_xy_not (Finset.mem_insert_of_mem (hc ▸ hnot_in_U j1 h1))
+        · exfalso; rw [(hcol_eval j2).2.2.2 h2] at hc
+          exact hUx_v0y_not (Finset.mem_insert_of_mem (hc ▸ hnot_in_U j1 h1))
+        · exfalso; rw [(hcol_eval j1).2.1 h1] at hc; exact hx'.2 (hc.symm ▸ hnot_in_U j2 h2)
+        · exact Fin.ext (by omega)
+        · exfalso; rw [(hcol_eval j1).2.1 h1, (hcol_eval j2).2.2.1 h2] at hc
+          exact hUx_xy_not (hc ▸ Finset.mem_insert_self _ _)
+        · exfalso; rw [(hcol_eval j1).2.1 h1, (hcol_eval j2).2.2.2 h2] at hc
+          exact hUx_v0y_not (hc ▸ Finset.mem_insert_self _ _)
+        · exfalso; rw [(hcol_eval j1).2.2.1 h1] at hc
+          exact hUx_xy_not (Finset.mem_insert_of_mem (hc.symm ▸ hnot_in_U j2 h2))
+        · exfalso; rw [(hcol_eval j1).2.2.1 h1, (hcol_eval j2).2.1 h2] at hc
+          exact hUx_xy_not (hc.symm ▸ Finset.mem_insert_self _ _)
+        · exact Fin.ext (by omega)
+        · exfalso; rw [(hcol_eval j1).2.2.1 h1, (hcol_eval j2).2.2.2 h2] at hc
+          exact hne_xy_v0y hc
+        · exfalso; rw [(hcol_eval j1).2.2.2 h1] at hc
+          exact hUx_v0y_not (Finset.mem_insert_of_mem (hc.symm ▸ hnot_in_U j2 h2))
+        · exfalso; rw [(hcol_eval j1).2.2.2 h1, (hcol_eval j2).2.1 h2] at hc
+          exact hUx_v0y_not (hc.symm ▸ Finset.mem_insert_self _ _)
+        · exfalso; rw [(hcol_eval j1).2.2.2 h1, (hcol_eval j2).2.2.1 h2] at hc
+          exact hne_xy_v0y hc.symm
+        · exact Fin.ext (by omega)
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf_inj, ?_⟩
+      intro u1 v1 u2 v2 ha1 ha2 hc
+      rcases hcyc_step u1 u1 v1 ha1 with ⟨j1, hj1⟩
+      rcases hcyc_step u2 u2 v2 ha2 with ⟨j2, hj2⟩
+      rw [hj1, hj2]
+      have hmid := (hcol_symm_eq _ _ _ _ hj1).symm.trans (hc.trans (hcol_symm_eq _ _ _ _ hj2))
+      rw [hstep_inj j1 j2 hmid]
+    · intro ⟨p1, x1, y1⟩ _ ⟨p2, x2, y2⟩ _ heq
+      have hp_eq : p1 = p2 := by
+        funext i
+        have := congrFun heq ⟨i.val, by omega⟩
+        simpa [mkCyc, i.isLt] using this
+      have hx_eq : x1 = x2 := by
+        have := congrFun heq ⟨k - 2, by omega⟩
+        simpa [mkCyc] using this
+      have hy_eq : y1 = y2 := by
+        have := congrFun heq ⟨k - 1, by omega⟩
+        dsimp only [mkCyc] at this
+        rw [dif_neg (by omega : ¬ k - 1 < k - 2), if_neg (by omega : k - 1 ≠ k - 2),
+            dif_neg (by omega : ¬ k - 1 < k - 2), if_neg (by omega : k - 1 ≠ k - 2)] at this
+        exact this
+      subst hp_eq hx_eq hy_eq
+      rfl
+  have hpref := card_validRainPaths_prefix c hn hk hm ht (k - 3) le_rfl
+  have hidx_eq : k - 3 + 1 = k - 2 := by omega
+  rw [hidx_eq] at hpref
+  have hclose_sum : 2 * m ^ 2 * t ^ 2 * (validRainPaths c (k - 2)).card ≤
+      9 * (rainbowEmbeddings c (graphCycle k)).card := by
+    calc 2 * m ^ 2 * t ^ 2 * (validRainPaths c (k - 2)).card
+        = ∑ _p ∈ validRainPaths c (k - 2), 2 * m ^ 2 * t ^ 2 := by
+            simp [Finset.sum_const, smul_eq_mul, mul_comm]
+      _ ≤ ∑ p ∈ validRainPaths c (k - 2), 9 * ∑ x ∈ S p, (T p x).card :=
+            Finset.sum_le_sum hclose_p
+      _ = 9 * ∑ p ∈ validRainPaths c (k - 2), ∑ x ∈ S p, (T p x).card :=
+            (Finset.mul_sum _ _ _).symm
+      _ = 9 * ((validRainPaths c (k - 2)).sigma (fun p => (S p).sigma (T p))).card := by
+            simp only [Finset.card_sigma]
+      _ ≤ 9 * (rainbowEmbeddings c (graphCycle k)).card := Nat.mul_le_mul_left 9 hmap_card
+  have hpow2 : 2 ^ (k - 2) = 2 * 2 ^ (k - 3) := by
+    rw [show k - 2 = (k - 3) + 1 by omega, pow_succ']
+  have hpowmt : (m * t) ^ k = (m * t) ^ 2 * ((m * t) ^ (k - 3) * (m * t)) := by
+    have hk_eq : k = 2 + (k - 3) + 1 := by omega
+    conv_lhs => rw [hk_eq]
+    ring
+  calc 2 ^ (k - 2) * (m * t) ^ k
+      = (2 * m ^ 2 * t ^ 2) * ((2 * m * t) ^ (k - 3) * (m * t)) := by
+          rw [hpow2, hpowmt, mul_pow]; ring
+    _ ≤ (2 * m ^ 2 * t ^ 2) * (3 ^ (k - 3) * (validRainPaths c (k - 2)).card) :=
+          Nat.mul_le_mul_left _ hpref
+    _ = 3 ^ (k - 3) * (2 * m ^ 2 * t ^ 2 * (validRainPaths c (k - 2)).card) := by ring
+    _ ≤ 3 ^ (k - 3) * (9 * (rainbowEmbeddings c (graphCycle k)).card) :=
+          Nat.mul_le_mul_left _ hclose_sum
+    _ = 9 * 3 ^ (k - 3) * (rainbowEmbeddings c (graphCycle k)).card := by ring
+
+/-- **Elementary Cherry-Sum Positive Rainbow Density (`∀ k ≥ 3, ∀ m ≥ 3k`):**
+Every cycle `C_k` (`k ≥ 3`) has positive rainbow density for ALL palette sizes `m ≥ 3k`
+with explicit constant `ε = 1 / (36 * 3^(k - 3))` and threshold `t₀ = k`. -/
+theorem hasPositiveRainbowDensityAt_Ck_ge_3k {k m : ℕ} (hk : 3 ≤ k) (hm : 3 * k ≤ m) :
+    HasPositiveRainbowDensityAt (graphCycle k) m := by
+  refine ⟨1 / (36 * (3 : ℝ) ^ (k - 3)), by positivity, k, fun t ht c => ?_⟩
+  have hnat := card_rainbowEmbeddings_Ck_ge_3k_nat c rfl hk hm ht
+  have hreal : (2 : ℝ) ^ (k - 2) * ((m : ℝ) * (t : ℝ)) ^ k ≤
+      9 * (3 : ℝ) ^ (k - 3) * ((rainbowEmbeddings c (graphCycle k)).card : ℝ) := by
+    exact_mod_cast hnat
+  have hmt_ge1 : (1 : ℝ) ≤ (m : ℝ) * (t : ℝ) := by
+    exact_mod_cast (by nlinarith : 1 ≤ m * t)
+  have hn_le : ((m * t + 1 : ℕ) : ℝ) ≤ 2 * ((m : ℝ) * (t : ℝ)) := by
+    push_cast; linarith
+  have hnpow : ((m * t + 1 : ℕ) : ℝ) ^ k ≤ (2 : ℝ) ^ k * ((m : ℝ) * (t : ℝ)) ^ k := by
+    calc ((m * t + 1 : ℕ) : ℝ) ^ k ≤ (2 * ((m : ℝ) * (t : ℝ))) ^ k :=
+          pow_le_pow_left₀ (by positivity) hn_le k
+      _ = (2 : ℝ) ^ k * ((m : ℝ) * (t : ℝ)) ^ k := by rw [mul_pow]
+  have h2k : (2 : ℝ) ^ k = 4 * (2 : ℝ) ^ (k - 2) := by
+    have : k = (k - 2) + 2 := by omega
+    conv_lhs => rw [this, pow_add]
+    ring
+  have hden_pos : (0 : ℝ) < 36 * (3 : ℝ) ^ (k - 3) := by positivity
+  rw [one_div_mul_eq_div, div_le_iff₀ hden_pos]
+  calc ((m * t + 1 : ℕ) : ℝ) ^ k
+      ≤ 4 * ((2 : ℝ) ^ (k - 2) * ((m : ℝ) * (t : ℝ)) ^ k) := by
+          rw [h2k] at hnpow; linarith
+    _ ≤ 4 * (9 * (3 : ℝ) ^ (k - 3) * ((rainbowEmbeddings c (graphCycle k)).card : ℝ)) := by
+          gcongr
+    _ = ((rainbowEmbeddings c (graphCycle k)).card : ℝ) * (36 * (3 : ℝ) ^ (k - 3)) := by ring
+
+/-- **Positive Rainbow Density for ALL `k ≥ 4094` and ALL `m ≥ k + 3`:**
+Combines `hasPositiveRainbowDensityAt_Ck_add_3_to_3k` (`[k + 3, 3k]`) with
+`hasPositiveRainbowDensityAt_Ck_ge_3k` (`m > 3k`). -/
+theorem hasPositiveRainbowDensityAt_Ck_ge_add_3 {k m : ℕ} (hk : 4094 ≤ k) (hm : k + 3 ≤ m) :
+    HasPositiveRainbowDensityAt (graphCycle k) m := by
+  by_cases h3 : m ≤ 3 * k
+  · exact hasPositiveRainbowDensityAt_Ck_add_3_to_3k hk hm h3
+  · exact hasPositiveRainbowDensityAt_Ck_ge_3k (by omega) (by omega)
+
+/-- **End-to-End Exact Positive-Density Threshold (`m₀^+(C_{2^d - 2}) = 2^d + 1`, ALL `d ≥ 12`):**
+Starting at `C_{4094}` (`d = 12`):
+- At `m = 2^d = k + 2`: ZERO positive rainbow density (`SlackTwoZeroDensityBarriers`).
+- For **ALL** `m ≥ 2^d + 1 = k + 3`: POSITIVE rainbow density (this module). -/
+theorem cycle_exact_positive_density_threshold_all_m {d : ℕ} (hd : 12 ≤ d) :
+    ¬ HasPositiveRainbowDensityAt (graphCycle (2 ^ d - 2)) (2 ^ d) ∧
+    ∀ m : ℕ, 2 ^ d + 1 ≤ m → HasPositiveRainbowDensityAt (graphCycle (2 ^ d - 2)) m := by
+  have hpow : 4096 ≤ 2 ^ d := by
+    calc 4096 = 2 ^ 12 := by norm_num
+      _ ≤ 2 ^ d := Nat.pow_le_pow_right (by decide) hd
+  exact ⟨not_hasPositiveRainbowDensityAt_cycle_slack2 (by omega),
+    fun _ hm => hasPositiveRainbowDensityAt_Ck_ge_add_3 (by omega) (by omega)⟩
 
 end Erdos811.ConstantSlackCycles

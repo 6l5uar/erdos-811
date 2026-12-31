@@ -29,6 +29,8 @@ distinct colors from a zero-sum edge set:
    - `not_hasPositiveRainbowDensityAt_C6_m8`, `_2K3_m8`, `_Bowtie_m8`
    - `bowtie_m8_property_without_positive_density` (`HasBalancedRainbowPropertyAt graphBowtie 8 ∧ ¬ HasPositiveRainbowDensityAt graphBowtie 8`)
    - `twoK3_m8_property_without_positive_density` (`HasBalancedRainbowPropertyAt graph2K3 8 ∧ ¬ HasPositiveRainbowDensityAt graph2K3 8`)
+   - `bowtie_strict_m0_lt_m0plus` (`¬ HasBalancedRainbowPropertyAt graphBowtie 7 ∧ (∀ m ≥ 8, HasBalancedRainbowPropertyAt graphBowtie m) ∧ ¬ HasPositiveRainbowDensityAt graphBowtie 8`)
+   - `twoK3_strict_m0_lt_m0plus` (`¬ HasBalancedRainbowPropertyAt graph2K3 7 ∧ (∀ m ≥ 8, HasBalancedRainbowPropertyAt graph2K3 m) ∧ ¬ HasPositiveRainbowDensityAt graph2K3 8`)
 5. **Exact 2-pendant sharpness of `≥ 3` spare edges outside an Eulerian 2-core**:
    - `not_hasPositiveRainbowDensity_eulerian_plus_two_pendants`
    - `not_hasPositiveRainbowDensity_cycle_plus_two_pendants` (`∀ d ≥ 3`, `C_{2^d - 2} + 2 pendants` at `m = e(H) = 2^d`)
@@ -433,6 +435,48 @@ theorem twoK3_m8_property_without_positive_density :
     HasBalancedRainbowPropertyAt graph2K3 8 ∧ ¬ HasPositiveRainbowDensityAt graph2K3 8 :=
   ⟨⟨28, fun _ ht c => hasRainbow_2K3_ge8 c rfl (by decide) (by simpa [t0_2K3] using ht)⟩,
     not_hasPositiveRainbowDensityAt_2K3_m8⟩
+
+/-- **Universal Strict `m₀ < m₀⁺` Separation (`Bowtie`: `m₀ = 8 < 9 ≤ m₀⁺`)**:
+Across ALL balanced colorings and ALL `m`: `Bowtie` fails at `m = 7` (Fano powers),
+succeeds for every `m ≥ 8` (all `t ≥ 1`), yet has zero positive rainbow density at `m = 8`. -/
+theorem bowtie_strict_m0_lt_m0plus :
+    ¬ HasBalancedRainbowPropertyAt graphBowtie 7 ∧
+    (∀ m : ℕ, 8 ≤ m → HasBalancedRainbowPropertyAt graphBowtie m) ∧
+    ¬ HasPositiveRainbowDensityAt graphBowtie 8 := by
+  refine ⟨?_, fun m hm => ⟨1, fun _ ht c => hasRainbow_Bowtie_ge8 c rfl hm ht⟩,
+    not_hasPositiveRainbowDensityAt_Bowtie_m8⟩
+  rintro ⟨t₀, hall⟩
+  have hlt := t_f23_ge_succ t₀
+  have hord := pow8_eq_f23 t₀
+  have hgen : ∀ {n1 n2 : ℕ} (hn : n1 = n2) (c : BalancedColoring n1 7 (t_f23 t₀)),
+      ¬ HasRainbow c graphBowtie →
+      ¬ HasRainbow (hn ▸ c : BalancedColoring n2 7 (t_f23 t₀)) graphBowtie := by
+    intro n1 n2 hn c hc
+    subst hn
+    exact hc
+  exact hgen hord (f2_3_lexPow t₀) (f2_3_lexPow_no_Bowtie t₀)
+    (hall (t_f23 t₀) (by omega) (hord ▸ f2_3_lexPow t₀))
+
+/-- **Universal Strict `m₀ < m₀⁺` Separation (`2K_3`: `m₀ = 8 < 9 ≤ m₀⁺`)**:
+Across ALL balanced colorings and ALL `m`: `2K_3` fails at `m = 7` (Fano powers),
+succeeds for every `m ≥ 8`, yet has zero positive rainbow density at `m = 8`. -/
+theorem twoK3_strict_m0_lt_m0plus :
+    ¬ HasBalancedRainbowPropertyAt graph2K3 7 ∧
+    (∀ m : ℕ, 8 ≤ m → HasBalancedRainbowPropertyAt graph2K3 m) ∧
+    ¬ HasPositiveRainbowDensityAt graph2K3 8 := by
+  refine ⟨?_, fun m hm => ⟨t0_2K3 m, fun _ ht c => hasRainbow_2K3_ge8 c rfl hm ht⟩,
+    not_hasPositiveRainbowDensityAt_2K3_m8⟩
+  rintro ⟨t₀, hall⟩
+  have hlt := t_f23_ge_succ t₀
+  have hord := pow8_eq_f23 t₀
+  have hgen : ∀ {n1 n2 : ℕ} (hn : n1 = n2) (c : BalancedColoring n1 7 (t_f23 t₀)),
+      ¬ HasRainbow c graph2K3 →
+      ¬ HasRainbow (hn ▸ c : BalancedColoring n2 7 (t_f23 t₀)) graph2K3 := by
+    intro n1 n2 hn c hc
+    subst hn
+    exact hc
+  exact hgen hord (f2_3_lexPow t₀) (f2_3_lexPow_no_2K3 t₀)
+    (hall (t_f23 t₀) (by omega) (hord ▸ f2_3_lexPow t₀))
 
 /-! ### 6. Exact 2-Pendant Sharpness of `≥ 3` Spare Edges Outside an Eulerian 2-Core -/
 
