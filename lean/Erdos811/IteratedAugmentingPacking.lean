@@ -93,7 +93,7 @@ private lemma card_packVerts_eq {n V s : ℕ} (P : Fin s → (Fin V ↪ Fin n))
     rw [Finset.card_image_of_injective _ (P i).injective, Finset.card_univ, Fintype.card_fin]
   simp [h1]
 
-private lemma card_unusedColors_eq {n m t V s : ℕ} (c : BalancedColoring n m t)
+lemma card_unusedColors_eq {n m t V s : ℕ} (c : BalancedColoring n m t)
     (F : SimpleGraph (Fin V)) [DecidableRel F.Adj] (P : Fin s → (Fin V ↪ Fin n))
     (hP : IsValidPacking c F P) :
     (unusedColors c F P).card = m - s * F.edgeFinset.card := by
@@ -136,7 +136,7 @@ private lemma edgeColorSet_completion_props {n m t V : ℕ} (c : BalancedColorin
     · exact hcy.symm.trans ((c.symm _ _).trans ha_col)
   exact hcy ▸ hW x y ⟨hxy, hneq_e⟩
 
-private lemma card_neighborFinset_colorSubgraph_iter {n m t : ℕ} (c : BalancedColoring n m t)
+lemma card_neighborFinset_colorSubgraph_iter {n m t : ℕ} (c : BalancedColoring n m t)
     (C0 : Finset (Fin m)) (x : Fin n) :
     ((colorSubgraph c C0).neighborFinset x).card = C0.card * t := by
   have heq : (colorSubgraph c C0).neighborFinset x =
@@ -480,7 +480,7 @@ private lemma exists_rainCompletion_avoiding {n m t V : ℕ} (c : BalancedColori
 
 /-! #### Inductive Augmenting Hierarchy & Depth-`L` Unwinding Lemma -/
 
-private noncomputable def augStep {n m t V s : ℕ} (c : BalancedColoring n m t)
+noncomputable def augStep {n m t V s : ℕ} (c : BalancedColoring n m t)
     (hm : 0 < m) (F : SimpleGraph (Fin V)) [DecidableRel F.Adj] (u₀ w₀ : Fin V)
     (P : Fin s → (Fin V ↪ Fin n)) (H_thresh : ℕ) :
     ℕ → (Finset (Fin s) × (Fin s → Fin m) × Finset (Fin m))
@@ -574,7 +574,7 @@ private lemma augStep_invariants {n m t V s : ℕ} (c : BalancedColoring n m t)
     exact hsp
   exact ⟨hsubA, hsubW, hhub_eq, (haux d).1, (haux d).2, hdisj, hnew⟩
 
-private lemma card_augStep_W_eq {n m t V s : ℕ} (c : BalancedColoring n m t)
+lemma card_augStep_W_eq {n m t V s : ℕ} (c : BalancedColoring n m t)
     (hm : 0 < m) (F : SimpleGraph (Fin V)) [DecidableRel F.Adj] (u₀ w₀ : Fin V)
     (P : Fin s → (Fin V ↪ Fin n)) (H_thresh : ℕ) (hP : IsValidPacking c F P) (d : ℕ) :
     (augStep c hm F u₀ w₀ P H_thresh d).2.2.card =
@@ -1068,7 +1068,7 @@ private lemma hasDisjoint_succ_of_swap2 {n m t V s : ℕ} (c : BalancedColoring 
 For any maximal `s`-packing `P` and any depth `d < L`, assuming per-color ceiling `M_cap`
 on colors outside `W_at d`, the homomorphism count of `deleteEdge F u₀ w₀` inside `W_at d`
 is bounded linearly in `(A_at (d + 1)).card` plus explicit error terms! -/
-private lemma card_A_succ_mul_cap_ge {n m t V s : ℕ} (c : BalancedColoring n m t)
+lemma card_A_succ_mul_cap_ge {n m t V s : ℕ} (c : BalancedColoring n m t)
     (hm : 0 < m) (F : SimpleGraph (Fin V)) [DecidableRel F.Adj] {u₀ w₀ : Fin V} (huw : F.Adj u₀ w₀)
     (P : Fin s → (Fin V ↪ Fin n)) (H_thresh L : ℕ) (hP : IsValidPacking c F P)
     (hmax : ¬ HasDisjointRainbowCopies c F (s + 1))
@@ -1516,7 +1516,7 @@ private lemma graphHoms_colorSubgraph_mono {n m t V : ℕ} (c : BalancedColoring
     let h := (Finset.mem_filter.mp hf).2 i j hij
     ⟨h.1, hsub h.2⟩⟩
 
-private lemma one_sub_inv_t_le_mt_div_n {n m t : ℕ} (hn : n = m * t + 1) (hm : 0 < m) (ht : 0 < t) :
+lemma one_sub_inv_t_le_mt_div_n {n m t : ℕ} (hn : n = m * t + 1) (hm : 0 < m) (ht : 0 < t) :
     1 - (1 : ℝ) / (t : ℝ) ≤ (m : ℝ) * (t : ℝ) / (n : ℝ) := by
   have ht_r : (0 : ℝ) < (t : ℝ) := by exact_mod_cast ht
   have hn_r : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
@@ -1764,7 +1764,7 @@ private lemma exists_iter_depth_crit (b p q : ℕ) (_hb : 1 ≤ b) (_hq : 0 < q)
     _ ≤ 8 ^ (3 * k) * (p - b * q) := Nat.mul_le_mul_left _ hg
 
 /-- Transport `HasRainbow` for `graphDisjointCopies r` across a graph isomorphism. -/
-private lemma hasRainbow_disjointCopies_of_equiv {n m t v₁ v₂ r : ℕ}
+lemma hasRainbow_disjointCopies_of_equiv {n m t v₁ v₂ r : ℕ}
     (c : BalancedColoring n m t)
     {F₁ : SimpleGraph (Fin v₁)} {F₂ : SimpleGraph (Fin v₂)}
     [DecidableRel F₁.Adj] [DecidableRel F₂.Adj]
@@ -2642,7 +2642,7 @@ theorem fc_hasRainbow_r_Kk_turan_slope_limit {k : ℕ} (hk : 3 ≤ k)
 
 /-! ### 3. Superlinear `K_{2, b}`-Deletion Iterated Packing (`r K_4^-` at `5.455 r`, `r B_3` at `8.75 r`) -/
 
-private lemma card_edgeFinset_graphBook (b : ℕ) : (graphBook b).edgeFinset.card = 2 * b + 1 := by
+lemma card_edgeFinset_graphBook (b : ℕ) : (graphBook b).edgeFinset.card = 2 * b + 1 := by
   have hsum := SimpleGraph.sum_degrees_eq_twice_card_edges (graphBook b)
   have hd0 : ∀ u : Fin (2 + b), u.val < 2 → (graphBook b).degree u = b + 1 := fun u hu => by
     rw [← SimpleGraph.card_neighborFinset_eq_degree,
@@ -2684,7 +2684,7 @@ private lemma card_edgeFinset_graphBook (b : ℕ) : (graphBook b).edgeFinset.car
       Finset.sum_const, Finset.sum_const, smul_eq_mul, smul_eq_mul, hc0, hc1] at hsum
   omega
 
-private lemma card_rainCompletions_book_le {n m t b : ℕ} (c : BalancedColoring n m t)
+lemma card_rainCompletions_book_le {n m t b : ℕ} (c : BalancedColoring n m t)
     (W_set : Finset (Fin m)) (a : Fin m) :
     (RainCompletions c (graphBook b) ⟨0, by omega⟩ ⟨1, by omega⟩ W_set a).card ≤
       n * t * (W_set.card * t) ^ b := by
@@ -2732,7 +2732,7 @@ private lemma card_rainCompletions_book_le {n m t b : ℕ} (c : BalancedColoring
         · have hx2 : x = ⟨2 + (x.val - 2), by omega⟩ := Fin.ext (by dsimp; omega)
           rw [hx2]; exact congrFun h2 ⟨x.val - 2, by omega⟩)
 
-private lemma deleteEdge_graphBook_eq_Kab (b : ℕ) :
+lemma deleteEdge_graphBook_eq_Kab (b : ℕ) :
     deleteEdge (graphBook b) ⟨0, by omega⟩ ⟨1, by omega⟩ = TheoryOf811.graphKab 2 b := by
   ext u v
   simp only [deleteEdge, graphBook, TheoryOf811.graphKab]

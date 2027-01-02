@@ -891,3 +891,25 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.IteratedAugmentingPacking.fc_hasRainbow_r_K4Minus_5455r
 #print axioms Erdos811.IteratedAugmentingPacking.hasBalancedRainbowPropertyAt_r_B3_875r
 #print axioms Erdos811.IteratedAugmentingPacking.fc_hasRainbow_r_B3_875r
+
+-- v3.5 Wave 2: Superlinear K_{2,b}-Deletion Iterated Book Packing (SuperlinearBookPacking, 10)
+#print axioms Erdos811.SuperlinearBookPacking.book_superlinear_iterated_packing_master
+#print axioms Erdos811.SuperlinearBookPacking.fc_hasRainbow_r_Bb_superlinear_master
+#print axioms Erdos811.SuperlinearBookPacking.book_superlinear_log_saving_all_b
+#print axioms Erdos811.SuperlinearBookPacking.fc_hasRainbow_r_Bb_log_saving_all_b
+#print axioms Erdos811.SuperlinearBookPacking.hasBalancedRainbowPropertyAt_r_K4Minus_limit_16_3
+#print axioms Erdos811.SuperlinearBookPacking.fc_hasRainbow_r_K4Minus_limit_16_3
+#print axioms Erdos811.SuperlinearBookPacking.hasBalancedRainbowPropertyAt_r_B3_8334r
+#print axioms Erdos811.SuperlinearBookPacking.fc_hasRainbow_r_B3_8334r
+#print axioms Erdos811.SuperlinearBookPacking.hasBalancedRainbowPropertyAt_r_B4_11843r
+#print axioms Erdos811.SuperlinearBookPacking.fc_hasRainbow_r_B4_11843r
+
+-- v3.5 Wave 2: Almost-Bipartite Log-Saving Degeneracy Law (AlmostBipartiteLogDegeneracy, 8)
+#print axioms Erdos811.AlmostBipartiteLogDegeneracy.hasRainbow_almostBipartite_core_degeneracy
+#print axioms Erdos811.AlmostBipartiteLogDegeneracy.fc_hasRainbow_almostBipartite_core_degeneracy
+#print axioms Erdos811.AlmostBipartiteLogDegeneracy.hasRainbow_dDegenerate_almostBipartite_log
+#print axioms Erdos811.AlmostBipartiteLogDegeneracy.fc_hasRainbow_dDegenerate_almostBipartite_log
+#print axioms Erdos811.AlmostBipartiteLogDegeneracy.hasRainbow_almostBipartite_unconditional_core
+#print axioms Erdos811.AlmostBipartiteLogDegeneracy.fc_hasRainbow_almostBipartite_unconditional_core
+#print axioms Erdos811.AlmostBipartiteLogDegeneracy.hasRainbow_kPartite_almostBipartite_log
+#print axioms Erdos811.AlmostBipartiteLogDegeneracy.fc_hasRainbow_kPartite_almostBipartite_log

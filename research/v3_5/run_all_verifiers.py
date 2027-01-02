@@ -7,6 +7,12 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
      (Wave 1: Multi-round augmenting-exchange packing engine — exact slope-1 r C_k and
       deg-2 bipartitizable laws, Turan-minus-1 r K_k limits, superlinear r K_4^- (5.455r)
       and r B_3 (8.750r), Depth-L unwinding DAG & finite completion-cap audits)
+  2. verifiers/verify_superlinear_book_packing_exact.py
+     (Wave 2: Parametric (1 - 1/K) book packing engine — master algebraic criterion,
+      universal all-b log saving, K_4^- limiting slope 16/3, r B_3 (25/3), r B_4 (225/19))
+  3. verifiers/verify_almost_bipartite_log_degeneracy_exact.py
+     (Wave 2: Almost-bipartite log-saving degeneracy law (chi >= 3) — edge-to-degeneracy,
+      Stage 0a/0b/1a/1b/2/3/4 numerical budgets, usedC_A avoidance, finite chi >= 3 graphs)
 
 Usage:
   python research/v3_5/run_all_verifiers.py
@@ -26,6 +32,16 @@ STDLIB_CHECKS = [
         "Wave 1: Multi-round augmenting-exchange packing engine (r C_k, r K_k, r K_4^-, r B_3)",
         os.path.join(V35_DIR, "verifiers", "verify_iterated_augmenting_packing_exact.py"),
         "verify_iterated_augmenting_packing_exact.log",
+    ),
+    (
+        "Wave 2: Superlinear K_{2,b}-deletion book packing (master, all-b log, 16/3, 25/3, 225/19)",
+        os.path.join(V35_DIR, "verifiers", "verify_superlinear_book_packing_exact.py"),
+        "verify_superlinear_book_packing_exact.log",
+    ),
+    (
+        "Wave 2: Almost-bipartite log-saving degeneracy law (chi >= 3 lift, budgets & graphs)",
+        os.path.join(V35_DIR, "verifiers", "verify_almost_bipartite_log_degeneracy_exact.py"),
+        "verify_almost_bipartite_log_degeneracy_exact.log",
     ),
 ]
 

@@ -1,0 +1,11 @@
+ALMOST-BIPARTITE LOG-SAVING DEGENERACY EXACT VERIFIER: PASS
+  edge->degeneracy audits : 501/501 PASS
+  Stage 2 loss (of mt)    : 2601/200000 < 1
+  Stage 3 loss (of mt)    : 4541/200000 < 3/100
+  Stage 4 loss (of mt)    : 93/8000 < 1
+  finite chi>=3 examples  : 5/5 PASS
+    K_3 + K_50,200              : chi>=3, d=50, d_core=2, e_A/e=3/10003
+    K_5 + K_200,1000            : chi>=5, d=200, d_core=4, e_A/e=1/20001
+    K_10 + K_1000,5000          : chi>=10, d=1000, d_core=9, e_A/e=9/1000009
+    K_4-core + tail(1000,500)   : chi>=4, d=500, d_core=3, e_A/e=3/250003
+    K_6-core + tail(5000,2000)  : chi>=6, d=2000, d_core=5, e_A/e=3/2000003

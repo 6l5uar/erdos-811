@@ -23,4 +23,4 @@ AST ZERO-FLOAT AUDIT: 0 hits
   PASS Polygon(Z_5, 2) : K_3 rc=144 <= 176
   PASS Polygon(Z_7, 1) : K_3 rc=20 <= 32
   PASS 5/5 finite completion-cap audits exact
-ALL v3.5 WAVE 1 CHECKS PASSED in 9 ms (0 floats, pure stdlib)!
+ALL v3.5 WAVE 1 CHECKS PASSED in 6 ms (0 floats, pure stdlib)!
