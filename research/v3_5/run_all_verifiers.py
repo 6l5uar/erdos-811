@@ -23,6 +23,12 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
      (Wave 4: K_{2,4} (m = 9) Polygon(F_3^2) rigidity, Links C & D, all-Type-T & L_1-stability)
   8. verifiers/verify_multi_edge_augmenting_packing_exact.py
      (Wave 5: 2-edge-deletion iterated augmenting-exchange clique packing breaking Turan-minus-1)
+  9. verifiers/verify_universal_mad_lower_bound_exact.py
+     (Wave 6: Universal MAD lower bound, Regime I <-> II transitions & m_0 < m_0^+ separations)
+ 10. verifiers/verify_book_t2_complete_exact.py
+     (Wave 6: Complete Book B_r (m = 3r - 1, t = 2) closure for all r >= 2 via AG(2,3) & 5 | 18)
+ 11. verifiers/verify_domino_m8_latin_stability_exact.py
+     (Wave 6: Domino (m = 8) Latin(Z_2^3) non-affine cherry templates & L_1-stability bounds)
 
 Usage:
   python research/v3_5/run_all_verifiers.py
@@ -77,6 +83,21 @@ STDLIB_CHECKS = [
         "Wave 5: 2-edge-deletion iterated augmenting-exchange clique packing (r K_4, r K_5, r K_6, all r K_k)",
         os.path.join(V35_DIR, "verifiers", "verify_multi_edge_augmenting_packing_exact.py"),
         "verify_multi_edge_augmenting_packing_exact.log",
+    ),
+    (
+        "Wave 6: Universal MAD lower bound, Regime I <-> II transitions & m_0 < m_0^+ separations",
+        os.path.join(V35_DIR, "verifiers", "verify_universal_mad_lower_bound_exact.py"),
+        "verify_universal_mad_lower_bound_exact.log",
+    ),
+    (
+        "Wave 6: Complete Book B_r (m = 3r - 1, t = 2) closure for all r >= 2 (AG(2,3) & 5 | 18)",
+        os.path.join(V35_DIR, "verifiers", "verify_book_t2_complete_exact.py"),
+        "verify_book_t2_complete_exact.log",
+    ),
+    (
+        "Wave 6: Domino (m = 8) Latin(Z_2^3) non-affine cherry templates & unconditional L_1-stability",
+        os.path.join(V35_DIR, "verifiers", "verify_domino_m8_latin_stability_exact.py"),
+        "verify_domino_m8_latin_stability_exact.log",
     ),
 ]
 

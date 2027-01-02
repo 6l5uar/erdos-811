@@ -1019,3 +1019,58 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.MultiEdgeAugmentingPacking.fc_hasRainbow_r_Kk_uniform_break
 #print axioms Erdos811.MultiEdgeAugmentingPacking.clique_packing_turan_minus_2_limit
 #print axioms Erdos811.MultiEdgeAugmentingPacking.fc_hasRainbow_r_Kk_turan_minus_2_limit
+
+-- v3.5 Wave 6: Universal MAD Lower Bound & Non-Overlapping m0 < m0+ Separations (UniversalMadLowerBound, 35)
+#print axioms Erdos811.UniversalMadLowerBound.hasRainbow_of_subgraphEmb
+#print axioms Erdos811.UniversalMadLowerBound.hasRainbow_of_le
+#print axioms Erdos811.UniversalMadLowerBound.hasBalancedRainbowPropertyAt_of_subgraphEmb
+#print axioms Erdos811.UniversalMadLowerBound.hasBalancedRainbowPropertyAt_of_le
+#print axioms Erdos811.UniversalMadLowerBound.card_edgeFinset_le_of_subgraphEmb
+#print axioms Erdos811.UniversalMadLowerBound.card_rainbowEmbeddings_le_of_subgraphEmb
+#print axioms Erdos811.UniversalMadLowerBound.hasPositiveRainbowDensityAt_of_subgraphEmb
+#print axioms Erdos811.UniversalMadLowerBound.hasPositiveRainbowDensityAt_of_le
+#print axioms Erdos811.UniversalMadLowerBound.fc_hasRainbow_of_subgraphEmb
+#print axioms Erdos811.UniversalMadLowerBound.not_hasBalancedRainbowPropertyAt_universal_mad_lb
+#print axioms Erdos811.UniversalMadLowerBound.not_propAt_of_universal_mad_lb
+#print axioms Erdos811.UniversalMadLowerBound.not_hasBalancedRainbowPropertyAt_of_induced_subset_mad
+#print axioms Erdos811.UniversalMadLowerBound.not_hasBalancedRainbowProperty_of_dense_subgraph
+#print axioms Erdos811.UniversalMadLowerBound.fc_not_hasRainbowProperty_of_dense_subgraph
+#print axioms Erdos811.UniversalMadLowerBound.not_hasBalancedRainbowPropertyAt_clique_plus_path
+#print axioms Erdos811.UniversalMadLowerBound.fc_not_hasRainbowProperty_clique_plus_path
+#print axioms Erdos811.UniversalMadLowerBound.not_hasBalancedRainbowPropertyAt_biclique_plus_path
+#print axioms Erdos811.UniversalMadLowerBound.fc_not_hasRainbowProperty_biclique_plus_path
+#print axioms Erdos811.UniversalMadLowerBound.not_hasBalancedRainbowPropertyAt_clique_disj_rK3
+#print axioms Erdos811.UniversalMadLowerBound.fc_not_hasRainbowProperty_clique_disj_rK3
+#print axioms Erdos811.UniversalMadLowerBound.not_hasPositiveRainbowDensityAt_of_contains_Bowtie_m678
+#print axioms Erdos811.UniversalMadLowerBound.not_hasPositiveRainbowDensityAt_of_contains_2K3_m678
+#print axioms Erdos811.UniversalMadLowerBound.not_hasPositiveRainbowDensityAt_of_contains_Domino_m8
+#print axioms Erdos811.UniversalMadLowerBound.not_hasPositiveRainbowDensityAt_of_contains_K24_m9
+#print axioms Erdos811.UniversalMadLowerBound.strict_m0_lt_m0plus_of_core_Bowtie
+#print axioms Erdos811.UniversalMadLowerBound.strict_m0_lt_m0plus_of_core_2K3
+#print axioms Erdos811.UniversalMadLowerBound.strict_zero_slack_of_core_Bowtie_e8
+#print axioms Erdos811.UniversalMadLowerBound.strict_zero_slack_of_core_2K3_e8
+#print axioms Erdos811.UniversalMadLowerBound.bowtiePlusTwoPendants_strict_zero_slack
+#print axioms Erdos811.UniversalMadLowerBound.bowtiePlusP3_strict_zero_slack
+#print axioms Erdos811.UniversalMadLowerBound.twoK3PlusTwoPendants_strict_zero_slack
+#print axioms Erdos811.UniversalMadLowerBound.bowtie_centerLeaf_strict_m0_lt_m0plus
+#print axioms Erdos811.UniversalMadLowerBound.bowtie_wingLeaf_strict_m0_lt_m0plus
+#print axioms Erdos811.UniversalMadLowerBound.twoK3_leaf_strict_m0_lt_m0plus
+#print axioms Erdos811.UniversalMadLowerBound.bowtiePlusTwoPendantsIsolated_strict_zero_slack
+
+-- v3.5 Wave 6: Complete Book B_r (m = 3r - 1, t = 2) Closure for All r >= 2 (BookSharpRigidityT2Complete, 10)
+#print axioms Erdos811.BookSharpRigidityT2Complete.t2_mono_eq_one
+#print axioms Erdos811.BookSharpRigidityT2Complete.t2_color_triangle_free
+#print axioms Erdos811.BookSharpRigidityT2Complete.t2_Gcol_cc_card_five
+#print axioms Erdos811.BookSharpRigidityT2Complete.hasRainbow_Book_3r_minus_1_t2_all_r
+#print axioms Erdos811.BookSharpRigidityT2Complete.hasRainbow_Book_3r_minus_1_t1_or_t2
+#print axioms Erdos811.BookSharpRigidityT2Complete.hasRainbow_Book_B11_m32_t2
+#print axioms Erdos811.BookSharpRigidityT2Complete.hasRainbow_Book_B21_m62_t2
+#print axioms Erdos811.BookSharpRigidityT2Complete.hasRainbow_Book_B31_m92_t2
+#print axioms Erdos811.BookSharpRigidityT2Complete.fc_hasRainbow_Book_3r_minus_1_t2_all_r
+#print axioms Erdos811.BookSharpRigidityT2Complete.fc_hasRainbow_Book_3r_minus_1_t1_or_t2
+
+-- v3.5 Wave 6: Domino (m = 8) Latin(Z_2^3) Unconditional L_1-Stability (DominoM8LatinStability, 4)
+#print axioms Erdos811.DominoM8LatinStability.domino_nonAffine_cherry_template
+#print axioms Erdos811.DominoM8LatinStability.hasRainbow_Domino_m8_of_near_LatinZ23
+#print axioms Erdos811.DominoM8LatinStability.fc_hasRainbow_Domino_m8_of_near_LatinZ23
+#print axioms Erdos811.DominoM8LatinStability.domino_m8_barrier_repair_stability_package

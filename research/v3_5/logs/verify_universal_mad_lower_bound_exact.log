@@ -1,0 +1,29 @@
+AST_AUDIT PASS: float_lits=0 float_calls=0 div_nodes=0
+
+--- Regime I <-> II Core-Dominance Audit (Universal MAD Lower Bound) ---
+K_500 + P_1000000: v=1000500, e=1124750, avg_deg=2.248 < 2.5
+  MAD core bound certifies NOT balanced-rainbow at m=450582 (core e=124750 <= m? True); global bound blind (LHS > RHS)
+K_500,500 + P_1000000: v=1001000, e=1250000, avg_deg < 2.5, core m_lb=822270 (note e_core=250000; at a=1000, e_core=1000000 <= m_lb=6028418 PASS)
+K_500 disj 1000000*K_3: v=3000500, e=3124750, avg_deg < 2.5, core m_lb=450582 PASS (global bound blind)
+K_1000 + P_1000000: e_core=499500 <= m_lb=3282508 (ratio m_lb/e_core >= 6) PASS
+
+--- 2-Core Strict Separation Graphs (Bowtie / 2K_3, 0% overlap with C_{2^d-2}) ---
+  PASS  Bowtie + 2 pendants                : v= 7, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + P_3                       : v= 7, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  2K_3 + 2 pendants                  : v= 8, e=8, 2-core=2k3 (|V_c|=6, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie_centerLeaf                  : v= 6, e=7, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie_wingLeaf                    : v= 6, e=7, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  2K3_leaf                           : v= 7, e=7, 2-core=2k3 (|V_c|=6, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + 2 pendants disj 0*K_1     : v= 7, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + 2 pendants disj 1*K_1     : v= 8, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + 2 pendants disj 2*K_1     : v= 9, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + 2 pendants disj 3*K_1     : v=10, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + 2 pendants disj 4*K_1     : v=11, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + 2 pendants disj 5*K_1     : v=12, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + 2 pendants disj 6*K_1     : v=13, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + 2 pendants disj 7*K_1     : v=14, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + 2 pendants disj 8*K_1     : v=15, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + 2 pendants disj 9*K_1     : v=16, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+  PASS  Bowtie + 2 pendants disj 10*K_1    : v=17, e=8, 2-core=bowtie (|V_c|=5, |E_c|=6), e<=8 => zero-density barrier m in [6..8]
+
+ALL CHECKS PASSED: verify_universal_mad_lower_bound_exact.py

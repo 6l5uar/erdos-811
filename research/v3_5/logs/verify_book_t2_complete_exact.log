@@ -1,0 +1,26 @@
+AST_AUDIT PASS: float_lits=0 float_calls=0 div_nodes=0
+
+--- K_5 = C_5(c0) disj C_5(a0) Audit ---
+PASS: All 12/12 2-regular 2-colorings of K_5 are C_5 disj C_5 (triangle-free, component size 5)
+
+--- Lemma A (Overlap-2 Killer) Exact Audit ---
+PASS: Rem size=6, checked 180 overlap-2 pairs (T12, T13): 0 survive inside any 3-set T23
+PASS: Rem size=9, checked 1512 overlap-2 pairs (T12, T13): 0 survive inside any 3-set T23
+
+--- Lemma B: AG(2,3) 9-Color Closure & 18-Vertex Fiber W_Q ---
+PASS: AG(2,3) has 9 colors, 3 disjoint parallel classes (3,3,3), total 12 lines
+PASS: |W_Q| = 2 * 9 = 18; 18 mod 5 = 3 != 0 (5 does not divide 18)
+
+--- Universal Book B_r (m = 3r - 1, t = 2) Arithmetic Audit (r = 2..100) ---
+  MILESTONE r=11 (r===1 mod 10, S(2,5,65)): m= 32, n= 65 -> CLOSED (Rem=30 >= 9, |W_Q|=18 mod 5 = 3 != 0)
+  MILESTONE r=21 (r===1 mod 10, K_125    ): m= 62, n=125 -> CLOSED (Rem=60 >= 9, |W_Q|=18 mod 5 = 3 != 0)
+  MILESTONE r=31 (r===1 mod 10, K_185    ): m= 92, n=185 -> CLOSED (Rem=90 >= 9, |W_Q|=18 mod 5 = 3 != 0)
+  MILESTONE r=41 (r===1 mod 10, K_245    ): m=122, n=245 -> CLOSED (Rem=120 >= 9, |W_Q|=18 mod 5 = 3 != 0)
+  MILESTONE r=51 (r===1 mod 10, K_305    ): m=152, n=305 -> CLOSED (Rem=150 >= 9, |W_Q|=18 mod 5 = 3 != 0)
+  MILESTONE r=61 (r===1 mod 10, K_365    ): m=182, n=365 -> CLOSED (Rem=180 >= 9, |W_Q|=18 mod 5 = 3 != 0)
+  MILESTONE r=71 (r===1 mod 10, K_425    ): m=212, n=425 -> CLOSED (Rem=210 >= 9, |W_Q|=18 mod 5 = 3 != 0)
+  MILESTONE r=81 (r===1 mod 10, K_485    ): m=242, n=485 -> CLOSED (Rem=240 >= 9, |W_Q|=18 mod 5 = 3 != 0)
+  MILESTONE r=91 (r===1 mod 10, K_545    ): m=272, n=545 -> CLOSED (Rem=270 >= 9, |W_Q|=18 mod 5 = 3 != 0)
+PASS: Closed 99/99 values (r=2..100), including all 9 previously open r===1 (mod 10) cases: [11, 21, 31, 41, 51, 61, 71, 81, 91]
+
+ALL CHECKS PASSED: verify_book_t2_complete_exact.py

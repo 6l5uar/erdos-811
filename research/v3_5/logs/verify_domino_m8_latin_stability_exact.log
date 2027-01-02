@@ -1,0 +1,16 @@
+AST_AUDIT PASS: float_lits=0 float_calls=0 div_nodes=0
+
+--- Exhaustive Z_2^3 Non-Affine Cherry Template Audit (2,688 cases) ---
+PASS: 2688/2688 non-affine cherries verified (ALL valid p0 choices, 7 distinct Domino colors each)
+
+--- Exact Integer L_1-Stability Inequality Audit (t = 50..500) ---
+  t=   50: n=  401, total_edges=     80200, max_ordered_defect_pairs D_max=       0
+  t=  100: n=  801, total_edges=    320400, max_ordered_defect_pairs D_max=       2
+  t=  500: n= 4001, total_edges=   8002000, max_ordered_defect_pairs D_max=      50
+  t=10000: n=80001, total_edges=3200040000, max_ordered_defect_pairs D_max=   20000
+PASS: All 5 L_1-stability integer inequalities hold for every t in [50, 500]
+
+--- Latin(Z_2^3, k) Balance & 1-Repair-Edge Audit (k = 1..20) ---
+PASS: Latin(Z_2^3, k) edge counts & internal repair-edge counts verified for k = 1..20
+
+ALL CHECKS PASSED: verify_domino_m8_latin_stability_exact.py
