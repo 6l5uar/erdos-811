@@ -1,6 +1,6 @@
 # Erdős Problem #811 — `v3.5-dev` Research & Verification Summary
 
-## 1. Tier A Pure-Kernel Lean 4.33.1 Modules (`+108` audited declarations: `739 → 847`, `124` `FormalConjectures` bridges)
+## 1. Tier A Pure-Kernel Lean 4.33.1 Modules (`+126` audited declarations: `739 → 865`, `129` `FormalConjectures` bridges)
 
 All modules compile under Lean 4.33.1 with `--wfail` (`0` warnings, `0` errors), `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` `maxHeartbeats` overrides, and depend solely on `[propext, Classical.choice, Quot.sound]`.
 
@@ -13,10 +13,11 @@ All modules compile under Lean 4.33.1 with `--wfail` (`0` warnings, `0` errors),
 | Wave 3 | `FurediHypergraphMatching` | 1 | 22 | 4 | Citation-free pure linear-algebra (`finrank` kernel + strong induction) proof of Füredi (1981) `r`-uniform fractional matching + Fano `r=3` sharpness, discharging `hfuredi` in `ProjectiveBipartite` for unconditional `∀ t ≥ 1` `K_{a,b}` master theorems (`K_{2,r}` `3r-1`, `K_{3,r}` `7r-4`, `K_{3,3}` `17`, `K_{3,4}` `24`, `K_{4,r}` `13r-7`, `K_{4,4}` `45`, `K_{5,r}` `21r-11`, `K_{5,5}` `94`) |
 | Wave 3 | `BowtieM0K4FreeTierA`, `BowtieW33Ge1425TierA`, `BowtieK4FreeM1600TierA` | 54 | 8 | 3 | Pure-kernel Tier A promotion of Bowtie (`m=6`) Wave 3 4-block Flag Algebra PSD certificates: `M=0 ∧ K_4-free` infeasible (`t ≥ 174`), `ρ(W_cut(3,3)) > 14/25 = 0.56` (`t ≥ 5,594`, 3.73× over `BowtieWave3`), `K_4-free ⇒ M(c)/C(n,3) > 1/600` (`t ≥ 17,224`) |
 | Wave 4 | `K24m9PolygonRigidity` | 1 | 28 | 3 | `K_{2,4}` (`m=9`) pure combinatorial/algebraic rigidity (0% Flag Algebra, 3,505 lines): `Polygon(F_3^2, s)` exact zero-density barrier (`≤ 2(9s+1)^5`) & apex rainbow `K_{2,4}` (`∀ s ≥ 1`); Link C (`3/3` symmetric `(3,3,3)` `9×9` Latin squares associative/order-3/`F_3^2`-isomorphic); Link D (`F_3^2` single/multi-valued affine rigidity & no `+1` extension `∀ t ≥ 1`); all-`Type-T` refutations (`|E_0| < 3t`, twin-or-zero-mono, single-vertex 4 `F_3^2`-line refutation without `monoCount` restriction); unconditional `M=0`-free `L_1`-stability (`∀ t ≥ 50`, `5000·|defect| ≤ t^2`); `Type-M1` `(5,3,1)` uniqueness & `t=2` non-all-triangles lemma |
+| Wave 5 | `MultiEdgeAugmentingPacking` | 1 | 18 | 5 | 2-edge-deletion iterated augmenting-exchange packing engine breaking Wave 1's Turán-minus-1 slope `(k - 2) C(k, 2)` for ALL cliques `r K_k` (`k ≥ 4`) via `K_{2,2,1,…,1}`, pure-`ℕ` König `ν ≤ 1` maximal-matching augmenting exchange, and exact `hom(K_{k-2}, G_W)` cancellation: `r K_4` (`61r ≤ 6m`, `10.167r`), `r K_5` (`127r ≤ 5m`, `25.4r`), `r K_6` (`160r ≤ 3m`, `53.333r`), uniform all-`k ≥ 4` break `(10k - 23) C(k, 2) r ≤ 10m`, and asymptotic Turán-minus-2 limit `((k - 3) + p/q) C(k, 2) r ≤ m` (`k ≥ max 6 (4 q³ + 6)`) |
 
-Total `v3.5-dev` additions: **61 `.lean` files / +108 audited declarations (incl. 26 `fc_*` bridges)**.
+Total `v3.5-dev` additions: **62 `.lean` files / +126 audited declarations (incl. 31 `fc_*` bridges)**.
 
-## 2. Tier B Pure-Stdlib Zero-Float Verifiers (`7/7 PASS`)
+## 2. Tier B Pure-Stdlib Zero-Float Verifiers (`8/8 PASS`)
 
 Run via `python research/v3_5/run_all_verifiers.py --write-logs`:
 
@@ -27,6 +28,7 @@ Run via `python research/v3_5/run_all_verifiers.py --write-logs`:
 5. `verifiers/verify_furedi_kab_exact.py` (Wave 3)
 6. `verifiers/verify_bowtie_wave3_tierA_finite_exact.py` (Wave 3) + `certs/cert_bowtie_wave3_tierA_finite.json` (273,200 bytes; includes exact `K_13` `t=2` cyclic balanced 6-coloring sanity audit over 154,440 tuples via `Z_13 × Z_2` symmetry)
 7. `verifiers/verify_k24_m9_polygon_rigidity_exact.py` (Wave 4; `Polygon(F_3^2, s)`, Link C `2,240` perms → `3/3`, Link D `40,320` apex bijections, finite `F_3^2` & `L_1` integer bounds, Tutte–Berge `m=9, ν≤3` 18 tight types)
+8. `verifiers/verify_multi_edge_augmenting_packing_exact.py` (Wave 5; 2-edge-deletion global quadratics for `r K_4` [`61r ≤ 6m`], `r K_5` [`127r ≤ 5m`], `r K_6` [`160r ≤ 3m`], uniform all-`k ≥ 4` Turán-minus-1 break, and Turán-minus-2 limit)
 
 ## 3. Stage 2 Frontier Diagnostics (Non-CI, Recorded to Prevent Duplicate Runs)
 
@@ -54,7 +56,7 @@ External landscape audit across `erdosproblemaday.com/problem/811`, GitHub, Zeno
 
 ### Zero-Overlap Priority Adjustment (`v3.5-dev` Wave 4+)
 
-- All `v3.5-dev` Waves 1–4 additions (`+108` audited declarations, `739 → 847`) have **0% overlap** with the external developments above.
+- All `v3.5-dev` Waves 1–5 additions (`+126` audited declarations, `739 → 865`) have **0% overlap** with the external developments above.
 - **Dropped / Deprioritized:** Do not duplicate `wpnfft`'s prose/Tier-B existence claim for `C_{2^d - 2} (m = 2^d)`. Also note that `PolygonBlowup(F_p^d)` does not block `C_{p^d - 2}` at `m = p^d` (since `{a, -a}` sums to `0` for odd `p`).
 - **Direction B (Main Session):** Focus 100% on Paper IV Open Problem #1 — **general `d`-degenerate / `r`-chromatic (`χ ≥ 3`, no sparse-core hypothesis) `O(de / ln(d+2))` log-saving degeneracy law** (with `Book B_r (m = 3r - 1)` and `Domino (m = 8)` as secondary non-overlapping targets).
 - **Direction A (Side Session — Tier 1 integrated in Wave 4):** `K24m9PolygonRigidity.lean` (3,505 lines, 28 audited declarations, 0% Flag Algebra) completes Tier 1 (`Polygon(F_3^2)` zero-density barrier, Links C & D, all-`Type-T` refutations, unconditional `L_1`-stability) plus Tier 2/3 structural reinforcement (`non_typeT_mono_eq_pred_K5_K3`, `t2_color_class_not_all_triangles`). Remaining open obstructions recorded for future work:

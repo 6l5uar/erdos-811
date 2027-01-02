@@ -21,6 +21,8 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
      (Wave 3: Bowtie (m = 6) Wave 3 4-block Flag Algebra PSD Tier A finite certificates)
   7. verifiers/verify_k24_m9_polygon_rigidity_exact.py
      (Wave 4: K_{2,4} (m = 9) Polygon(F_3^2) rigidity, Links C & D, all-Type-T & L_1-stability)
+  8. verifiers/verify_multi_edge_augmenting_packing_exact.py
+     (Wave 5: 2-edge-deletion iterated augmenting-exchange clique packing breaking Turan-minus-1)
 
 Usage:
   python research/v3_5/run_all_verifiers.py
@@ -70,6 +72,11 @@ STDLIB_CHECKS = [
         "Wave 4: K_{2,4} (m = 9) Polygon(F_3^2) rigidity, Links C & D, all-Type-T & L_1-stability",
         os.path.join(V35_DIR, "verifiers", "verify_k24_m9_polygon_rigidity_exact.py"),
         "verify_k24_m9_polygon_rigidity_exact.log",
+    ),
+    (
+        "Wave 5: 2-edge-deletion iterated augmenting-exchange clique packing (r K_4, r K_5, r K_6, all r K_k)",
+        os.path.join(V35_DIR, "verifiers", "verify_multi_edge_augmenting_packing_exact.py"),
+        "verify_multi_edge_augmenting_packing_exact.log",
     ),
 ]
 

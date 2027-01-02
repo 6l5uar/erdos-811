@@ -999,3 +999,23 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.K24m9PolygonRigidity.fc_hasRainbow_K24_m9_of_near_PolygonF32
 #print axioms Erdos811.K24m9PolygonRigidity.non_typeT_mono_eq_pred_K5_K3
 #print axioms Erdos811.K24m9PolygonRigidity.t2_color_class_not_all_triangles
+
+-- v3.5 Wave 5: 2-Edge-Deletion Iterated Augmenting-Exchange Clique Packing (MultiEdgeAugmentingPacking, 18)
+#print axioms Erdos811.MultiEdgeAugmentingPacking.konig_bipartite_nu_le_one
+#print axioms Erdos811.MultiEdgeAugmentingPacking.exists_maximal_disjoint_pairs
+#print axioms Erdos811.MultiEdgeAugmentingPacking.card_hom_K4_del2_regular_ge
+#print axioms Erdos811.MultiEdgeAugmentingPacking.card_rainCompletions2_K4_le
+#print axioms Erdos811.MultiEdgeAugmentingPacking.card_hom_Kk_del2_regular_ge
+#print axioms Erdos811.MultiEdgeAugmentingPacking.card_rainCompletions2_Kk_le
+#print axioms Erdos811.MultiEdgeAugmentingPacking.two_edge_iterated_packing_K4
+#print axioms Erdos811.MultiEdgeAugmentingPacking.two_edge_iterated_packing_Kk
+#print axioms Erdos811.MultiEdgeAugmentingPacking.hasBalancedRainbowPropertyAt_r_K4_61_6
+#print axioms Erdos811.MultiEdgeAugmentingPacking.fc_hasRainbow_r_K4_61_6
+#print axioms Erdos811.MultiEdgeAugmentingPacking.hasBalancedRainbowPropertyAt_r_K5_127_5
+#print axioms Erdos811.MultiEdgeAugmentingPacking.fc_hasRainbow_r_K5_127_5
+#print axioms Erdos811.MultiEdgeAugmentingPacking.hasBalancedRainbowPropertyAt_r_K6_160_3
+#print axioms Erdos811.MultiEdgeAugmentingPacking.fc_hasRainbow_r_K6_160_3
+#print axioms Erdos811.MultiEdgeAugmentingPacking.hasBalancedRainbowPropertyAt_r_Kk_uniform_break
+#print axioms Erdos811.MultiEdgeAugmentingPacking.fc_hasRainbow_r_Kk_uniform_break
+#print axioms Erdos811.MultiEdgeAugmentingPacking.clique_packing_turan_minus_2_limit
+#print axioms Erdos811.MultiEdgeAugmentingPacking.fc_hasRainbow_r_Kk_turan_minus_2_limit

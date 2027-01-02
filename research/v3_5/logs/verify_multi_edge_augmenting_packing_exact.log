@@ -1,0 +1,30 @@
+[AST ZERO-FLOAT] float_lits=0, float_calls=0, div_nodes=0 -> PASS
+[1/5] Auditing Konig nu <= 1 bound & maximal disjoint pairs extraction:
+    K_3,3 exhaustive=512 (nu<=1: 34), K_6,6 extreme=12, maximal_pairs=|M|=4 -> PASS
+[2/5] Verifying exact shifted-cubic polynomial certificates (k = 4, 5, 6):
+    rK4 61/6 (10.167r)  : k=4, rho0=25/61, s0=1/8, gap=1/5000, c0>0 (350e-6), c2_eff>0, mode=GLOBAL-QUADRATIC -> PASS
+    rK5 127/5 (25.400r) : k=5, rho0=77/127, s0=1/16, gap=1/10000, c0>0 (6874e-6), c2_eff>0, mode=GLOBAL-QUADRATIC -> PASS
+    rK6 160/3 (53.333r) : k=6, rho0=23/32, s0=1/40, gap=1/100000, c0>0 (2645e-6), c2_eff>0, mode=GLOBAL-QUADRATIC -> PASS
+[3/5] Verifying universal all-k >= 4 break: (10k - 23) * C(k,2) * r <= 10 m:
+    k=4 (61/6 <= 51/5), k=5 (127/5 <= 27), k=6..100 plain Cond I & II (alpha=7/10) -> PASS
+[4/5] Verifying asymptotic Turan-minus-2 limit: k0 = max(6, 4 * q^3 + 6) for p = 1:
+    p/q = 1/ 1 : k0 =   10 (Cond I margin > 0, Cond II LHS = 14 >= 4) -> PASS
+    p/q = 1/ 2 : k0 =   38 (Cond I margin > 0, Cond II LHS = 14 >= 4) -> PASS
+    p/q = 1/ 3 : k0 =  114 (Cond I margin > 0, Cond II LHS = 19 >= 4) -> PASS
+    p/q = 1/ 4 : k0 =  262 (Cond I margin > 0, Cond II LHS = 24 >= 4) -> PASS
+    p/q = 1/ 5 : k0 =  506 (Cond I margin > 0, Cond II LHS = 30 >= 4) -> PASS
+    p/q = 1/10 : k0 = 4006 (Cond I margin > 0, Cond II LHS = 60 >= 4) -> PASS
+    Exact ceiling slope comparison (alpha=7/10 for k>=6):
+      k= 4: 61/6 (approx 10r) < W1=12r  (saving 15.27%)
+      k= 5: 127/5 (approx 25r) < W1=30r  (saving 15.33%)
+      k= 6: 555/10 (approx 55r) < W1=60r  (saving 7.50%)
+      k= 8: 1596/10 (approx 159r) < W1=168r  (saving 5.00%)
+      k=10: 3465/10 (approx 346r) < W1=360r  (saving 3.75%)
+      k=20: 33630/10 (approx 3363r) < W1=3420r  (saving 1.66%)
+      k=50: 584325/10 (approx 58432r) < W1=58800r  (saving 0.62%)
+[5/5] Auditing finite-graph hom cancellation & RainCompletions2 caps:
+    Polygon(Z_9,1) K_4 (|W|=5): hom_C4=786 >= d^4=625, RC2(5,6)=0 <= 50 -> PASS
+    Polygon(Z_7,1) K_5 (|W|=5): d*hom=2240 >= D_min^3*hom_K3=768, RC2=0 <= 96 -> PASS
+    Polygon(Z_5,2) K_5 (|W|=4): d*hom=73792 >= D_min^3*hom_K3=57000, RC2=0 <= 1824 -> PASS
+
+ALL v3.5 WAVE 5 CHECKS PASSED in 0.008s (0 floats, pure stdlib)!
