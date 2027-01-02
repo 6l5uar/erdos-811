@@ -1,6 +1,6 @@
 # Erdős Problem #811 — `v3.5-dev` Research & Verification Summary
 
-## 1. Tier A Pure-Kernel Lean 4.33.1 Modules (`+80` audited declarations: `739 → 819`, `121` `FormalConjectures` bridges)
+## 1. Tier A Pure-Kernel Lean 4.33.1 Modules (`+108` audited declarations: `739 → 847`, `124` `FormalConjectures` bridges)
 
 All modules compile under Lean 4.33.1 with `--wfail` (`0` warnings, `0` errors), `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` `maxHeartbeats` overrides, and depend solely on `[propext, Classical.choice, Quot.sound]`.
 
@@ -12,10 +12,11 @@ All modules compile under Lean 4.33.1 with `--wfail` (`0` warnings, `0` errors),
 | Wave 3 | `BowtieW6BarrierAndRigidity` | 1 | 20 | 1 | Balanced `W_6` blowup (`K_{6(2k)+1}`), unified `Bowtie`/`2K_3` `m ∈ {6,7,8}` zero-density barriers + 1-repair-edge existence, 8-bijection `W_6` rigidity & 48 explosive templates, unconditional `M=0`-free `L_1`-stability (`∀ t ≥ 601`, `5000·|defect| ≤ t²`) |
 | Wave 3 | `FurediHypergraphMatching` | 1 | 22 | 4 | Citation-free pure linear-algebra (`finrank` kernel + strong induction) proof of Füredi (1981) `r`-uniform fractional matching + Fano `r=3` sharpness, discharging `hfuredi` in `ProjectiveBipartite` for unconditional `∀ t ≥ 1` `K_{a,b}` master theorems (`K_{2,r}` `3r-1`, `K_{3,r}` `7r-4`, `K_{3,3}` `17`, `K_{3,4}` `24`, `K_{4,r}` `13r-7`, `K_{4,4}` `45`, `K_{5,r}` `21r-11`, `K_{5,5}` `94`) |
 | Wave 3 | `BowtieM0K4FreeTierA`, `BowtieW33Ge1425TierA`, `BowtieK4FreeM1600TierA` | 54 | 8 | 3 | Pure-kernel Tier A promotion of Bowtie (`m=6`) Wave 3 4-block Flag Algebra PSD certificates: `M=0 ∧ K_4-free` infeasible (`t ≥ 174`), `ρ(W_cut(3,3)) > 14/25 = 0.56` (`t ≥ 5,594`, 3.73× over `BowtieWave3`), `K_4-free ⇒ M(c)/C(n,3) > 1/600` (`t ≥ 17,224`) |
+| Wave 4 | `K24m9PolygonRigidity` | 1 | 28 | 3 | `K_{2,4}` (`m=9`) pure combinatorial/algebraic rigidity (0% Flag Algebra, 3,505 lines): `Polygon(F_3^2, s)` exact zero-density barrier (`≤ 2(9s+1)^5`) & apex rainbow `K_{2,4}` (`∀ s ≥ 1`); Link C (`3/3` symmetric `(3,3,3)` `9×9` Latin squares associative/order-3/`F_3^2`-isomorphic); Link D (`F_3^2` single/multi-valued affine rigidity & no `+1` extension `∀ t ≥ 1`); all-`Type-T` refutations (`|E_0| < 3t`, twin-or-zero-mono, single-vertex 4 `F_3^2`-line refutation without `monoCount` restriction); unconditional `M=0`-free `L_1`-stability (`∀ t ≥ 50`, `5000·|defect| ≤ t^2`); `Type-M1` `(5,3,1)` uniqueness & `t=2` non-all-triangles lemma |
 
-Total `v3.5-dev` additions: **60 `.lean` files / +80 audited declarations (incl. 23 `fc_*` bridges)**.
+Total `v3.5-dev` additions: **61 `.lean` files / +108 audited declarations (incl. 26 `fc_*` bridges)**.
 
-## 2. Tier B Pure-Stdlib Zero-Float Verifiers (`6/6 PASS`)
+## 2. Tier B Pure-Stdlib Zero-Float Verifiers (`7/7 PASS`)
 
 Run via `python research/v3_5/run_all_verifiers.py --write-logs`:
 
@@ -25,6 +26,7 @@ Run via `python research/v3_5/run_all_verifiers.py --write-logs`:
 4. `verifiers/verify_bowtie_w6_barrier_rigidity_exact.py` (Wave 3)
 5. `verifiers/verify_furedi_kab_exact.py` (Wave 3)
 6. `verifiers/verify_bowtie_wave3_tierA_finite_exact.py` (Wave 3) + `certs/cert_bowtie_wave3_tierA_finite.json` (273,200 bytes; includes exact `K_13` `t=2` cyclic balanced 6-coloring sanity audit over 154,440 tuples via `Z_13 × Z_2` symmetry)
+7. `verifiers/verify_k24_m9_polygon_rigidity_exact.py` (Wave 4; `Polygon(F_3^2, s)`, Link C `2,240` perms → `3/3`, Link D `40,320` apex bijections, finite `F_3^2` & `L_1` integer bounds, Tutte–Berge `m=9, ν≤3` 18 tight types)
 
 ## 3. Stage 2 Frontier Diagnostics (Non-CI, Recorded to Prevent Duplicate Runs)
 
@@ -52,7 +54,9 @@ External landscape audit across `erdosproblemaday.com/problem/811`, GitHub, Zeno
 
 ### Zero-Overlap Priority Adjustment (`v3.5-dev` Wave 4+)
 
-- All `v3.5-dev` Waves 1–3 additions (`+80` audited declarations, `739 → 819`) have **0% overlap** with the external developments above.
+- All `v3.5-dev` Waves 1–4 additions (`+108` audited declarations, `739 → 847`) have **0% overlap** with the external developments above.
 - **Dropped / Deprioritized:** Do not duplicate `wpnfft`'s prose/Tier-B existence claim for `C_{2^d - 2} (m = 2^d)`. Also note that `PolygonBlowup(F_p^d)` does not block `C_{p^d - 2}` at `m = p^d` (since `{a, -a}` sums to `0` for odd `p`).
 - **Direction B (Main Session):** Focus 100% on Paper IV Open Problem #1 — **general `d`-degenerate / `r`-chromatic (`χ ≥ 3`, no sparse-core hypothesis) `O(de / ln(d+2))` log-saving degeneracy law** (with `Book B_r (m = 3r - 1)` and `Domino (m = 8)` as secondary non-overlapping targets).
-- **Direction A (Side Session):** Focus 100% on **`K_{2,4} (m = 9)` pure combinatorial/algebraic rigidity** (0% Flag6-LP/Flag5-PSD, building on `K24m9Rigidity`, `SharpRigidityReinforcement`, `BowtieW6BarrierAndRigidity`, and verified Links C & D).
+- **Direction A (Side Session — Tier 1 integrated in Wave 4):** `K24m9PolygonRigidity.lean` (3,505 lines, 28 audited declarations, 0% Flag Algebra) completes Tier 1 (`Polygon(F_3^2)` zero-density barrier, Links C & D, all-`Type-T` refutations, unconditional `L_1`-stability) plus Tier 2/3 structural reinforcement (`non_typeT_mono_eq_pred_K5_K3`, `t2_color_class_not_all_triangles`). Remaining open obstructions recorded for future work:
+  - **Tier 2 (`K_{19}`, `t = 2`):** SA stabilizes at `18/171` bad pairs (mirroring `Polygon(F_3^2, 2)`); closing `K_{19}` likely needs symmetry-broken exact SAT/CDCL fixing one color class's 2-regular cycle decomposition.
+  - **Tier 3 (general-`t` mixed regime):** In the coexistence of `Type-T` `(3,3,3)` and `monoCount = t - 1` `(5,3,1)`, the vertex-varying `(3,5)` fractional LP (`P[a,b,c] = 1/7`) and uncoupled `(5,3,1)` pairs survive local pair-level constraints; closing it requires 3-vertex coupling of incident `(5,3,1)` pairs.

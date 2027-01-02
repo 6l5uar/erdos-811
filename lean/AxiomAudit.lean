@@ -969,3 +969,33 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.BowtieW33Ge1425TierA.fc_bowtie_w33_ge_14_25
 #print axioms Erdos811.BowtieK4FreeM1600TierA.bowtie_k4free_monoTri_gt_1_600
 #print axioms Erdos811.BowtieK4FreeM1600TierA.fc_bowtie_k4free_monoTri_gt_1_600
+
+-- v3.5 Wave 4: K_{2,4} (m = 9) Polygon(F_3^2) Rigidity, Links C & D, All-Type-T Refutations & L_1-Stability (K24m9PolygonRigidity, 28)
+#print axioms Erdos811.K24m9PolygonRigidity.hasRainbow_K24_of_four_cherries
+#print axioms Erdos811.K24m9PolygonRigidity.card_rainbowEmbeddings_polygonF32_K24_le
+#print axioms Erdos811.K24m9PolygonRigidity.not_hasPositiveRainbowDensityAt_K24_m9
+#print axioms Erdos811.K24m9PolygonRigidity.polygonF32_hasRainbow_K24
+#print axioms Erdos811.K24m9PolygonRigidity.linkC_symm_333_latin_unique
+#print axioms Erdos811.K24m9PolygonRigidity.linkC_all_assoc_ord3
+#print axioms Erdos811.K24m9PolygonRigidity.linkD_affine_rigidity_single
+#print axioms Erdos811.K24m9PolygonRigidity.linkD_affine_rigidity_multi
+#print axioms Erdos811.K24m9PolygonRigidity.linkD_no_plus_one_extension
+#print axioms Erdos811.K24m9PolygonRigidity.hasTripleBlockPartition_iff_tripleTwin
+#print axioms Erdos811.K24m9PolygonRigidity.tripleTwin_trans
+#print axioms Erdos811.K24m9PolygonRigidity.tripleTwin_class_mono
+#print axioms Erdos811.K24m9PolygonRigidity.tripleTwin_class_card_le_3t
+#print axioms Erdos811.K24m9PolygonRigidity.all_typeT_class_card_lt_3t
+#print axioms Erdos811.K24m9PolygonRigidity.not_hasRainbow_K24_of_all_typeT
+#print axioms Erdos811.K24m9PolygonRigidity.no_all_typeT_twin_or_zero_mono_all_t
+#print axioms Erdos811.K24m9PolygonRigidity.fc_no_all_typeT_twin_or_zero_mono_all_t
+#print axioms Erdos811.K24m9PolygonRigidity.f32_four_lines_cover_iff_concurrent
+#print axioms Erdos811.K24m9PolygonRigidity.no_vertex_all_F32_line_typeT_all_t
+#print axioms Erdos811.K24m9PolygonRigidity.no_all_typeT_F32_lines_all_t
+#print axioms Erdos811.K24m9PolygonRigidity.fc_no_all_typeT_F32_lines_all_t
+#print axioms Erdos811.K24m9PolygonRigidity.exists_three_cross_coset_parts
+#print axioms Erdos811.K24m9PolygonRigidity.exists_four_lambda2_parts
+#print axioms Erdos811.K24m9PolygonRigidity.exists_cross_coset_part
+#print axioms Erdos811.K24m9PolygonRigidity.hasRainbow_K24_m9_of_near_PolygonF32
+#print axioms Erdos811.K24m9PolygonRigidity.fc_hasRainbow_K24_m9_of_near_PolygonF32
+#print axioms Erdos811.K24m9PolygonRigidity.non_typeT_mono_eq_pred_K5_K3
+#print axioms Erdos811.K24m9PolygonRigidity.t2_color_class_not_all_triangles

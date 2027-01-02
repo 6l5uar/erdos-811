@@ -27,7 +27,7 @@ HEAVY_NAME_RE = re.compile(
     r"|OrbitsBridge|CertMatData|CertEvalData|QTreeData|DPLLHeavy|CoversData"
     r"|Covers[0-7]|Stage2B|DPLLCore|^C7m10DPLL$|TwoK3Bowtie|CkUniform|FlagBridge"
     r"|K4Ge9Core|K4m(9|10|11)"
-    r"|(BM0K4|BW33|BK4M)(Check|Data|QTree|Rain|Bi)|Bowtie(M0K4Free|W33Ge1425|K4FreeM1600)TierA)"
+    r"|(BM0K4|BW33|BK4M)(Check|Data|QTree|Rain|Bi)|Bowtie(M0K4Free|W33Ge1425|K4FreeM1600)TierA|K24m9PolygonRigidity)"
 )
 
 HEAVY_SIZE_BYTES = 50 * 1024

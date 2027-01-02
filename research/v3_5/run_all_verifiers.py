@@ -19,6 +19,8 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
      (Wave 3: Pure-kernel Furedi (1981) hypergraph matching & unconditional K_{a,b} bounds)
   6. verifiers/verify_bowtie_wave3_tierA_finite_exact.py
      (Wave 3: Bowtie (m = 6) Wave 3 4-block Flag Algebra PSD Tier A finite certificates)
+  7. verifiers/verify_k24_m9_polygon_rigidity_exact.py
+     (Wave 4: K_{2,4} (m = 9) Polygon(F_3^2) rigidity, Links C & D, all-Type-T & L_1-stability)
 
 Usage:
   python research/v3_5/run_all_verifiers.py
@@ -63,6 +65,11 @@ STDLIB_CHECKS = [
         "Wave 3: Bowtie (m = 6) Wave 3 4-block Flag Algebra PSD Tier A finite certificates",
         os.path.join(V35_DIR, "verifiers", "verify_bowtie_wave3_tierA_finite_exact.py"),
         "verify_bowtie_wave3_tierA_finite_exact.log",
+    ),
+    (
+        "Wave 4: K_{2,4} (m = 9) Polygon(F_3^2) rigidity, Links C & D, all-Type-T & L_1-stability",
+        os.path.join(V35_DIR, "verifiers", "verify_k24_m9_polygon_rigidity_exact.py"),
+        "verify_k24_m9_polygon_rigidity_exact.log",
     ),
 ]
 
