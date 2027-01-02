@@ -1,6 +1,6 @@
 # Erdős Problem #811 — `v3.5-dev` Research & Verification Summary
 
-## 1. Tier A Pure-Kernel Lean 4.33.1 Modules (`+175` audited declarations: `739 → 914`, `137` `FormalConjectures` bridges)
+## 1. Tier A Pure-Kernel Lean 4.33.1 Modules (`+234` audited declarations: `739 → 973`, `146` `FormalConjectures` bridges)
 
 All modules compile under Lean 4.33.1 with `--wfail` (`0` warnings, `0` errors), `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` `maxHeartbeats` overrides, and depend solely on `[propext, Classical.choice, Quot.sound]`.
 
@@ -17,10 +17,11 @@ All modules compile under Lean 4.33.1 with `--wfail` (`0` warnings, `0` errors),
 | Wave 6 | `UniversalMadLowerBound` | 1 | 35 | 5 | Subgraph monotonicity, universal MAD slack lower bound (`10 · m · v(H') · ln(2v(H')) ≤ e(H')²`), Regime I ↔ II dense-core examples (`K_k + P_L`, `K_{a,a} + P_L`, `K_k ⊔ r K_3`), and non-overlapping strict `m_0 < m_0^+` separations via 2-core lifting (6 concrete graphs + `Bowtie + 2 pendants ⊔ s·K_1` for all `s : ℕ`) |
 | Wave 6 | `BookSharpRigidityT2Complete` | 1 | 10 | 2 | Complete unconditional closure of `Book B_r` at `m = 3r - 1, t = 2` for ALL `r ≥ 2`, eliminating `r ≡ 1 (mod 10)` (`B_11/S(2,5,65)`, `B_21`, `B_31`, …) via `K_5 = C_5(c_0) ⊔ C_5(a_0)` rigidity, `AG(2,3)` 9-color closure, and `5 ∣ 18` contradiction (`t = 1, 2` closed for all `r ≥ 2`) |
 | Wave 6 | `DominoM8LatinStability` | 1 | 4 | 1 | Zero-`decide` pure-algebraic `Z_2^3` non-affine cherry template, unconditional `L_1`-stability around `Latin(Z_2^3)` for `Domino` (`m = 8`, `∀ t ≥ 50`, `5000·|defect| ≤ t^2`), and unified barrier/repair/stability package |
+| Wave 7 | `NonUniformSubdivisionsAnd2Regular` | 1 | 59 | 9 | Variable-size doubly-stochastic contraction & disjoint-slice averaging: (A) non-uniform subdivisions `m_0 ≤ E + 2q` (`q ≥ 2, L_i ≥ 12480, 120qE ≤ L_i^2`, unbalanced `Θ` [`+6`], `K_4`-subdiv [`+12`], `K_5`-subdiv [`+20`]); (B) 2-regular `C_{k_0} ⊔ … ⊔ C_{k_{s-1}}` `m_0 ≤ E + 3s` (`2000s^2E^2 ≤ k_i^3`, zero-density vs positive-density window vs `m = 2^d`, spotlight `s = 2` and `d ≥ 16`); (C) universal 2-core pendant-tree lifting for both `HasBalancedRainbowPropertyAt` and `HasPositiveRainbowDensityAt` via `PeelsFrom` + unicyclic `≥ 3` spare edges positive density |
 
-Total `v3.5-dev` additions: **65 `.lean` files / +175 audited declarations (incl. 39 `fc_*` bridges)**.
+Total `v3.5-dev` additions: **66 `.lean` files / +234 audited declarations (incl. 48 `fc_*` bridges)**.
 
-## 2. Tier B Pure-Stdlib Zero-Float Verifiers (`11/11 PASS`)
+## 2. Tier B Pure-Stdlib Zero-Float Verifiers (`12/12 PASS`)
 
 Run via `python research/v3_5/run_all_verifiers.py --write-logs`:
 
@@ -35,6 +36,7 @@ Run via `python research/v3_5/run_all_verifiers.py --write-logs`:
 9. `verifiers/verify_universal_mad_lower_bound_exact.py` (Wave 6; Regime I ↔ II dense-core examples & 17 `Bowtie`/`2K_3` 2-core separation graphs)
 10. `verifiers/verify_book_t2_complete_exact.py` (Wave 6; `12/12` `C_5 ⊔ C_5`, Lemma A overlap-2, `AG(2,3)` 9-color closure, `99/99` `r = 2..100` incl. all `r ≡ 1 (mod 10)`)
 11. `verifiers/verify_domino_m8_latin_stability_exact.py` (Wave 6; `2,688/2,688` non-affine `Z_2^3` cherries, `t ∈ [50, 500]` exact `L_1`-stability inequalities, `Latin(Z_2^3, k)` balance for `k = 1..20`)
+12. `verifiers/verify_nonuniform_subdivisions_2regular_exact.py` (Wave 7; exact closed-form rational budgets `11168746083/104000000000 < 1/8` [36 Pillar A configs] and `651897983933/3200000000000 < 1/4` [45 Pillar B configs], combinatorial graph/window `d ∈ [16,30]` & peeling checks)
 
 ## 3. Stage 2 Frontier Diagnostics (Non-CI, Recorded to Prevent Duplicate Runs)
 
@@ -62,7 +64,7 @@ External landscape audit across `erdosproblemaday.com/problem/811`, GitHub, Zeno
 
 ### Zero-Overlap Priority Adjustment (`v3.5-dev` Wave 4+)
 
-- All `v3.5-dev` Waves 1–6 additions (`+175` audited declarations, `739 → 914`) have **0% overlap** with the external developments above.
+- All `v3.5-dev` Waves 1–7 additions (`+234` audited declarations, `739 → 973`) have **0% overlap** with the external developments above.
 - **Dropped / Deprioritized:** Do not duplicate `wpnfft`'s prose/Tier-B existence claim for `C_{2^d - 2} (m = 2^d)`. Also note that `PolygonBlowup(F_p^d)` does not block `C_{p^d - 2}` at `m = p^d` (since `{a, -a}` sums to `0` for odd `p`).
 - **Direction B (Main Session):** Focus 100% on Paper IV Open Problem #1 — **general `d`-degenerate / `r`-chromatic (`χ ≥ 3`, no sparse-core hypothesis) `O(de / ln(d+2))` log-saving degeneracy law** (with `Book B_r (m = 3r - 1)` and `Domino (m = 8)` as secondary non-overlapping targets).
 - **Direction A (Side Session — Tier 1 integrated in Wave 4):** `K24m9PolygonRigidity.lean` (3,505 lines, 28 audited declarations, 0% Flag Algebra) completes Tier 1 (`Polygon(F_3^2)` zero-density barrier, Links C & D, all-`Type-T` refutations, unconditional `L_1`-stability) plus Tier 2/3 structural reinforcement (`non_typeT_mono_eq_pred_K5_K3`, `t2_color_class_not_all_triangles`). Remaining open obstructions recorded for future work:

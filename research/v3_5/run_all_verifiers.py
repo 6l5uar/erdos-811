@@ -29,6 +29,8 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
      (Wave 6: Complete Book B_r (m = 3r - 1, t = 2) closure for all r >= 2 via AG(2,3) & 5 | 18)
  11. verifiers/verify_domino_m8_latin_stability_exact.py
      (Wave 6: Domino (m = 8) Latin(Z_2^3) non-affine cherry templates & L_1-stability bounds)
+ 12. verifiers/verify_nonuniform_subdivisions_2regular_exact.py
+     (Wave 7: Non-uniform subdivisions +2q, 2-regular +3s & 2-core peeling exact audits)
 
 Usage:
   python research/v3_5/run_all_verifiers.py
@@ -98,6 +100,11 @@ STDLIB_CHECKS = [
         "Wave 6: Domino (m = 8) Latin(Z_2^3) non-affine cherry templates & unconditional L_1-stability",
         os.path.join(V35_DIR, "verifiers", "verify_domino_m8_latin_stability_exact.py"),
         "verify_domino_m8_latin_stability_exact.log",
+    ),
+    (
+        "Wave 7: Non-uniform subdivisions (+2q), 2-regular (+3s) & 2-core peeling exact budgets",
+        os.path.join(V35_DIR, "verifiers", "verify_nonuniform_subdivisions_2regular_exact.py"),
+        "verify_nonuniform_subdivisions_2regular_exact.log",
     ),
 ]
 

@@ -1,0 +1,5 @@
+[AST ZERO-FLOAT] float_lits=0, float_calls=0, div_nodes=0
+[PILLAR A PASS] closed-form budget = 11168746083/104000000000 (< 1/8), configs verified = 36
+[PILLAR B PASS] closed-form budget = 651897983933/3200000000000 (< 1/4), configs verified = 45
+[COMBINATORIAL PASS] nonunif+2reg graphs=((18, 19), (25, 27), (60, 65), (15, 15), (14, 14)), 2-cycle windows d in [16,30], peeling step
+ALL CHECKS PASSED (0.023s)
