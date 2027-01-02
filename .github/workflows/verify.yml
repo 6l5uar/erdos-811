@@ -2,9 +2,9 @@ name: Verify Certificates and Lean 4 Build
 
 on:
   push:
-    branches: [ main, v1.5-dev, v2.0-dev, v2.5-dev, v3.0-dev ]
+    branches: [ main, v1.5-dev, v2.0-dev, v2.5-dev, v3.0-dev, v3.5-dev ]
   pull_request:
-    branches: [ main, v1.5-dev, v2.0-dev, v2.5-dev, v3.0-dev ]
+    branches: [ main, v1.5-dev, v2.0-dev, v2.5-dev, v3.0-dev, v3.5-dev ]
   workflow_dispatch:
 
 concurrency:
@@ -83,6 +83,18 @@ jobs:
           python-version: '3.12'
       - name: Run all v3.0 fast zero-float verifiers
         run: python research/v3_0/run_all_verifiers.py
+
+  python-v3_5-audit:
+    name: v3.5 Zero-Float Exact Audits
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run all v3.5 zero-float verifiers
+        run: python research/v3_5/run_all_verifiers.py
 
   python-v3_0-ck-audit-c9-c14:
     name: v3.0 Cycle PSD (C9-C14 & k>=16 tail) Exact Certs Audit
@@ -835,9 +847,56 @@ jobs:
           retention-days: 1
           compression-level: 1
 
+  lean-v3_5:
+    name: Lean 4.33.1 v3.5 Modules
+    needs: [lean-base, lean-v2, lean-v3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v2-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v3-build
+          path: /tmp
+      - name: Unpack base, v2, and v3 artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-v2.tar -C lean
+          tar -xf /tmp/lean-v3.tar -C lean
+      - name: Build v3.5 modules (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets IteratedAugmentingPacking
+          --workers 2
+          --pack-tar /tmp/lean-v3_5.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-v3_5-build
+          path: /tmp/lean-v3_5.tar
+          retention-days: 1
+          compression-level: 1
+
   lean-final:
     name: Lean 4.33.1 Final Build & Axiom Audit
-    needs: [lean-base, lean-k5p4, lean-k23m6, lean-c7m10-base, lean-c7m10-stage2b, lean-c7m10-dpll-0, lean-c7m10-dpll-1, lean-c7m10-dpll-2, lean-c7m10-final, lean-v2, lean-v3, lean-k4ge9, lean-k5p4ge8, lean-bookb3-base, lean-bookb3-mb, lean-bookb3-r, lean-bookb3-checks]
+    needs: [lean-base, lean-k5p4, lean-k23m6, lean-c7m10-base, lean-c7m10-stage2b, lean-c7m10-dpll-0, lean-c7m10-dpll-1, lean-c7m10-dpll-2, lean-c7m10-final, lean-v2, lean-v3, lean-v3_5, lean-k4ge9, lean-k5p4ge8, lean-bookb3-base, lean-bookb3-mb, lean-bookb3-r, lean-bookb3-checks]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -919,6 +978,10 @@ jobs:
         with:
           name: lean-v3-build
           path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v3_5-build
+          path: /tmp
       - name: Unpack all Lean build artifacts
         run: |
           tar -xf /tmp/lean-base.tar -C lean
@@ -938,6 +1001,7 @@ jobs:
           tar -xf /tmp/lean-bookb3-r.tar -C lean
           tar -xf /tmp/lean-bookb3-checks.tar -C lean
           tar -xf /tmp/lean-v3.tar -C lean
+          tar -xf /tmp/lean-v3_5.tar -C lean
       - name: Build full Erdos811 library
         working-directory: lean
         run: lake build --wfail

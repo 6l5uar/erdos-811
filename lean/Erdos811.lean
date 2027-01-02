@@ -79,6 +79,7 @@ import Erdos811.AugmentingPackingExt
 import Erdos811.UniversalAugmentingPacking
 import Erdos811.ConstantSlackSubdivisions
 import Erdos811.SharpRigidityReinforcement
+import Erdos811.IteratedAugmentingPacking
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -181,6 +182,9 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.UniversalAugmentingPacking` (Wave 14, 12 audited theorems incl. 5 `fc_*` bridges): Universal critical-vertex 2-for-1 augmenting packing law (`card_hom_deleteEdge_ge`, `hasRainbow_r_critical_vertex_of_hom_lb`, `hasBalancedRainbowPropertyAt_r_Kk_augmenting`, `hasBalancedRainbowPropertyAt_r_critical_chromatic`) — breaking Turán slope `(k - 1) C(k, 2)` down to `(k - 2) C(k, 2) + 1` for ALL `k ≥ 3` (`r K₄`: `13r + 641`, `r K₅`: `31r + 9559`, `r K₆`: `61r + 97590`) and ALL critical-chromatic graphs (`χ₁ - 1 ≤ b`)
    - `Erdos811.ConstantSlackSubdivisions` (Wave 14, 9 audited theorems incl. 3 `fc_*` bridges): Universal constant-slack uniform subdivisions (`q_mul_ubF2_lt_eighth`, `hasPositiveRainbowDensityAt_subdiv`, `hasRainbow_subdiv_constant_slack`) — `m₀(F(L)) ≤ qL + 2q` for ALL connected loopless multigraphs `F` (`2 ≤ v₀ ≤ q`, `L ≥ 120 q² + 12000`), yielding balanced `Θ_{L,L,L}` (`m₀ ≤ 3L + 6`, `L ≥ 13,080`) and `K₄`-subdivision (`m₀ ≤ 6L + 12`, `L ≥ 16,320`)
    - `Erdos811.SharpRigidityReinforcement` (Wave 15, 8 audited theorems incl. 1 `fc_*` bridge): Zero-exception `K_{2,4}` (`m = 9`) Type-T `(3,3,3)` forcing for ALL `t ≥ 1` (closing `t = 3` [`K_{28}`, `S(2,4,28)`] and `t = 7` [`K_{64}`, `S(2,8,64)`]), universal `Book B_r` (`m = 3r - 1`) `K_1({a₀}) ⊔ (r - 1) K_3` rigidity for every `monoCount ≤ t - 1` pair (`∀ r ≥ 2, ∀ t ≥ 1`), and unconditional `Bowtie` (`m = 6`) `W_cut(3,3)` defect-explosion gap (`2 * ∑ tri_v(a, e, f) ≤ 9 t²` vs total `9 t²`, zero `M = 0` assumption)
+
+7. **`v3.5-dev` Advances (Wave 1, 1 pure-kernel module, 12 additional audited theorems)**:
+   - `Erdos811.IteratedAugmentingPacking` (Wave 1, 12 audited theorems incl. 6 `fc_*` bridges): Multi-round augmenting-exchange packing engine with Depth-`L` Unwinding Lemma — master critical-vertex limit (`critical_vertex_iterated_packing_limit`), exact slope-1 non-bipartite packing law for ALL cycles `r C_k` (`k ≥ 3`, odd AND even) and ALL degree-2-bipartitizable graphs, exact Turán-minus-1 slope `(k - 2) C(k, 2)` for ALL cliques `r K_k` (`k ≥ 3`), and superlinear `K_{2, b}`-deletion iterated packing for `r K₄⁻` (`60r ≤ 11m`, slope `5.455r` vs `8r`) and `r B₃` (`35r ≤ 4m`, slope `8.75r` vs `13r`)
 -/
 
 namespace Erdos811

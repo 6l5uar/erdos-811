@@ -1,0 +1,26 @@
+AST ZERO-FLOAT AUDIT: 0 hits
+[1/4] Auditing Master Critical-Vertex Iterated Packing Limits (r C_k, r K_k)...
+  PASS r*C_ 3 (p/q=11/10): tight  6 rounds (w=1.525), Lean L=36
+  PASS r*C_ 3 (p/q=101/100): tight 10 rounds (w=1.089), Lean L=306
+  PASS r*C_ 5 (p/q=11/10): tight  3 rounds (w=2.979), Lean L=36
+  PASS r*C_ 5 (p/q=101/100): tight  4 rounds (w=1.038), Lean L=306
+  PASS r*C_ 7 (p/q=11/10): tight  2 rounds (w=2.095), Lean L=36
+  PASS r*C_ 7 (p/q=101/100): tight  3 rounds (w=1.095), Lean L=306
+  PASS r*K_3 (b=1, e= 3, slope < 3.30r): tight  6 rounds, Lean L=36
+  PASS r*K_4 (b=2, e= 6, slope < 12.60r): tight  2 rounds, Lean L=129
+  PASS r*K_5 (b=3, e=10, slope < 31.00r): tight  2 rounds, Lean L=282
+  PASS r*K_6 (b=4, e=15, slope < 61.50r): tight  2 rounds, Lean L=495
+  PASS r*K_7 (b=5, e=21, slope < 107.10r): tight  2 rounds, Lean L=768
+  PASS r*K_8 (b=6, e=28, slope < 170.80r): tight  2 rounds, Lean L=1101
+[2/4] Auditing Superlinear K_{2,b}-Deletion Iterated Bounds (r K_4^-, r B_3, r B_4)...
+  PASS r*K_4^- (60r <= 11m, 5.455r vs 8r): exact floor 1/768 > 1/1000, tight 22 rounds
+  PASS r*B_3  (35r <= 4m, 8.750r vs 13r): exact min 917/7776 > 1/10, tight 9 rounds
+  PASS r*B_4  (900r <= 73m, 12.329r): tight 10 rounds
+[3/4] Auditing Depth-L Unwinding DAG size Q = 2*e^(L+1) & 2-level swap simulation...
+  PASS exact DAG bound Q=2*e^(L+1) (24 configs) & 2-level K_3 unwinding simulation
+[4/4] Auditing finite-graph completion caps on Latin(Z_2^3,1), Polygon(Z_5,2), Polygon(Z_7,1)...
+  PASS Latin(Z_2^3, 1) : K_3 rc=16 <= 32
+  PASS Polygon(Z_5, 2) : K_3 rc=144 <= 176
+  PASS Polygon(Z_7, 1) : K_3 rc=20 <= 32
+  PASS 5/5 finite completion-cap audits exact
+ALL v3.5 WAVE 1 CHECKS PASSED in 9 ms (0 floats, pure stdlib)!

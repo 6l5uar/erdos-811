@@ -877,3 +877,17 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.SharpRigidityReinforcement.book_3r_minus_1_exists_K1_triples_pair
 #print axioms Erdos811.SharpRigidityReinforcement.wcut_sum_triCount_single_inColor_le
 #print axioms Erdos811.SharpRigidityReinforcement.wcut_uncond_defect_explosion_no_kill_two_inColors
+
+-- v3.5 Wave 1: Multi-Round Augmenting-Exchange Packing Engine (IteratedAugmentingPacking, 12)
+#print axioms Erdos811.IteratedAugmentingPacking.critical_vertex_iterated_packing_limit
+#print axioms Erdos811.IteratedAugmentingPacking.fc_hasRainbow_r_critical_vertex_iterated
+#print axioms Erdos811.IteratedAugmentingPacking.deg2_bipartitizable_packing_ratio_limit_one
+#print axioms Erdos811.IteratedAugmentingPacking.fc_hasRainbow_r_deg2_bipartitizable_limit_one
+#print axioms Erdos811.IteratedAugmentingPacking.cycle_packing_ratio_limit_one
+#print axioms Erdos811.IteratedAugmentingPacking.fc_hasRainbow_r_Ck_ratio_limit_one
+#print axioms Erdos811.IteratedAugmentingPacking.clique_packing_turan_slope_limit
+#print axioms Erdos811.IteratedAugmentingPacking.fc_hasRainbow_r_Kk_turan_slope_limit
+#print axioms Erdos811.IteratedAugmentingPacking.hasBalancedRainbowPropertyAt_r_K4Minus_5455r
+#print axioms Erdos811.IteratedAugmentingPacking.fc_hasRainbow_r_K4Minus_5455r
+#print axioms Erdos811.IteratedAugmentingPacking.hasBalancedRainbowPropertyAt_r_B3_875r
+#print axioms Erdos811.IteratedAugmentingPacking.fc_hasRainbow_r_B3_875r
