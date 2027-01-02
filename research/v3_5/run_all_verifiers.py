@@ -13,6 +13,12 @@ Fast pure-stdlib zero-float verifiers (always run, zero third-party dependencies
   3. verifiers/verify_almost_bipartite_log_degeneracy_exact.py
      (Wave 2: Almost-bipartite log-saving degeneracy law (chi >= 3) — edge-to-degeneracy,
       Stage 0a/0b/1a/1b/2/3/4 numerical budgets, usedC_A avoidance, finite chi >= 3 graphs)
+  4. verifiers/verify_bowtie_w6_barrier_rigidity_exact.py
+     (Wave 3: Bowtie (m = 6) W_6 barrier, 8-bijection rigidity & unconditional L_1-stability)
+  5. verifiers/verify_furedi_kab_exact.py
+     (Wave 3: Pure-kernel Furedi (1981) hypergraph matching & unconditional K_{a,b} bounds)
+  6. verifiers/verify_bowtie_wave3_tierA_finite_exact.py
+     (Wave 3: Bowtie (m = 6) Wave 3 4-block Flag Algebra PSD Tier A finite certificates)
 
 Usage:
   python research/v3_5/run_all_verifiers.py
@@ -42,6 +48,21 @@ STDLIB_CHECKS = [
         "Wave 2: Almost-bipartite log-saving degeneracy law (chi >= 3 lift, budgets & graphs)",
         os.path.join(V35_DIR, "verifiers", "verify_almost_bipartite_log_degeneracy_exact.py"),
         "verify_almost_bipartite_log_degeneracy_exact.log",
+    ),
+    (
+        "Wave 3: Bowtie (m = 6) W_6 barrier, 8-bijection rigidity & unconditional L_1-stability",
+        os.path.join(V35_DIR, "verifiers", "verify_bowtie_w6_barrier_rigidity_exact.py"),
+        "verify_bowtie_w6_barrier_rigidity_exact.log",
+    ),
+    (
+        "Wave 3: Pure-kernel Furedi (1981) hypergraph matching & unconditional K_{a,b} bounds",
+        os.path.join(V35_DIR, "verifiers", "verify_furedi_kab_exact.py"),
+        "verify_furedi_kab_exact.log",
+    ),
+    (
+        "Wave 3: Bowtie (m = 6) Wave 3 4-block Flag Algebra PSD Tier A finite certificates",
+        os.path.join(V35_DIR, "verifiers", "verify_bowtie_wave3_tierA_finite_exact.py"),
+        "verify_bowtie_wave3_tierA_finite_exact.log",
     ),
 ]
 

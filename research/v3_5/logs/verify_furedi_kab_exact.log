@@ -1,0 +1,6 @@
+[0/4] AST ZERO-FLOAT AUDIT: 0 hits PASS
+[1/4] Projective plane sharpness PG(2,2)=7/3, PG(2,3)=13/4, PG(2,4)=21/5 PASS
+[2/4] Heawood (PG(2,2) incidence) 3-edge-coloring exact 7:1 tightness PASS
+[3/4] Exact Fraction Furedi audit on 65 structured & random 3/4-uniform hypergraphs PASS
+[4/4] Exact K_{a,b} thresholds vs Abel 1.78*de (K33:17 vs 49, K34:24 vs 65, K35:31 vs 81, K44:45 vs 114, K45:58 vs 143, K55:94 vs 223) PASS
+ALL CHECKS PASSED in 0.01s (0 float, 0 external deps)

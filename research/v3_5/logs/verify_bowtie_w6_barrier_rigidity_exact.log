@@ -1,0 +1,9 @@
+[0/4] AST ZERO-FLOAT AUDIT: 0 hits PASS
+[1/4] W_6 balance & classAPalettes (0/100 disjoint pairs) PASS
+      k=1 n=13 (t=2): BALANCED OK, rep_ord= 43 <=  52, Bowtie=[3, 2, 5, 0, 1, 4]
+      k=2 n=25 (t=4): BALANCED OK, rep_ord= 85 <= 100, Bowtie=[3, 2, 5, 0, 1, 4]
+      k=3 n=37 (t=6): BALANCED OK, rep_ord=127 <= 148, Bowtie=[3, 2, 5, 0, 1, 4]
+[2/4] W_6 blowup barrier & witnesses (k=1,2,3; k=1 2K_3-free!) PASS
+[3/4] 8/720 bijections, 28/28 incompat, 8/8 Ext DAGs, 96/96 ordered (48 unordered) templates PASS
+[4/4] Exact Fraction stability margins (t0=601, row_lb=16677199/18030000, 3*max_gap=1548101/3005000 <= 1) PASS
+ALL CHECKS PASSED in 0.08s (0 float, 0 external deps)

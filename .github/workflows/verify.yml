@@ -884,7 +884,7 @@ jobs:
         run: >
           python .github/scripts/ci_build_lean.py
           --lean-dir lean
-          --targets IteratedAugmentingPacking SuperlinearBookPacking AlmostBipartiteSeqEmbed AlmostBipartiteLogDegeneracy
+          --targets IteratedAugmentingPacking SuperlinearBookPacking AlmostBipartiteSeqEmbed AlmostBipartiteLogDegeneracy BowtieW6BarrierAndRigidity FurediHypergraphMatching
           --workers 2
           --pack-tar /tmp/lean-v3_5.tar
       - uses: actions/upload-artifact@v4
@@ -894,9 +894,165 @@ jobs:
           retention-days: 1
           compression-level: 1
 
+  lean-bowtie-m0k4:
+    name: Lean 4.33.1 BowtieM0K4FreeTierA
+    needs: [lean-base, lean-k23m6, lean-v2, lean-k4ge9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k23m6-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v2-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k4ge9-build
+          path: /tmp
+      - name: Unpack base, k23m6, v2, and k4ge9 artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-k23m6.tar -C lean
+          tar -xf /tmp/lean-v2.tar -C lean
+          tar -xf /tmp/lean-k4ge9.tar -C lean
+      - name: Build BowtieM0K4FreeTierA (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets BowtieM0K4FreeTierA
+          --workers 1
+          --pack-tar /tmp/lean-bowtie-m0k4.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-bowtie-m0k4-build
+          path: /tmp/lean-bowtie-m0k4.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-bowtie-w33:
+    name: Lean 4.33.1 BowtieW33Ge1425TierA
+    needs: [lean-base, lean-k23m6, lean-v2, lean-k4ge9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k23m6-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v2-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k4ge9-build
+          path: /tmp
+      - name: Unpack base, k23m6, v2, and k4ge9 artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-k23m6.tar -C lean
+          tar -xf /tmp/lean-v2.tar -C lean
+          tar -xf /tmp/lean-k4ge9.tar -C lean
+      - name: Build BowtieW33Ge1425TierA (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets BowtieW33Ge1425TierA
+          --workers 1
+          --pack-tar /tmp/lean-bowtie-w33.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-bowtie-w33-build
+          path: /tmp/lean-bowtie-w33.tar
+          retention-days: 1
+          compression-level: 1
+
+  lean-bowtie-k4m:
+    name: Lean 4.33.1 BowtieK4FreeM1600TierA
+    needs: [lean-base, lean-k23m6, lean-v2, lean-k4ge9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-base-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k23m6-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-v2-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-k4ge9-build
+          path: /tmp
+      - name: Unpack base, k23m6, v2, and k4ge9 artifacts
+        run: |
+          tar -xf /tmp/lean-base.tar -C lean
+          tar -xf /tmp/lean-k23m6.tar -C lean
+          tar -xf /tmp/lean-v2.tar -C lean
+          tar -xf /tmp/lean-k4ge9.tar -C lean
+      - name: Build BowtieK4FreeM1600TierA (memory-bounded)
+        run: >
+          python .github/scripts/ci_build_lean.py
+          --lean-dir lean
+          --targets BowtieK4FreeM1600TierA
+          --workers 1
+          --pack-tar /tmp/lean-bowtie-k4m.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-bowtie-k4m-build
+          path: /tmp/lean-bowtie-k4m.tar
+          retention-days: 1
+          compression-level: 1
+
   lean-final:
     name: Lean 4.33.1 Final Build & Axiom Audit
-    needs: [lean-base, lean-k5p4, lean-k23m6, lean-c7m10-base, lean-c7m10-stage2b, lean-c7m10-dpll-0, lean-c7m10-dpll-1, lean-c7m10-dpll-2, lean-c7m10-final, lean-v2, lean-v3, lean-v3_5, lean-k4ge9, lean-k5p4ge8, lean-bookb3-base, lean-bookb3-mb, lean-bookb3-r, lean-bookb3-checks]
+    needs: [lean-base, lean-k5p4, lean-k23m6, lean-c7m10-base, lean-c7m10-stage2b, lean-c7m10-dpll-0, lean-c7m10-dpll-1, lean-c7m10-dpll-2, lean-c7m10-final, lean-v2, lean-v3, lean-v3_5, lean-k4ge9, lean-k5p4ge8, lean-bookb3-base, lean-bookb3-mb, lean-bookb3-r, lean-bookb3-checks, lean-bowtie-m0k4, lean-bowtie-w33, lean-bowtie-k4m]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -982,6 +1138,18 @@ jobs:
         with:
           name: lean-v3_5-build
           path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-bowtie-m0k4-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-bowtie-w33-build
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-bowtie-k4m-build
+          path: /tmp
       - name: Unpack all Lean build artifacts
         run: |
           tar -xf /tmp/lean-base.tar -C lean
@@ -1002,6 +1170,9 @@ jobs:
           tar -xf /tmp/lean-bookb3-checks.tar -C lean
           tar -xf /tmp/lean-v3.tar -C lean
           tar -xf /tmp/lean-v3_5.tar -C lean
+          tar -xf /tmp/lean-bowtie-m0k4.tar -C lean
+          tar -xf /tmp/lean-bowtie-w33.tar -C lean
+          tar -xf /tmp/lean-bowtie-k4m.tar -C lean
       - name: Build full Erdos811 library
         working-directory: lean
         run: lake build --wfail

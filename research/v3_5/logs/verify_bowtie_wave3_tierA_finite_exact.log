@@ -1,0 +1,10 @@
+=== Pure-Stdlib Zero-Float Audit: Crown Jewel #3 (Bowtie Wave 3 Tier A Finite Certs) ===
+  [PASS 1/4] 1,205 K_5(6) orbits -> 1,057 Bowtie-free (W33=438, K4free=1,025, M0&K4free=630) (16.83s)
+  [PASS 2/4] Built v1(56)/mono(119)/bi(921)/rain(938) tables & 1,057 incidences (0.64s)
+    [OK] Bowtie_M0_K4free_infeas: 630 orbits, t0=174 (n0=1045, sharp at t=173), poly coeffs > 0
+    [OK] Bowtie_W33_ge_14_25: 1057 orbits, t0=5594 (n0=33565, sharp at t=5593), poly coeffs > 0
+    [OK] Bowtie_K4free_M_ge_1_600: 1025 orbits, t0=17224 (n0=103345, sharp at t=17223), poly coeffs > 0
+  [PASS 3/4] All 3 finite integer certs verified EXACT (2.86s)
+  [PASS 4/4] Cyclic balanced K_13 (t=2, 154,440 tuples via Z_13 x Z_2 symmetry, 5,940 reps): sum_bal=0, v1/mono/bi/rain PSD >= 0 EXACT (6.22s)
+
+ALL 4 STAGES VERIFIED ZERO-FLOAT IN 26.54s!

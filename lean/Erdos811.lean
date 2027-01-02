@@ -83,6 +83,11 @@ import Erdos811.IteratedAugmentingPacking
 import Erdos811.SuperlinearBookPacking
 import Erdos811.AlmostBipartiteSeqEmbed
 import Erdos811.AlmostBipartiteLogDegeneracy
+import Erdos811.BowtieW6BarrierAndRigidity
+import Erdos811.FurediHypergraphMatching
+import Erdos811.BowtieM0K4FreeTierA
+import Erdos811.BowtieW33Ge1425TierA
+import Erdos811.BowtieK4FreeM1600TierA
 
 /-!
 # Erdős Problem #811 — Master Pure-Kernel Formalization
@@ -186,10 +191,13 @@ Unified pure-kernel Lean 4.33.1 theorems (0 `sorry`, 0 `native_decide`, 0 custom
    - `Erdos811.ConstantSlackSubdivisions` (Wave 14, 9 audited theorems incl. 3 `fc_*` bridges): Universal constant-slack uniform subdivisions (`q_mul_ubF2_lt_eighth`, `hasPositiveRainbowDensityAt_subdiv`, `hasRainbow_subdiv_constant_slack`) — `m₀(F(L)) ≤ qL + 2q` for ALL connected loopless multigraphs `F` (`2 ≤ v₀ ≤ q`, `L ≥ 120 q² + 12000`), yielding balanced `Θ_{L,L,L}` (`m₀ ≤ 3L + 6`, `L ≥ 13,080`) and `K₄`-subdivision (`m₀ ≤ 6L + 12`, `L ≥ 16,320`)
    - `Erdos811.SharpRigidityReinforcement` (Wave 15, 8 audited theorems incl. 1 `fc_*` bridge): Zero-exception `K_{2,4}` (`m = 9`) Type-T `(3,3,3)` forcing for ALL `t ≥ 1` (closing `t = 3` [`K_{28}`, `S(2,4,28)`] and `t = 7` [`K_{64}`, `S(2,8,64)`]), universal `Book B_r` (`m = 3r - 1`) `K_1({a₀}) ⊔ (r - 1) K_3` rigidity for every `monoCount ≤ t - 1` pair (`∀ r ≥ 2, ∀ t ≥ 1`), and unconditional `Bowtie` (`m = 6`) `W_cut(3,3)` defect-explosion gap (`2 * ∑ tri_v(a, e, f) ≤ 9 t²` vs total `9 t²`, zero `M = 0` assumption)
 
-7. **`v3.5-dev` Advances (Waves 1–2, 4 pure-kernel modules, 30 additional audited theorems → 769 total)**:
-   - `Erdos811.IteratedAugmentingPacking` (Wave 1, 12 audited theorems incl. 6 `fc_*` bridges): Multi-round
+7. **`v3.5-dev` Advances (Waves 1–3, 60 pure-kernel files / 9 logical modules, 80 additional audited declarations → 819 total)**:
+   - `Erdos811.IteratedAugmentingPacking` (Wave 1, 12 audited theorems incl. 6 `fc_*` bridges): Multi-round augmenting-exchange packing engine with Depth-`L` Unwinding Lemma — master critical-vertex limit (`critical_vertex_iterated_packing_limit`), exact slope-1 non-bipartite packing law for ALL cycles `r C_k` (`k ≥ 3`, odd AND even) and ALL degree-2-bipartitizable graphs, exact Turán-minus-1 slope `(k - 2) C(k, 2)` for ALL cliques `r K_k` (`k ≥ 3`), and superlinear `K_{2, b}`-deletion iterated packing for `r K₄⁻` (`60r ≤ 11m`, slope `5.455r` vs `8r`) and `r B₃` (`35r ≤ 4m`, slope `8.75r` vs `13r`)
    - `Erdos811.SuperlinearBookPacking` (Wave 2, 10 audited theorems incl. 5 `fc_*` bridges): Parametric `(1 - 1/K)` `K_{2,b}`-deletion book packing engine — master exact algebraic criterion, universal all-`b` log saving, `r K_4^-` limiting slope `16/3`, `r B_3` at `25/3 r`, `r B_4` at `225/19 r`
-   - `Erdos811.AlmostBipartiteSeqEmbed` & `Erdos811.AlmostBipartiteLogDegeneracy` (Wave 2, 8 audited theorems incl. 4 `fc_*` bridges): Almost-bipartite log-saving degeneracy law (`χ ≥ 3` lift) — core degeneracy, `d`-degenerate & `r`-partite `100 e_A ln(d+2) ≤ e` laws, and unconditional `d_A' ≤ ⌊√(2 e_A)⌋` core law augmenting-exchange packing engine with Depth-`L` Unwinding Lemma — master critical-vertex limit (`critical_vertex_iterated_packing_limit`), exact slope-1 non-bipartite packing law for ALL cycles `r C_k` (`k ≥ 3`, odd AND even) and ALL degree-2-bipartitizable graphs, exact Turán-minus-1 slope `(k - 2) C(k, 2)` for ALL cliques `r K_k` (`k ≥ 3`), and superlinear `K_{2, b}`-deletion iterated packing for `r K₄⁻` (`60r ≤ 11m`, slope `5.455r` vs `8r`) and `r B₃` (`35r ≤ 4m`, slope `8.75r` vs `13r`)
+   - `Erdos811.AlmostBipartiteSeqEmbed` & `Erdos811.AlmostBipartiteLogDegeneracy` (Wave 2, 8 audited theorems incl. 4 `fc_*` bridges): Almost-bipartite log-saving degeneracy law (`χ ≥ 3` lift) — core degeneracy, `d`-degenerate & `r`-partite `100 e_A ln(d+2) ≤ e` laws, and unconditional `d_A' ≤ ⌊√(2 e_A)⌋` core law
+   - `Erdos811.BowtieW6BarrierAndRigidity` (Wave 3, 20 audited declarations incl. 1 `fc_*` bridge): Exact balanced `W_6` blowup (`K_{6(2k)+1}`), unified `Bowtie`/`2K_3` `m ∈ {6, 7, 8}` zero-density barriers + 1-repair-edge existence, 8-bijection `W_6` rigidity & 48 explosive templates, and unconditional `M = 0`-free `L_1`-stability (`∀ t ≥ 601`, `5000·|defect| ≤ t² ⇒ HasRainbow c graphBowtie`)
+   - `Erdos811.FurediHypergraphMatching` (Wave 3, 22 audited declarations incl. 4 `fc_*` bridges): Citation-free pure linear-algebra (`finrank` kernel + strong induction) proof of Füredi (1981) `r`-uniform fractional matching (`furedi_uniform_fracMatching_le`, `furedi_multiHypergraph_le`) + Fano `r = 3` sharpness, discharging `hfuredi` in `ProjectiveBipartite` for unconditional `∀ t ≥ 1` `K_{a,b}` master theorems (with `-1` color sharpening for `a ≥ 3` and spotlights `K_{2,r}`, `K_{3,r}`, `K_{3,3}` [17], `K_{3,4}` [24], `K_{4,r}`, `K_{4,4}` [45], `K_{5,r}`, `K_{5,5}` [94])
+   - `Erdos811.BowtieM0K4FreeTierA`, `Erdos811.BowtieW33Ge1425TierA`, `Erdos811.BowtieK4FreeM1600TierA` (Wave 3, 54 sharded modules, 8 audited theorems incl. 3 `fc_*` bridges): Pure-kernel Tier A promotion of Bowtie (`m = 6`) Wave 3 4-block Flag Algebra PSD certificates — `M = 0 ∧ K_4-free` infeasible (`t ≥ 174`), `ρ(W_cut(3,3)) > 14/25 = 0.56` (`t ≥ 5,594`, 3.73× over `BowtieWave3`), and `K_4-free ⇒ M(c)/C(n,3) > 1/600` (`t ≥ 17,224`)
 -/
 
 namespace Erdos811

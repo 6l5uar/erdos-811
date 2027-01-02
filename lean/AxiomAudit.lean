@@ -913,3 +913,59 @@ Verifies via `#print axioms` that EVERY single exported theorem across the entir
 #print axioms Erdos811.AlmostBipartiteLogDegeneracy.fc_hasRainbow_almostBipartite_unconditional_core
 #print axioms Erdos811.AlmostBipartiteLogDegeneracy.hasRainbow_kPartite_almostBipartite_log
 #print axioms Erdos811.AlmostBipartiteLogDegeneracy.fc_hasRainbow_kPartite_almostBipartite_log
+
+-- v3.5 Wave 3: Bowtie (m = 6) W_6 Barrier, 8-Bijection Rigidity & Unconditional L_1-Stability (BowtieW6BarrierAndRigidity, 20)
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.w6BlowupColoring
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.card_w6Repair_le
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.card_rainbowEmbeddings_w6Blowup_Bowtie_le
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.card_rainbowEmbeddings_w6Blowup_2K3_le
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.not_hasPositiveRainbowDensityAt_Bowtie_m6
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.not_hasPositiveRainbowDensity_Bowtie
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.not_hasPositiveRainbowDensityAt_2K3_m6
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.not_hasPositiveRainbowDensity_2K3
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.bowtie_zero_density_m6_m7_m8
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.twoK3_zero_density_m6_m7_m8
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.w6Blowup_hasRainbow_Bowtie
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.w6Blowup_hasRainbow_2K3
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.w6Compat_perm_eq_prof8
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.prof8_pairwise_incompat
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.prof8_ext_cols_V
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.prof8_ext_cols_A
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.prof8_explosive_template
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.bowtie_w6_exists_explosive_edge
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.hasRainbow_Bowtie_of_near_W6
+#print axioms Erdos811.BowtieW6BarrierAndRigidity.fc_hasRainbow_Bowtie_of_near_W6
+
+-- v3.5 Wave 3: Pure-Kernel Furedi (1981) & Unconditional K_{a,b} Master Theorem (FurediHypergraphMatching, 22)
+#print axioms Erdos811.FurediHypergraphMatching.IsFracMatching
+#print axioms Erdos811.FurediHypergraphMatching.IsMatching
+#print axioms Erdos811.FurediHypergraphMatching.exists_basic_fracMatching
+#print axioms Erdos811.FurediHypergraphMatching.furedi_exists_low_neighborhood_edge
+#print axioms Erdos811.FurediHypergraphMatching.furedi_uniform_fracMatching_le
+#print axioms Erdos811.FurediHypergraphMatching.furedi_multiHypergraph_le
+#print axioms Erdos811.FurediHypergraphMatching.fanoLines
+#print axioms Erdos811.FurediHypergraphMatching.fano_furedi_sharp
+#print axioms Erdos811.FurediHypergraphMatching.hasRainbow_Kab_furedi_unconditional
+#print axioms Erdos811.FurediHypergraphMatching.hasRainbow_Kab_furedi_sharp_ge3
+#print axioms Erdos811.FurediHypergraphMatching.fc_hasRainbow_Kab_furedi_unconditional
+#print axioms Erdos811.FurediHypergraphMatching.fc_hasRainbow_Kab_furedi_sharp_ge3
+#print axioms Erdos811.FurediHypergraphMatching.hasRainbow_K2r_3r_minus_1_all_t
+#print axioms Erdos811.FurediHypergraphMatching.hasRainbow_K3r_7r_minus_4
+#print axioms Erdos811.FurediHypergraphMatching.fc_hasRainbow_K3r_7r_minus_4
+#print axioms Erdos811.FurediHypergraphMatching.hasRainbow_K33_ge17
+#print axioms Erdos811.FurediHypergraphMatching.hasRainbow_K34_ge24
+#print axioms Erdos811.FurediHypergraphMatching.fc_hasRainbow_K34_ge24
+#print axioms Erdos811.FurediHypergraphMatching.hasRainbow_K4r_13r_minus_7
+#print axioms Erdos811.FurediHypergraphMatching.hasRainbow_K44_ge45
+#print axioms Erdos811.FurediHypergraphMatching.hasRainbow_K5r_21r_minus_11
+#print axioms Erdos811.FurediHypergraphMatching.hasRainbow_K55_ge94
+
+-- v3.5 Wave 3: Bowtie (m = 6) Wave 3 4-Block Flag Algebra PSD Pure-Kernel Tier A (54 Shards, 8)
+#print axioms Erdos811.BowtieM0K4FreeTierA.hasRainbow_Bowtie_of_M0_K4free
+#print axioms Erdos811.BowtieM0K4FreeTierA.hasRainbow_K4_of_BowtieFree_M0
+#print axioms Erdos811.BowtieM0K4FreeTierA.fc_hasRainbow_Bowtie_of_M0_K4free
+#print axioms Erdos811.BowtieW33Ge1425TierA.bowtie_w33_gt_14_25
+#print axioms Erdos811.BowtieW33Ge1425TierA.bowtie_w33_ge_14_25
+#print axioms Erdos811.BowtieW33Ge1425TierA.fc_bowtie_w33_ge_14_25
+#print axioms Erdos811.BowtieK4FreeM1600TierA.bowtie_k4free_monoTri_gt_1_600
+#print axioms Erdos811.BowtieK4FreeM1600TierA.fc_bowtie_k4free_monoTri_gt_1_600
